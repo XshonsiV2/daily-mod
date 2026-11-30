@@ -1,8 +1,8 @@
 # Daily Quest
 
 Daily Quest adds per-player daily and weekly Cobblemon challenges to Minecraft 1.21.1.
-The catalog contains 800 challenges (600 daily and 200 weekly), with English and
-Spanish translations.
+The catalog contains 900 challenges (675 daily and 225 weekly), with English and
+Spanish translations and an illustrated quest journal.
 
 ## Requirements
 
@@ -32,6 +32,10 @@ The default catalog is copied to
 `<world>/config/cobbleverse_challenges/catalog.json`. Per-player progress is
 stored in `<world>/data/cobbleverse_challenges/state.json`.
 
+When updating from 1.0, the world catalog receives the new missions and revised
+bundled metadata. The server keeps custom definitions, progress, claims and
+history. New objectives enter the rotation at the next reset for their period.
+
 ## Progress sources
 
 Capture, evolution, egg collection, trade, healing, battle victories, and
@@ -41,6 +45,20 @@ vanilla player statistics; fishing progress is therefore limited to catches
 that increment `Stats.FISH_CAUGHT`. Exploration means entering a new 4x4-chunk
 area within a dimension during the active cycle.
 
+Catalog objectives can include an optional `filters` object with one field.
+Use `pokemon_type` for captures or wild knockouts, `block` for broken blocks,
+`item` for crafted items, or `biome` for exploration. Pokémon types use names
+such as `water`. Blocks, items and biomes use registry IDs such as
+`minecraft:copper_ore`.
+
+## Difficulty
+
+Difficulty reflects active play time, setup, access and risk within the
+mission's daily or weekly period. Easy covers short, accessible tasks. Normal
+requires moderate preparation or a longer session. Hard covers sustained work,
+less common targets or additional progression. Elite combines the highest time,
+access or combat demands for its period. Existing reward amounts carry over.
+
 Cobblemon's battle and healing flows still need in-game testing with the exact
 server modpack. In particular, third-party fishing changes may not update the
 vanilla fish statistic.
@@ -48,7 +66,7 @@ vanilla fish statistic.
 ## Build and tests
 
 Run `gradle clean test build` with JDK 21 and Gradle 8.11.1. The distributable
-remapped mod is `build/libs/daily-quest-1.0.jar`.
+remapped mod is `build/libs/daily-quest-1.1.0.jar`.
 
 ## License
 

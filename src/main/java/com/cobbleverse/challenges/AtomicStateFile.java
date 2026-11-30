@@ -30,6 +30,10 @@ final class AtomicStateFile {
     }
 
     static void write(Path path, Gson gson, Object state) throws IOException {
+        write(path, gson, state, Long.MAX_VALUE);
+    }
+
+    static void write(Path path, Gson gson, Object state, long maxBytes) throws IOException {
         Files.createDirectories(path.getParent());
         Path temporary = path.resolveSibling(path.getFileName() + ".new");
         try {
@@ -42,6 +46,9 @@ final class AtomicStateFile {
                 Writer writer = Channels.newWriter(channel, StandardCharsets.UTF_8);
                 gson.toJson(state, writer);
                 writer.flush();
+                if (channel.size() > maxBytes) {
+                    throw new IOException("Output exceeds the " + maxBytes + " byte limit for " + path);
+                }
                 channel.force(true);
             }
             try {

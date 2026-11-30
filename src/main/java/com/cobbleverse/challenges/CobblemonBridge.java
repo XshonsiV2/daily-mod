@@ -74,7 +74,12 @@ public final class CobblemonBridge {
     }
 
     private static void onCaptured(Object event) {
-        recordPlayer(invoke(event, "getPlayer"), "catch");
+        if (invoke(event, "getPlayer") instanceof ServerPlayerEntity player) {
+            ChallengeManager manager = CobbleverseChallenges.manager();
+            if (manager != null) {
+                manager.recordPokemon(player, "catch", pokemonTypes(invoke(event, "getPokemon")));
+            }
+        }
     }
 
     private static void onEvolved(Object event) {
@@ -120,6 +125,7 @@ public final class CobblemonBridge {
         }
         Object defeatedSide = invoke(defeatedActor, "getSide");
         Object battle = invoke(event, "getBattle");
+        Set<UUID> opposingPlayers = new HashSet<>();
         for (Object actor : iterable(invoke(battle, "getActors"))) {
             if (actor == defeatedActor || sameActor(actor, defeatedActor)) {
                 continue;
@@ -128,8 +134,12 @@ public final class CobblemonBridge {
             if (defeatedSide == null || actorSide == null || defeatedSide.equals(actorSide)) {
                 continue;
             }
-            for (UUID playerId : playerIds(invoke(actor, "getPlayerUUIDs"))) {
-                recordUuid(playerId, "defeat");
+            opposingPlayers.addAll(playerIds(invoke(actor, "getPlayerUUIDs")));
+        }
+        if (!opposingPlayers.isEmpty()) {
+            Set<String> types = pokemonTypes(invoke(killed, "getOriginalPokemon"));
+            for (UUID playerId : opposingPlayers) {
+                recordUuid(playerId, "defeat", types);
             }
         }
     }
@@ -176,6 +186,19 @@ public final class CobblemonBridge {
         return ids;
     }
 
+    private static Set<String> pokemonTypes(Object pokemon) {
+        if (!(invoke(pokemon, "getTypes") instanceof Iterable<?> elementalTypes)) {
+            return Set.of();
+        }
+        Set<String> types = new HashSet<>();
+        for (Object elementalType : elementalTypes) {
+            if (invoke(elementalType, "getName") instanceof String name && !name.isBlank()) {
+                types.add(name);
+            }
+        }
+        return Set.copyOf(types);
+    }
+
     private static void recordPlayer(Object value, String action) {
         if (value instanceof ServerPlayerEntity player) {
             ChallengeManager manager = CobbleverseChallenges.manager();
@@ -186,18 +209,26 @@ public final class CobblemonBridge {
     }
 
     private static void recordUuid(Object value, String action) {
+        recordUuid(value, action, Set.of());
+    }
+
+    private static void recordUuid(Object value, String action, Set<String> types) {
         if (!(value instanceof UUID uuid)) {
             return;
         }
         ChallengeManager manager = CobbleverseChallenges.manager();
         MinecraftServer server = manager == null ? null : manager.server();
         if (server != null && !server.isOnThread()) {
-            server.execute(() -> recordUuid(uuid, action));
+            server.execute(() -> recordUuid(uuid, action, types));
             return;
         }
         ServerPlayerEntity player = server == null ? null : server.getPlayerManager().getPlayer(uuid);
         if (player != null) {
-            manager.record(player, action);
+            if (types.isEmpty()) {
+                manager.record(player, action);
+            } else {
+                manager.recordPokemon(player, action, types);
+            }
         }
     }
 

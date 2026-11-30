@@ -38,7 +38,7 @@
       "id": "daily_003",
       "title": "Pokémon Evolution",
       "description": "Evolve 1 Pokémon in your party.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "evolve",
       "amount": 1,
@@ -55,7 +55,7 @@
       "id": "daily_004",
       "title": "Egg Collection",
       "description": "Collect 1 Pokémon egg.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "breed",
       "amount": 1,
@@ -72,7 +72,7 @@
       "id": "daily_005",
       "title": "Pokémon Trades",
       "description": "Complete 1 Pokémon trade.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "trade",
       "amount": 1,
@@ -88,7 +88,7 @@
     {
       "id": "daily_006",
       "title": "Fishing Encounter",
-      "description": "Complete 3 fishing encounters.",
+      "description": "Catch 3 fish with a fishing rod.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "fish",
@@ -139,7 +139,7 @@
     {
       "id": "daily_009",
       "title": "New Horizons",
-      "description": "Discover 1 new area.",
+      "description": "Visit 1 distinct region.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
@@ -208,7 +208,7 @@
       "id": "daily_013",
       "title": "Pokémon Evolution",
       "description": "Evolve 1 Pokémon in your party.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "evolve",
       "amount": 1,
@@ -225,7 +225,7 @@
       "id": "daily_014",
       "title": "Egg Collection",
       "description": "Collect 1 Pokémon egg.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "breed",
       "amount": 1,
@@ -242,7 +242,7 @@
       "id": "daily_015",
       "title": "Pokémon Trades",
       "description": "Complete 1 Pokémon trade.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "trade",
       "amount": 1,
@@ -258,7 +258,7 @@
     {
       "id": "daily_016",
       "title": "Fishing Encounter",
-      "description": "Complete 3 fishing encounters.",
+      "description": "Catch 3 fish with a fishing rod.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "fish",
@@ -309,7 +309,7 @@
     {
       "id": "daily_019",
       "title": "New Horizons",
-      "description": "Discover 1 new area.",
+      "description": "Visit 1 distinct region.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
@@ -378,7 +378,7 @@
       "id": "daily_023",
       "title": "Pokémon Evolution",
       "description": "Evolve 1 Pokémon in your party.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "evolve",
       "amount": 1,
@@ -395,7 +395,7 @@
       "id": "daily_024",
       "title": "Egg Collection",
       "description": "Collect 1 Pokémon egg.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "breed",
       "amount": 1,
@@ -412,7 +412,7 @@
       "id": "daily_025",
       "title": "Pokémon Trades",
       "description": "Complete 1 Pokémon trade.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "trade",
       "amount": 1,
@@ -428,7 +428,7 @@
     {
       "id": "daily_026",
       "title": "Fishing Encounter",
-      "description": "Complete 3 fishing encounters.",
+      "description": "Catch 3 fish with a fishing rod.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "fish",
@@ -479,7 +479,7 @@
     {
       "id": "daily_029",
       "title": "New Horizons",
-      "description": "Discover 1 new area.",
+      "description": "Visit 1 distinct region.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
@@ -548,7 +548,7 @@
       "id": "daily_033",
       "title": "Pokémon Evolution",
       "description": "Evolve 1 Pokémon in your party.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "evolve",
       "amount": 1,
@@ -565,7 +565,7 @@
       "id": "daily_034",
       "title": "Egg Collection",
       "description": "Collect 1 Pokémon egg.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "breed",
       "amount": 1,
@@ -582,7 +582,7 @@
       "id": "daily_035",
       "title": "Pokémon Trades",
       "description": "Complete 1 Pokémon trade.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "trade",
       "amount": 1,
@@ -598,7 +598,7 @@
     {
       "id": "daily_036",
       "title": "Fishing Encounter",
-      "description": "Complete 3 fishing encounters.",
+      "description": "Catch 3 fish with a fishing rod.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "fish",
@@ -649,7 +649,7 @@
     {
       "id": "daily_039",
       "title": "New Horizons",
-      "description": "Discover 1 new area.",
+      "description": "Visit 1 distinct region.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
@@ -718,7 +718,7 @@
       "id": "daily_043",
       "title": "Pokémon Evolution",
       "description": "Evolve 1 Pokémon in your party.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "evolve",
       "amount": 1,
@@ -735,7 +735,7 @@
       "id": "daily_044",
       "title": "Egg Collection",
       "description": "Collect 1 Pokémon egg.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "breed",
       "amount": 1,
@@ -752,7 +752,7 @@
       "id": "daily_045",
       "title": "Pokémon Trades",
       "description": "Complete 1 Pokémon trade.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "trade",
       "amount": 1,
@@ -768,7 +768,7 @@
     {
       "id": "daily_046",
       "title": "Fishing Encounter",
-      "description": "Complete 3 fishing encounters.",
+      "description": "Catch 3 fish with a fishing rod.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "fish",
@@ -819,7 +819,7 @@
     {
       "id": "daily_049",
       "title": "New Horizons",
-      "description": "Discover 1 new area.",
+      "description": "Visit 1 distinct region.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
@@ -888,7 +888,7 @@
       "id": "daily_053",
       "title": "Pokémon Evolution",
       "description": "Evolve 1 Pokémon in your party.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "evolve",
       "amount": 1,
@@ -905,7 +905,7 @@
       "id": "daily_054",
       "title": "Egg Collection",
       "description": "Collect 1 Pokémon egg.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "breed",
       "amount": 1,
@@ -922,7 +922,7 @@
       "id": "daily_055",
       "title": "Pokémon Trades",
       "description": "Complete 1 Pokémon trade.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "trade",
       "amount": 1,
@@ -938,7 +938,7 @@
     {
       "id": "daily_056",
       "title": "Fishing Encounter",
-      "description": "Complete 3 fishing encounters.",
+      "description": "Catch 3 fish with a fishing rod.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "fish",
@@ -989,7 +989,7 @@
     {
       "id": "daily_059",
       "title": "New Horizons",
-      "description": "Discover 1 new area.",
+      "description": "Visit 1 distinct region.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
@@ -1058,7 +1058,7 @@
       "id": "daily_063",
       "title": "Pokémon Evolution",
       "description": "Evolve 1 Pokémon in your party.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "evolve",
       "amount": 1,
@@ -1075,7 +1075,7 @@
       "id": "daily_064",
       "title": "Egg Collection",
       "description": "Collect 1 Pokémon egg.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "breed",
       "amount": 1,
@@ -1092,7 +1092,7 @@
       "id": "daily_065",
       "title": "Pokémon Trades",
       "description": "Complete 1 Pokémon trade.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "trade",
       "amount": 1,
@@ -1108,7 +1108,7 @@
     {
       "id": "daily_066",
       "title": "Fishing Encounter",
-      "description": "Complete 3 fishing encounters.",
+      "description": "Catch 3 fish with a fishing rod.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "fish",
@@ -1159,7 +1159,7 @@
     {
       "id": "daily_069",
       "title": "New Horizons",
-      "description": "Discover 1 new area.",
+      "description": "Visit 1 distinct region.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
@@ -1228,7 +1228,7 @@
       "id": "daily_073",
       "title": "Pokémon Evolution",
       "description": "Evolve 1 Pokémon in your party.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "evolve",
       "amount": 1,
@@ -1245,7 +1245,7 @@
       "id": "daily_074",
       "title": "Egg Collection",
       "description": "Collect 1 Pokémon egg.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "breed",
       "amount": 1,
@@ -1262,7 +1262,7 @@
       "id": "daily_075",
       "title": "Pokémon Trades",
       "description": "Complete 1 Pokémon trade.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "trade",
       "amount": 1,
@@ -1278,7 +1278,7 @@
     {
       "id": "daily_076",
       "title": "Fishing Encounter",
-      "description": "Complete 3 fishing encounters.",
+      "description": "Catch 3 fish with a fishing rod.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "fish",
@@ -1329,7 +1329,7 @@
     {
       "id": "daily_079",
       "title": "New Horizons",
-      "description": "Discover 1 new area.",
+      "description": "Visit 1 distinct region.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
@@ -1398,7 +1398,7 @@
       "id": "daily_083",
       "title": "Pokémon Evolution",
       "description": "Evolve 1 Pokémon in your party.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "evolve",
       "amount": 1,
@@ -1415,7 +1415,7 @@
       "id": "daily_084",
       "title": "Egg Collection",
       "description": "Collect 1 Pokémon egg.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "breed",
       "amount": 1,
@@ -1432,7 +1432,7 @@
       "id": "daily_085",
       "title": "Pokémon Trades",
       "description": "Complete 1 Pokémon trade.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "trade",
       "amount": 1,
@@ -1448,7 +1448,7 @@
     {
       "id": "daily_086",
       "title": "Fishing Encounter",
-      "description": "Complete 3 fishing encounters.",
+      "description": "Catch 3 fish with a fishing rod.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "fish",
@@ -1499,7 +1499,7 @@
     {
       "id": "daily_089",
       "title": "New Horizons",
-      "description": "Discover 1 new area.",
+      "description": "Visit 1 distinct region.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
@@ -1568,7 +1568,7 @@
       "id": "daily_093",
       "title": "Pokémon Evolution",
       "description": "Evolve 1 Pokémon in your party.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "evolve",
       "amount": 1,
@@ -1585,7 +1585,7 @@
       "id": "daily_094",
       "title": "Egg Collection",
       "description": "Collect 1 Pokémon egg.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "breed",
       "amount": 1,
@@ -1602,7 +1602,7 @@
       "id": "daily_095",
       "title": "Pokémon Trades",
       "description": "Complete 1 Pokémon trade.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "trade",
       "amount": 1,
@@ -1618,7 +1618,7 @@
     {
       "id": "daily_096",
       "title": "Fishing Encounter",
-      "description": "Complete 3 fishing encounters.",
+      "description": "Catch 3 fish with a fishing rod.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "fish",
@@ -1669,7 +1669,7 @@
     {
       "id": "daily_099",
       "title": "New Horizons",
-      "description": "Discover 1 new area.",
+      "description": "Visit 1 distinct region.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
@@ -1738,7 +1738,7 @@
       "id": "daily_103",
       "title": "Pokémon Evolution",
       "description": "Evolve 1 Pokémon in your party.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "evolve",
       "amount": 1,
@@ -1755,7 +1755,7 @@
       "id": "daily_104",
       "title": "Egg Collection",
       "description": "Collect 1 Pokémon egg.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "breed",
       "amount": 1,
@@ -1772,7 +1772,7 @@
       "id": "daily_105",
       "title": "Pokémon Trades",
       "description": "Complete 1 Pokémon trade.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "trade",
       "amount": 1,
@@ -1788,7 +1788,7 @@
     {
       "id": "daily_106",
       "title": "Fishing Encounter",
-      "description": "Complete 3 fishing encounters.",
+      "description": "Catch 3 fish with a fishing rod.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "fish",
@@ -1839,7 +1839,7 @@
     {
       "id": "daily_109",
       "title": "New Horizons",
-      "description": "Discover 1 new area.",
+      "description": "Visit 1 distinct region.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
@@ -1908,7 +1908,7 @@
       "id": "daily_113",
       "title": "Pokémon Evolution",
       "description": "Evolve 1 Pokémon in your party.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "evolve",
       "amount": 1,
@@ -1925,7 +1925,7 @@
       "id": "daily_114",
       "title": "Egg Collection",
       "description": "Collect 1 Pokémon egg.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "breed",
       "amount": 1,
@@ -1942,7 +1942,7 @@
       "id": "daily_115",
       "title": "Pokémon Trades",
       "description": "Complete 1 Pokémon trade.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "trade",
       "amount": 1,
@@ -1958,7 +1958,7 @@
     {
       "id": "daily_116",
       "title": "Fishing Encounter",
-      "description": "Complete 3 fishing encounters.",
+      "description": "Catch 3 fish with a fishing rod.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "fish",
@@ -2009,7 +2009,7 @@
     {
       "id": "daily_119",
       "title": "New Horizons",
-      "description": "Discover 1 new area.",
+      "description": "Visit 1 distinct region.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
@@ -2078,7 +2078,7 @@
       "id": "daily_123",
       "title": "Pokémon Evolution",
       "description": "Evolve 1 Pokémon in your party.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "evolve",
       "amount": 1,
@@ -2095,7 +2095,7 @@
       "id": "daily_124",
       "title": "Egg Collection",
       "description": "Collect 1 Pokémon egg.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "breed",
       "amount": 1,
@@ -2112,7 +2112,7 @@
       "id": "daily_125",
       "title": "Pokémon Trades",
       "description": "Complete 1 Pokémon trade.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "trade",
       "amount": 1,
@@ -2128,7 +2128,7 @@
     {
       "id": "daily_126",
       "title": "Fishing Encounter",
-      "description": "Complete 3 fishing encounters.",
+      "description": "Catch 3 fish with a fishing rod.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "fish",
@@ -2179,7 +2179,7 @@
     {
       "id": "daily_129",
       "title": "New Horizons",
-      "description": "Discover 1 new area.",
+      "description": "Visit 1 distinct region.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
@@ -2248,7 +2248,7 @@
       "id": "daily_133",
       "title": "Pokémon Evolution",
       "description": "Evolve 1 Pokémon in your party.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "evolve",
       "amount": 1,
@@ -2265,7 +2265,7 @@
       "id": "daily_134",
       "title": "Egg Collection",
       "description": "Collect 1 Pokémon egg.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "breed",
       "amount": 1,
@@ -2282,7 +2282,7 @@
       "id": "daily_135",
       "title": "Pokémon Trades",
       "description": "Complete 1 Pokémon trade.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "trade",
       "amount": 1,
@@ -2298,7 +2298,7 @@
     {
       "id": "daily_136",
       "title": "Fishing Encounter",
-      "description": "Complete 3 fishing encounters.",
+      "description": "Catch 3 fish with a fishing rod.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "fish",
@@ -2349,7 +2349,7 @@
     {
       "id": "daily_139",
       "title": "New Horizons",
-      "description": "Discover 1 new area.",
+      "description": "Visit 1 distinct region.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
@@ -2418,7 +2418,7 @@
       "id": "daily_143",
       "title": "Pokémon Evolution",
       "description": "Evolve 1 Pokémon in your party.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "evolve",
       "amount": 1,
@@ -2435,7 +2435,7 @@
       "id": "daily_144",
       "title": "Egg Collection",
       "description": "Collect 1 Pokémon egg.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "breed",
       "amount": 1,
@@ -2452,7 +2452,7 @@
       "id": "daily_145",
       "title": "Pokémon Trades",
       "description": "Complete 1 Pokémon trade.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "trade",
       "amount": 1,
@@ -2468,7 +2468,7 @@
     {
       "id": "daily_146",
       "title": "Fishing Encounter",
-      "description": "Complete 3 fishing encounters.",
+      "description": "Catch 3 fish with a fishing rod.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "fish",
@@ -2519,7 +2519,7 @@
     {
       "id": "daily_149",
       "title": "New Horizons",
-      "description": "Discover 1 new area.",
+      "description": "Visit 1 distinct region.",
       "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
@@ -2638,7 +2638,7 @@
     {
       "id": "daily_156",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
+      "description": "Catch 7 fish with a fishing rod.",
       "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
@@ -2656,7 +2656,7 @@
       "id": "daily_157",
       "title": "Mining Route",
       "description": "Mine 15 blocks.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 15,
@@ -2673,7 +2673,7 @@
       "id": "daily_158",
       "title": "Crafting Session",
       "description": "Craft 6 items.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 6,
@@ -2689,8 +2689,8 @@
     {
       "id": "daily_159",
       "title": "New Horizons",
-      "description": "Discover 2 new areas.",
-      "difficulty": "normal",
+      "description": "Visit 2 distinct regions.",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
       "amount": 2,
@@ -2707,7 +2707,7 @@
       "id": "daily_160",
       "title": "Pokémon Recovery",
       "description": "Heal 2 Pokémon in your party.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "heal",
       "amount": 2,
@@ -2808,7 +2808,7 @@
     {
       "id": "daily_166",
       "title": "Fishing Encounter",
-      "description": "Complete 5 fishing encounters.",
+      "description": "Catch 5 fish with a fishing rod.",
       "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
@@ -2826,7 +2826,7 @@
       "id": "daily_167",
       "title": "Mining Route",
       "description": "Mine 16 blocks.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 16,
@@ -2843,7 +2843,7 @@
       "id": "daily_168",
       "title": "Crafting Session",
       "description": "Craft 10 items.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 10,
@@ -2859,8 +2859,8 @@
     {
       "id": "daily_169",
       "title": "New Horizons",
-      "description": "Discover 2 new areas.",
-      "difficulty": "normal",
+      "description": "Visit 2 distinct regions.",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
       "amount": 2,
@@ -2877,7 +2877,7 @@
       "id": "daily_170",
       "title": "Pokémon Recovery",
       "description": "Heal 2 Pokémon in your party.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "heal",
       "amount": 2,
@@ -2978,7 +2978,7 @@
     {
       "id": "daily_176",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
+      "description": "Catch 7 fish with a fishing rod.",
       "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
@@ -2996,7 +2996,7 @@
       "id": "daily_177",
       "title": "Mining Route",
       "description": "Mine 17 blocks.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 17,
@@ -3013,7 +3013,7 @@
       "id": "daily_178",
       "title": "Crafting Session",
       "description": "Craft 8 items.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 8,
@@ -3029,8 +3029,8 @@
     {
       "id": "daily_179",
       "title": "New Horizons",
-      "description": "Discover 2 new areas.",
-      "difficulty": "normal",
+      "description": "Visit 2 distinct regions.",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
       "amount": 2,
@@ -3047,7 +3047,7 @@
       "id": "daily_180",
       "title": "Pokémon Recovery",
       "description": "Heal 2 Pokémon in your party.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "heal",
       "amount": 2,
@@ -3148,7 +3148,7 @@
     {
       "id": "daily_186",
       "title": "Fishing Encounter",
-      "description": "Complete 5 fishing encounters.",
+      "description": "Catch 5 fish with a fishing rod.",
       "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
@@ -3166,7 +3166,7 @@
       "id": "daily_187",
       "title": "Mining Route",
       "description": "Mine 18 blocks.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 18,
@@ -3183,7 +3183,7 @@
       "id": "daily_188",
       "title": "Crafting Session",
       "description": "Craft 6 items.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 6,
@@ -3199,8 +3199,8 @@
     {
       "id": "daily_189",
       "title": "New Horizons",
-      "description": "Discover 2 new areas.",
-      "difficulty": "normal",
+      "description": "Visit 2 distinct regions.",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
       "amount": 2,
@@ -3217,7 +3217,7 @@
       "id": "daily_190",
       "title": "Pokémon Recovery",
       "description": "Heal 2 Pokémon in your party.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "heal",
       "amount": 2,
@@ -3318,7 +3318,7 @@
     {
       "id": "daily_196",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
+      "description": "Catch 7 fish with a fishing rod.",
       "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
@@ -3336,7 +3336,7 @@
       "id": "daily_197",
       "title": "Mining Route",
       "description": "Mine 19 blocks.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 19,
@@ -3353,7 +3353,7 @@
       "id": "daily_198",
       "title": "Crafting Session",
       "description": "Craft 10 items.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 10,
@@ -3369,8 +3369,8 @@
     {
       "id": "daily_199",
       "title": "New Horizons",
-      "description": "Discover 2 new areas.",
-      "difficulty": "normal",
+      "description": "Visit 2 distinct regions.",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
       "amount": 2,
@@ -3387,7 +3387,7 @@
       "id": "daily_200",
       "title": "Pokémon Recovery",
       "description": "Heal 2 Pokémon in your party.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "heal",
       "amount": 2,
@@ -3488,7 +3488,7 @@
     {
       "id": "daily_206",
       "title": "Fishing Encounter",
-      "description": "Complete 5 fishing encounters.",
+      "description": "Catch 5 fish with a fishing rod.",
       "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
@@ -3506,7 +3506,7 @@
       "id": "daily_207",
       "title": "Mining Route",
       "description": "Mine 20 blocks.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 20,
@@ -3523,7 +3523,7 @@
       "id": "daily_208",
       "title": "Crafting Session",
       "description": "Craft 8 items.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 8,
@@ -3539,8 +3539,8 @@
     {
       "id": "daily_209",
       "title": "New Horizons",
-      "description": "Discover 2 new areas.",
-      "difficulty": "normal",
+      "description": "Visit 2 distinct regions.",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
       "amount": 2,
@@ -3557,7 +3557,7 @@
       "id": "daily_210",
       "title": "Pokémon Recovery",
       "description": "Heal 2 Pokémon in your party.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "heal",
       "amount": 2,
@@ -3658,7 +3658,7 @@
     {
       "id": "daily_216",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
+      "description": "Catch 7 fish with a fishing rod.",
       "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
@@ -3676,7 +3676,7 @@
       "id": "daily_217",
       "title": "Mining Route",
       "description": "Mine 12 blocks.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 12,
@@ -3693,7 +3693,7 @@
       "id": "daily_218",
       "title": "Crafting Session",
       "description": "Craft 6 items.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 6,
@@ -3709,8 +3709,8 @@
     {
       "id": "daily_219",
       "title": "New Horizons",
-      "description": "Discover 2 new areas.",
-      "difficulty": "normal",
+      "description": "Visit 2 distinct regions.",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
       "amount": 2,
@@ -3727,7 +3727,7 @@
       "id": "daily_220",
       "title": "Pokémon Recovery",
       "description": "Heal 2 Pokémon in your party.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "heal",
       "amount": 2,
@@ -3828,7 +3828,7 @@
     {
       "id": "daily_226",
       "title": "Fishing Encounter",
-      "description": "Complete 5 fishing encounters.",
+      "description": "Catch 5 fish with a fishing rod.",
       "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
@@ -3846,7 +3846,7 @@
       "id": "daily_227",
       "title": "Mining Route",
       "description": "Mine 13 blocks.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 13,
@@ -3863,7 +3863,7 @@
       "id": "daily_228",
       "title": "Crafting Session",
       "description": "Craft 10 items.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 10,
@@ -3879,8 +3879,8 @@
     {
       "id": "daily_229",
       "title": "New Horizons",
-      "description": "Discover 2 new areas.",
-      "difficulty": "normal",
+      "description": "Visit 2 distinct regions.",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
       "amount": 2,
@@ -3897,7 +3897,7 @@
       "id": "daily_230",
       "title": "Pokémon Recovery",
       "description": "Heal 2 Pokémon in your party.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "heal",
       "amount": 2,
@@ -3998,7 +3998,7 @@
     {
       "id": "daily_236",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
+      "description": "Catch 7 fish with a fishing rod.",
       "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
@@ -4016,7 +4016,7 @@
       "id": "daily_237",
       "title": "Mining Route",
       "description": "Mine 14 blocks.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 14,
@@ -4033,7 +4033,7 @@
       "id": "daily_238",
       "title": "Crafting Session",
       "description": "Craft 8 items.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 8,
@@ -4049,8 +4049,8 @@
     {
       "id": "daily_239",
       "title": "New Horizons",
-      "description": "Discover 2 new areas.",
-      "difficulty": "normal",
+      "description": "Visit 2 distinct regions.",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
       "amount": 2,
@@ -4067,7 +4067,7 @@
       "id": "daily_240",
       "title": "Pokémon Recovery",
       "description": "Heal 2 Pokémon in your party.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "heal",
       "amount": 2,
@@ -4168,7 +4168,7 @@
     {
       "id": "daily_246",
       "title": "Fishing Encounter",
-      "description": "Complete 5 fishing encounters.",
+      "description": "Catch 5 fish with a fishing rod.",
       "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
@@ -4186,7 +4186,7 @@
       "id": "daily_247",
       "title": "Mining Route",
       "description": "Mine 15 blocks.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 15,
@@ -4203,7 +4203,7 @@
       "id": "daily_248",
       "title": "Crafting Session",
       "description": "Craft 6 items.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 6,
@@ -4219,8 +4219,8 @@
     {
       "id": "daily_249",
       "title": "New Horizons",
-      "description": "Discover 2 new areas.",
-      "difficulty": "normal",
+      "description": "Visit 2 distinct regions.",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
       "amount": 2,
@@ -4237,7 +4237,7 @@
       "id": "daily_250",
       "title": "Pokémon Recovery",
       "description": "Heal 2 Pokémon in your party.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "heal",
       "amount": 2,
@@ -4338,7 +4338,7 @@
     {
       "id": "daily_256",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
+      "description": "Catch 7 fish with a fishing rod.",
       "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
@@ -4356,7 +4356,7 @@
       "id": "daily_257",
       "title": "Mining Route",
       "description": "Mine 16 blocks.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 16,
@@ -4373,7 +4373,7 @@
       "id": "daily_258",
       "title": "Crafting Session",
       "description": "Craft 10 items.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 10,
@@ -4389,8 +4389,8 @@
     {
       "id": "daily_259",
       "title": "New Horizons",
-      "description": "Discover 2 new areas.",
-      "difficulty": "normal",
+      "description": "Visit 2 distinct regions.",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
       "amount": 2,
@@ -4407,7 +4407,7 @@
       "id": "daily_260",
       "title": "Pokémon Recovery",
       "description": "Heal 2 Pokémon in your party.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "heal",
       "amount": 2,
@@ -4508,7 +4508,7 @@
     {
       "id": "daily_266",
       "title": "Fishing Encounter",
-      "description": "Complete 5 fishing encounters.",
+      "description": "Catch 5 fish with a fishing rod.",
       "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
@@ -4526,7 +4526,7 @@
       "id": "daily_267",
       "title": "Mining Route",
       "description": "Mine 17 blocks.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 17,
@@ -4543,7 +4543,7 @@
       "id": "daily_268",
       "title": "Crafting Session",
       "description": "Craft 8 items.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 8,
@@ -4559,8 +4559,8 @@
     {
       "id": "daily_269",
       "title": "New Horizons",
-      "description": "Discover 2 new areas.",
-      "difficulty": "normal",
+      "description": "Visit 2 distinct regions.",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
       "amount": 2,
@@ -4577,7 +4577,7 @@
       "id": "daily_270",
       "title": "Pokémon Recovery",
       "description": "Heal 2 Pokémon in your party.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "heal",
       "amount": 2,
@@ -4678,7 +4678,7 @@
     {
       "id": "daily_276",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
+      "description": "Catch 7 fish with a fishing rod.",
       "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
@@ -4696,7 +4696,7 @@
       "id": "daily_277",
       "title": "Mining Route",
       "description": "Mine 18 blocks.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 18,
@@ -4713,7 +4713,7 @@
       "id": "daily_278",
       "title": "Crafting Session",
       "description": "Craft 6 items.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 6,
@@ -4729,8 +4729,8 @@
     {
       "id": "daily_279",
       "title": "New Horizons",
-      "description": "Discover 2 new areas.",
-      "difficulty": "normal",
+      "description": "Visit 2 distinct regions.",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
       "amount": 2,
@@ -4747,7 +4747,7 @@
       "id": "daily_280",
       "title": "Pokémon Recovery",
       "description": "Heal 2 Pokémon in your party.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "heal",
       "amount": 2,
@@ -4848,7 +4848,7 @@
     {
       "id": "daily_286",
       "title": "Fishing Encounter",
-      "description": "Complete 5 fishing encounters.",
+      "description": "Catch 5 fish with a fishing rod.",
       "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
@@ -4866,7 +4866,7 @@
       "id": "daily_287",
       "title": "Mining Route",
       "description": "Mine 19 blocks.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 19,
@@ -4883,7 +4883,7 @@
       "id": "daily_288",
       "title": "Crafting Session",
       "description": "Craft 10 items.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 10,
@@ -4899,8 +4899,8 @@
     {
       "id": "daily_289",
       "title": "New Horizons",
-      "description": "Discover 2 new areas.",
-      "difficulty": "normal",
+      "description": "Visit 2 distinct regions.",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
       "amount": 2,
@@ -4917,7 +4917,7 @@
       "id": "daily_290",
       "title": "Pokémon Recovery",
       "description": "Heal 2 Pokémon in your party.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "heal",
       "amount": 2,
@@ -5018,7 +5018,7 @@
     {
       "id": "daily_296",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
+      "description": "Catch 7 fish with a fishing rod.",
       "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
@@ -5036,7 +5036,7 @@
       "id": "daily_297",
       "title": "Mining Route",
       "description": "Mine 20 blocks.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 20,
@@ -5053,7 +5053,7 @@
       "id": "daily_298",
       "title": "Crafting Session",
       "description": "Craft 8 items.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 8,
@@ -5069,8 +5069,8 @@
     {
       "id": "daily_299",
       "title": "New Horizons",
-      "description": "Discover 2 new areas.",
-      "difficulty": "normal",
+      "description": "Visit 2 distinct regions.",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "explore",
       "amount": 2,
@@ -5087,7 +5087,7 @@
       "id": "daily_300",
       "title": "Pokémon Recovery",
       "description": "Heal 2 Pokémon in your party.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "heal",
       "amount": 2,
@@ -5121,7 +5121,7 @@
       "id": "daily_302",
       "title": "Wild Battles",
       "description": "Defeat 10 wild Pokémon.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "defeat",
       "amount": 10,
@@ -5189,8 +5189,8 @@
     {
       "id": "daily_306",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
-      "difficulty": "hard",
+      "description": "Catch 7 fish with a fishing rod.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
       "amount": 7,
@@ -5208,7 +5208,7 @@
       "id": "daily_307",
       "title": "Mining Route",
       "description": "Mine 22 blocks.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 22,
@@ -5225,7 +5225,7 @@
       "id": "daily_308",
       "title": "Crafting Session",
       "description": "Craft 11 items.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 11,
@@ -5241,8 +5241,8 @@
     {
       "id": "daily_309",
       "title": "New Horizons",
-      "description": "Discover 3 new areas.",
-      "difficulty": "hard",
+      "description": "Visit 3 distinct regions.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "explore",
       "amount": 3,
@@ -5260,7 +5260,7 @@
       "id": "daily_310",
       "title": "Pokémon Recovery",
       "description": "Heal 4 Pokémon in your party.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "heal",
       "amount": 4,
@@ -5363,8 +5363,8 @@
     {
       "id": "daily_316",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
-      "difficulty": "hard",
+      "description": "Catch 7 fish with a fishing rod.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
       "amount": 7,
@@ -5381,7 +5381,7 @@
       "id": "daily_317",
       "title": "Mining Route",
       "description": "Mine 32 blocks.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 32,
@@ -5398,7 +5398,7 @@
       "id": "daily_318",
       "title": "Crafting Session",
       "description": "Craft 12 items.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 12,
@@ -5414,8 +5414,8 @@
     {
       "id": "daily_319",
       "title": "New Horizons",
-      "description": "Discover 3 new areas.",
-      "difficulty": "hard",
+      "description": "Visit 3 distinct regions.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "explore",
       "amount": 3,
@@ -5432,7 +5432,7 @@
       "id": "daily_320",
       "title": "Pokémon Recovery",
       "description": "Heal 4 Pokémon in your party.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "heal",
       "amount": 4,
@@ -5535,8 +5535,8 @@
     {
       "id": "daily_326",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
-      "difficulty": "hard",
+      "description": "Catch 7 fish with a fishing rod.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
       "amount": 7,
@@ -5553,7 +5553,7 @@
       "id": "daily_327",
       "title": "Mining Route",
       "description": "Mine 26 blocks.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 26,
@@ -5571,7 +5571,7 @@
       "id": "daily_328",
       "title": "Crafting Session",
       "description": "Craft 13 items.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 13,
@@ -5587,8 +5587,8 @@
     {
       "id": "daily_329",
       "title": "New Horizons",
-      "description": "Discover 3 new areas.",
-      "difficulty": "hard",
+      "description": "Visit 3 distinct regions.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "explore",
       "amount": 3,
@@ -5605,7 +5605,7 @@
       "id": "daily_330",
       "title": "Pokémon Recovery",
       "description": "Heal 4 Pokémon in your party.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "heal",
       "amount": 4,
@@ -5708,8 +5708,8 @@
     {
       "id": "daily_336",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
-      "difficulty": "hard",
+      "description": "Catch 7 fish with a fishing rod.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
       "amount": 7,
@@ -5727,7 +5727,7 @@
       "id": "daily_337",
       "title": "Mining Route",
       "description": "Mine 20 blocks.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 20,
@@ -5744,7 +5744,7 @@
       "id": "daily_338",
       "title": "Crafting Session",
       "description": "Craft 14 items.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 14,
@@ -5760,8 +5760,8 @@
     {
       "id": "daily_339",
       "title": "New Horizons",
-      "description": "Discover 3 new areas.",
-      "difficulty": "hard",
+      "description": "Visit 3 distinct regions.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "explore",
       "amount": 3,
@@ -5779,7 +5779,7 @@
       "id": "daily_340",
       "title": "Pokémon Recovery",
       "description": "Heal 4 Pokémon in your party.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "heal",
       "amount": 4,
@@ -5882,8 +5882,8 @@
     {
       "id": "daily_346",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
-      "difficulty": "hard",
+      "description": "Catch 7 fish with a fishing rod.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
       "amount": 7,
@@ -5900,7 +5900,7 @@
       "id": "daily_347",
       "title": "Mining Route",
       "description": "Mine 30 blocks.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 30,
@@ -5917,7 +5917,7 @@
       "id": "daily_348",
       "title": "Crafting Session",
       "description": "Craft 15 items.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 15,
@@ -5934,8 +5934,8 @@
     {
       "id": "daily_349",
       "title": "New Horizons",
-      "description": "Discover 3 new areas.",
-      "difficulty": "hard",
+      "description": "Visit 3 distinct regions.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "explore",
       "amount": 3,
@@ -5952,7 +5952,7 @@
       "id": "daily_350",
       "title": "Pokémon Recovery",
       "description": "Heal 4 Pokémon in your party.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "heal",
       "amount": 4,
@@ -5969,7 +5969,7 @@
       "id": "daily_351",
       "title": "Pokémon Catch",
       "description": "Catch 10 wild Pokémon.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "catch",
       "amount": 10,
@@ -6053,8 +6053,8 @@
     {
       "id": "daily_356",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
-      "difficulty": "hard",
+      "description": "Catch 7 fish with a fishing rod.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
       "amount": 7,
@@ -6071,7 +6071,7 @@
       "id": "daily_357",
       "title": "Mining Route",
       "description": "Mine 24 blocks.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 24,
@@ -6089,7 +6089,7 @@
       "id": "daily_358",
       "title": "Crafting Session",
       "description": "Craft 16 items.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 16,
@@ -6105,8 +6105,8 @@
     {
       "id": "daily_359",
       "title": "New Horizons",
-      "description": "Discover 3 new areas.",
-      "difficulty": "hard",
+      "description": "Visit 3 distinct regions.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "explore",
       "amount": 3,
@@ -6123,7 +6123,7 @@
       "id": "daily_360",
       "title": "Pokémon Recovery",
       "description": "Heal 4 Pokémon in your party.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "heal",
       "amount": 4,
@@ -6226,8 +6226,8 @@
     {
       "id": "daily_366",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
-      "difficulty": "hard",
+      "description": "Catch 7 fish with a fishing rod.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
       "amount": 7,
@@ -6245,7 +6245,7 @@
       "id": "daily_367",
       "title": "Mining Route",
       "description": "Mine 34 blocks.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 34,
@@ -6262,7 +6262,7 @@
       "id": "daily_368",
       "title": "Crafting Session",
       "description": "Craft 17 items.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 17,
@@ -6278,8 +6278,8 @@
     {
       "id": "daily_369",
       "title": "New Horizons",
-      "description": "Discover 3 new areas.",
-      "difficulty": "hard",
+      "description": "Visit 3 distinct regions.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "explore",
       "amount": 3,
@@ -6296,7 +6296,7 @@
       "id": "daily_370",
       "title": "Pokémon Recovery",
       "description": "Heal 4 Pokémon in your party.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "heal",
       "amount": 4,
@@ -6330,7 +6330,7 @@
       "id": "daily_372",
       "title": "Wild Battles",
       "description": "Defeat 10 wild Pokémon.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "defeat",
       "amount": 10,
@@ -6399,8 +6399,8 @@
     {
       "id": "daily_376",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
-      "difficulty": "hard",
+      "description": "Catch 7 fish with a fishing rod.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
       "amount": 7,
@@ -6417,7 +6417,7 @@
       "id": "daily_377",
       "title": "Mining Route",
       "description": "Mine 28 blocks.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 28,
@@ -6434,7 +6434,7 @@
       "id": "daily_378",
       "title": "Crafting Session",
       "description": "Craft 18 items.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 18,
@@ -6451,8 +6451,8 @@
     {
       "id": "daily_379",
       "title": "New Horizons",
-      "description": "Discover 3 new areas.",
-      "difficulty": "hard",
+      "description": "Visit 3 distinct regions.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "explore",
       "amount": 3,
@@ -6469,7 +6469,7 @@
       "id": "daily_380",
       "title": "Pokémon Recovery",
       "description": "Heal 4 Pokémon in your party.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "heal",
       "amount": 4,
@@ -6571,8 +6571,8 @@
     {
       "id": "daily_386",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
-      "difficulty": "hard",
+      "description": "Catch 7 fish with a fishing rod.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
       "amount": 7,
@@ -6589,7 +6589,7 @@
       "id": "daily_387",
       "title": "Mining Route",
       "description": "Mine 22 blocks.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 22,
@@ -6607,7 +6607,7 @@
       "id": "daily_388",
       "title": "Crafting Session",
       "description": "Craft 10 items.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 10,
@@ -6623,8 +6623,8 @@
     {
       "id": "daily_389",
       "title": "New Horizons",
-      "description": "Discover 3 new areas.",
-      "difficulty": "hard",
+      "description": "Visit 3 distinct regions.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "explore",
       "amount": 3,
@@ -6641,7 +6641,7 @@
       "id": "daily_390",
       "title": "Pokémon Recovery",
       "description": "Heal 4 Pokémon in your party.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "heal",
       "amount": 4,
@@ -6742,8 +6742,8 @@
     {
       "id": "daily_396",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
-      "difficulty": "hard",
+      "description": "Catch 7 fish with a fishing rod.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
       "amount": 7,
@@ -6761,7 +6761,7 @@
       "id": "daily_397",
       "title": "Mining Route",
       "description": "Mine 32 blocks.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 32,
@@ -6778,7 +6778,7 @@
       "id": "daily_398",
       "title": "Crafting Session",
       "description": "Craft 11 items.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 11,
@@ -6794,8 +6794,8 @@
     {
       "id": "daily_399",
       "title": "New Horizons",
-      "description": "Discover 3 new areas.",
-      "difficulty": "hard",
+      "description": "Visit 3 distinct regions.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "explore",
       "amount": 3,
@@ -6813,7 +6813,7 @@
       "id": "daily_400",
       "title": "Pokémon Recovery",
       "description": "Heal 4 Pokémon in your party.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "heal",
       "amount": 4,
@@ -6916,8 +6916,8 @@
     {
       "id": "daily_406",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
-      "difficulty": "hard",
+      "description": "Catch 7 fish with a fishing rod.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
       "amount": 7,
@@ -6934,7 +6934,7 @@
       "id": "daily_407",
       "title": "Mining Route",
       "description": "Mine 26 blocks.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 26,
@@ -6951,7 +6951,7 @@
       "id": "daily_408",
       "title": "Crafting Session",
       "description": "Craft 12 items.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 12,
@@ -6968,8 +6968,8 @@
     {
       "id": "daily_409",
       "title": "New Horizons",
-      "description": "Discover 3 new areas.",
-      "difficulty": "hard",
+      "description": "Visit 3 distinct regions.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "explore",
       "amount": 3,
@@ -6986,7 +6986,7 @@
       "id": "daily_410",
       "title": "Pokémon Recovery",
       "description": "Heal 4 Pokémon in your party.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "heal",
       "amount": 4,
@@ -7089,8 +7089,8 @@
     {
       "id": "daily_416",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
-      "difficulty": "hard",
+      "description": "Catch 7 fish with a fishing rod.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
       "amount": 7,
@@ -7107,7 +7107,7 @@
       "id": "daily_417",
       "title": "Mining Route",
       "description": "Mine 20 blocks.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 20,
@@ -7125,7 +7125,7 @@
       "id": "daily_418",
       "title": "Crafting Session",
       "description": "Craft 13 items.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 13,
@@ -7141,8 +7141,8 @@
     {
       "id": "daily_419",
       "title": "New Horizons",
-      "description": "Discover 3 new areas.",
-      "difficulty": "hard",
+      "description": "Visit 3 distinct regions.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "explore",
       "amount": 3,
@@ -7159,7 +7159,7 @@
       "id": "daily_420",
       "title": "Pokémon Recovery",
       "description": "Heal 4 Pokémon in your party.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "heal",
       "amount": 4,
@@ -7177,7 +7177,7 @@
       "id": "daily_421",
       "title": "Pokémon Catch",
       "description": "Catch 10 wild Pokémon.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "catch",
       "amount": 10,
@@ -7262,8 +7262,8 @@
     {
       "id": "daily_426",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
-      "difficulty": "hard",
+      "description": "Catch 7 fish with a fishing rod.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
       "amount": 7,
@@ -7281,7 +7281,7 @@
       "id": "daily_427",
       "title": "Mining Route",
       "description": "Mine 30 blocks.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 30,
@@ -7298,7 +7298,7 @@
       "id": "daily_428",
       "title": "Crafting Session",
       "description": "Craft 14 items.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 14,
@@ -7314,8 +7314,8 @@
     {
       "id": "daily_429",
       "title": "New Horizons",
-      "description": "Discover 3 new areas.",
-      "difficulty": "hard",
+      "description": "Visit 3 distinct regions.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "explore",
       "amount": 3,
@@ -7333,7 +7333,7 @@
       "id": "daily_430",
       "title": "Pokémon Recovery",
       "description": "Heal 4 Pokémon in your party.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "heal",
       "amount": 4,
@@ -7436,8 +7436,8 @@
     {
       "id": "daily_436",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
-      "difficulty": "hard",
+      "description": "Catch 7 fish with a fishing rod.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
       "amount": 7,
@@ -7454,7 +7454,7 @@
       "id": "daily_437",
       "title": "Mining Route",
       "description": "Mine 24 blocks.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 24,
@@ -7471,7 +7471,7 @@
       "id": "daily_438",
       "title": "Crafting Session",
       "description": "Craft 15 items.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 15,
@@ -7488,8 +7488,8 @@
     {
       "id": "daily_439",
       "title": "New Horizons",
-      "description": "Discover 3 new areas.",
-      "difficulty": "hard",
+      "description": "Visit 3 distinct regions.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "explore",
       "amount": 3,
@@ -7506,7 +7506,7 @@
       "id": "daily_440",
       "title": "Pokémon Recovery",
       "description": "Heal 4 Pokémon in your party.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "heal",
       "amount": 4,
@@ -7541,7 +7541,7 @@
       "id": "daily_442",
       "title": "Wild Battles",
       "description": "Defeat 10 wild Pokémon.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "defeat",
       "amount": 10,
@@ -7608,8 +7608,8 @@
     {
       "id": "daily_446",
       "title": "Fishing Encounter",
-      "description": "Complete 7 fishing encounters.",
-      "difficulty": "hard",
+      "description": "Catch 7 fish with a fishing rod.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "fish",
       "amount": 7,
@@ -7626,7 +7626,7 @@
       "id": "daily_447",
       "title": "Mining Route",
       "description": "Mine 34 blocks.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 34,
@@ -7644,7 +7644,7 @@
       "id": "daily_448",
       "title": "Crafting Session",
       "description": "Craft 16 items.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 16,
@@ -7660,8 +7660,8 @@
     {
       "id": "daily_449",
       "title": "New Horizons",
-      "description": "Discover 3 new areas.",
-      "difficulty": "hard",
+      "description": "Visit 3 distinct regions.",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "explore",
       "amount": 3,
@@ -7678,7 +7678,7 @@
       "id": "daily_450",
       "title": "Pokémon Recovery",
       "description": "Heal 4 Pokémon in your party.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "heal",
       "amount": 4,
@@ -7696,7 +7696,7 @@
       "id": "daily_451",
       "title": "Pokémon Catch",
       "description": "Catch 16 wild Pokémon.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "catch",
       "amount": 16,
@@ -7713,7 +7713,7 @@
       "id": "daily_452",
       "title": "Wild Battles",
       "description": "Defeat 17 wild Pokémon.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "defeat",
       "amount": 17,
@@ -7781,7 +7781,7 @@
     {
       "id": "daily_456",
       "title": "Fishing Encounter",
-      "description": "Complete 16 fishing encounters.",
+      "description": "Catch 16 fish with a fishing rod.",
       "difficulty": "elite",
       "period": "DAILY",
       "action": "fish",
@@ -7800,7 +7800,7 @@
       "id": "daily_457",
       "title": "Mining Route",
       "description": "Mine 50 blocks.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "mine",
       "amount": 50,
@@ -7817,7 +7817,7 @@
       "id": "daily_458",
       "title": "Crafting Session",
       "description": "Craft 20 items.",
-      "difficulty": "elite",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 20,
@@ -7833,8 +7833,8 @@
     {
       "id": "daily_459",
       "title": "New Horizons",
-      "description": "Discover 5 new areas.",
-      "difficulty": "elite",
+      "description": "Visit 5 distinct regions.",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "explore",
       "amount": 5,
@@ -7851,7 +7851,7 @@
       "id": "daily_460",
       "title": "Pokémon Recovery",
       "description": "Heal 6 Pokémon in your party.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "heal",
       "amount": 6,
@@ -7953,7 +7953,7 @@
     {
       "id": "daily_466",
       "title": "Fishing Encounter",
-      "description": "Complete 14 fishing encounters.",
+      "description": "Catch 14 fish with a fishing rod.",
       "difficulty": "elite",
       "period": "DAILY",
       "action": "fish",
@@ -7971,7 +7971,7 @@
       "id": "daily_467",
       "title": "Mining Route",
       "description": "Mine 39 blocks.",
-      "difficulty": "elite",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 39,
@@ -7988,7 +7988,7 @@
       "id": "daily_468",
       "title": "Crafting Session",
       "description": "Craft 30 items.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "craft",
       "amount": 30,
@@ -8005,8 +8005,8 @@
     {
       "id": "daily_469",
       "title": "New Horizons",
-      "description": "Discover 5 new areas.",
-      "difficulty": "elite",
+      "description": "Visit 5 distinct regions.",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "explore",
       "amount": 5,
@@ -8023,7 +8023,7 @@
       "id": "daily_470",
       "title": "Pokémon Recovery",
       "description": "Heal 6 Pokémon in your party.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "heal",
       "amount": 6,
@@ -8125,8 +8125,8 @@
     {
       "id": "daily_476",
       "title": "Fishing Encounter",
-      "description": "Complete 12 fishing encounters.",
-      "difficulty": "elite",
+      "description": "Catch 12 fish with a fishing rod.",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "fish",
       "amount": 12,
@@ -8143,7 +8143,7 @@
       "id": "daily_477",
       "title": "Mining Route",
       "description": "Mine 49 blocks.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "mine",
       "amount": 49,
@@ -8161,7 +8161,7 @@
       "id": "daily_478",
       "title": "Crafting Session",
       "description": "Craft 27 items.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "craft",
       "amount": 27,
@@ -8177,8 +8177,8 @@
     {
       "id": "daily_479",
       "title": "New Horizons",
-      "description": "Discover 5 new areas.",
-      "difficulty": "elite",
+      "description": "Visit 5 distinct regions.",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "explore",
       "amount": 5,
@@ -8195,7 +8195,7 @@
       "id": "daily_480",
       "title": "Pokémon Recovery",
       "description": "Heal 6 Pokémon in your party.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "heal",
       "amount": 6,
@@ -8298,7 +8298,7 @@
     {
       "id": "daily_486",
       "title": "Fishing Encounter",
-      "description": "Complete 16 fishing encounters.",
+      "description": "Catch 16 fish with a fishing rod.",
       "difficulty": "elite",
       "period": "DAILY",
       "action": "fish",
@@ -8316,7 +8316,7 @@
       "id": "daily_487",
       "title": "Mining Route",
       "description": "Mine 38 blocks.",
-      "difficulty": "elite",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 38,
@@ -8333,7 +8333,7 @@
       "id": "daily_488",
       "title": "Crafting Session",
       "description": "Craft 24 items.",
-      "difficulty": "elite",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 24,
@@ -8349,8 +8349,8 @@
     {
       "id": "daily_489",
       "title": "New Horizons",
-      "description": "Discover 5 new areas.",
-      "difficulty": "elite",
+      "description": "Visit 5 distinct regions.",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "explore",
       "amount": 5,
@@ -8368,7 +8368,7 @@
       "id": "daily_490",
       "title": "Pokémon Recovery",
       "description": "Heal 6 Pokémon in your party.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "heal",
       "amount": 6,
@@ -8471,7 +8471,7 @@
     {
       "id": "daily_496",
       "title": "Fishing Encounter",
-      "description": "Complete 14 fishing encounters.",
+      "description": "Catch 14 fish with a fishing rod.",
       "difficulty": "elite",
       "period": "DAILY",
       "action": "fish",
@@ -8489,7 +8489,7 @@
       "id": "daily_497",
       "title": "Mining Route",
       "description": "Mine 48 blocks.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "mine",
       "amount": 48,
@@ -8506,7 +8506,7 @@
       "id": "daily_498",
       "title": "Crafting Session",
       "description": "Craft 21 items.",
-      "difficulty": "elite",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 21,
@@ -8522,8 +8522,8 @@
     {
       "id": "daily_499",
       "title": "New Horizons",
-      "description": "Discover 5 new areas.",
-      "difficulty": "elite",
+      "description": "Visit 5 distinct regions.",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "explore",
       "amount": 5,
@@ -8540,7 +8540,7 @@
       "id": "daily_500",
       "title": "Pokémon Recovery",
       "description": "Heal 6 Pokémon in your party.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "heal",
       "amount": 6,
@@ -8643,8 +8643,8 @@
     {
       "id": "daily_506",
       "title": "Fishing Encounter",
-      "description": "Complete 12 fishing encounters.",
-      "difficulty": "elite",
+      "description": "Catch 12 fish with a fishing rod.",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "fish",
       "amount": 12,
@@ -8661,7 +8661,7 @@
       "id": "daily_507",
       "title": "Mining Route",
       "description": "Mine 37 blocks.",
-      "difficulty": "elite",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 37,
@@ -8679,7 +8679,7 @@
       "id": "daily_508",
       "title": "Crafting Session",
       "description": "Craft 18 items.",
-      "difficulty": "elite",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 18,
@@ -8695,8 +8695,8 @@
     {
       "id": "daily_509",
       "title": "New Horizons",
-      "description": "Discover 5 new areas.",
-      "difficulty": "elite",
+      "description": "Visit 5 distinct regions.",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "explore",
       "amount": 5,
@@ -8713,7 +8713,7 @@
       "id": "daily_510",
       "title": "Pokémon Recovery",
       "description": "Heal 6 Pokémon in your party.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "heal",
       "amount": 6,
@@ -8816,7 +8816,7 @@
     {
       "id": "daily_516",
       "title": "Fishing Encounter",
-      "description": "Complete 16 fishing encounters.",
+      "description": "Catch 16 fish with a fishing rod.",
       "difficulty": "elite",
       "period": "DAILY",
       "action": "fish",
@@ -8835,7 +8835,7 @@
       "id": "daily_517",
       "title": "Mining Route",
       "description": "Mine 47 blocks.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "mine",
       "amount": 47,
@@ -8852,7 +8852,7 @@
       "id": "daily_518",
       "title": "Crafting Session",
       "description": "Craft 28 items.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "craft",
       "amount": 28,
@@ -8868,8 +8868,8 @@
     {
       "id": "daily_519",
       "title": "New Horizons",
-      "description": "Discover 5 new areas.",
-      "difficulty": "elite",
+      "description": "Visit 5 distinct regions.",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "explore",
       "amount": 5,
@@ -8887,7 +8887,7 @@
       "id": "daily_520",
       "title": "Pokémon Recovery",
       "description": "Heal 6 Pokémon in your party.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "heal",
       "amount": 6,
@@ -8990,7 +8990,7 @@
     {
       "id": "daily_526",
       "title": "Fishing Encounter",
-      "description": "Complete 14 fishing encounters.",
+      "description": "Catch 14 fish with a fishing rod.",
       "difficulty": "elite",
       "period": "DAILY",
       "action": "fish",
@@ -9008,7 +9008,7 @@
       "id": "daily_527",
       "title": "Mining Route",
       "description": "Mine 36 blocks.",
-      "difficulty": "elite",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 36,
@@ -9025,7 +9025,7 @@
       "id": "daily_528",
       "title": "Crafting Session",
       "description": "Craft 25 items.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "craft",
       "amount": 25,
@@ -9042,8 +9042,8 @@
     {
       "id": "daily_529",
       "title": "New Horizons",
-      "description": "Discover 5 new areas.",
-      "difficulty": "elite",
+      "description": "Visit 5 distinct regions.",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "explore",
       "amount": 5,
@@ -9060,7 +9060,7 @@
       "id": "daily_530",
       "title": "Pokémon Recovery",
       "description": "Heal 6 Pokémon in your party.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "heal",
       "amount": 6,
@@ -9094,7 +9094,7 @@
       "id": "daily_532",
       "title": "Wild Battles",
       "description": "Defeat 16 wild Pokémon.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "defeat",
       "amount": 16,
@@ -9162,8 +9162,8 @@
     {
       "id": "daily_536",
       "title": "Fishing Encounter",
-      "description": "Complete 12 fishing encounters.",
-      "difficulty": "elite",
+      "description": "Catch 12 fish with a fishing rod.",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "fish",
       "amount": 12,
@@ -9180,7 +9180,7 @@
       "id": "daily_537",
       "title": "Mining Route",
       "description": "Mine 46 blocks.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "mine",
       "amount": 46,
@@ -9198,7 +9198,7 @@
       "id": "daily_538",
       "title": "Crafting Session",
       "description": "Craft 22 items.",
-      "difficulty": "elite",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 22,
@@ -9214,8 +9214,8 @@
     {
       "id": "daily_539",
       "title": "New Horizons",
-      "description": "Discover 5 new areas.",
-      "difficulty": "elite",
+      "description": "Visit 5 distinct regions.",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "explore",
       "amount": 5,
@@ -9232,7 +9232,7 @@
       "id": "daily_540",
       "title": "Pokémon Recovery",
       "description": "Heal 6 Pokémon in your party.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "heal",
       "amount": 6,
@@ -9249,7 +9249,7 @@
       "id": "daily_541",
       "title": "Pokémon Catch",
       "description": "Catch 16 wild Pokémon.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "catch",
       "amount": 16,
@@ -9266,7 +9266,7 @@
       "id": "daily_542",
       "title": "Wild Battles",
       "description": "Defeat 17 wild Pokémon.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "defeat",
       "amount": 17,
@@ -9334,7 +9334,7 @@
     {
       "id": "daily_546",
       "title": "Fishing Encounter",
-      "description": "Complete 16 fishing encounters.",
+      "description": "Catch 16 fish with a fishing rod.",
       "difficulty": "elite",
       "period": "DAILY",
       "action": "fish",
@@ -9353,7 +9353,7 @@
       "id": "daily_547",
       "title": "Mining Route",
       "description": "Mine 35 blocks.",
-      "difficulty": "elite",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "mine",
       "amount": 35,
@@ -9370,7 +9370,7 @@
       "id": "daily_548",
       "title": "Crafting Session",
       "description": "Craft 19 items.",
-      "difficulty": "elite",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 19,
@@ -9386,8 +9386,8 @@
     {
       "id": "daily_549",
       "title": "New Horizons",
-      "description": "Discover 5 new areas.",
-      "difficulty": "elite",
+      "description": "Visit 5 distinct regions.",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "explore",
       "amount": 5,
@@ -9405,7 +9405,7 @@
       "id": "daily_550",
       "title": "Pokémon Recovery",
       "description": "Heal 6 Pokémon in your party.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "heal",
       "amount": 6,
@@ -9508,7 +9508,7 @@
     {
       "id": "daily_556",
       "title": "Fishing Encounter",
-      "description": "Complete 14 fishing encounters.",
+      "description": "Catch 14 fish with a fishing rod.",
       "difficulty": "elite",
       "period": "DAILY",
       "action": "fish",
@@ -9526,7 +9526,7 @@
       "id": "daily_557",
       "title": "Mining Route",
       "description": "Mine 45 blocks.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "mine",
       "amount": 45,
@@ -9543,7 +9543,7 @@
       "id": "daily_558",
       "title": "Crafting Session",
       "description": "Craft 29 items.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "craft",
       "amount": 29,
@@ -9560,8 +9560,8 @@
     {
       "id": "daily_559",
       "title": "New Horizons",
-      "description": "Discover 5 new areas.",
-      "difficulty": "elite",
+      "description": "Visit 5 distinct regions.",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "explore",
       "amount": 5,
@@ -9578,7 +9578,7 @@
       "id": "daily_560",
       "title": "Pokémon Recovery",
       "description": "Heal 6 Pokémon in your party.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "heal",
       "amount": 6,
@@ -9680,8 +9680,8 @@
     {
       "id": "daily_566",
       "title": "Fishing Encounter",
-      "description": "Complete 12 fishing encounters.",
-      "difficulty": "elite",
+      "description": "Catch 12 fish with a fishing rod.",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "fish",
       "amount": 12,
@@ -9698,7 +9698,7 @@
       "id": "daily_567",
       "title": "Mining Route",
       "description": "Mine 55 blocks.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "mine",
       "amount": 55,
@@ -9716,7 +9716,7 @@
       "id": "daily_568",
       "title": "Crafting Session",
       "description": "Craft 26 items.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "craft",
       "amount": 26,
@@ -9732,8 +9732,8 @@
     {
       "id": "daily_569",
       "title": "New Horizons",
-      "description": "Discover 5 new areas.",
-      "difficulty": "elite",
+      "description": "Visit 5 distinct regions.",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "explore",
       "amount": 5,
@@ -9750,7 +9750,7 @@
       "id": "daily_570",
       "title": "Pokémon Recovery",
       "description": "Heal 6 Pokémon in your party.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "heal",
       "amount": 6,
@@ -9852,7 +9852,7 @@
     {
       "id": "daily_576",
       "title": "Fishing Encounter",
-      "description": "Complete 16 fishing encounters.",
+      "description": "Catch 16 fish with a fishing rod.",
       "difficulty": "elite",
       "period": "DAILY",
       "action": "fish",
@@ -9871,7 +9871,7 @@
       "id": "daily_577",
       "title": "Mining Route",
       "description": "Mine 44 blocks.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "mine",
       "amount": 44,
@@ -9888,7 +9888,7 @@
       "id": "daily_578",
       "title": "Crafting Session",
       "description": "Craft 23 items.",
-      "difficulty": "elite",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 23,
@@ -9904,8 +9904,8 @@
     {
       "id": "daily_579",
       "title": "New Horizons",
-      "description": "Discover 5 new areas.",
-      "difficulty": "elite",
+      "description": "Visit 5 distinct regions.",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "explore",
       "amount": 5,
@@ -9923,7 +9923,7 @@
       "id": "daily_580",
       "title": "Pokémon Recovery",
       "description": "Heal 6 Pokémon in your party.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "heal",
       "amount": 6,
@@ -10025,7 +10025,7 @@
     {
       "id": "daily_586",
       "title": "Fishing Encounter",
-      "description": "Complete 14 fishing encounters.",
+      "description": "Catch 14 fish with a fishing rod.",
       "difficulty": "elite",
       "period": "DAILY",
       "action": "fish",
@@ -10043,7 +10043,7 @@
       "id": "daily_587",
       "title": "Mining Route",
       "description": "Mine 54 blocks.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "mine",
       "amount": 54,
@@ -10060,7 +10060,7 @@
       "id": "daily_588",
       "title": "Crafting Session",
       "description": "Craft 20 items.",
-      "difficulty": "elite",
+      "difficulty": "easy",
       "period": "DAILY",
       "action": "craft",
       "amount": 20,
@@ -10077,8 +10077,8 @@
     {
       "id": "daily_589",
       "title": "New Horizons",
-      "description": "Discover 5 new areas.",
-      "difficulty": "elite",
+      "description": "Visit 5 distinct regions.",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "explore",
       "amount": 5,
@@ -10095,7 +10095,7 @@
       "id": "daily_590",
       "title": "Pokémon Recovery",
       "description": "Heal 6 Pokémon in your party.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "heal",
       "amount": 6,
@@ -10198,8 +10198,8 @@
     {
       "id": "daily_596",
       "title": "Fishing Encounter",
-      "description": "Complete 12 fishing encounters.",
-      "difficulty": "elite",
+      "description": "Catch 12 fish with a fishing rod.",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "fish",
       "amount": 12,
@@ -10216,7 +10216,7 @@
       "id": "daily_597",
       "title": "Mining Route",
       "description": "Mine 43 blocks.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "mine",
       "amount": 43,
@@ -10234,7 +10234,7 @@
       "id": "daily_598",
       "title": "Crafting Session",
       "description": "Craft 30 items.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "DAILY",
       "action": "craft",
       "amount": 30,
@@ -10250,8 +10250,8 @@
     {
       "id": "daily_599",
       "title": "New Horizons",
-      "description": "Discover 5 new areas.",
-      "difficulty": "elite",
+      "description": "Visit 5 distinct regions.",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "explore",
       "amount": 5,
@@ -10268,7 +10268,7 @@
       "id": "daily_600",
       "title": "Pokémon Recovery",
       "description": "Heal 6 Pokémon in your party.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "DAILY",
       "action": "heal",
       "amount": 6,
@@ -10321,7 +10321,7 @@
       "id": "weekly_003",
       "title": "Pokémon Evolution",
       "description": "Evolve 2 Pokémon in your party.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "evolve",
       "amount": 2,
@@ -10339,7 +10339,7 @@
       "id": "weekly_004",
       "title": "Egg Collection",
       "description": "Collect 2 Pokémon eggs.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "breed",
       "amount": 2,
@@ -10357,7 +10357,7 @@
       "id": "weekly_005",
       "title": "Pokémon Trades",
       "description": "Complete 2 Pokémon trades.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "trade",
       "amount": 2,
@@ -10374,8 +10374,8 @@
     {
       "id": "weekly_006",
       "title": "Fishing Encounter",
-      "description": "Complete 13 fishing encounters.",
-      "difficulty": "easy",
+      "description": "Catch 13 fish with a fishing rod.",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "fish",
       "amount": 13,
@@ -10428,7 +10428,7 @@
     {
       "id": "weekly_009",
       "title": "New Horizons",
-      "description": "Discover 6 new areas.",
+      "description": "Visit 6 distinct regions.",
       "difficulty": "easy",
       "period": "WEEKLY",
       "action": "explore",
@@ -10446,8 +10446,8 @@
     {
       "id": "weekly_010",
       "title": "Trainer Battle",
-      "description": "Win 4 Trainer battles.",
-      "difficulty": "easy",
+      "description": "Win 4 battles against NPC Trainers.",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "battle",
       "amount": 4,
@@ -10465,7 +10465,7 @@
       "id": "weekly_011",
       "title": "Pokémon Catch",
       "description": "Catch 30 wild Pokémon.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "catch",
       "amount": 30,
@@ -10501,7 +10501,7 @@
       "id": "weekly_013",
       "title": "Pokémon Evolution",
       "description": "Evolve 2 Pokémon in your party.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "evolve",
       "amount": 2,
@@ -10519,7 +10519,7 @@
       "id": "weekly_014",
       "title": "Egg Collection",
       "description": "Collect 2 Pokémon eggs.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "breed",
       "amount": 2,
@@ -10537,7 +10537,7 @@
       "id": "weekly_015",
       "title": "Pokémon Trades",
       "description": "Complete 2 Pokémon trades.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "trade",
       "amount": 2,
@@ -10554,8 +10554,8 @@
     {
       "id": "weekly_016",
       "title": "Fishing Encounter",
-      "description": "Complete 15 fishing encounters.",
-      "difficulty": "easy",
+      "description": "Catch 15 fish with a fishing rod.",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "fish",
       "amount": 15,
@@ -10608,7 +10608,7 @@
     {
       "id": "weekly_019",
       "title": "New Horizons",
-      "description": "Discover 4 new areas.",
+      "description": "Visit 4 distinct regions.",
       "difficulty": "easy",
       "period": "WEEKLY",
       "action": "explore",
@@ -10626,8 +10626,8 @@
     {
       "id": "weekly_020",
       "title": "Trainer Battle",
-      "description": "Win 5 Trainer battles.",
-      "difficulty": "easy",
+      "description": "Win 5 battles against NPC Trainers.",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "battle",
       "amount": 5,
@@ -10663,7 +10663,7 @@
       "id": "weekly_022",
       "title": "Wild Battles",
       "description": "Defeat 25 wild Pokémon.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "defeat",
       "amount": 25,
@@ -10681,7 +10681,7 @@
       "id": "weekly_023",
       "title": "Pokémon Evolution",
       "description": "Evolve 2 Pokémon in your party.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "evolve",
       "amount": 2,
@@ -10699,7 +10699,7 @@
       "id": "weekly_024",
       "title": "Egg Collection",
       "description": "Collect 2 Pokémon eggs.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "breed",
       "amount": 2,
@@ -10717,7 +10717,7 @@
       "id": "weekly_025",
       "title": "Pokémon Trades",
       "description": "Complete 2 Pokémon trades.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "trade",
       "amount": 2,
@@ -10734,7 +10734,7 @@
     {
       "id": "weekly_026",
       "title": "Fishing Encounter",
-      "description": "Complete 9 fishing encounters.",
+      "description": "Catch 9 fish with a fishing rod.",
       "difficulty": "easy",
       "period": "WEEKLY",
       "action": "fish",
@@ -10788,7 +10788,7 @@
     {
       "id": "weekly_029",
       "title": "New Horizons",
-      "description": "Discover 5 new areas.",
+      "description": "Visit 5 distinct regions.",
       "difficulty": "easy",
       "period": "WEEKLY",
       "action": "explore",
@@ -10806,8 +10806,8 @@
     {
       "id": "weekly_030",
       "title": "Trainer Battle",
-      "description": "Win 6 Trainer battles.",
-      "difficulty": "easy",
+      "description": "Win 6 battles against NPC Trainers.",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "battle",
       "amount": 6,
@@ -10825,7 +10825,7 @@
       "id": "weekly_031",
       "title": "Pokémon Catch",
       "description": "Catch 34 wild Pokémon.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "catch",
       "amount": 34,
@@ -10843,7 +10843,7 @@
       "id": "weekly_032",
       "title": "Wild Battles",
       "description": "Defeat 24 wild Pokémon.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "defeat",
       "amount": 24,
@@ -10861,7 +10861,7 @@
       "id": "weekly_033",
       "title": "Pokémon Evolution",
       "description": "Evolve 2 Pokémon in your party.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "evolve",
       "amount": 2,
@@ -10879,7 +10879,7 @@
       "id": "weekly_034",
       "title": "Egg Collection",
       "description": "Collect 2 Pokémon eggs.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "breed",
       "amount": 2,
@@ -10897,7 +10897,7 @@
       "id": "weekly_035",
       "title": "Pokémon Trades",
       "description": "Complete 2 Pokémon trades.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "trade",
       "amount": 2,
@@ -10914,7 +10914,7 @@
     {
       "id": "weekly_036",
       "title": "Fishing Encounter",
-      "description": "Complete 11 fishing encounters.",
+      "description": "Catch 11 fish with a fishing rod.",
       "difficulty": "easy",
       "period": "WEEKLY",
       "action": "fish",
@@ -10968,7 +10968,7 @@
     {
       "id": "weekly_039",
       "title": "New Horizons",
-      "description": "Discover 6 new areas.",
+      "description": "Visit 6 distinct regions.",
       "difficulty": "easy",
       "period": "WEEKLY",
       "action": "explore",
@@ -10986,8 +10986,8 @@
     {
       "id": "weekly_040",
       "title": "Trainer Battle",
-      "description": "Win 4 Trainer battles.",
-      "difficulty": "easy",
+      "description": "Win 4 battles against NPC Trainers.",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "battle",
       "amount": 4,
@@ -11023,7 +11023,7 @@
       "id": "weekly_042",
       "title": "Wild Battles",
       "description": "Defeat 23 wild Pokémon.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "defeat",
       "amount": 23,
@@ -11041,7 +11041,7 @@
       "id": "weekly_043",
       "title": "Pokémon Evolution",
       "description": "Evolve 2 Pokémon in your party.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "evolve",
       "amount": 2,
@@ -11059,7 +11059,7 @@
       "id": "weekly_044",
       "title": "Egg Collection",
       "description": "Collect 2 Pokémon eggs.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "breed",
       "amount": 2,
@@ -11077,7 +11077,7 @@
       "id": "weekly_045",
       "title": "Pokémon Trades",
       "description": "Complete 2 Pokémon trades.",
-      "difficulty": "easy",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "trade",
       "amount": 2,
@@ -11094,8 +11094,8 @@
     {
       "id": "weekly_046",
       "title": "Fishing Encounter",
-      "description": "Complete 13 fishing encounters.",
-      "difficulty": "easy",
+      "description": "Catch 13 fish with a fishing rod.",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "fish",
       "amount": 13,
@@ -11148,7 +11148,7 @@
     {
       "id": "weekly_049",
       "title": "New Horizons",
-      "description": "Discover 4 new areas.",
+      "description": "Visit 4 distinct regions.",
       "difficulty": "easy",
       "period": "WEEKLY",
       "action": "explore",
@@ -11166,8 +11166,8 @@
     {
       "id": "weekly_050",
       "title": "Trainer Battle",
-      "description": "Win 5 Trainer battles.",
-      "difficulty": "easy",
+      "description": "Win 5 battles against NPC Trainers.",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "battle",
       "amount": 5,
@@ -11185,7 +11185,7 @@
       "id": "weekly_051",
       "title": "Pokémon Catch",
       "description": "Catch 59 wild Pokémon.",
-      "difficulty": "normal",
+      "difficulty": "hard",
       "period": "WEEKLY",
       "action": "catch",
       "amount": 59,
@@ -11274,7 +11274,7 @@
     {
       "id": "weekly_056",
       "title": "Fishing Encounter",
-      "description": "Complete 15 fishing encounters.",
+      "description": "Catch 15 fish with a fishing rod.",
       "difficulty": "normal",
       "period": "WEEKLY",
       "action": "fish",
@@ -11293,7 +11293,7 @@
       "id": "weekly_057",
       "title": "Mining Route",
       "description": "Mine 65 blocks.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "WEEKLY",
       "action": "mine",
       "amount": 65,
@@ -11311,7 +11311,7 @@
       "id": "weekly_058",
       "title": "Crafting Session",
       "description": "Craft 29 items.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "WEEKLY",
       "action": "craft",
       "amount": 29,
@@ -11328,7 +11328,7 @@
     {
       "id": "weekly_059",
       "title": "New Horizons",
-      "description": "Discover 9 new areas.",
+      "description": "Visit 9 distinct regions.",
       "difficulty": "normal",
       "period": "WEEKLY",
       "action": "explore",
@@ -11346,8 +11346,8 @@
     {
       "id": "weekly_060",
       "title": "Trainer Battle",
-      "description": "Win 10 Trainer battles.",
-      "difficulty": "normal",
+      "description": "Win 10 battles against NPC Trainers.",
+      "difficulty": "hard",
       "period": "WEEKLY",
       "action": "battle",
       "amount": 10,
@@ -11383,7 +11383,7 @@
       "id": "weekly_062",
       "title": "Wild Battles",
       "description": "Defeat 44 wild Pokémon.",
-      "difficulty": "normal",
+      "difficulty": "hard",
       "period": "WEEKLY",
       "action": "defeat",
       "amount": 44,
@@ -11454,8 +11454,8 @@
     {
       "id": "weekly_066",
       "title": "Fishing Encounter",
-      "description": "Complete 25 fishing encounters.",
-      "difficulty": "normal",
+      "description": "Catch 25 fish with a fishing rod.",
+      "difficulty": "hard",
       "period": "WEEKLY",
       "action": "fish",
       "amount": 25,
@@ -11473,7 +11473,7 @@
       "id": "weekly_067",
       "title": "Mining Route",
       "description": "Mine 75 blocks.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "WEEKLY",
       "action": "mine",
       "amount": 75,
@@ -11491,7 +11491,7 @@
       "id": "weekly_068",
       "title": "Crafting Session",
       "description": "Craft 23 items.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "WEEKLY",
       "action": "craft",
       "amount": 23,
@@ -11508,7 +11508,7 @@
     {
       "id": "weekly_069",
       "title": "New Horizons",
-      "description": "Discover 7 new areas.",
+      "description": "Visit 7 distinct regions.",
       "difficulty": "normal",
       "period": "WEEKLY",
       "action": "explore",
@@ -11526,7 +11526,7 @@
     {
       "id": "weekly_070",
       "title": "Trainer Battle",
-      "description": "Win 8 Trainer battles.",
+      "description": "Win 8 battles against NPC Trainers.",
       "difficulty": "normal",
       "period": "WEEKLY",
       "action": "battle",
@@ -11634,7 +11634,7 @@
     {
       "id": "weekly_076",
       "title": "Fishing Encounter",
-      "description": "Complete 24 fishing encounters.",
+      "description": "Catch 24 fish with a fishing rod.",
       "difficulty": "normal",
       "period": "WEEKLY",
       "action": "fish",
@@ -11653,7 +11653,7 @@
       "id": "weekly_077",
       "title": "Mining Route",
       "description": "Mine 85 blocks.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "WEEKLY",
       "action": "mine",
       "amount": 85,
@@ -11671,7 +11671,7 @@
       "id": "weekly_078",
       "title": "Crafting Session",
       "description": "Craft 33 items.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "WEEKLY",
       "action": "craft",
       "amount": 33,
@@ -11688,7 +11688,7 @@
     {
       "id": "weekly_079",
       "title": "New Horizons",
-      "description": "Discover 9 new areas.",
+      "description": "Visit 9 distinct regions.",
       "difficulty": "normal",
       "period": "WEEKLY",
       "action": "explore",
@@ -11706,8 +11706,8 @@
     {
       "id": "weekly_080",
       "title": "Trainer Battle",
-      "description": "Win 10 Trainer battles.",
-      "difficulty": "normal",
+      "description": "Win 10 battles against NPC Trainers.",
+      "difficulty": "hard",
       "period": "WEEKLY",
       "action": "battle",
       "amount": 10,
@@ -11743,7 +11743,7 @@
       "id": "weekly_082",
       "title": "Wild Battles",
       "description": "Defeat 43 wild Pokémon.",
-      "difficulty": "normal",
+      "difficulty": "hard",
       "period": "WEEKLY",
       "action": "defeat",
       "amount": 43,
@@ -11814,7 +11814,7 @@
     {
       "id": "weekly_086",
       "title": "Fishing Encounter",
-      "description": "Complete 23 fishing encounters.",
+      "description": "Catch 23 fish with a fishing rod.",
       "difficulty": "normal",
       "period": "WEEKLY",
       "action": "fish",
@@ -11833,7 +11833,7 @@
       "id": "weekly_087",
       "title": "Mining Route",
       "description": "Mine 54 blocks.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "WEEKLY",
       "action": "mine",
       "amount": 54,
@@ -11851,7 +11851,7 @@
       "id": "weekly_088",
       "title": "Crafting Session",
       "description": "Craft 27 items.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "WEEKLY",
       "action": "craft",
       "amount": 27,
@@ -11868,7 +11868,7 @@
     {
       "id": "weekly_089",
       "title": "New Horizons",
-      "description": "Discover 7 new areas.",
+      "description": "Visit 7 distinct regions.",
       "difficulty": "normal",
       "period": "WEEKLY",
       "action": "explore",
@@ -11886,7 +11886,7 @@
     {
       "id": "weekly_090",
       "title": "Trainer Battle",
-      "description": "Win 8 Trainer battles.",
+      "description": "Win 8 battles against NPC Trainers.",
       "difficulty": "normal",
       "period": "WEEKLY",
       "action": "battle",
@@ -11994,7 +11994,7 @@
     {
       "id": "weekly_096",
       "title": "Fishing Encounter",
-      "description": "Complete 22 fishing encounters.",
+      "description": "Catch 22 fish with a fishing rod.",
       "difficulty": "normal",
       "period": "WEEKLY",
       "action": "fish",
@@ -12013,7 +12013,7 @@
       "id": "weekly_097",
       "title": "Mining Route",
       "description": "Mine 64 blocks.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "WEEKLY",
       "action": "mine",
       "amount": 64,
@@ -12031,7 +12031,7 @@
       "id": "weekly_098",
       "title": "Crafting Session",
       "description": "Craft 21 items.",
-      "difficulty": "normal",
+      "difficulty": "easy",
       "period": "WEEKLY",
       "action": "craft",
       "amount": 21,
@@ -12048,7 +12048,7 @@
     {
       "id": "weekly_099",
       "title": "New Horizons",
-      "description": "Discover 9 new areas.",
+      "description": "Visit 9 distinct regions.",
       "difficulty": "normal",
       "period": "WEEKLY",
       "action": "explore",
@@ -12066,8 +12066,8 @@
     {
       "id": "weekly_100",
       "title": "Trainer Battle",
-      "description": "Win 10 Trainer battles.",
-      "difficulty": "normal",
+      "description": "Win 10 battles against NPC Trainers.",
+      "difficulty": "hard",
       "period": "WEEKLY",
       "action": "battle",
       "amount": 10,
@@ -12174,7 +12174,7 @@
     {
       "id": "weekly_106",
       "title": "Fishing Encounter",
-      "description": "Complete 34 fishing encounters.",
+      "description": "Catch 34 fish with a fishing rod.",
       "difficulty": "hard",
       "period": "WEEKLY",
       "action": "fish",
@@ -12193,7 +12193,7 @@
       "id": "weekly_107",
       "title": "Mining Route",
       "description": "Mine 135 blocks.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "mine",
       "amount": 135,
@@ -12211,7 +12211,7 @@
       "id": "weekly_108",
       "title": "Crafting Session",
       "description": "Craft 38 items.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "WEEKLY",
       "action": "craft",
       "amount": 38,
@@ -12229,8 +12229,8 @@
     {
       "id": "weekly_109",
       "title": "New Horizons",
-      "description": "Discover 11 new areas.",
-      "difficulty": "hard",
+      "description": "Visit 11 distinct regions.",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "explore",
       "amount": 11,
@@ -12247,7 +12247,7 @@
     {
       "id": "weekly_110",
       "title": "Trainer Battle",
-      "description": "Win 12 Trainer battles.",
+      "description": "Win 12 battles against NPC Trainers.",
       "difficulty": "hard",
       "period": "WEEKLY",
       "action": "battle",
@@ -12355,7 +12355,7 @@
     {
       "id": "weekly_116",
       "title": "Fishing Encounter",
-      "description": "Complete 28 fishing encounters.",
+      "description": "Catch 28 fish with a fishing rod.",
       "difficulty": "hard",
       "period": "WEEKLY",
       "action": "fish",
@@ -12374,7 +12374,7 @@
       "id": "weekly_117",
       "title": "Mining Route",
       "description": "Mine 145 blocks.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "mine",
       "amount": 145,
@@ -12393,7 +12393,7 @@
       "id": "weekly_118",
       "title": "Crafting Session",
       "description": "Craft 48 items.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "WEEKLY",
       "action": "craft",
       "amount": 48,
@@ -12410,7 +12410,7 @@
     {
       "id": "weekly_119",
       "title": "New Horizons",
-      "description": "Discover 15 new areas.",
+      "description": "Visit 15 distinct regions.",
       "difficulty": "hard",
       "period": "WEEKLY",
       "action": "explore",
@@ -12428,8 +12428,8 @@
     {
       "id": "weekly_120",
       "title": "Trainer Battle",
-      "description": "Win 16 Trainer battles.",
-      "difficulty": "hard",
+      "description": "Win 16 battles against NPC Trainers.",
+      "difficulty": "elite",
       "period": "WEEKLY",
       "action": "battle",
       "amount": 16,
@@ -12448,7 +12448,7 @@
       "id": "weekly_121",
       "title": "Pokémon Catch",
       "description": "Catch 98 wild Pokémon.",
-      "difficulty": "hard",
+      "difficulty": "elite",
       "period": "WEEKLY",
       "action": "catch",
       "amount": 98,
@@ -12466,7 +12466,7 @@
       "id": "weekly_122",
       "title": "Wild Battles",
       "description": "Defeat 73 wild Pokémon.",
-      "difficulty": "hard",
+      "difficulty": "elite",
       "period": "WEEKLY",
       "action": "defeat",
       "amount": 73,
@@ -12537,7 +12537,7 @@
     {
       "id": "weekly_126",
       "title": "Fishing Encounter",
-      "description": "Complete 38 fishing encounters.",
+      "description": "Catch 38 fish with a fishing rod.",
       "difficulty": "hard",
       "period": "WEEKLY",
       "action": "fish",
@@ -12556,7 +12556,7 @@
       "id": "weekly_127",
       "title": "Mining Route",
       "description": "Mine 94 blocks.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "WEEKLY",
       "action": "mine",
       "amount": 94,
@@ -12574,7 +12574,7 @@
       "id": "weekly_128",
       "title": "Crafting Session",
       "description": "Craft 58 items.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "craft",
       "amount": 58,
@@ -12591,7 +12591,7 @@
     {
       "id": "weekly_129",
       "title": "New Horizons",
-      "description": "Discover 13 new areas.",
+      "description": "Visit 13 distinct regions.",
       "difficulty": "hard",
       "period": "WEEKLY",
       "action": "explore",
@@ -12609,7 +12609,7 @@
     {
       "id": "weekly_130",
       "title": "Trainer Battle",
-      "description": "Win 14 Trainer battles.",
+      "description": "Win 14 battles against NPC Trainers.",
       "difficulty": "hard",
       "period": "WEEKLY",
       "action": "battle",
@@ -12718,7 +12718,7 @@
     {
       "id": "weekly_136",
       "title": "Fishing Encounter",
-      "description": "Complete 32 fishing encounters.",
+      "description": "Catch 32 fish with a fishing rod.",
       "difficulty": "hard",
       "period": "WEEKLY",
       "action": "fish",
@@ -12737,7 +12737,7 @@
       "id": "weekly_137",
       "title": "Mining Route",
       "description": "Mine 104 blocks.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "mine",
       "amount": 104,
@@ -12755,7 +12755,7 @@
       "id": "weekly_138",
       "title": "Crafting Session",
       "description": "Craft 42 items.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "period": "WEEKLY",
       "action": "craft",
       "amount": 42,
@@ -12773,8 +12773,8 @@
     {
       "id": "weekly_139",
       "title": "New Horizons",
-      "description": "Discover 11 new areas.",
-      "difficulty": "hard",
+      "description": "Visit 11 distinct regions.",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "explore",
       "amount": 11,
@@ -12791,7 +12791,7 @@
     {
       "id": "weekly_140",
       "title": "Trainer Battle",
-      "description": "Win 12 Trainer battles.",
+      "description": "Win 12 battles against NPC Trainers.",
       "difficulty": "hard",
       "period": "WEEKLY",
       "action": "battle",
@@ -12900,7 +12900,7 @@
     {
       "id": "weekly_146",
       "title": "Fishing Encounter",
-      "description": "Complete 26 fishing encounters.",
+      "description": "Catch 26 fish with a fishing rod.",
       "difficulty": "hard",
       "period": "WEEKLY",
       "action": "fish",
@@ -12919,7 +12919,7 @@
       "id": "weekly_147",
       "title": "Mining Route",
       "description": "Mine 114 blocks.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "mine",
       "amount": 114,
@@ -12938,7 +12938,7 @@
       "id": "weekly_148",
       "title": "Crafting Session",
       "description": "Craft 52 items.",
-      "difficulty": "hard",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "craft",
       "amount": 52,
@@ -12955,7 +12955,7 @@
     {
       "id": "weekly_149",
       "title": "New Horizons",
-      "description": "Discover 15 new areas.",
+      "description": "Visit 15 distinct regions.",
       "difficulty": "hard",
       "period": "WEEKLY",
       "action": "explore",
@@ -12973,8 +12973,8 @@
     {
       "id": "weekly_150",
       "title": "Trainer Battle",
-      "description": "Win 16 Trainer battles.",
-      "difficulty": "hard",
+      "description": "Win 16 battles against NPC Trainers.",
+      "difficulty": "elite",
       "period": "WEEKLY",
       "action": "battle",
       "amount": 16,
@@ -13081,7 +13081,7 @@
     {
       "id": "weekly_156",
       "title": "Fishing Encounter",
-      "description": "Complete 48 fishing encounters.",
+      "description": "Catch 48 fish with a fishing rod.",
       "difficulty": "elite",
       "period": "WEEKLY",
       "action": "fish",
@@ -13101,7 +13101,7 @@
       "id": "weekly_157",
       "title": "Mining Route",
       "description": "Mine 164 blocks.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "mine",
       "amount": 164,
@@ -13119,7 +13119,7 @@
       "id": "weekly_158",
       "title": "Crafting Session",
       "description": "Craft 62 items.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "craft",
       "amount": 62,
@@ -13136,7 +13136,7 @@
     {
       "id": "weekly_159",
       "title": "New Horizons",
-      "description": "Discover 23 new areas.",
+      "description": "Visit 23 distinct regions.",
       "difficulty": "elite",
       "period": "WEEKLY",
       "action": "explore",
@@ -13154,7 +13154,7 @@
     {
       "id": "weekly_160",
       "title": "Trainer Battle",
-      "description": "Win 24 Trainer battles.",
+      "description": "Win 24 battles against NPC Trainers.",
       "difficulty": "elite",
       "period": "WEEKLY",
       "action": "battle",
@@ -13264,7 +13264,7 @@
     {
       "id": "weekly_166",
       "title": "Fishing Encounter",
-      "description": "Complete 58 fishing encounters.",
+      "description": "Catch 58 fish with a fishing rod.",
       "difficulty": "elite",
       "period": "WEEKLY",
       "action": "fish",
@@ -13283,7 +13283,7 @@
       "id": "weekly_167",
       "title": "Mining Route",
       "description": "Mine 174 blocks.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "WEEKLY",
       "action": "mine",
       "amount": 174,
@@ -13301,7 +13301,7 @@
       "id": "weekly_168",
       "title": "Crafting Session",
       "description": "Craft 72 items.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "craft",
       "amount": 72,
@@ -13319,8 +13319,8 @@
     {
       "id": "weekly_169",
       "title": "New Horizons",
-      "description": "Discover 17 new areas.",
-      "difficulty": "elite",
+      "description": "Visit 17 distinct regions.",
+      "difficulty": "hard",
       "period": "WEEKLY",
       "action": "explore",
       "amount": 17,
@@ -13337,7 +13337,7 @@
     {
       "id": "weekly_170",
       "title": "Trainer Battle",
-      "description": "Win 18 Trainer battles.",
+      "description": "Win 18 battles against NPC Trainers.",
       "difficulty": "elite",
       "period": "WEEKLY",
       "action": "battle",
@@ -13445,7 +13445,7 @@
     {
       "id": "weekly_176",
       "title": "Fishing Encounter",
-      "description": "Complete 47 fishing encounters.",
+      "description": "Catch 47 fish with a fishing rod.",
       "difficulty": "elite",
       "period": "WEEKLY",
       "action": "fish",
@@ -13464,7 +13464,7 @@
       "id": "weekly_177",
       "title": "Mining Route",
       "description": "Mine 184 blocks.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "WEEKLY",
       "action": "mine",
       "amount": 184,
@@ -13482,7 +13482,7 @@
       "id": "weekly_178",
       "title": "Crafting Session",
       "description": "Craft 82 items.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "craft",
       "amount": 82,
@@ -13499,7 +13499,7 @@
     {
       "id": "weekly_179",
       "title": "New Horizons",
-      "description": "Discover 19 new areas.",
+      "description": "Visit 19 distinct regions.",
       "difficulty": "elite",
       "period": "WEEKLY",
       "action": "explore",
@@ -13516,7 +13516,7 @@
     {
       "id": "weekly_180",
       "title": "Trainer Battle",
-      "description": "Win 20 Trainer battles.",
+      "description": "Win 20 battles against NPC Trainers.",
       "difficulty": "elite",
       "period": "WEEKLY",
       "action": "battle",
@@ -13624,7 +13624,7 @@
     {
       "id": "weekly_186",
       "title": "Fishing Encounter",
-      "description": "Complete 57 fishing encounters.",
+      "description": "Catch 57 fish with a fishing rod.",
       "difficulty": "elite",
       "period": "WEEKLY",
       "action": "fish",
@@ -13644,7 +13644,7 @@
       "id": "weekly_187",
       "title": "Mining Route",
       "description": "Mine 194 blocks.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "WEEKLY",
       "action": "mine",
       "amount": 194,
@@ -13662,7 +13662,7 @@
       "id": "weekly_188",
       "title": "Crafting Session",
       "description": "Craft 61 items.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "craft",
       "amount": 61,
@@ -13679,7 +13679,7 @@
     {
       "id": "weekly_189",
       "title": "New Horizons",
-      "description": "Discover 21 new areas.",
+      "description": "Visit 21 distinct regions.",
       "difficulty": "elite",
       "period": "WEEKLY",
       "action": "explore",
@@ -13697,7 +13697,7 @@
     {
       "id": "weekly_190",
       "title": "Trainer Battle",
-      "description": "Win 22 Trainer battles.",
+      "description": "Win 22 battles against NPC Trainers.",
       "difficulty": "elite",
       "period": "WEEKLY",
       "action": "battle",
@@ -13803,7 +13803,7 @@
     {
       "id": "weekly_196",
       "title": "Fishing Encounter",
-      "description": "Complete 46 fishing encounters.",
+      "description": "Catch 46 fish with a fishing rod.",
       "difficulty": "elite",
       "period": "WEEKLY",
       "action": "fish",
@@ -13822,7 +13822,7 @@
       "id": "weekly_197",
       "title": "Mining Route",
       "description": "Mine 204 blocks.",
-      "difficulty": "elite",
+      "difficulty": "hard",
       "period": "WEEKLY",
       "action": "mine",
       "amount": 204,
@@ -13840,7 +13840,7 @@
       "id": "weekly_198",
       "title": "Crafting Session",
       "description": "Craft 71 items.",
-      "difficulty": "elite",
+      "difficulty": "normal",
       "period": "WEEKLY",
       "action": "craft",
       "amount": 71,
@@ -13857,7 +13857,7 @@
     {
       "id": "weekly_199",
       "title": "New Horizons",
-      "description": "Discover 23 new areas.",
+      "description": "Visit 23 distinct regions.",
       "difficulty": "elite",
       "period": "WEEKLY",
       "action": "explore",
@@ -13875,7 +13875,7 @@
     {
       "id": "weekly_200",
       "title": "Trainer Battle",
-      "description": "Win 24 Trainer battles.",
+      "description": "Win 24 battles against NPC Trainers.",
       "difficulty": "elite",
       "period": "WEEKLY",
       "action": "battle",
@@ -13887,6 +13887,2006 @@
         "items": {
           "cobblemon:rare_candy": 1,
           "cobblemon:exp_candy_l": 2
+        }
+      }
+    },
+    {
+      "id": "daily_catch_normal",
+      "title": "Normal-Type Catch",
+      "description": "Catch 3 wild Normal-type Pokémon.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 3,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "normal"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:poke_ball": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_catch_normal",
+      "title": "Normal-Type Catch",
+      "description": "Catch 18 wild Normal-type Pokémon.",
+      "difficulty": "easy",
+      "period": "WEEKLY",
+      "action": "catch",
+      "amount": 18,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "normal"
+      },
+      "rewards": {
+        "cobble_dollars": 3000,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:poke_ball": 2
+        }
+      }
+    },
+    {
+      "id": "daily_defeat_normal",
+      "title": "Normal-Type Battle",
+      "description": "Defeat 4 wild Normal-type Pokémon.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "defeat",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "normal"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:potion": 1
+        }
+      }
+    },
+    {
+      "id": "daily_catch_fire",
+      "title": "Fire-Type Catch",
+      "description": "Catch 4 wild Fire-type Pokémon.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "fire"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:great_ball": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_catch_fire",
+      "title": "Fire-Type Catch",
+      "description": "Catch 16 wild Fire-type Pokémon.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "catch",
+      "amount": 16,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "fire"
+      },
+      "rewards": {
+        "cobble_dollars": 7000,
+        "rare_candy": 2,
+        "items": {
+          "cobblemon:great_ball": 2
+        }
+      }
+    },
+    {
+      "id": "daily_defeat_fire",
+      "title": "Fire-Type Battle",
+      "description": "Defeat 5 wild Fire-type Pokémon.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "defeat",
+      "amount": 5,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "fire"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:super_potion": 1
+        }
+      }
+    },
+    {
+      "id": "daily_catch_water",
+      "title": "Water-Type Catch",
+      "description": "Catch 3 wild Water-type Pokémon.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 3,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "water"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:poke_ball": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_catch_water",
+      "title": "Water-Type Catch",
+      "description": "Catch 20 wild Water-type Pokémon.",
+      "difficulty": "easy",
+      "period": "WEEKLY",
+      "action": "catch",
+      "amount": 20,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "water"
+      },
+      "rewards": {
+        "cobble_dollars": 3000,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:poke_ball": 2
+        }
+      }
+    },
+    {
+      "id": "daily_defeat_water",
+      "title": "Water-Type Battle",
+      "description": "Defeat 4 wild Water-type Pokémon.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "defeat",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "water"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:potion": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_defeat_water",
+      "title": "Water-Type Battle",
+      "description": "Defeat 22 wild Water-type Pokémon.",
+      "difficulty": "easy",
+      "period": "WEEKLY",
+      "action": "defeat",
+      "amount": 22,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "water"
+      },
+      "rewards": {
+        "cobble_dollars": 3000,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:potion": 2
+        }
+      }
+    },
+    {
+      "id": "daily_catch_electric",
+      "title": "Electric-Type Catch",
+      "description": "Catch 4 wild Electric-type Pokémon.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "electric"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:great_ball": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_catch_electric",
+      "title": "Electric-Type Catch",
+      "description": "Catch 15 wild Electric-type Pokémon.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "catch",
+      "amount": 15,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "electric"
+      },
+      "rewards": {
+        "cobble_dollars": 7000,
+        "rare_candy": 2,
+        "items": {
+          "cobblemon:great_ball": 2
+        }
+      }
+    },
+    {
+      "id": "daily_defeat_electric",
+      "title": "Electric-Type Battle",
+      "description": "Defeat 5 wild Electric-type Pokémon.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "defeat",
+      "amount": 5,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "electric"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:super_potion": 1
+        }
+      }
+    },
+    {
+      "id": "daily_catch_grass",
+      "title": "Grass-Type Catch",
+      "description": "Catch 3 wild Grass-type Pokémon.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 3,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "grass"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:poke_ball": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_catch_grass",
+      "title": "Grass-Type Catch",
+      "description": "Catch 22 wild Grass-type Pokémon.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "catch",
+      "amount": 22,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "grass"
+      },
+      "rewards": {
+        "cobble_dollars": 7000,
+        "rare_candy": 2,
+        "items": {
+          "cobblemon:great_ball": 2
+        }
+      }
+    },
+    {
+      "id": "daily_defeat_grass",
+      "title": "Grass-Type Battle",
+      "description": "Defeat 4 wild Grass-type Pokémon.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "defeat",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "grass"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:potion": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_defeat_grass",
+      "title": "Grass-Type Battle",
+      "description": "Defeat 20 wild Grass-type Pokémon.",
+      "difficulty": "easy",
+      "period": "WEEKLY",
+      "action": "defeat",
+      "amount": 20,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "grass"
+      },
+      "rewards": {
+        "cobble_dollars": 3000,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:potion": 2
+        }
+      }
+    },
+    {
+      "id": "daily_catch_ice",
+      "title": "Ice-Type Catch",
+      "description": "Catch 4 wild Ice-type Pokémon.",
+      "difficulty": "hard",
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "ice"
+      },
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:ultra_ball": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_catch_ice",
+      "title": "Ice-Type Catch",
+      "description": "Catch 12 wild Ice-type Pokémon.",
+      "difficulty": "hard",
+      "period": "WEEKLY",
+      "action": "catch",
+      "amount": 12,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "ice"
+      },
+      "rewards": {
+        "cobble_dollars": 14000,
+        "rare_candy": 4,
+        "items": {
+          "cobblemon:ultra_ball": 2
+        }
+      }
+    },
+    {
+      "id": "daily_defeat_ice",
+      "title": "Ice-Type Battle",
+      "description": "Defeat 5 wild Ice-type Pokémon.",
+      "difficulty": "hard",
+      "period": "DAILY",
+      "action": "defeat",
+      "amount": 5,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "ice"
+      },
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:hyper_potion": 1
+        }
+      }
+    },
+    {
+      "id": "daily_catch_fighting",
+      "title": "Fighting-Type Catch",
+      "description": "Catch 4 wild Fighting-type Pokémon.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "fighting"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:great_ball": 1
+        }
+      }
+    },
+    {
+      "id": "daily_defeat_fighting",
+      "title": "Fighting-Type Battle",
+      "description": "Defeat 5 wild Fighting-type Pokémon.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "defeat",
+      "amount": 5,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "fighting"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:super_potion": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_defeat_fighting",
+      "title": "Fighting-Type Battle",
+      "description": "Defeat 18 wild Fighting-type Pokémon.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "defeat",
+      "amount": 18,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "fighting"
+      },
+      "rewards": {
+        "cobble_dollars": 7000,
+        "rare_candy": 2,
+        "items": {
+          "cobblemon:super_potion": 2
+        }
+      }
+    },
+    {
+      "id": "daily_catch_poison",
+      "title": "Poison-Type Catch",
+      "description": "Catch 3 wild Poison-type Pokémon.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 3,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "poison"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:poke_ball": 1
+        }
+      }
+    },
+    {
+      "id": "daily_defeat_poison",
+      "title": "Poison-Type Battle",
+      "description": "Defeat 4 wild Poison-type Pokémon.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "defeat",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "poison"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:potion": 1
+        }
+      }
+    },
+    {
+      "id": "daily_catch_ground",
+      "title": "Ground-Type Catch",
+      "description": "Catch 4 wild Ground-type Pokémon.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "ground"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:great_ball": 1
+        }
+      }
+    },
+    {
+      "id": "daily_defeat_ground",
+      "title": "Ground-Type Battle",
+      "description": "Defeat 5 wild Ground-type Pokémon.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "defeat",
+      "amount": 5,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "ground"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:super_potion": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_defeat_ground",
+      "title": "Ground-Type Battle",
+      "description": "Defeat 18 wild Ground-type Pokémon.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "defeat",
+      "amount": 18,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "ground"
+      },
+      "rewards": {
+        "cobble_dollars": 7000,
+        "rare_candy": 2,
+        "items": {
+          "cobblemon:super_potion": 2
+        }
+      }
+    },
+    {
+      "id": "daily_catch_flying",
+      "title": "Flying-Type Catch",
+      "description": "Catch 3 wild Flying-type Pokémon.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 3,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "flying"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:poke_ball": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_catch_flying",
+      "title": "Flying-Type Catch",
+      "description": "Catch 28 wild Flying-type Pokémon.",
+      "difficulty": "hard",
+      "period": "WEEKLY",
+      "action": "catch",
+      "amount": 28,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "flying"
+      },
+      "rewards": {
+        "cobble_dollars": 14000,
+        "rare_candy": 4,
+        "items": {
+          "cobblemon:ultra_ball": 2
+        }
+      }
+    },
+    {
+      "id": "daily_defeat_flying",
+      "title": "Flying-Type Battle",
+      "description": "Defeat 4 wild Flying-type Pokémon.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "defeat",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "flying"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:potion": 1
+        }
+      }
+    },
+    {
+      "id": "daily_catch_psychic",
+      "title": "Psychic-Type Catch",
+      "description": "Catch 4 wild Psychic-type Pokémon.",
+      "difficulty": "hard",
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "psychic"
+      },
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:ultra_ball": 1
+        }
+      }
+    },
+    {
+      "id": "daily_defeat_psychic",
+      "title": "Psychic-Type Battle",
+      "description": "Defeat 5 wild Psychic-type Pokémon.",
+      "difficulty": "hard",
+      "period": "DAILY",
+      "action": "defeat",
+      "amount": 5,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "psychic"
+      },
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:hyper_potion": 1
+        }
+      }
+    },
+    {
+      "id": "daily_catch_bug",
+      "title": "Bug-Type Catch",
+      "description": "Catch 3 wild Bug-type Pokémon.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 3,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "bug"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:poke_ball": 1
+        }
+      }
+    },
+    {
+      "id": "daily_defeat_bug",
+      "title": "Bug-Type Battle",
+      "description": "Defeat 4 wild Bug-type Pokémon.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "defeat",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "bug"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:potion": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_defeat_bug",
+      "title": "Bug-Type Battle",
+      "description": "Defeat 26 wild Bug-type Pokémon.",
+      "difficulty": "easy",
+      "period": "WEEKLY",
+      "action": "defeat",
+      "amount": 26,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "bug"
+      },
+      "rewards": {
+        "cobble_dollars": 3000,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:potion": 2
+        }
+      }
+    },
+    {
+      "id": "daily_catch_rock",
+      "title": "Rock-Type Catch",
+      "description": "Catch 4 wild Rock-type Pokémon.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "rock"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:great_ball": 1
+        }
+      }
+    },
+    {
+      "id": "daily_defeat_rock",
+      "title": "Rock-Type Battle",
+      "description": "Defeat 5 wild Rock-type Pokémon.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "defeat",
+      "amount": 5,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "rock"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:super_potion": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_defeat_rock",
+      "title": "Rock-Type Battle",
+      "description": "Defeat 22 wild Rock-type Pokémon.",
+      "difficulty": "hard",
+      "period": "WEEKLY",
+      "action": "defeat",
+      "amount": 22,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "rock"
+      },
+      "rewards": {
+        "cobble_dollars": 14000,
+        "rare_candy": 4,
+        "items": {
+          "cobblemon:hyper_potion": 2
+        }
+      }
+    },
+    {
+      "id": "daily_catch_ghost",
+      "title": "Ghost-Type Catch",
+      "description": "Catch 4 wild Ghost-type Pokémon.",
+      "difficulty": "hard",
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "ghost"
+      },
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:ultra_ball": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_catch_ghost",
+      "title": "Ghost-Type Catch",
+      "description": "Catch 12 wild Ghost-type Pokémon.",
+      "difficulty": "hard",
+      "period": "WEEKLY",
+      "action": "catch",
+      "amount": 12,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "ghost"
+      },
+      "rewards": {
+        "cobble_dollars": 14000,
+        "rare_candy": 4,
+        "items": {
+          "cobblemon:ultra_ball": 2
+        }
+      }
+    },
+    {
+      "id": "daily_defeat_ghost",
+      "title": "Ghost-Type Battle",
+      "description": "Defeat 5 wild Ghost-type Pokémon.",
+      "difficulty": "hard",
+      "period": "DAILY",
+      "action": "defeat",
+      "amount": 5,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "ghost"
+      },
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:hyper_potion": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_defeat_ghost",
+      "title": "Ghost-Type Battle",
+      "description": "Defeat 16 wild Ghost-type Pokémon.",
+      "difficulty": "hard",
+      "period": "WEEKLY",
+      "action": "defeat",
+      "amount": 16,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "ghost"
+      },
+      "rewards": {
+        "cobble_dollars": 14000,
+        "rare_candy": 4,
+        "items": {
+          "cobblemon:hyper_potion": 2
+        }
+      }
+    },
+    {
+      "id": "daily_catch_dragon",
+      "title": "Dragon-Type Catch",
+      "description": "Catch 4 wild Dragon-type Pokémon.",
+      "difficulty": "elite",
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "dragon"
+      },
+      "rewards": {
+        "cobble_dollars": 6500,
+        "rare_candy": 2,
+        "items": {
+          "cobblemon:ultra_ball": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_catch_dragon",
+      "title": "Dragon-Type Catch",
+      "description": "Catch 10 wild Dragon-type Pokémon.",
+      "difficulty": "elite",
+      "period": "WEEKLY",
+      "action": "catch",
+      "amount": 10,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "dragon"
+      },
+      "rewards": {
+        "cobble_dollars": 26000,
+        "rare_candy": 8,
+        "items": {
+          "cobblemon:ultra_ball": 2
+        }
+      }
+    },
+    {
+      "id": "daily_defeat_dragon",
+      "title": "Dragon-Type Battle",
+      "description": "Defeat 5 wild Dragon-type Pokémon.",
+      "difficulty": "elite",
+      "period": "DAILY",
+      "action": "defeat",
+      "amount": 5,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "dragon"
+      },
+      "rewards": {
+        "cobble_dollars": 6500,
+        "rare_candy": 2,
+        "items": {
+          "cobblemon:max_potion": 1
+        }
+      }
+    },
+    {
+      "id": "daily_catch_dark",
+      "title": "Dark-Type Catch",
+      "description": "Catch 4 wild Dark-type Pokémon.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "dark"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:great_ball": 1
+        }
+      }
+    },
+    {
+      "id": "daily_defeat_dark",
+      "title": "Dark-Type Battle",
+      "description": "Defeat 5 wild Dark-type Pokémon.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "defeat",
+      "amount": 5,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "dark"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:super_potion": 1
+        }
+      }
+    },
+    {
+      "id": "daily_catch_steel",
+      "title": "Steel-Type Catch",
+      "description": "Catch 4 wild Steel-type Pokémon.",
+      "difficulty": "hard",
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "steel"
+      },
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:ultra_ball": 1
+        }
+      }
+    },
+    {
+      "id": "daily_defeat_steel",
+      "title": "Steel-Type Battle",
+      "description": "Defeat 5 wild Steel-type Pokémon.",
+      "difficulty": "hard",
+      "period": "DAILY",
+      "action": "defeat",
+      "amount": 5,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "steel"
+      },
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:hyper_potion": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_defeat_steel",
+      "title": "Steel-Type Battle",
+      "description": "Defeat 16 wild Steel-type Pokémon.",
+      "difficulty": "hard",
+      "period": "WEEKLY",
+      "action": "defeat",
+      "amount": 16,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "steel"
+      },
+      "rewards": {
+        "cobble_dollars": 14000,
+        "rare_candy": 4,
+        "items": {
+          "cobblemon:hyper_potion": 2
+        }
+      }
+    },
+    {
+      "id": "daily_catch_fairy",
+      "title": "Fairy-Type Catch",
+      "description": "Catch 4 wild Fairy-type Pokémon.",
+      "difficulty": "hard",
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "fairy"
+      },
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:ultra_ball": 1
+        }
+      }
+    },
+    {
+      "id": "daily_defeat_fairy",
+      "title": "Fairy-Type Battle",
+      "description": "Defeat 5 wild Fairy-type Pokémon.",
+      "difficulty": "hard",
+      "period": "DAILY",
+      "action": "defeat",
+      "amount": 5,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "fairy"
+      },
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:hyper_potion": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_defeat_fairy",
+      "title": "Fairy-Type Battle",
+      "description": "Defeat 18 wild Fairy-type Pokémon.",
+      "difficulty": "elite",
+      "period": "WEEKLY",
+      "action": "defeat",
+      "amount": 18,
+      "weight": 85,
+      "filters": {
+        "pokemon_type": "fairy"
+      },
+      "rewards": {
+        "cobble_dollars": 26000,
+        "rare_candy": 8,
+        "items": {
+          "cobblemon:max_potion": 2
+        }
+      }
+    },
+    {
+      "id": "daily_mine_oak_log",
+      "title": "Oak Timber",
+      "description": "Break 14 oak logs.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "mine",
+      "amount": 14,
+      "weight": 85,
+      "filters": {
+        "block": "minecraft:oak_log"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "minecraft:iron_ingot": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_mine_oak_log",
+      "title": "Oak Timber",
+      "description": "Break 64 oak logs.",
+      "difficulty": "easy",
+      "period": "WEEKLY",
+      "action": "mine",
+      "amount": 64,
+      "weight": 85,
+      "filters": {
+        "block": "minecraft:oak_log"
+      },
+      "rewards": {
+        "cobble_dollars": 3000,
+        "rare_candy": 1,
+        "items": {
+          "minecraft:iron_ingot": 2
+        }
+      }
+    },
+    {
+      "id": "daily_mine_birch_log",
+      "title": "Birch Timber",
+      "description": "Break 12 birch logs.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "mine",
+      "amount": 12,
+      "weight": 85,
+      "filters": {
+        "block": "minecraft:birch_log"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "minecraft:iron_ingot": 1
+        }
+      }
+    },
+    {
+      "id": "daily_mine_spruce_log",
+      "title": "Spruce Timber",
+      "description": "Break 16 spruce logs.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "mine",
+      "amount": 16,
+      "weight": 85,
+      "filters": {
+        "block": "minecraft:spruce_log"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "minecraft:iron_ingot": 1
+        }
+      }
+    },
+    {
+      "id": "daily_mine_sand",
+      "title": "Sand Gathering",
+      "description": "Break 24 sand blocks.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "mine",
+      "amount": 24,
+      "weight": 85,
+      "filters": {
+        "block": "minecraft:sand"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "minecraft:iron_ingot": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_mine_sand",
+      "title": "Sand Gathering",
+      "description": "Break 120 sand blocks.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "mine",
+      "amount": 120,
+      "weight": 85,
+      "filters": {
+        "block": "minecraft:sand"
+      },
+      "rewards": {
+        "cobble_dollars": 7000,
+        "rare_candy": 2,
+        "items": {
+          "minecraft:emerald": 2
+        }
+      }
+    },
+    {
+      "id": "daily_mine_gravel",
+      "title": "Gravel Gathering",
+      "description": "Break 16 gravel blocks.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "mine",
+      "amount": 16,
+      "weight": 85,
+      "filters": {
+        "block": "minecraft:gravel"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "minecraft:iron_ingot": 1
+        }
+      }
+    },
+    {
+      "id": "daily_mine_clay",
+      "title": "Clay Gathering",
+      "description": "Break 10 clay blocks.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "mine",
+      "amount": 10,
+      "weight": 85,
+      "filters": {
+        "block": "minecraft:clay"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "minecraft:emerald": 1
+        }
+      }
+    },
+    {
+      "id": "daily_mine_coal_ore",
+      "title": "Coal Mining",
+      "description": "Break 8 coal ore blocks.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "mine",
+      "amount": 8,
+      "weight": 85,
+      "filters": {
+        "block": "minecraft:coal_ore"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "minecraft:emerald": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_mine_coal_ore",
+      "title": "Coal Mining",
+      "description": "Break 36 coal ore blocks.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "mine",
+      "amount": 36,
+      "weight": 85,
+      "filters": {
+        "block": "minecraft:coal_ore"
+      },
+      "rewards": {
+        "cobble_dollars": 7000,
+        "rare_candy": 2,
+        "items": {
+          "minecraft:emerald": 2
+        }
+      }
+    },
+    {
+      "id": "daily_mine_copper_ore",
+      "title": "Copper Mining",
+      "description": "Break 12 copper ore blocks.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "mine",
+      "amount": 12,
+      "weight": 85,
+      "filters": {
+        "block": "minecraft:copper_ore"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "minecraft:emerald": 1
+        }
+      }
+    },
+    {
+      "id": "daily_mine_deepslate_iron_ore",
+      "title": "Deep Iron Mining",
+      "description": "Break 8 deepslate iron ore blocks.",
+      "difficulty": "hard",
+      "period": "DAILY",
+      "action": "mine",
+      "amount": 8,
+      "weight": 85,
+      "filters": {
+        "block": "minecraft:deepslate_iron_ore"
+      },
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:exp_candy_m": 1
+        }
+      }
+    },
+    {
+      "id": "daily_mine_deepslate_redstone_ore",
+      "title": "Deep Redstone Mining",
+      "description": "Break 12 deepslate redstone ore blocks.",
+      "difficulty": "hard",
+      "period": "DAILY",
+      "action": "mine",
+      "amount": 12,
+      "weight": 85,
+      "filters": {
+        "block": "minecraft:deepslate_redstone_ore"
+      },
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:exp_candy_m": 1
+        }
+      }
+    },
+    {
+      "id": "daily_mine_deepslate_lapis_ore",
+      "title": "Deep Lapis Mining",
+      "description": "Break 8 deepslate lapis lazuli ore blocks.",
+      "difficulty": "hard",
+      "period": "DAILY",
+      "action": "mine",
+      "amount": 8,
+      "weight": 85,
+      "filters": {
+        "block": "minecraft:deepslate_lapis_ore"
+      },
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:exp_candy_m": 1
+        }
+      }
+    },
+    {
+      "id": "daily_mine_obsidian",
+      "title": "Volcanic Glass",
+      "description": "Break 10 obsidian blocks.",
+      "difficulty": "elite",
+      "period": "DAILY",
+      "action": "mine",
+      "amount": 10,
+      "weight": 85,
+      "filters": {
+        "block": "minecraft:obsidian"
+      },
+      "rewards": {
+        "cobble_dollars": 6500,
+        "rare_candy": 2,
+        "items": {
+          "cobblemon:exp_candy_l": 1
+        }
+      }
+    },
+    {
+      "id": "daily_mine_netherrack",
+      "title": "Netherrack Mining",
+      "description": "Break 32 netherrack blocks.",
+      "difficulty": "hard",
+      "period": "DAILY",
+      "action": "mine",
+      "amount": 32,
+      "weight": 85,
+      "filters": {
+        "block": "minecraft:netherrack"
+      },
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:exp_candy_m": 1
+        }
+      }
+    },
+    {
+      "id": "daily_mine_nether_quartz_ore",
+      "title": "Nether Quartz Mining",
+      "description": "Break 16 Nether quartz ore blocks.",
+      "difficulty": "hard",
+      "period": "DAILY",
+      "action": "mine",
+      "amount": 16,
+      "weight": 85,
+      "filters": {
+        "block": "minecraft:nether_quartz_ore"
+      },
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:exp_candy_m": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_mine_nether_quartz_ore",
+      "title": "Nether Quartz Mining",
+      "description": "Break 64 Nether quartz ore blocks.",
+      "difficulty": "elite",
+      "period": "WEEKLY",
+      "action": "mine",
+      "amount": 64,
+      "weight": 85,
+      "filters": {
+        "block": "minecraft:nether_quartz_ore"
+      },
+      "rewards": {
+        "cobble_dollars": 26000,
+        "rare_candy": 8,
+        "items": {
+          "cobblemon:exp_candy_l": 2
+        }
+      }
+    },
+    {
+      "id": "daily_craft_stick",
+      "title": "Crafting Sticks",
+      "description": "Craft 24 sticks.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "craft",
+      "amount": 24,
+      "weight": 85,
+      "filters": {
+        "item": "minecraft:stick"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "minecraft:iron_ingot": 1
+        }
+      }
+    },
+    {
+      "id": "daily_craft_torch",
+      "title": "Crafting Torches",
+      "description": "Craft 24 torches.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "craft",
+      "amount": 24,
+      "weight": 85,
+      "filters": {
+        "item": "minecraft:torch"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "minecraft:iron_ingot": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_craft_torch",
+      "title": "Crafting Torches",
+      "description": "Craft 96 torches.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "craft",
+      "amount": 96,
+      "weight": 85,
+      "filters": {
+        "item": "minecraft:torch"
+      },
+      "rewards": {
+        "cobble_dollars": 7000,
+        "rare_candy": 2,
+        "items": {
+          "minecraft:emerald": 2
+        }
+      }
+    },
+    {
+      "id": "daily_craft_chest",
+      "title": "Crafting Chests",
+      "description": "Craft 4 chests.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "craft",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "item": "minecraft:chest"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "minecraft:iron_ingot": 1
+        }
+      }
+    },
+    {
+      "id": "daily_craft_ladder",
+      "title": "Crafting Ladders",
+      "description": "Craft 15 ladders.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "craft",
+      "amount": 15,
+      "weight": 85,
+      "filters": {
+        "item": "minecraft:ladder"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "minecraft:iron_ingot": 1
+        }
+      }
+    },
+    {
+      "id": "daily_craft_barrel",
+      "title": "Crafting Barrels",
+      "description": "Craft 4 barrels.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "craft",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "item": "minecraft:barrel"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "minecraft:iron_ingot": 1
+        }
+      }
+    },
+    {
+      "id": "daily_craft_oak_sign",
+      "title": "Crafting Oak Signs",
+      "description": "Craft 9 oak signs.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "craft",
+      "amount": 9,
+      "weight": 85,
+      "filters": {
+        "item": "minecraft:oak_sign"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "minecraft:iron_ingot": 1
+        }
+      }
+    },
+    {
+      "id": "daily_craft_stone_bricks",
+      "title": "Crafting Stone Bricks",
+      "description": "Craft 32 stone bricks.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "craft",
+      "amount": 32,
+      "weight": 85,
+      "filters": {
+        "item": "minecraft:stone_bricks"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "minecraft:emerald": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_craft_stone_bricks",
+      "title": "Crafting Stone Bricks",
+      "description": "Craft 128 stone bricks.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "craft",
+      "amount": 128,
+      "weight": 85,
+      "filters": {
+        "item": "minecraft:stone_bricks"
+      },
+      "rewards": {
+        "cobble_dollars": 7000,
+        "rare_candy": 2,
+        "items": {
+          "minecraft:emerald": 2
+        }
+      }
+    },
+    {
+      "id": "daily_craft_shield",
+      "title": "Crafting Shields",
+      "description": "Craft 3 shields.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "craft",
+      "amount": 3,
+      "weight": 85,
+      "filters": {
+        "item": "minecraft:shield"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "minecraft:emerald": 1
+        }
+      }
+    },
+    {
+      "id": "daily_craft_paper",
+      "title": "Crafting Sheets of Paper",
+      "description": "Craft 24 sheets of paper.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "craft",
+      "amount": 24,
+      "weight": 85,
+      "filters": {
+        "item": "minecraft:paper"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "minecraft:emerald": 1
+        }
+      }
+    },
+    {
+      "id": "daily_craft_bookshelf",
+      "title": "Crafting Bookshelves",
+      "description": "Craft 4 bookshelves.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "craft",
+      "amount": 4,
+      "weight": 85,
+      "filters": {
+        "item": "minecraft:bookshelf"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "minecraft:emerald": 1
+        }
+      }
+    },
+    {
+      "id": "daily_craft_rail",
+      "title": "Crafting Rails",
+      "description": "Craft 32 rails.",
+      "difficulty": "hard",
+      "period": "DAILY",
+      "action": "craft",
+      "amount": 32,
+      "weight": 85,
+      "filters": {
+        "item": "minecraft:rail"
+      },
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:exp_candy_m": 1
+        }
+      }
+    },
+    {
+      "id": "weekly_craft_rail",
+      "title": "Crafting Rails",
+      "description": "Craft 96 rails.",
+      "difficulty": "hard",
+      "period": "WEEKLY",
+      "action": "craft",
+      "amount": 96,
+      "weight": 85,
+      "filters": {
+        "item": "minecraft:rail"
+      },
+      "rewards": {
+        "cobble_dollars": 14000,
+        "rare_candy": 4,
+        "items": {
+          "cobblemon:exp_candy_m": 2
+        }
+      }
+    },
+    {
+      "id": "daily_craft_lantern",
+      "title": "Crafting Lanterns",
+      "description": "Craft 8 lanterns.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "craft",
+      "amount": 8,
+      "weight": 85,
+      "filters": {
+        "item": "minecraft:lantern"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "minecraft:emerald": 1
+        }
+      }
+    },
+    {
+      "id": "daily_craft_powered_rail",
+      "title": "Crafting Powered Rails",
+      "description": "Craft 24 powered rails.",
+      "difficulty": "hard",
+      "period": "DAILY",
+      "action": "craft",
+      "amount": 24,
+      "weight": 85,
+      "filters": {
+        "item": "minecraft:powered_rail"
+      },
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:exp_candy_m": 1
+        }
+      }
+    },
+    {
+      "id": "daily_explore_plains",
+      "title": "Plains Survey",
+      "description": "Visit 2 distinct regions in the plains biome.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "explore",
+      "amount": 2,
+      "weight": 85,
+      "filters": {
+        "biome": "minecraft:plains"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:oran_berry": 1
+        }
+      }
+    },
+    {
+      "id": "daily_explore_forest",
+      "title": "Forest Survey",
+      "description": "Visit 2 distinct regions in the forest biome.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "explore",
+      "amount": 2,
+      "weight": 85,
+      "filters": {
+        "biome": "minecraft:forest"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:oran_berry": 1
+        }
+      }
+    },
+    {
+      "id": "daily_explore_river",
+      "title": "River Survey",
+      "description": "Visit 2 distinct regions in the river biome.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "explore",
+      "amount": 2,
+      "weight": 85,
+      "filters": {
+        "biome": "minecraft:river"
+      },
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:oran_berry": 1
+        }
+      }
+    },
+    {
+      "id": "daily_explore_birch_forest",
+      "title": "Birch Forest Survey",
+      "description": "Visit 2 distinct regions in the birch forest biome.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "explore",
+      "amount": 2,
+      "weight": 85,
+      "filters": {
+        "biome": "minecraft:birch_forest"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:sitrus_berry": 1
+        }
+      }
+    },
+    {
+      "id": "daily_explore_taiga",
+      "title": "Taiga Survey",
+      "description": "Visit 2 distinct regions in the taiga biome.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "explore",
+      "amount": 2,
+      "weight": 85,
+      "filters": {
+        "biome": "minecraft:taiga"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:sitrus_berry": 1
+        }
+      }
+    },
+    {
+      "id": "daily_explore_savanna",
+      "title": "Savanna Survey",
+      "description": "Visit 2 distinct regions in the savanna biome.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "explore",
+      "amount": 2,
+      "weight": 85,
+      "filters": {
+        "biome": "minecraft:savanna"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:sitrus_berry": 1
+        }
+      }
+    },
+    {
+      "id": "daily_explore_beach",
+      "title": "Beach Survey",
+      "description": "Visit 2 distinct regions in the beach biome.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "explore",
+      "amount": 2,
+      "weight": 85,
+      "filters": {
+        "biome": "minecraft:beach"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:sitrus_berry": 1
+        }
+      }
+    },
+    {
+      "id": "daily_explore_desert",
+      "title": "Desert Survey",
+      "description": "Visit 3 distinct regions in the desert biome.",
+      "difficulty": "normal",
+      "period": "DAILY",
+      "action": "explore",
+      "amount": 3,
+      "weight": 85,
+      "filters": {
+        "biome": "minecraft:desert"
+      },
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:sitrus_berry": 1
+        }
+      }
+    },
+    {
+      "id": "daily_explore_swamp",
+      "title": "Swamp Survey",
+      "description": "Visit 2 distinct regions in the swamp biome.",
+      "difficulty": "hard",
+      "period": "DAILY",
+      "action": "explore",
+      "amount": 2,
+      "weight": 85,
+      "filters": {
+        "biome": "minecraft:swamp"
+      },
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:hyper_potion": 1
+        }
+      }
+    },
+    {
+      "id": "daily_explore_jungle",
+      "title": "Jungle Survey",
+      "description": "Visit 2 distinct regions in the jungle biome.",
+      "difficulty": "hard",
+      "period": "DAILY",
+      "action": "explore",
+      "amount": 2,
+      "weight": 85,
+      "filters": {
+        "biome": "minecraft:jungle"
+      },
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:hyper_potion": 1
+        }
+      }
+    },
+    {
+      "id": "daily_explore_snowy_plains",
+      "title": "Snowy Plains Survey",
+      "description": "Visit 2 distinct regions in the snowy plains biome.",
+      "difficulty": "hard",
+      "period": "DAILY",
+      "action": "explore",
+      "amount": 2,
+      "weight": 85,
+      "filters": {
+        "biome": "minecraft:snowy_plains"
+      },
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:hyper_potion": 1
+        }
+      }
+    },
+    {
+      "id": "daily_explore_nether_wastes",
+      "title": "Nether Wastes Survey",
+      "description": "Visit 3 distinct regions in the Nether wastes biome.",
+      "difficulty": "elite",
+      "period": "DAILY",
+      "action": "explore",
+      "amount": 3,
+      "weight": 85,
+      "filters": {
+        "biome": "minecraft:nether_wastes"
+      },
+      "rewards": {
+        "cobble_dollars": 6500,
+        "rare_candy": 2,
+        "items": {
+          "cobblemon:max_revive": 1
         }
       }
     }

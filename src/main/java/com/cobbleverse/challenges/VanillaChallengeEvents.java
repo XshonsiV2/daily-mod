@@ -1,12 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.cobbleverse.challenges;
 
-import com.cobbleverse.challenges.ChallengeManager;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.registry.Registries;
 import net.minecraft.server.network.ServerPlayerEntity;
 
 public final class VanillaChallengeEvents {
@@ -15,9 +12,8 @@ public final class VanillaChallengeEvents {
 
     public static void register(ChallengeManager manager) {
         PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
-            if (player instanceof ServerPlayerEntity) {
-                ServerPlayerEntity serverPlayer = (ServerPlayerEntity)player;
-                manager.record(serverPlayer, "mine");
+            if (player instanceof ServerPlayerEntity serverPlayer) {
+                manager.recordMinedBlock(serverPlayer, Registries.BLOCK.getId(state.getBlock()).toString());
             }
         });
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> manager.onJoin(handler.player));

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0
+
+- Redesigned the daily, weekly and history views as a responsive quest journal
+  with an original pixel-art atlas.
+- Cached quest display data and preserved the open screen across progress syncs.
+- Added 100 challenges and reviewed difficulty across the entire catalog.
+- Added optional objectives for Pokémon types, blocks, crafted items and biomes.
+- Migrated the world catalog and preserved active rotations and player data.
+
 ## 1.0
 
 - Rebuilt the mod as a complete Fabric Loom project for Minecraft 1.21.1.

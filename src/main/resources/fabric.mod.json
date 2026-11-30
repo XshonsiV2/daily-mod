@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "cobbleverse_challenges",
-  "version": "1.0",
+  "version": "1.1.0",
   "name": "Daily Quest",
   "description": "Daily and weekly synchronized challenges for every player.",
   "icon": "icon.png",
