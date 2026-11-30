@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "cobbleverse_challenges",
+  "version": "1.0",
+  "name": "Daily Quest",
+  "description": "Daily and weekly synchronized challenges for every player.",
+  "icon": "icon.png",
+  "authors": [
+    "Cobbleverse"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.cobbleverse.challenges.CobbleverseChallenges"
+    ],
+    "client": [
+      "com.cobbleverse.challenges.client.CobbleverseChallengesClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.2",
+    "minecraft": "1.21.1",
+    "java": "21",
+    "fabric-api": ">=0.116.6+1.21.1",
+    "cobblemon": ">=1.8.4+1.21.1",
+    "cobbledollars": ">=2.0.0+Beta-6.1+1.21.1"
+  }
+}
