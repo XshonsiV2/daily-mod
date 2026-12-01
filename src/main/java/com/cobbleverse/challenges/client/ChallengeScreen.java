@@ -1,9 +1,12 @@
 package com.cobbleverse.challenges.client;
 
+import static com.cobbleverse.challenges.client.QuestScreenTextures.ICON_SIZE;
+
 import com.cobbleverse.challenges.client.ClientChallengeState.Details;
 import com.cobbleverse.challenges.client.ClientChallengeState.Mission;
 import com.cobbleverse.challenges.client.ClientChallengeState.Reward;
 import com.cobbleverse.challenges.client.ClientChallengeState.Snapshot;
+import com.cobbleverse.challenges.client.QuestScreenTextures.Icon;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -26,31 +29,35 @@ import org.lwjgl.glfw.GLFW;
 
 public final class ChallengeScreen extends Screen {
     private static final String UI = "screen.cobbleverse_challenges.";
-    private static final Identifier ICONS = Identifier.of("cobbleverse_challenges", "textures/gui/quest_icons.png");
-    private static final int ICON_SIZE = 16;
-    private static final int ATLAS_SIZE = 64;
+    private static final Identifier POKEDEX_CLICK = Identifier.of("cobblemon", "item.pokedex.click");
     private static final String CYCLE_SEPARATOR = " • ";
     private static final Pattern CYCLE_DATE = Pattern.compile("[0-9]{4}-[0-9]{2}-[0-9]{2}");
 
-    private static final int ROW_HEIGHT = 57;
+    private static final int ROW_HEIGHT = 56;
     private static final int CARD_HEIGHT = 52;
     private static final int BUTTON_TOP = 35;
     private static final int BUTTON_HEIGHT = 14;
     private static final int ICON_TEXT_GAP = 4;
 
-    private static final int INK = 0xFF101923;
-    private static final int SHELL = 0xFF17212D;
-    private static final int BORDER = 0xFF3B4D5C;
-    private static final int CARD = 0xFF202E3D;
-    private static final int HOVER = 0xFF27394B;
-    private static final int SLATE = 0xFF324656;
-    private static final int CREAM = 0xFFFFF0D9;
-    private static final int MUTED = 0xFFC8C8C3;
-    private static final int AMBER = 0xFFF3C063;
-    private static final int TEAL = 0xFF93DAC6;
-    private static final int ROSE = 0xFFE87582;
-    private static final int CRANBERRY = 0xFF632A3C;
-    private static final int CRANBERRY_DARK = 0xFF421F2D;
+    private static final int OUTLINE = 0xFF153542;
+    private static final int DISPLAY = 0xFF2F6877;
+    private static final int HEADER = 0xFF204B5B;
+    private static final int TAB_IDLE = 0xFF2A5666;
+    private static final int TAB_HOVER = 0xFF396B7B;
+    private static final int TAB_SELECTED = 0xFF17667B;
+    private static final int WHITE = 0xFFECFCFC;
+    private static final int AQUA = 0xFF89F0EB;
+    private static final int DISPLAY_MUTED = 0xFFBFE7E5;
+    private static final int CARD = 0xFFD0EAE5;
+    private static final int CARD_HOVER = 0xFFE3F6EF;
+    private static final int CARD_EDGE = 0xFF376674;
+    private static final int CARD_TEXT = 0xFF183C45;
+    private static final int CARD_MUTED = 0xFF345862;
+    private static final int TRACK = 0xFF9DBEBF;
+    private static final int CLAIM_BUTTON = 0xFF256978;
+    private static final int CLAIM_HOVER = 0xFF215768;
+    private static final int COMPLETE = 0xFF207054;
+    private static final int COMPLETE_BACKGROUND = 0xFFADE2CC;
 
     private static final Tab[] TABS = Tab.values();
 
@@ -61,6 +68,7 @@ public final class ChallengeScreen extends Screen {
     private List<CardRow> rows = List.of();
     private Layout layout;
     private Language language;
+    private QuestScreenTextures textures;
     private NumberFormat moneyFormat;
     private OrderedText journalTitle = OrderedText.EMPTY;
     private int titleScale;
@@ -113,6 +121,7 @@ public final class ChallengeScreen extends Screen {
 
     private void prepareLanguage() {
         language = Language.getInstance();
+        textures = new QuestScreenTextures(client.getResourceManager());
         Locale locale = Locale.forLanguageTag(client.getLanguageManager().getLanguage().replace('_', '-'));
         moneyFormat = NumberFormat.getIntegerInstance(locale);
         String localizedReset = translate("reset_label");
@@ -168,11 +177,10 @@ public final class ChallengeScreen extends Screen {
             }
             CardContent content = old != null && mission.details().equals(old.mission.details())
                 ? old.content : prepareCard(mission.details());
-            int color = mission.claimed() ? TEAL : content.difficultyColor;
             String progress = trim(mission.progress() + "/" + mission.details().amount(), layout.progressWidth());
             String status = translate(mission.claimed() ? "claimed" : mission.ready() ? "claim" : "in_progress");
             status = trim(status, layout.buttonWidth - 6);
-            prepared.add(new CardRow(mission, content, color, progress, textRenderer.getWidth(progress),
+            prepared.add(new CardRow(mission, content, progress, textRenderer.getWidth(progress),
                 status, textRenderer.getWidth(status)));
         }
         return List.copyOf(prepared);
@@ -202,7 +210,7 @@ public final class ChallengeScreen extends Screen {
         }
         String difficulty = details.difficulty().toLowerCase(Locale.ROOT);
         String difficultyLabel = Text.translatableWithFallback(UI + "difficulty." + difficulty, details.difficulty()).getString();
-        difficultyLabel = trim(difficultyLabel, layout.buttonWidth);
+        difficultyLabel = trim(difficultyLabel, layout.buttonWidth - 10);
         String dollars = details.dollars() > 0 ? Text.translatable(UI + "reward_currency", moneyFormat.format(details.dollars())).getString() : "";
         dollars = trim(dollars, layout.buttonWidth);
         int dollarsWidth = textRenderer.getWidth(dollars);
@@ -227,7 +235,7 @@ public final class ChallengeScreen extends Screen {
             dollarsWidth = textRenderer.getWidth(dollars);
         }
         return new CardContent(line(titleLines, 0), description, descriptionLine2,
-            difficultyLabel, textRenderer.getWidth(difficultyLabel), difficultyColor(difficulty), actionIcon(details.action()),
+            difficultyLabel, textRenderer.getWidth(difficultyLabel), tier(difficulty), actionIcon(details.action()),
             dollars, dollarsWidth, List.copyOf(icons), List.copyOf(descriptionTip), List.copyOf(awardTip));
     }
 
@@ -269,7 +277,7 @@ public final class ChallengeScreen extends Screen {
 
     @Override
     public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
-        context.fill(0, 0, width, height, 0xBE101923);
+        context.fill(0, 0, width, height, 0xAE10242E);
     }
 
     @Override
@@ -277,8 +285,12 @@ public final class ChallengeScreen extends Screen {
         super.render(context, mouseX, mouseY, delta);
         if (language != Language.getInstance()) prepareLanguage();
         Rect shell = layout.shell;
-        stepFill(context, shell.left + 2, shell.top + 3, shell.right + 2, shell.bottom + 3, INK);
-        plate(context, shell.left, shell.top, shell.right, shell.bottom, BORDER, SHELL);
+        stepFill(context, shell.left + 2, shell.top + 3, shell.right + 2, shell.bottom + 3, 0xD0142027);
+        context.fill(shell.left + 5, shell.top + 5, shell.right - 5, shell.bottom - 5, DISPLAY);
+        if (!textures.drawFrame(context, shell.left, shell.top, shell.right, shell.bottom)) {
+            plate(context, shell.left, shell.top, shell.right, shell.bottom, OUTLINE, 0xFFB3433F);
+            context.fill(shell.left + 13, shell.top + 14, shell.right - 13, shell.bottom - 12, DISPLAY);
+        }
         drawHeader(context);
         drawTabs(context, mouseX, mouseY);
         drawCards(context, mouseX, mouseY);
@@ -286,22 +298,23 @@ public final class ChallengeScreen extends Screen {
 
     private void drawHeader(DrawContext context) {
         Rect header = layout.header;
-        plate(context, header.left, header.top, header.right, header.bottom, CRANBERRY_DARK, CRANBERRY);
-        context.fill(header.left + 2, header.top + 1, header.right - 2, header.top + 2, ROSE);
+        plate(context, header.left, header.top, header.right, header.bottom, OUTLINE, HEADER);
+        context.fill(header.left + 2, header.bottom - 2, header.right - 2, header.bottom - 1, 0xFF589EAA);
         int centerY = (header.top + header.bottom) / 2;
-        stepFill(context, header.left + 6, centerY - 11, header.left + 28, centerY + 11, CRANBERRY_DARK);
-        drawIcon(context, 14, header.left + 9, centerY - 8);
+        plate(context, header.left + 5, centerY - 11, header.left + 27, centerY + 11, 0xFF559CAB, OUTLINE);
+        textures.drawIcon(context, Icon.JOURNAL, header.left + 8, centerY - 8, true);
         var matrices = context.getMatrices();
         matrices.push();
-        matrices.translate(header.left + 34, centerY - 4 * titleScale, 0);
+        matrices.translate(header.left + 33, centerY - 4 * titleScale, 0);
         matrices.scale(titleScale, titleScale, 1);
-        context.drawText(textRenderer, journalTitle, 0, 0, CREAM, false);
+        context.drawText(textRenderer, journalTitle, 0, 0, WHITE, false);
         matrices.pop();
 
         if (tab != Tab.HISTORY) {
-            int right = header.right - 8;
-            context.drawText(textRenderer, resetLabel, right - resetLabelWidth, centerY - 9, MUTED, false);
-            context.drawText(textRenderer, resetTime, right - resetTimeWidth, centerY + 2, CREAM, false);
+            int right = header.right - 11;
+            stepFill(context, right - timerWidth - 5, centerY - 11, right + 5, centerY + 11, OUTLINE);
+            context.drawText(textRenderer, resetLabel, right - resetLabelWidth, centerY - 9, DISPLAY_MUTED, false);
+            context.drawText(textRenderer, resetTime, right - resetTimeWidth, centerY + 1, AQUA, false);
         }
     }
 
@@ -310,17 +323,18 @@ public final class ChallengeScreen extends Screen {
             int index = view.ordinal();
             Rect button = layout.tabs[index];
             boolean current = view == tab;
-            int fill = current ? SLATE : button.contains(mouseX, mouseY) ? HOVER : CARD;
-            plate(context, button.left, button.top, button.right, button.bottom, BORDER, fill);
+            int fill = current ? TAB_SELECTED : button.contains(mouseX, mouseY) ? TAB_HOVER : TAB_IDLE;
+            plate(context, button.left, button.top, button.right, button.bottom, OUTLINE, fill);
             if (current) {
-                context.fill(button.left + 3, button.bottom - 2, button.right - 3, button.bottom, ROSE);
+                context.fill(button.left + 3, button.bottom - 2, button.right - 3, button.bottom - 1, AQUA);
             }
             int labelWidth = tabLabelWidths[index];
             int iconsWidth = tabHasIcons[index] ? ICON_SIZE + ICON_TEXT_GAP : 0;
             int left = button.left + (button.width() - labelWidth - iconsWidth) / 2;
             int centerY = (button.top + button.bottom) / 2;
-            if (tabHasIcons[index]) drawIcon(context, view.icon, left, centerY - ICON_SIZE / 2);
-            context.drawText(textRenderer, tabLabels[index], left + iconsWidth, centerY - 4, current ? CREAM : MUTED, false);
+            if (tabHasIcons[index]) textures.drawIcon(context, view.icon, left, centerY - ICON_SIZE / 2, current);
+            context.drawText(textRenderer, tabLabels[index], left + iconsWidth, centerY - 4,
+                current ? WHITE : DISPLAY_MUTED, false);
         }
     }
 
@@ -329,7 +343,9 @@ public final class ChallengeScreen extends Screen {
         if (viewport.width() <= 0 || viewport.height() <= 0) return;
         if (rows.isEmpty()) {
             int x = viewport.left + (viewport.width() - emptyMessageWidth) / 2;
-            context.drawText(textRenderer, emptyMessage, x, viewport.top + 15, MUTED, false);
+            int y = viewport.top + Math.min(22, Math.max(0, (viewport.height() - 9) / 2));
+            plate(context, viewport.left, viewport.top, viewport.right, Math.min(viewport.bottom, y + 18), OUTLINE, HEADER);
+            context.drawText(textRenderer, emptyMessage, x, y, DISPLAY_MUTED, false);
             return;
         }
         int scroll = scroll();
@@ -358,39 +374,48 @@ public final class ChallengeScreen extends Screen {
     private void drawCard(DrawContext context, CardRow row, int y, boolean hovered, int mouseX, int mouseY) {
         Rect list = layout.list;
         CardContent text = row.content;
-        plate(context, list.left, y, list.right, y + CARD_HEIGHT, BORDER, hovered ? HOVER : CARD);
-        context.fill(list.left + 1, y + 4, list.left + 3, y + CARD_HEIGHT - 4, text.difficultyColor);
-        stepFill(context, list.left + 7, y + 8, list.left + 29, y + 30, SHELL);
-        drawIcon(context, text.icon, list.left + 10, y + 11);
+        Tier tier = text.tier;
+        plate(context, list.left, y, list.right, y + CARD_HEIGHT, OUTLINE, hovered ? CARD_HOVER : CARD);
+        context.fill(list.left + 4, y + 1, list.right - 3, y + 2, 0xFFF0FBF5);
+        context.fill(list.left + 1, y + 4, list.left + 3, y + CARD_HEIGHT - 4, tier.accent);
+        plate(context, list.left + 7, y + 8, list.left + 29, y + 30, CARD_EDGE, HEADER);
+        textures.drawIcon(context, text.icon, list.left + 10, y + 11, true);
 
         int left = list.left + 34;
         int right = list.right - 7;
-        context.drawText(textRenderer, text.title, left, y + 6, CREAM, false);
-        context.drawText(textRenderer, text.description, left, y + 18, MUTED, false);
-        context.drawText(textRenderer, text.descriptionLine2, left, y + 28, MUTED, false);
-        context.drawText(textRenderer, text.difficulty, right - text.difficultyWidth, y + 6, text.difficultyColor, false);
+        context.drawText(textRenderer, text.title, left, y + 6, CARD_TEXT, false);
+        context.drawText(textRenderer, text.description, left, y + 18, CARD_MUTED, false);
+        context.drawText(textRenderer, text.descriptionLine2, left, y + 28, CARD_MUTED, false);
+        int difficultyX = right - 4 - text.difficultyWidth;
+        stepFill(context, difficultyX - 4, y + 4, right, y + 16, tier.badge);
+        context.drawText(textRenderer, text.difficulty, difficultyX, y + 6, tier.ink, false);
         int iconsLeft = right - text.awardIcons.size() * 17;
         int dollarsRight = iconsLeft - (text.awardIcons.isEmpty() ? 0 : 3);
-        context.drawText(textRenderer, text.dollars, dollarsRight - text.dollarsWidth, y + 19, AMBER, false);
+        context.drawText(textRenderer, text.dollars, dollarsRight - text.dollarsWidth, y + 21, CARD_TEXT, false);
         for (int index = 0; index < text.awardIcons.size(); index++) {
-            context.drawItemWithoutEntity(text.awardIcons.get(index), iconsLeft + index * 17, y + 15);
+            context.drawItemWithoutEntity(text.awardIcons.get(index), iconsLeft + index * 17, y + 17);
         }
 
         int buttonLeft = layout.buttonLeft();
         int barLeft = list.left + 8;
         int progressLeft = buttonLeft - row.progressWidth - 6;
         int barRight = progressLeft - 5;
+        boolean claimed = row.mission.claimed();
         if (barRight > barLeft) {
             int fill = (int) ((long) (barRight - barLeft) * row.mission.progress() / Math.max(1, row.mission.details().amount()));
-            context.fill(barLeft, y + 40, barRight, y + 44, INK);
-            if (fill > 0) context.fill(barLeft, y + 40, barLeft + fill, y + 44, row.progressColor);
+            context.fill(barLeft, y + 39, barRight, y + 45, TRACK);
+            if (fill > 0) context.fill(barLeft, y + 39, barLeft + fill, y + 45, claimed ? COMPLETE : tier.accent);
         }
-        context.drawText(textRenderer, row.progress, progressLeft, y + 38, row.progressColor, false);
+        context.drawText(textRenderer, row.progress, progressLeft, y + 38, CARD_TEXT, false);
         boolean ready = row.mission.ready() && tab != Tab.HISTORY;
         boolean buttonHover = hovered && overClaim(y, mouseX, mouseY);
-        int button = ready ? (buttonHover ? CREAM : AMBER) : row.mission.claimed() ? 0xFF23443F : SLATE;
-        int label = ready ? INK : row.mission.claimed() ? TEAL : MUTED;
-        stepFill(context, buttonLeft, y + BUTTON_TOP, right, y + BUTTON_TOP + BUTTON_HEIGHT, button);
+        int button = ready ? (buttonHover ? CLAIM_HOVER : CLAIM_BUTTON) : claimed ? COMPLETE_BACKGROUND : 0xFFBDDAD6;
+        int label = ready ? WHITE : claimed ? COMPLETE : CARD_MUTED;
+        if (ready) {
+            plate(context, buttonLeft, y + BUTTON_TOP, right, y + BUTTON_TOP + BUTTON_HEIGHT, OUTLINE, button);
+        } else {
+            stepFill(context, buttonLeft, y + BUTTON_TOP, right, y + BUTTON_TOP + BUTTON_HEIGHT, button);
+        }
         context.drawText(textRenderer, row.status, buttonLeft + (layout.buttonWidth - row.statusWidth) / 2, y + 38, label, false);
     }
 
@@ -405,18 +430,12 @@ public final class ChallengeScreen extends Screen {
         context.fill(right - 1, top + 1, right, bottom - 1, color);
     }
 
-    private static void drawIcon(DrawContext context, int index, int x, int y) {
-        if (index < 0) return;
-        context.drawTexture(ICONS, x, y, index % 4 * ICON_SIZE, index / 4 * ICON_SIZE,
-            ICON_SIZE, ICON_SIZE, ATLAS_SIZE, ATLAS_SIZE);
-    }
-
     private void drawScrollbar(DrawContext context) {
         Rect track = layout.scrollbar;
         if (maxScroll() == 0) return;
         int top = thumbTop();
-        context.fill(track.left, track.top, track.right, track.bottom, INK);
-        context.fill(track.left, top, track.right, top + thumbHeight(), thumbDragOffset >= 0 ? MUTED : 0xFF718797);
+        context.fill(track.left, track.top, track.right, track.bottom, OUTLINE);
+        context.fill(track.left, top, track.right, top + thumbHeight(), thumbDragOffset >= 0 ? WHITE : AQUA);
     }
 
     @Override
@@ -489,7 +508,8 @@ public final class ChallengeScreen extends Screen {
     }
 
     private void playClick() {
-        client.getSoundManager().play(PositionedSoundInstance.master(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        var sound = Registries.SOUND_EVENT.getOrEmpty(POKEDEX_CLICK).orElse(SoundEvents.UI_BUTTON_CLICK.value());
+        client.getSoundManager().play(PositionedSoundInstance.master(sound, 1.0F));
     }
 
     private boolean overClaim(int y, double mouseX, double mouseY) {
@@ -548,42 +568,60 @@ public final class ChallengeScreen extends Screen {
         return Text.translatable(UI + key).getString();
     }
 
-    private static int difficultyColor(String difficulty) {
+    private static Tier tier(String difficulty) {
         return switch (difficulty) {
-            case "easy" -> 0xFF99D9B9;
-            case "normal" -> 0xFF9DC5E8;
-            case "hard" -> 0xFFF4A891;
-            case "elite" -> 0xFFC7ACEE;
-            default -> MUTED;
+            case "easy" -> Tier.EASY;
+            case "normal" -> Tier.NORMAL;
+            case "hard" -> Tier.HARD;
+            case "elite" -> Tier.ELITE;
+            default -> Tier.UNKNOWN;
         };
     }
 
-    private static int actionIcon(String action) {
+    private static Icon actionIcon(String action) {
         return switch (action.toLowerCase(Locale.ROOT)) {
-            case "catch" -> 0;
-            case "defeat" -> 1;
-            case "evolve" -> 2;
-            case "breed" -> 3;
-            case "trade" -> 4;
-            case "fish" -> 5;
-            case "mine" -> 6;
-            case "craft" -> 7;
-            case "explore" -> 8;
-            case "heal" -> 9;
-            case "battle" -> 10;
-            default -> 14;
+            case "catch" -> Icon.CAPTURE;
+            case "defeat" -> Icon.DEFEAT;
+            case "evolve" -> Icon.EVOLVE;
+            case "breed" -> Icon.BREED;
+            case "trade" -> Icon.TRADE;
+            case "fish" -> Icon.FISH;
+            case "mine" -> Icon.MINE;
+            case "craft" -> Icon.CRAFT;
+            case "explore" -> Icon.EXPLORE;
+            case "heal" -> Icon.HEAL;
+            case "battle" -> Icon.BATTLE;
+            default -> Icon.JOURNAL;
         };
+    }
+
+    private enum Tier {
+        EASY(0xFF18573F, 0xFFABE0C6, 0xFF348B67),
+        NORMAL(0xFF1C5268, 0xFFAADBE8, 0xFF30859E),
+        HARD(0xFF793E22, 0xFFF4D1AA, 0xFFAD6541),
+        ELITE(0xFF5B3E77, 0xFFDBCDF0, 0xFF8462A5),
+        UNKNOWN(CARD_MUTED, 0xFFC6DDDA, CARD_EDGE);
+
+        final int ink;
+        final int badge;
+        final int accent;
+
+        Tier(int ink, int badge, int accent) {
+            this.ink = ink;
+            this.badge = badge;
+            this.accent = accent;
+        }
     }
 
     private enum Tab {
-        DAILY("daily", 11),
-        WEEKLY("weekly", 12),
-        HISTORY("history", 13);
+        DAILY("daily", Icon.DAILY),
+        WEEKLY("weekly", Icon.WEEKLY),
+        HISTORY("history", Icon.HISTORY);
 
         final String key;
-        final int icon;
+        final Icon icon;
 
-        Tab(String key, int icon) {
+        Tab(String key, Icon icon) {
             this.key = key;
             this.icon = icon;
         }
@@ -591,11 +629,11 @@ public final class ChallengeScreen extends Screen {
 
     private record TabRows(List<Mission> missions, List<CardRow> cards) {}
 
-    private record CardRow(Mission mission, CardContent content, int progressColor, String progress,
+    private record CardRow(Mission mission, CardContent content, String progress,
                            int progressWidth, String status, int statusWidth) {}
 
     private record CardContent(OrderedText title, OrderedText description, OrderedText descriptionLine2,
-                               String difficulty, int difficultyWidth, int difficultyColor, int icon,
+                               String difficulty, int difficultyWidth, Tier tier, Icon icon,
                                String dollars, int dollarsWidth, List<ItemStack> awardIcons,
                                List<OrderedText> descriptionTip, List<OrderedText> awardTip) {}
 
@@ -610,26 +648,28 @@ public final class ChallengeScreen extends Screen {
 
     private record Layout(Rect shell, Rect header, Rect[] tabs, Rect list, Rect scrollbar, int buttonWidth) {
         static Layout create(int width, int height) {
-            int margin = width < 220 || height < 200 ? 4 : 10;
-            int w = Math.max(0, Math.min(width - margin * 2, 470));
-            int h = Math.max(0, Math.min(height - margin * 2, 348));
+            int margin = width < 220 || height < 200 ? 4 : 8;
+            int w = Math.max(0, Math.min(width - margin * 2, 440));
+            int h = Math.max(0, Math.min(height - margin * 2, 320));
             int x = (width - w) / 2;
             int y = (height - h) / 2;
             Rect shell = new Rect(x, y, x + w, y + h);
-            int headerHeight = h < 180 ? 28 : 35;
-            Rect header = new Rect(x + 3, y + 3, x + w - 3, y + 3 + headerHeight);
-            int tabY = header.bottom + 7;
-            int tabHeight = h < 180 ? 19 : 22;
-            int available = Math.max(0, w - 20 - 10);
+            int inset = w < 260 ? 19 : 23;
+            int headerHeight = h < 230 ? 26 : 30;
+            Rect header = new Rect(x + inset, y + 20, x + w - inset, y + 20 + headerHeight);
+            int tabY = header.bottom + 5;
+            int tabHeight = h < 230 ? 19 : 22;
+            int tabGap = 4;
+            int available = Math.max(0, header.width() - (TABS.length - 1) * tabGap);
             Rect[] tabs = new Rect[TABS.length];
             for (int index = 0; index < tabs.length; index++) {
-                int left = x + 10 + index * 5;
+                int left = header.left + index * tabGap;
                 tabs[index] = new Rect(left + available * index / tabs.length, tabY,
                     left + available * (index + 1) / tabs.length, tabY + tabHeight);
             }
-            Rect list = new Rect(x + 10, tabY + tabHeight + 7, x + w - 17, y + h - 11);
-            Rect scrollbar = new Rect(list.right + 4, list.top, list.right + 8, list.bottom);
-            int buttonWidth = Math.min(88, Math.max(53, list.width() / 4));
+            Rect list = new Rect(header.left, tabY + tabHeight + 5, header.right - 8, shell.bottom - 15);
+            Rect scrollbar = new Rect(list.right + 4, list.top, header.right, list.bottom);
+            int buttonWidth = Math.min(84, Math.max(w < 260 ? 53 : 68, list.width() / 4));
             return new Layout(shell, header, tabs, list, scrollbar, buttonWidth);
         }
 
