@@ -252,18 +252,21 @@ public final class ChallengeManager {
         try {
             boolean creating = !Files.exists(path);
             JsonObject data = creating ? null : readCatalog(path);
-            boolean migrated = data != null && TrainerProgress.Config.updateStockBalance(data);
+            boolean migratedBalance = data != null && TrainerProgress.Config.updateStockBalance(data);
+            boolean migratedMilestones = data != null && TrainerProgress.Config.updateMilestoneRewards(data, GSON);
             TrainerProgress.Config next = creating ? new TrainerProgress.Config()
                 : GSON.fromJson(data, TrainerProgress.Config.class);
             next.validate();
             for (TrainerProgress.Milestone milestone : next.milestones) {
-                Identifier id = Identifier.tryParse(milestone.item());
-                if (id == null || !Registries.ITEM.containsId(id)) {
-                    throw new IOException("Unknown trainer milestone item: " + milestone.item());
+                for (TrainerProgress.MilestoneItem reward : milestone.items()) {
+                    Identifier id = Identifier.tryParse(reward.item());
+                    if (id == null || !Registries.ITEM.containsId(id)) {
+                        throw new IOException("Unknown trainer milestone item: " + reward.item());
+                    }
                 }
             }
             if (creating) AtomicStateFile.write(path, GSON, next, MAX_CATALOG_BYTES);
-            else if (migrated) AtomicStateFile.write(path, GSON, data, MAX_CATALOG_BYTES);
+            else if (migratedBalance || migratedMilestones) AtomicStateFile.write(path, GSON, data, MAX_CATALOG_BYTES);
             this.progressionConfig = next;
             return true;
         } catch (Exception exception) {
@@ -1078,7 +1081,12 @@ public final class ChallengeManager {
             player.sendMessage(Text.translatable("message.cobbleverse_challenges.save_failed"), false);
             return;
         }
-        if (!this.giveItem(player, milestone.item(), milestone.count())) {
+        boolean delivered = milestone.cobbleDollars() == 0 || this.addCobbleDollars(player, milestone.cobbleDollars());
+        for (TrainerProgress.MilestoneItem reward : milestone.items()) {
+            delivered &= this.giveItem(player, reward.item(), reward.count());
+        }
+        if (!delivered) {
+            CobbleverseChallenges.LOGGER.error("Could not fully deliver milestone {} to {}.", level, player.getUuid());
             player.sendMessage(Text.translatable("message.cobbleverse_challenges.reward_error"), false);
         }
         this.sync(player);

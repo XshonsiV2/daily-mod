@@ -25,6 +25,7 @@ import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.sound.PositionedSoundInstance;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.OrderedText;
@@ -41,7 +42,11 @@ public final class ChallengeScreen extends Screen {
     private static final Pattern CYCLE_DATE = Pattern.compile("[0-9]{4}-[0-9]{2}-[0-9]{2}");
 
     private static final int TRAINER_STATS_HEIGHT = 99;
-    private static final int MILESTONE_ROW = 32;
+    private static final int MILESTONE_ITEM_WIDTH = 34;
+    private static final int MILESTONE_ITEM_HEIGHT = 19;
+    private static final int MILESTONE_GOLD = 0xFFB4771D;
+    private static final int MILESTONE_GOLD_BACKGROUND = 0xFFFFEDB0;
+    private static final ItemStack MILESTONE_CURRENCY_ICON = new ItemStack(Items.GOLD_NUGGET);
     private static final int ROW_HEIGHT = 56;
     private static final int CARD_HEIGHT = 52;
     private static final int BUTTON_TOP = 35;
@@ -184,11 +189,23 @@ public final class ChallengeScreen extends Screen {
     }
 
     private MilestoneRow prepareMilestone(MilestoneView milestone) {
-        Identifier id = Identifier.tryParse(milestone.item());
-        Item item = id == null ? null : Registries.ITEM.getOrEmpty(id).orElse(null);
-        String name = item != null ? item.getName().getString() : milestone.item();
-        return new MilestoneRow(milestone, item == null ? ItemStack.EMPTY : item.getDefaultStack(),
-            milestone.count() + " × " + name);
+        List<MilestoneIcon> icons = new ArrayList<>();
+        List<OrderedText> tooltip = new ArrayList<>();
+        String amount = "";
+        if (milestone.cobbleDollars() > 0) {
+            amount = Text.translatable(UI + "reward_currency", moneyFormat.format(milestone.cobbleDollars())).getString();
+            tooltip.add(Text.literal(amount).formatted(Formatting.GOLD).asOrderedText());
+        }
+        if (milestone.items() != null) {
+            for (var reward : milestone.items()) {
+                Identifier id = Identifier.tryParse(reward.item());
+                Item item = id == null ? null : Registries.ITEM.getOrEmpty(id).orElse(null);
+                String name = item != null ? item.getName().getString() : reward.item();
+                icons.add(new MilestoneIcon(item == null ? ItemStack.EMPTY : item.getDefaultStack(), Integer.toString(reward.count())));
+                tooltip.add(Text.literal(reward.count() + " × " + name).asOrderedText());
+            }
+        }
+        return new MilestoneRow(milestone, amount, List.copyOf(icons), List.copyOf(tooltip));
     }
 
     private List<CardRow> prepareRows(List<Mission> missions, List<CardRow> previous) {
@@ -412,21 +429,21 @@ public final class ChallengeScreen extends Screen {
         }
         context.enableScissor(view.left, view.top, view.right, view.bottom);
         drawTrainerStats(context, trainer, y);
-        Text tooltip = null;
+        List<OrderedText> tooltip = List.of();
         for (int index = 0; index < milestones.size(); index++) {
-            int rowY = y + TRAINER_STATS_HEIGHT + index * MILESTONE_ROW;
-            if (rowY + MILESTONE_ROW <= view.top || rowY >= view.bottom) continue;
+            int rowY = y + TRAINER_STATS_HEIGHT + index * milestoneRowHeight();
+            if (rowY + milestoneRowHeight() <= view.top || rowY >= view.bottom) continue;
             MilestoneRow row = milestones.get(index);
             drawMilestone(context, row, rowY, view.contains(mouseX, mouseY)
                 && milestoneButton(rowY).contains(mouseX, mouseY));
-            if (view.contains(mouseX, mouseY) && mouseX < milestoneButton(rowY).left
-                && mouseY >= rowY && mouseY < rowY + MILESTONE_ROW - 3) {
-                tooltip = Text.literal(row.rewardLabel);
+            if (view.contains(mouseX, mouseY) && !milestoneButton(rowY).contains(mouseX, mouseY)
+                && mouseY >= rowY && mouseY < rowY + milestoneRowHeight() - 3) {
+                tooltip = row.tooltip;
             }
         }
         context.disableScissor();
         drawScrollbar(context);
-        if (tooltip != null && thumbDragOffset < 0) context.drawTooltip(textRenderer, tooltip, mouseX, mouseY);
+        if (!tooltip.isEmpty() && thumbDragOffset < 0) context.drawOrderedTooltip(textRenderer, tooltip, mouseX, mouseY);
     }
 
     private void drawTrainerStats(DrawContext context, View trainer, int y) {
@@ -463,19 +480,41 @@ public final class ChallengeScreen extends Screen {
         Rect view = layout.list;
         Rect button = milestoneButton(y);
         MilestoneView reward = row.milestone;
-        plate(context, view.left, y, view.right, y + MILESTONE_ROW - 3, OUTLINE, CARD);
-        context.drawItemWithoutEntity(row.icon, view.left + 6, y + 6);
-        int labelLeft = view.left + 25;
-        int labelWidth = Math.max(0, button.left - labelLeft - 4);
+        boolean gold = reward.level() == 30;
+        plate(context, view.left, y, view.right, y + milestoneRowHeight() - 3, gold ? MILESTONE_GOLD : OUTLINE,
+            gold ? MILESTONE_GOLD_BACKGROUND : CARD);
+        if (gold) context.fill(view.left + 2, y + 4, view.left + 4, y + milestoneRowHeight() - 7, MILESTONE_GOLD);
+        int labelLeft = view.left + 8;
         String level = Text.translatable(UI + "trainer_level", reward.level()).getString();
-        context.drawText(textRenderer, trim(level, labelWidth), labelLeft, y + 5, CARD_TEXT, false);
-        context.drawText(textRenderer, trim(row.rewardLabel, labelWidth), labelLeft, y + 16, CARD_MUTED, false);
+        context.drawText(textRenderer, trim(level, button.left - labelLeft - 4), labelLeft, y + 8,
+            gold ? 0xFF784207 : CARD_TEXT, false);
+        if (!row.currency.isEmpty()) {
+            context.drawItemWithoutEntity(MILESTONE_CURRENCY_ICON, labelLeft, y + 18);
+            context.drawText(textRenderer, row.currency, labelLeft + 19, y + 22, CARD_TEXT, false);
+        }
+        int columns = milestoneColumns();
+        for (int index = 0; index < row.icons.size(); index++) {
+            MilestoneIcon icon = row.icons.get(index);
+            int x = labelLeft + index % columns * MILESTONE_ITEM_WIDTH;
+            int iconY = y + 35 + index / columns * MILESTONE_ITEM_HEIGHT;
+            context.drawItemWithoutEntity(icon.stack, x, iconY);
+            context.drawText(textRenderer, icon.count, x + 17, iconY + 4, CARD_TEXT, false);
+        }
         boolean available = reward.unlocked() && !reward.claimed();
         String label = trim(translate(reward.claimed() ? "claimed" : available ? "claim" : "locked"), button.width() - 4);
         int fill = reward.claimed() ? COMPLETE_BACKGROUND : available ? (hovered ? CLAIM_HOVER : CLAIM_BUTTON) : TRACK;
         stepFill(context, button.left, button.top, button.right, button.bottom, fill);
         context.drawText(textRenderer, label, button.left + (button.width() - textRenderer.getWidth(label)) / 2,
             button.top + 4, available ? WHITE : CARD_TEXT, false);
+    }
+
+    private int milestoneColumns() {
+        return Math.max(1, Math.min(4, (layout.list.width() - 16) / MILESTONE_ITEM_WIDTH));
+    }
+
+    private int milestoneRowHeight() {
+        int columns = milestoneColumns();
+        return 38 + (4 + columns - 1) / columns * MILESTONE_ITEM_HEIGHT;
     }
 
     private Rect milestoneButton(int y) {
@@ -605,10 +644,10 @@ public final class ChallengeScreen extends Screen {
         }
         if (tab == Tab.TRAINER && layout.list.contains(mouseX, mouseY)) {
             int offset = (int) mouseY - layout.list.top + scroll() - TRAINER_STATS_HEIGHT;
-            int index = offset / MILESTONE_ROW;
+            int index = offset / milestoneRowHeight();
             if (offset >= 0 && index < milestones.size()) {
                 MilestoneView reward = milestones.get(index).milestone;
-                int y = layout.list.top - scroll() + TRAINER_STATS_HEIGHT + index * MILESTONE_ROW;
+                int y = layout.list.top - scroll() + TRAINER_STATS_HEIGHT + index * milestoneRowHeight();
                 if (reward.unlocked() && !reward.claimed() && milestoneButton(y).contains(mouseX, mouseY)) {
                     ClientChallengeState.requestMilestone(reward.level());
                     playClick();
@@ -695,7 +734,7 @@ public final class ChallengeScreen extends Screen {
     private int maxScroll() {
         if (tab == Tab.TRAINER) {
             return snapshot.trainer() != null && snapshot.trainer().enabled()
-                ? Math.max(0, TRAINER_STATS_HEIGHT + milestones.size() * MILESTONE_ROW - layout.list.height()) : 0;
+                ? Math.max(0, TRAINER_STATS_HEIGHT + milestones.size() * milestoneRowHeight() - layout.list.height()) : 0;
         }
         return Math.max(0, rows.size() * ROW_HEIGHT - (rows.isEmpty() ? 0 : ROW_HEIGHT - CARD_HEIGHT) - layout.list.height());
     }
@@ -795,7 +834,9 @@ public final class ChallengeScreen extends Screen {
         }
     }
 
-    private record MilestoneRow(MilestoneView milestone, ItemStack icon, String rewardLabel) {}
+    private record MilestoneIcon(ItemStack stack, String count) {}
+    private record MilestoneRow(MilestoneView milestone, String currency, List<MilestoneIcon> icons,
+                                List<OrderedText> tooltip) {}
 
     private record TabRows(List<Mission> missions, List<CardRow> cards) {}
 

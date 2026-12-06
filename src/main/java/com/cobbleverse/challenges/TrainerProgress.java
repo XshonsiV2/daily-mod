@@ -1,5 +1,6 @@
 package com.cobbleverse.challenges;
 
+import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import java.io.IOException;
 import java.time.DayOfWeek;
@@ -69,7 +70,7 @@ public final class TrainerProgress {
         long needed = level < config.maxLevel ? config.threshold(level + 1) - config.threshold(level) : 0;
         int currentStreak = lastStreakDay.compareTo(LocalDate.parse(day).minusDays(1).toString()) >= 0 ? streak : 0;
         List<MilestoneView> rewards = config.milestones.stream()
-            .map(reward -> new MilestoneView(reward.level, reward.item, reward.count,
+            .map(reward -> new MilestoneView(reward.level, reward.cobbleDollars, reward.items,
                 level >= reward.level, claimedMilestones.contains(reward.level)))
             .toList();
         return new View(config.enabled, level, rank.label, xp, earned, needed,
@@ -89,14 +90,24 @@ public final class TrainerProgress {
                        int dailyBonusXp, int weeklyBonusXp, List<MilestoneView> milestones) {
     }
 
-    public record MilestoneView(int level, String item, int count, boolean unlocked, boolean claimed) {
+    public record MilestoneView(int level, int cobbleDollars, List<MilestoneItem> items, boolean unlocked, boolean claimed) {
     }
 
     record Rank(int level, String label) {
     }
 
-    record Milestone(int level, String item, int count) {
+    public record MilestoneItem(String item, int count) {
     }
+
+    record Milestone(int level, int cobbleDollars, List<MilestoneItem> items) {
+        Milestone(int level, int cobbleDollars, MilestoneItem... items) {
+            this(level, cobbleDollars, List.of(items));
+        }
+    }
+
+    private record LegacyMilestone(int level, String item, int count) {
+    }
+
 
     static final class Config {
         boolean enabled = true;
@@ -112,10 +123,51 @@ public final class TrainerProgress {
         int maxLevel = 30;
         List<Rank> ranks = List.of(new Rank(1, "novice"), new Rank(5, "scout"), new Rank(10, "ace"),
             new Rank(16, "veteran"), new Rank(24, "master"));
-        List<Milestone> milestones = List.of(new Milestone(3, "cobblemon:great_ball", 5),
-            new Milestone(5, "cobblemon:ultra_ball", 5), new Milestone(10, "cobblemon:rare_candy", 2),
-            new Milestone(16, "cobblemon:rare_candy", 3), new Milestone(24, "cobblemon:rare_candy", 4),
-            new Milestone(30, "cobblemon:rare_candy", 5));
+        List<Milestone> milestones = List.of(
+            new Milestone(3, 5_000, item("great_ball", 10), item("exp_candy_s", 5)),
+            new Milestone(5, 10_000, item("ultra_ball", 10), item("exp_candy_m", 5)),
+            new Milestone(8, 15_000, item("dusk_ball", 5), item("rare_candy", 5)),
+            new Milestone(10, 25_000, item("ultra_ball", 10), item("exp_candy_m", 10)),
+            new Milestone(13, 35_000, item("luxury_ball", 5), item("rare_candy", 8)),
+            new Milestone(16, 50_000, item("quick_ball", 10), item("exp_candy_l", 10)),
+            new Milestone(20, 75_000, item("ultra_ball", 15), item("rare_candy", 15)),
+            new Milestone(24, 100_000, item("ability_capsule", 1), item("exp_candy_xl", 10)),
+            new Milestone(27, 150_000, item("ability_patch", 1), item("rare_candy", 20)),
+            new Milestone(30, 250_000, item("master_ball", 1), item("rare_candy", 30), item("exp_candy_xl", 20)));
+
+        private static MilestoneItem item(String name, int count) {
+            return new MilestoneItem("cobblemon:" + name, count);
+        }
+
+        static boolean updateMilestoneRewards(JsonObject data, Gson gson) {
+            if (!data.has("milestones") || !data.get("milestones").isJsonArray()) return false;
+            var rows = data.getAsJsonArray("milestones");
+            var oldDefaults = List.of(new LegacyMilestone(3, "cobblemon:great_ball", 5),
+                new LegacyMilestone(5, "cobblemon:ultra_ball", 5),
+                new LegacyMilestone(10, "cobblemon:rare_candy", 2),
+                new LegacyMilestone(16, "cobblemon:rare_candy", 3),
+                new LegacyMilestone(24, "cobblemon:rare_candy", 4),
+                new LegacyMilestone(30, "cobblemon:rare_candy", 5));
+            if (rows.equals(gson.toJsonTree(oldDefaults))) {
+                data.add("milestones", gson.toJsonTree(new Config().milestones));
+                return true;
+            }
+
+            boolean changed = false;
+            for (var element : rows) {
+                if (!element.isJsonObject()) continue;
+                var row = element.getAsJsonObject();
+                if (row.has("items") || !row.has("item") || !row.has("count")) continue;
+                var reward = new JsonObject();
+                reward.add("item", row.remove("item"));
+                reward.add("count", row.remove("count"));
+                var items = new com.google.gson.JsonArray();
+                items.add(reward);
+                row.add("items", items);
+                changed = true;
+            }
+            return changed;
+        }
 
         static boolean updateStockBalance(JsonObject data) {
             if (data.has("balanceRevision")) return false;
@@ -174,8 +226,17 @@ public final class TrainerProgress {
             previous = 1;
             for (Milestone milestone : milestones) {
                 if (milestone == null || milestone.level <= previous || milestone.level > maxLevel
-                    || milestone.item == null || milestone.count <= 0 || milestone.count > 64) {
-                    throw new IOException("Trainer milestones must have ascending levels and a valid item reward");
+                    || milestone.cobbleDollars < 0 || milestone.cobbleDollars > 1_000_000
+                    || milestone.items == null || milestone.items.size() > 4
+                    || (milestone.cobbleDollars == 0 && milestone.items.isEmpty())) {
+                    throw new IOException("Trainer milestones must have ascending levels and valid rewards");
+                }
+                Set<String> items = new HashSet<>();
+                for (MilestoneItem reward : milestone.items) {
+                    if (reward == null || reward.item == null || reward.count <= 0 || reward.count > 64
+                        || !items.add(reward.item)) {
+                        throw new IOException("Invalid or duplicate trainer milestone item");
+                    }
                 }
                 previous = milestone.level;
             }

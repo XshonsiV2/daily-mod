@@ -1,5 +1,15 @@
 # Arquitectura de Daily Quest
 
+## Premios de nivel del entrenador
+
+En `config/cobbleverse_challenges/progression.json` dentro del mundo, cada entrada de `milestones` acepta un nivel, un importe y hasta cuatro objetos distintos.
+
+```json
+{"level": 3, "cobbleDollars": 5000, "items": [{"item": "cobblemon:great_ball", "count": 10}, {"item": "cobblemon:exp_candy_s", "count": 5}]}
+```
+
+Los seis hitos predeterminados anteriores se actualizan a diez. Las listas personalizadas conservan sus niveles y premios, y el formato anterior de un objeto se convierte al nuevo. El servidor conserva la lista de niveles ya cobrados y guarda cada nueva reserva antes de entregar dinero y objetos.
+
 - Fabric carga `CobbleverseChallenges` y `CobbleverseChallengesClient` desde `src/main`. `fabric.mod.json` declara ambos puntos de entrada.
 - `ChallengeManager` controla ciclos, progreso y cobros en el hilo del servidor. `TrainerProgress` aplica niveles, bonos, rachas e hitos. El estado compartido guarda progreso, recibos de experiencia y cobros mediante `AtomicStateFile`.
 - `ChallengeCatalogUpgrade` preserva las definiciones activas como instantáneas y mantiene las entradas personalizadas. La rotación que se aplicó al crear cada tablero forma parte de la instantánea. El respaldo local conserva el catálogo configurado antes de migrar.
