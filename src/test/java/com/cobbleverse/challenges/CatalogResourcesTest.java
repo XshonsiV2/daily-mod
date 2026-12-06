@@ -20,25 +20,37 @@ class CatalogResourcesTest {
     private static final String ASSETS = "assets/cobbleverse_challenges/";
 
     @Test
-    void catalogKeepsAllChallengesAndBothLocales() throws Exception {
+    void trainerCatalogContainsCuratedMissionsAndBothLocales() throws Exception {
         JsonObject catalog = readResource("catalog.json");
         JsonArray challenges = catalog.getAsJsonArray("challenges");
-        assertEquals(900, challenges.size());
+        assertTrue(challenges.size() > 20 && challenges.size() < 60);
         Map<String, JsonObject> byId = new HashMap<>();
         int daily = 0;
         int weekly = 0;
         for (var element : challenges) {
             JsonObject challenge = element.getAsJsonObject();
             assertNull(byId.put(challenge.get("id").getAsString(), challenge), "challenge IDs must be unique");
+            String action = challenge.get("action").getAsString();
+            assertTrue(!Set.of("mine", "fish", "trade", "explore").contains(action));
+            if (action.equals("craft")) {
+                assertTrue(challenge.getAsJsonObject("filters").get("item").getAsString().startsWith("cobblemon:"));
+            }
+            assertTrue(challenge.getAsJsonObject("rewards").get("cobble_dollars").getAsInt() <= 180);
             if (challenge.get("period").getAsString().equals("DAILY")) {
                 daily++;
             } else if (challenge.get("period").getAsString().equals("WEEKLY")) {
                 weekly++;
             }
         }
-        assertEquals(675, daily);
-        assertEquals(225, weekly);
+        assertTrue(daily >= 9);
+        assertTrue(weekly >= 12);
 
+        Map<String, JsonObject> baselineV2 = new HashMap<>();
+        for (var element : readResource("catalog-v2.json").getAsJsonArray("challenges")) {
+            JsonObject old = element.getAsJsonObject();
+            baselineV2.put(old.get("id").getAsString(), old);
+        }
+        assertEquals(900, baselineV2.size());
         JsonArray baseline = readResource("catalog-v1.json").getAsJsonArray("challenges");
         assertEquals(800, baseline.size());
         Set<String> legacyIds = new HashSet<>();
@@ -46,7 +58,7 @@ class CatalogResourcesTest {
             JsonObject old = element.getAsJsonObject();
             String id = old.get("id").getAsString();
             assertTrue(legacyIds.add(id), "legacy IDs must be unique");
-            JsonObject current = byId.get(id);
+            JsonObject current = baselineV2.get(id);
             assertNotNull(current, "missing legacy challenge " + id);
             assertNull(current.get("filters"), "legacy challenge has new filters: " + id);
             for (String field : new String[] { "period", "action", "amount" }) {
@@ -85,11 +97,12 @@ class CatalogResourcesTest {
             String filter = availableFilters.get(action);
             assertTrue(filter != null && filters.size() == 1 && filters.has(filter), "invalid filter for " + id);
             assertTrue(!filters.get(filter).getAsString().isBlank(), "blank filter in " + id);
-            Objective objective = new Objective(period, action, filters, challenge.get("amount").getAsInt());
+            Objective objective = new Objective(period, action, filters);
             assertTrue(objectives.add(objective), "duplicate objective in " + id);
             added.merge(period, 1, Integer::sum);
         }
-        assertEquals(Map.of("DAILY", 75, "WEEKLY", 25), added);
+        assertTrue(added.getOrDefault("DAILY", 0) > 0);
+        assertTrue(added.getOrDefault("WEEKLY", 0) > 0);
     }
 
     private JsonObject readResource(String path) throws Exception {
@@ -99,5 +112,5 @@ class CatalogResourcesTest {
         }
     }
 
-    private record Objective(String period, String action, JsonObject filters, int amount) {}
+    private record Objective(String period, String action, JsonObject filters) {}
 }

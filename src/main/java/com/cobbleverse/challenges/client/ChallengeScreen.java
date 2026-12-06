@@ -2,11 +2,18 @@ package com.cobbleverse.challenges.client;
 
 import static com.cobbleverse.challenges.client.QuestScreenTextures.ICON_SIZE;
 
+import com.cobbleverse.challenges.TrainerProgress.MilestoneView;
+import com.cobbleverse.challenges.TrainerProgress.View;
 import com.cobbleverse.challenges.client.ClientChallengeState.Details;
 import com.cobbleverse.challenges.client.ClientChallengeState.Mission;
 import com.cobbleverse.challenges.client.ClientChallengeState.Reward;
 import com.cobbleverse.challenges.client.ClientChallengeState.Snapshot;
 import com.cobbleverse.challenges.client.QuestScreenTextures.Icon;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -33,6 +40,8 @@ public final class ChallengeScreen extends Screen {
     private static final String CYCLE_SEPARATOR = " • ";
     private static final Pattern CYCLE_DATE = Pattern.compile("[0-9]{4}-[0-9]{2}-[0-9]{2}");
 
+    private static final int TRAINER_STATS_HEIGHT = 99;
+    private static final int MILESTONE_ROW = 32;
     private static final int ROW_HEIGHT = 56;
     private static final int CARD_HEIGHT = 52;
     private static final int BUTTON_TOP = 35;
@@ -60,6 +69,7 @@ public final class ChallengeScreen extends Screen {
     private static final int COMPLETE_BACKGROUND = 0xFFADE2CC;
 
     private static final Tab[] TABS = Tab.values();
+    private static final JsonObject BUNDLED_ENGLISH = loadBundledEnglish();
 
     private final EnumMap<Tab, TabRows> rowsByTab = new EnumMap<>(Tab.class);
     private final int[] scrollPositions = new int[TABS.length];
@@ -84,6 +94,7 @@ public final class ChallengeScreen extends Screen {
     private final boolean[] tabHasIcons = new boolean[TABS.length];
     private String emptyMessage;
     private int emptyMessageWidth;
+    private List<MilestoneRow> milestones = List.of();
     private int thumbDragOffset = -1;
 
     public ChallengeScreen() {
@@ -152,6 +163,7 @@ public final class ChallengeScreen extends Screen {
             case DAILY -> snapshot.daily();
             case WEEKLY -> snapshot.weekly();
             case HISTORY -> snapshot.history();
+            case TRAINER -> List.of();
         };
         TabRows cached = rowsByTab.get(tab);
         if (cached != null && cached.missions.equals(missions)) {
@@ -163,7 +175,20 @@ public final class ChallengeScreen extends Screen {
         }
         emptyMessage = trim(translate(tab == Tab.HISTORY ? "empty_history" : "empty_missions"), layout.list.width() - 12);
         emptyMessageWidth = textRenderer.getWidth(emptyMessage);
+        if (tab == Tab.TRAINER) {
+            View trainer = snapshot.trainer();
+            milestones = trainer == null || !trainer.enabled() ? List.of() : trainer.milestones().stream()
+                .map(this::prepareMilestone).toList();
+        }
         setScroll(scroll());
+    }
+
+    private MilestoneRow prepareMilestone(MilestoneView milestone) {
+        Identifier id = Identifier.tryParse(milestone.item());
+        Item item = id == null ? null : Registries.ITEM.getOrEmpty(id).orElse(null);
+        String name = item != null ? item.getName().getString() : milestone.item();
+        return new MilestoneRow(milestone, item == null ? ItemStack.EMPTY : item.getDefaultStack(),
+            milestone.count() + " × " + name);
     }
 
     private List<CardRow> prepareRows(List<Mission> missions, List<CardRow> previous) {
@@ -188,11 +213,18 @@ public final class ChallengeScreen extends Screen {
 
     private CardContent prepareCard(Details details) {
         String prefix = "challenge." + details.id();
-        String title = Text.translatableWithFallback(prefix + ".title", details.title()).getString();
-        String objective = Text.translatableWithFallback(prefix + ".description", details.description()).getString();
-        String caption = tab == Tab.HISTORY ? historyCaption(details.description()) : "";
+        String title = localizeQuestText(prefix + ".title", details.title());
+        boolean history = tab == Tab.HISTORY;
+        String caption = history ? historyCaption(details.description()) : "";
         boolean hasCaption = !caption.isEmpty();
-        if (hasCaption && objective.equals(details.description())) objective = "";
+        String objective = localizeQuestText(prefix + ".description", history ? details.objective() : details.description());
+        if (history && details.objective().isEmpty() && BUNDLED_ENGLISH.has(prefix + ".title")
+            && BUNDLED_ENGLISH.get(prefix + ".title").getAsString().equals(details.title())
+            && BUNDLED_ENGLISH.has(prefix + ".description")) {
+            objective = Text.translatable(prefix + ".description").getString();
+        }
+
+        if (history && !hasCaption && objective.isEmpty()) objective = details.description();
 
         Text boldTitle = Text.literal(title).formatted(Formatting.BOLD);
         List<OrderedText> titleLines = textRenderer.wrapLines(boldTitle, layout.textWidth());
@@ -208,6 +240,9 @@ public final class ChallengeScreen extends Screen {
             if (hasCaption) descriptionTip.addAll(textRenderer.wrapLines(Text.literal(caption), tooltipWidth));
             if (!objective.isEmpty()) descriptionTip.addAll(textRenderer.wrapLines(Text.literal(objective), tooltipWidth));
         }
+        if (details.optional()) {
+            descriptionTip.add(Text.translatable(UI + "optional").asOrderedText());
+        }
         String difficulty = details.difficulty().toLowerCase(Locale.ROOT);
         String difficultyLabel = Text.translatableWithFallback(UI + "difficulty." + difficulty, details.difficulty()).getString();
         difficultyLabel = trim(difficultyLabel, layout.buttonWidth - 10);
@@ -216,6 +251,10 @@ public final class ChallengeScreen extends Screen {
         int dollarsWidth = textRenderer.getWidth(dollars);
         List<ItemStack> icons = new ArrayList<>(2);
         List<OrderedText> awardTip = new ArrayList<>();
+        if (details.trainerXp() > 0) {
+            awardTip.add(Text.translatable(UI + "xp_reward", moneyFormat.format(details.trainerXp()))
+                .formatted(Formatting.AQUA).asOrderedText());
+        }
         if (details.dollars() > 0) {
             awardTip.add(Text.literal(moneyFormat.format(details.dollars()) + " CobbleDollars")
                 .formatted(Formatting.GOLD).asOrderedText());
@@ -239,6 +278,23 @@ public final class ChallengeScreen extends Screen {
             dollars, dollarsWidth, List.copyOf(icons), List.copyOf(descriptionTip), List.copyOf(awardTip));
     }
 
+    private static String localizeQuestText(String key, String text) {
+        if (BUNDLED_ENGLISH.has(key) && BUNDLED_ENGLISH.get(key).getAsString().equals(text)) {
+            return Text.translatableWithFallback(key, text).getString();
+        }
+        return text;
+    }
+
+    private static JsonObject loadBundledEnglish() {
+        String path = "/assets/cobbleverse_challenges/lang/en_us.json";
+        try (var input = ChallengeScreen.class.getResourceAsStream(path)) {
+            if (input == null) return new JsonObject();
+            return JsonParser.parseReader(new InputStreamReader(input, StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (IOException | RuntimeException exception) {
+            return new JsonObject();
+        }
+    }
+
     private static String historyCaption(String description) {
         int split = description.indexOf(CYCLE_SEPARATOR);
         if (split < 0) return "";
@@ -253,7 +309,7 @@ public final class ChallengeScreen extends Screen {
     }
 
     private void updateCountdown() {
-        if (tab == Tab.HISTORY || layout == null) return;
+        if (!hasResetTimer() || layout == null) return;
         long reset = tab == Tab.DAILY ? snapshot.dailyReset() : snapshot.weeklyReset();
         long now = System.currentTimeMillis() / 1000;
         if (reset == displayedReset && now == displayedSecond) return;
@@ -293,7 +349,8 @@ public final class ChallengeScreen extends Screen {
         }
         drawHeader(context);
         drawTabs(context, mouseX, mouseY);
-        drawCards(context, mouseX, mouseY);
+        if (tab == Tab.TRAINER) drawTrainer(context, mouseX, mouseY);
+        else drawCards(context, mouseX, mouseY);
     }
 
     private void drawHeader(DrawContext context) {
@@ -310,7 +367,7 @@ public final class ChallengeScreen extends Screen {
         context.drawText(textRenderer, journalTitle, 0, 0, WHITE, false);
         matrices.pop();
 
-        if (tab != Tab.HISTORY) {
+        if (hasResetTimer()) {
             int right = header.right - 11;
             stepFill(context, right - timerWidth - 5, centerY - 11, right + 5, centerY + 11, OUTLINE);
             context.drawText(textRenderer, resetLabel, right - resetLabelWidth, centerY - 9, DISPLAY_MUTED, false);
@@ -336,6 +393,94 @@ public final class ChallengeScreen extends Screen {
             context.drawText(textRenderer, tabLabels[index], left + iconsWidth, centerY - 4,
                 current ? WHITE : DISPLAY_MUTED, false);
         }
+    }
+
+    private boolean hasResetTimer() {
+        return tab == Tab.DAILY || tab == Tab.WEEKLY;
+    }
+
+    private void drawTrainer(DrawContext context, int mouseX, int mouseY) {
+        Rect view = layout.list;
+        if (view.width() <= 0 || view.height() <= 0) return;
+        int y = view.top - scroll();
+        View trainer = snapshot.trainer();
+        if (trainer == null || !trainer.enabled()) {
+            plate(context, view.left, view.top, view.right, Math.min(view.bottom, view.top + 24), OUTLINE, HEADER);
+            String message = translate(trainer == null ? "trainer_loading" : "trainer_disabled");
+            context.drawText(textRenderer, trim(message, view.width() - 14), view.left + 7, view.top + 8, DISPLAY_MUTED, false);
+            return;
+        }
+        context.enableScissor(view.left, view.top, view.right, view.bottom);
+        drawTrainerStats(context, trainer, y);
+        Text tooltip = null;
+        for (int index = 0; index < milestones.size(); index++) {
+            int rowY = y + TRAINER_STATS_HEIGHT + index * MILESTONE_ROW;
+            if (rowY + MILESTONE_ROW <= view.top || rowY >= view.bottom) continue;
+            MilestoneRow row = milestones.get(index);
+            drawMilestone(context, row, rowY, view.contains(mouseX, mouseY)
+                && milestoneButton(rowY).contains(mouseX, mouseY));
+            if (view.contains(mouseX, mouseY) && mouseX < milestoneButton(rowY).left
+                && mouseY >= rowY && mouseY < rowY + MILESTONE_ROW - 3) {
+                tooltip = Text.literal(row.rewardLabel);
+            }
+        }
+        context.disableScissor();
+        drawScrollbar(context);
+        if (tooltip != null && thumbDragOffset < 0) context.drawTooltip(textRenderer, tooltip, mouseX, mouseY);
+    }
+
+    private void drawTrainerStats(DrawContext context, View trainer, int y) {
+        Rect view = layout.list;
+        int left = view.left + 8;
+        int right = view.right - 8;
+        int space = Math.max(0, right - left);
+        int labelWidth = space - 52;
+        String level = Text.translatable(UI + "trainer_level", trainer.level()).getString();
+        String rank = Text.translatableWithFallback(UI + "rank." + trainer.rank(), trainer.rank()).getString();
+        String xp = trainer.needed() > 0 ? Text.translatable(UI + "xp_bar",
+            moneyFormat.format(trainer.earned()), moneyFormat.format(trainer.needed())).getString() : translate("max_level");
+        plate(context, view.left, y, view.right, y + 87, OUTLINE, HEADER);
+        context.drawText(textRenderer, trim(rank, labelWidth), left, y + 7, AQUA, false);
+        level = trim(level, 50);
+        context.drawText(textRenderer, level, right - textRenderer.getWidth(level), y + 7, WHITE, false);
+        context.drawText(textRenderer, trim(xp, space), left, y + 19, WHITE, false);
+        int fill = trainer.needed() > 0 ? (int) (space * Math.min(trainer.earned(), trainer.needed()) / trainer.needed()) : space;
+        context.fill(left, y + 31, right, y + 36, OUTLINE);
+        if (fill > 0) context.fill(left, y + 31, left + fill, y + 36, AQUA);
+        String streakKey = trainer.streak() == 1 ? "streaks_one" : "streaks";
+        String streak = Text.translatable(UI + streakKey, trainer.streak(), trainer.bestStreak()).getString();
+        String completed = Text.translatable(UI + "trainer_totals", trainer.missions(), moneyFormat.format(trainer.totalXp())).getString();
+        String boards = Text.translatable(UI + "trainer_boards", trainer.dailyBoards(), trainer.weeklyBoards()).getString();
+        String bonuses = Text.translatable(UI + "trainer_bonuses", trainer.dailyBonusXp(), trainer.weeklyBonusXp()).getString();
+        context.drawText(textRenderer, trim(streak, space), left, y + 41, WHITE, false);
+        context.drawText(textRenderer, trim(completed, space), left, y + 52, DISPLAY_MUTED, false);
+        context.drawText(textRenderer, trim(boards, space), left, y + 63, DISPLAY_MUTED, false);
+        context.drawText(textRenderer, trim(bonuses, space), left, y + 74, DISPLAY_MUTED, false);
+        context.drawText(textRenderer, trim(translate("milestones"), space), left, y + 89, WHITE, false);
+    }
+
+    private void drawMilestone(DrawContext context, MilestoneRow row, int y, boolean hovered) {
+        Rect view = layout.list;
+        Rect button = milestoneButton(y);
+        MilestoneView reward = row.milestone;
+        plate(context, view.left, y, view.right, y + MILESTONE_ROW - 3, OUTLINE, CARD);
+        context.drawItemWithoutEntity(row.icon, view.left + 6, y + 6);
+        int labelLeft = view.left + 25;
+        int labelWidth = Math.max(0, button.left - labelLeft - 4);
+        String level = Text.translatable(UI + "trainer_level", reward.level()).getString();
+        context.drawText(textRenderer, trim(level, labelWidth), labelLeft, y + 5, CARD_TEXT, false);
+        context.drawText(textRenderer, trim(row.rewardLabel, labelWidth), labelLeft, y + 16, CARD_MUTED, false);
+        boolean available = reward.unlocked() && !reward.claimed();
+        String label = trim(translate(reward.claimed() ? "claimed" : available ? "claim" : "locked"), button.width() - 4);
+        int fill = reward.claimed() ? COMPLETE_BACKGROUND : available ? (hovered ? CLAIM_HOVER : CLAIM_BUTTON) : TRACK;
+        stepFill(context, button.left, button.top, button.right, button.bottom, fill);
+        context.drawText(textRenderer, label, button.left + (button.width() - textRenderer.getWidth(label)) / 2,
+            button.top + 4, available ? WHITE : CARD_TEXT, false);
+    }
+
+    private Rect milestoneButton(int y) {
+        int right = layout.list.right - 7;
+        return new Rect(right - Math.min(72, Math.max(41, layout.list.width() / 4)), y + 7, right, y + 22);
     }
 
     private void drawCards(DrawContext context, int mouseX, int mouseY) {
@@ -453,10 +598,23 @@ public final class ChallengeScreen extends Screen {
             dragScrollbar(mouseY);
             return true;
         }
-        if (tab != Tab.HISTORY && layout.list.contains(mouseX, mouseY)) {
+        if (tab == Tab.TRAINER && layout.list.contains(mouseX, mouseY)) {
+            int offset = (int) mouseY - layout.list.top + scroll() - TRAINER_STATS_HEIGHT;
+            int index = offset / MILESTONE_ROW;
+            if (offset >= 0 && index < milestones.size()) {
+                MilestoneView reward = milestones.get(index).milestone;
+                int y = layout.list.top - scroll() + TRAINER_STATS_HEIGHT + index * MILESTONE_ROW;
+                if (reward.unlocked() && !reward.claimed() && milestoneButton(y).contains(mouseX, mouseY)) {
+                    ClientChallengeState.requestMilestone(reward.level());
+                    playClick();
+                    return true;
+                }
+            }
+        }
+        if (hasResetTimer() && layout.list.contains(mouseX, mouseY)) {
             int index = ((int) mouseY - layout.list.top + scroll()) / ROW_HEIGHT;
             if (index < rows.size() && rows.get(index).mission.ready() && overClaim(cardTop(index), mouseX, mouseY)) {
-                ClientChallengeState.requestClaim(rows.get(index).mission.details().id());
+                ClientChallengeState.requestClaim(rows.get(index).mission.details().id(), tab == Tab.WEEKLY);
                 playClick();
                 return true;
             }
@@ -530,6 +688,10 @@ public final class ChallengeScreen extends Screen {
     }
 
     private int maxScroll() {
+        if (tab == Tab.TRAINER) {
+            return snapshot.trainer() != null && snapshot.trainer().enabled()
+                ? Math.max(0, TRAINER_STATS_HEIGHT + milestones.size() * MILESTONE_ROW - layout.list.height()) : 0;
+        }
         return Math.max(0, rows.size() * ROW_HEIGHT - (rows.isEmpty() ? 0 : ROW_HEIGHT - CARD_HEIGHT) - layout.list.height());
     }
 
@@ -580,15 +742,15 @@ public final class ChallengeScreen extends Screen {
 
     private static Icon actionIcon(String action) {
         return switch (action.toLowerCase(Locale.ROOT)) {
-            case "catch" -> Icon.CAPTURE;
-            case "defeat" -> Icon.DEFEAT;
+            case "catch", "catch_unique" -> Icon.CAPTURE;
+            case "defeat", "defeat_unique", "train" -> Icon.DEFEAT;
             case "evolve" -> Icon.EVOLVE;
-            case "breed" -> Icon.BREED;
+            case "breed", "hatch" -> Icon.BREED;
             case "trade" -> Icon.TRADE;
             case "fish" -> Icon.FISH;
             case "mine" -> Icon.MINE;
-            case "craft" -> Icon.CRAFT;
-            case "explore" -> Icon.EXPLORE;
+            case "craft", "apricorn", "berry" -> Icon.CRAFT;
+            case "explore", "habitat_catch", "scan" -> Icon.EXPLORE;
             case "heal" -> Icon.HEAL;
             case "battle" -> Icon.BATTLE;
             default -> Icon.JOURNAL;
@@ -616,7 +778,8 @@ public final class ChallengeScreen extends Screen {
     private enum Tab {
         DAILY("daily", Icon.DAILY),
         WEEKLY("weekly", Icon.WEEKLY),
-        HISTORY("history", Icon.HISTORY);
+        HISTORY("history", Icon.HISTORY),
+        TRAINER("trainer", Icon.JOURNAL);
 
         final String key;
         final Icon icon;
@@ -626,6 +789,8 @@ public final class ChallengeScreen extends Screen {
             this.icon = icon;
         }
     }
+
+    private record MilestoneRow(MilestoneView milestone, ItemStack icon, String rewardLabel) {}
 
     private record TabRows(List<Mission> missions, List<CardRow> cards) {}
 

@@ -30,7 +30,7 @@ final class AtomicStateFile {
     }
 
     static void write(Path path, Gson gson, Object state) throws IOException {
-        write(path, gson, state, Long.MAX_VALUE);
+        write(path, gson, state, MAX_STATE_BYTES);
     }
 
     static void write(Path path, Gson gson, Object state, long maxBytes) throws IOException {

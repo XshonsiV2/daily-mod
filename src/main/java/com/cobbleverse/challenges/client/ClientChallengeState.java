@@ -2,6 +2,8 @@ package com.cobbleverse.challenges.client;
 
 import com.cobbleverse.challenges.ChallengeNetworking;
 import com.cobbleverse.challenges.CobbleverseChallenges;
+import com.cobbleverse.challenges.TrainerProgress.View;
+import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -16,6 +18,7 @@ import net.minecraft.client.MinecraftClient;
 
 final class ClientChallengeState {
     private static final Pattern CHALLENGE_ID = Pattern.compile("[a-z0-9][a-z0-9_-]{0,63}");
+    private static final Gson GSON = new Gson();
     private static final String SYNC_PREFIX = "sync:";
     private static final String RARE_CANDY = "cobblemon:rare_candy";
 
@@ -51,9 +54,14 @@ final class ClientChallengeState {
         }
     }
 
-    static void requestClaim(String id) {
+    static void requestClaim(String id, boolean weekly) {
         if (id == null || !CHALLENGE_ID.matcher(id).matches()) return;
-        sendRequest("claim:" + id);
+        String cycle = weekly ? snapshot.weeklyCycle() : snapshot.dailyCycle();
+        if (!cycle.isEmpty()) sendRequest("claim:" + cycle + ":" + id);
+    }
+
+    static void requestMilestone(int level) {
+        if (level >= 1 && level <= 100) sendRequest("milestone:" + level);
     }
 
     static void requestSync() {
@@ -68,13 +76,15 @@ final class ClientChallengeState {
         }
     }
 
-    record Snapshot(long dailyReset, long weeklyReset, List<Mission> daily, List<Mission> weekly, List<Mission> history) {
-        private static final Snapshot EMPTY = new Snapshot(0, 0, List.of(), List.of(), List.of());
+    record Snapshot(long dailyReset, long weeklyReset, String dailyCycle, String weeklyCycle,
+                    List<Mission> daily, List<Mission> weekly, List<Mission> history, View trainer) {
+        private static final Snapshot EMPTY = new Snapshot(0, 0, "", "", List.of(), List.of(), List.of(), null);
 
         private static Snapshot read(JsonObject json) {
             return new Snapshot(number(json.get("dailyReset")), number(json.get("weeklyReset")),
+                string(json, "dailyCycle"), string(json, "weeklyCycle"),
                 readMissions(json.get("daily"), false), readMissions(json.get("weekly"), false),
-                readMissions(json.get("history"), true));
+                readMissions(json.get("history"), true), GSON.fromJson(json.get("trainer"), View.class));
         }
     }
 
@@ -84,8 +94,8 @@ final class ClientChallengeState {
         }
     }
 
-    record Details(String id, String title, String description, String difficulty, String action,
-                   int amount, int dollars, List<Reward> rewards) {
+    record Details(String id, String title, String description, String objective, String difficulty, String action,
+                   int amount, int dollars, int trainerXp, boolean optional, List<Reward> rewards) {
     }
 
     record Reward(String itemId, int count) {
@@ -103,8 +113,10 @@ final class ClientChallengeState {
             String id = string(row, "id");
             if (!CHALLENGE_ID.matcher(id).matches()) continue;
             int amount = positiveInt(row.get("amount"));
-            Details details = new Details(id, string(row, "title"), string(row, "description"), string(row, "difficulty"),
-                string(row, "action"), amount, positiveInt(row.get("cobbleDollars")), readRewards(row));
+            Details details = new Details(id, string(row, "title"), string(row, "description"), string(row, "objective"),
+                string(row, "difficulty"),
+                string(row, "action"), amount, positiveInt(row.get("cobbleDollars")), positiveInt(row.get("trainerXp")),
+                row.has("optional") && row.get("optional").getAsBoolean(), readRewards(row));
             missions.add(new Mission(details, Math.min(amount, positiveInt(row.get("progress"))), claimed));
         }
         return List.copyOf(missions);

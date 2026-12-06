@@ -1,11 +1,7 @@
 package com.cobbleverse.challenges;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
-import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
@@ -13,47 +9,51 @@ import org.junit.jupiter.api.Test;
 
 class ChallengeCatalogUpgradeTest {
     @Test
-    void migratesUnchangedFieldsAndPreservesCustomEntriesAndRemovals() throws Exception {
+    void retiresExactStockRowsAndPreservesCustomDefinitionsAndSettings() throws Exception {
         JsonObject configured = parse("""
-            {"admin_setting":true,"challenges":[
-              {"id":"base","period":"DAILY","action":"mine","amount":20,"difficulty":"normal","description":"Custom description","rewards":{"cobble_dollars":111}},
-              {"id":"edited","period":"DAILY","action":"mine","amount":30,"difficulty":"normal","description":"Old edited"},
-              {"id":"custom","description":"Other quest"},
-              {"id":"extra_collision","description":"Custom collision"}
+            {"catalog_version":2,"admin_setting":true,"challenges":[
+              {"id":"vanilla","action":"mine","amount":20},
+              {"id":"edited","action":"fish","amount":20,"rewards":{"cobble_dollars":111}},
+              {"id":"custom","description":"Server quest"},
+              {"id":"journey_collision","description":"Server's definition"}
             ]}
             """);
-        JsonObject legacy = parse("""
+        JsonObject v2 = parse("""
             {"challenges":[
-              {"id":"base","period":"DAILY","action":"mine","amount":20,"difficulty":"normal","description":"Old base"},
-              {"id":"edited","period":"DAILY","action":"mine","amount":20,"difficulty":"normal","description":"Old edited"},
-              {"id":"removed","period":"DAILY","action":"mine","amount":20,"difficulty":"normal","description":"Old removed"}
+              {"id":"vanilla","action":"mine","amount":20},
+              {"id":"edited","action":"fish","amount":20,"rewards":{"cobble_dollars":750}},
+              {"id":"deleted","action":"fish","amount":20}
             ]}
             """);
         JsonObject defaults = parse("""
-            {"challenges":[
-              {"id":"base","difficulty":"easy","description":"New base","rewards":{"cobble_dollars":750}},
-              {"id":"edited","difficulty":"easy","description":"New edited"},
-              {"id":"removed","difficulty":"easy","description":"New removed"},
-              {"id":"extra_collision","description":"Packaged collision"},
-              {"id":"extra","description":"New quest"}
-            ]}
+            {"challenges":[{"id":"journey_collision","action":"catch"},{"id":"journey_new","action":"craft"}]}
             """);
 
         assertTrue(ChallengeCatalogUpgrade.needsUpgrade(configured));
-        JsonObject updated = ChallengeCatalogUpgrade.merge(configured, defaults, legacy);
-        assertFalse(ChallengeCatalogUpgrade.needsUpgrade(updated));
-        assertTrue(updated.get("admin_setting").getAsBoolean());
-        JsonArray rows = updated.getAsJsonArray("challenges");
-        assertEquals(5, rows.size());
-        JsonObject base = rows.get(0).getAsJsonObject();
-        assertEquals("easy", base.get("difficulty").getAsString());
-        assertEquals("Custom description", base.get("description").getAsString());
-        assertEquals(111, base.getAsJsonObject("rewards").get("cobble_dollars").getAsInt());
-        assertEquals(configured.getAsJsonArray("challenges").get(1), rows.get(1));
-        assertEquals(configured.getAsJsonArray("challenges").get(2), rows.get(2));
-        assertEquals(configured.getAsJsonArray("challenges").get(3), rows.get(3));
-        assertEquals("extra", rows.get(4).getAsJsonObject().get("id").getAsString());
-        assertEquals(updated, ChallengeCatalogUpgrade.merge(updated, defaults, legacy));
+        JsonObject result = ChallengeCatalogUpgrade.migrate(configured, defaults, v2, v2);
+        assertFalse(ChallengeCatalogUpgrade.needsUpgrade(result));
+        assertTrue(result.get("admin_setting").getAsBoolean());
+        var rows = result.getAsJsonArray("challenges");
+        assertEquals(4, rows.size());
+        for (int index = 0; index < 3; index++) {
+            assertEquals(configured.getAsJsonArray("challenges").get(index + 1), rows.get(index));
+        }
+        assertEquals("journey_new", rows.get(3).getAsJsonObject().get("id").getAsString());
+        assertEquals(result, ChallengeCatalogUpgrade.migrate(result, defaults, v2, v2));
+    }
+
+    @Test
+    void comparesUnversionedWorldsToBothShippedBaselines() throws Exception {
+        JsonObject v1 = parse("""
+            {"challenges":[{"id":"legacy","difficulty":"normal"}]}
+            """);
+        JsonObject v2 = parse("""
+            {"challenges":[{"id":"legacy","difficulty":"easy"}]}
+            """);
+        JsonObject defaults = parse("""
+            {"challenges":[{"id":"journey_test","action":"catch"}]}
+            """);
+        assertEquals(defaults.get("challenges"), ChallengeCatalogUpgrade.migrate(v1, defaults, v1, v2).get("challenges"));
     }
 
     @Test

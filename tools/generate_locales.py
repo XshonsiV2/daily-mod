@@ -128,7 +128,8 @@ def generate(catalog, source_spanish):
     for key, (en_text, es_text) in ui.items():
         english[key], spanish[key] = en_text, es_text
     for locale, output in (("en_us", english), ("es_es", spanish)):
-        output.update({key: value for key, value in existing[locale].items() if not key.startswith("challenge.")})
+        # Keep legacy translations for worlds whose active cycles or history still reference retired IDs.
+        output.update(existing[locale])
 
     for challenge in catalog["challenges"]:
         title_key = f"challenge.{challenge['id']}.title"

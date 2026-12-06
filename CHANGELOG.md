@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 · Trainer's Journey
+
+- Rebuilt the default catalog around 28 Cobblemon objectives and solo core rotations.
+- Added permanent trainer XP, levels, ranks, streaks, board bonuses and milestone rewards.
+- Added the Trainer tab and server-side progression settings.
+- Rebalanced default CobbleDollars and item rewards. Preserved older active missions,
+  custom definitions, progress, claims and history during migration.
+
 ## 1.1.0
 
 - Redesigned the daily, weekly and history views as a responsive quest journal

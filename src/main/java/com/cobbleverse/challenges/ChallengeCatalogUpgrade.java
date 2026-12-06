@@ -5,26 +5,31 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
-import java.util.Objects;
+import java.util.Set;
 
 final class ChallengeCatalogUpgrade {
     private static final String VERSION_KEY = "catalog_version";
-    private static final int VERSION = 2;
+    private static final int VERSION = 3;
 
     private ChallengeCatalogUpgrade() {
     }
 
     static boolean needsUpgrade(JsonObject catalog) throws IOException {
+        return version(catalog) < VERSION;
+    }
+
+    private static int version(JsonObject catalog) throws IOException {
         JsonElement version = catalog.get(VERSION_KEY);
         if (version == null) {
-            return true;
+            return 1;
         }
         if (!version.isJsonPrimitive() || !version.getAsJsonPrimitive().isNumber()) {
             throw new IOException("Invalid " + VERSION_KEY);
         }
         try {
-            return version.getAsBigDecimal().intValueExact() < VERSION;
+            return version.getAsBigDecimal().intValueExact();
         } catch (ArithmeticException exception) {
             throw new IOException("Invalid " + VERSION_KEY, exception);
         }
@@ -34,27 +39,30 @@ final class ChallengeCatalogUpgrade {
         catalog.addProperty(VERSION_KEY, VERSION);
     }
 
-    static JsonObject merge(JsonObject configuration, JsonObject defaults, JsonObject legacy) throws IOException {
-        JsonObject merged = configuration.deepCopy();
-        JsonArray rows = merged.getAsJsonArray("challenges");
-        Map<String, JsonObject> configuredById = byId(rows);
-        Map<String, JsonObject> legacyById = byId(legacy.getAsJsonArray("challenges"));
+    static JsonObject migrate(JsonObject configuration, JsonObject defaults, JsonObject v1, JsonObject v2)
+        throws IOException {
+        if (!needsUpgrade(configuration)) return configuration.deepCopy();
 
-        for (JsonElement entry : defaults.getAsJsonArray("challenges")) {
-            JsonObject next = entry.getAsJsonObject();
-            String id = next.get("id").getAsString();
-            JsonObject configured = configuredById.get(id);
-            JsonObject old = legacyById.get(id);
-            if (old == null) {
-                if (configured == null) {
-                    rows.add(next.deepCopy());
-                }
-            } else if (configured != null && sameObjective(configured, old)) {
-                updateIfUnchanged(configured, old, next, "difficulty");
-                updateIfUnchanged(configured, old, next, "description");
+        JsonObject merged = configuration.deepCopy();
+        boolean fromV1 = version(configuration) < 2;
+        JsonArray rows = new JsonArray();
+        Map<String, JsonObject> previous = byId(v2.getAsJsonArray("challenges"));
+        Map<String, JsonObject> original = fromV1 ? byId(v1.getAsJsonArray("challenges")) : Map.of();
+        Set<String> retained = new HashSet<>();
+        for (JsonElement entry : merged.getAsJsonArray("challenges")) {
+            JsonObject row = entry.getAsJsonObject();
+            String id = row.get("id").getAsString();
+            if (!row.equals(previous.get(id)) && !row.equals(original.get(id))) {
+                rows.add(row);
+                retained.add(id);
             }
         }
-
+        for (JsonElement entry : defaults.getAsJsonArray("challenges")) {
+            if (retained.add(entry.getAsJsonObject().get("id").getAsString())) {
+                rows.add(entry.deepCopy());
+            }
+        }
+        merged.add("challenges", rows);
         markCurrent(merged);
         return merged;
     }
@@ -71,16 +79,4 @@ final class ChallengeCatalogUpgrade {
         return result;
     }
 
-    private static boolean sameObjective(JsonObject configured, JsonObject old) {
-        return !configured.has("filters")
-            && Objects.equals(configured.get("period"), old.get("period"))
-            && Objects.equals(configured.get("action"), old.get("action"))
-            && Objects.equals(configured.get("amount"), old.get("amount"));
-    }
-
-    private static void updateIfUnchanged(JsonObject configured, JsonObject old, JsonObject next, String key) {
-        if (Objects.equals(configured.get(key), old.get(key))) {
-            configured.add(key, next.get(key).deepCopy());
-        }
-    }
 }

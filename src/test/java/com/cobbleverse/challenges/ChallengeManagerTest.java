@@ -21,11 +21,11 @@ class ChallengeManagerTest {
         Challenge added = objective("daily_003", "mine", "minecraft:cobblestone");
 
         List<Challenge> restored = ChallengeManager.restoreSelection(List.of(second.id, first.id),
-            List.of(first, second, added), List.of(first, second), ChallengePeriod.DAILY, "2026-11-29");
+            List.of(first, second, added), List.of(first, second), ChallengePeriod.DAILY);
 
         assertEquals(List.of(second.id, first.id), ChallengeManager.challengeIds(restored));
         assertTrue(ChallengeManager.restoreSelection(List.of(), List.of(added), List.of(),
-            ChallengePeriod.DAILY, "2026-11-29").isEmpty());
+            ChallengePeriod.DAILY).isEmpty());
     }
 
     @Test
@@ -59,6 +59,29 @@ class ChallengeManagerTest {
         assertFalse(ChallengeManager.updateExploration(board, progress, Set.of(), visited, region, "minecraft:forest"));
         assertTrue(ChallengeManager.updateExploration(board, progress, Set.of(), visited, region, "minecraft:plains"));
         assertEquals(Map.of("any", 1, "forest", 1, "plains", 1), progress);
+    }
+
+    @Test
+    void rotationKeepsTradingOptionalAndBonusRequiresOnlyCoreSlots() {
+        Challenge catchPokemon = objective("catch", "catch", null);
+        catchPokemon.rotation_slot = 1;
+        Challenge defeat = objective("defeat", "defeat", null);
+        defeat.rotation_slot = 2;
+        Challenge trade = objective("trade", "trade", null);
+        var selected = ChallengeManager.select(List.of(defeat, trade, catchPokemon), ChallengePeriod.DAILY, "2026-12-05");
+
+        assertEquals(List.of("catch", "defeat", "trade"), ChallengeManager.challengeIds(selected));
+        assertFalse(ChallengeManager.boardCompleted(selected, Map.of("catch", 3, "trade", 3)));
+        assertTrue(ChallengeManager.boardCompleted(selected, Map.of("catch", 3, "defeat", 3)));
+        assertFalse(ChallengeManager.boardCompleted(List.of(trade), Map.of("trade", 3)));
+    }
+
+    @Test
+    void restoresRetiredDefinitionsWithoutPickingReplacementIds() {
+        Challenge retired = objective("legacy", "mine", null);
+        Challenge current = objective("journey", "catch", null);
+        assertEquals(List.of(retired), ChallengeManager.restoreSelection(List.of("legacy", "missing"),
+            List.of(current), List.of(retired), ChallengePeriod.DAILY));
     }
 
     private static Challenge objective(String id, String action, String filterValue) {

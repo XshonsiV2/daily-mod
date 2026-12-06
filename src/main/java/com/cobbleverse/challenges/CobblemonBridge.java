@@ -1,246 +1,183 @@
 package com.cobbleverse.challenges;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
+import com.cobblemon.mod.common.api.Priority;
+import com.cobblemon.mod.common.api.battles.model.actor.ActorType;
+import com.cobblemon.mod.common.api.events.CobblemonEvents;
+import com.cobblemon.mod.common.api.events.battles.BattleFaintedEvent;
+import com.cobblemon.mod.common.api.events.battles.BattleVictoryEvent;
+import com.cobblemon.mod.common.api.events.pokemon.ExperienceGainedEvent;
+import com.cobblemon.mod.common.api.events.pokemon.PokemonCapturedEvent;
+import com.cobblemon.mod.common.api.events.pokemon.healing.PokemonHealedEvent;
+import com.cobblemon.mod.common.api.events.pokedex.scanning.PokemonScannedEvent;
+import com.cobblemon.mod.common.api.pokemon.experience.BattleExperienceSource;
+import com.cobblemon.mod.common.api.reactive.Observable;
+import com.cobblemon.mod.common.api.types.ElementalType;
+import com.cobblemon.mod.common.pokemon.Pokemon;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.function.Consumer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
-import org.slf4j.Logger;
 
 public final class CobblemonBridge {
-    private static final Logger LOGGER = CobbleverseChallenges.LOGGER;
+    private static final ConcurrentLinkedQueue<PendingHeal> PENDING_HEALS = new ConcurrentLinkedQueue<>();
 
     private CobblemonBridge() {
     }
 
     public static void register() {
-        final Object events;
-        try {
-            Class<?> eventsClass = Class.forName("com.cobblemon.mod.common.api.events.CobblemonEvents");
-            events = eventsClass.getField("INSTANCE").get(null);
-        } catch (LinkageError | ReflectiveOperationException exception) {
-            LOGGER.error("Could not access Cobblemon's event registry; Cobblemon mission progress is unavailable.", exception);
-            return;
-        }
-
-        bind(events, "POKEMON_CAPTURED", CobblemonBridge::onCaptured);
-        bind(events, "EVOLUTION_COMPLETE", CobblemonBridge::onEvolved);
-        bind(events, "TRADE_EVENT_POST", CobblemonBridge::onTrade);
-        bind(events, "COLLECT_EGG", CobblemonBridge::onEggCollected);
-        bind(events, "BATTLE_VICTORY", CobblemonBridge::onBattleVictory);
-        bind(events, "BATTLE_FAINTED", CobblemonBridge::onBattleFainted);
-        bind(events, "POKEMON_HEALED", CobblemonBridge::onPokemonHealed);
+        bind(CobblemonEvents.POKEMON_CAPTURED, CobblemonBridge::onCaptured);
+        bind(CobblemonEvents.POKEMON_SCANNED, CobblemonBridge::onScanned);
+        bind(CobblemonEvents.EVOLUTION_COMPLETE, event -> record(event.getPokemon().getOwnerPlayer(), "evolve"));
+        bind(CobblemonEvents.TRADE_EVENT_POST, event -> {
+            recordUuid(event.getTradeParticipant1().getUuid(), "trade");
+            recordUuid(event.getTradeParticipant2().getUuid(), "trade");
+        });
+        bind(CobblemonEvents.COLLECT_EGG, event -> {
+            if (!event.isCanceled()) record(event.getPlayer(), "breed");
+        });
+        bind(CobblemonEvents.HATCH_EGG_POST, event -> record(event.getPlayer(), "hatch"));
+        bind(CobblemonEvents.BATTLE_VICTORY, CobblemonBridge::onBattleVictory);
+        bind(CobblemonEvents.BATTLE_FAINTED, CobblemonBridge::onBattleFainted);
+        bind(CobblemonEvents.EXPERIENCE_GAINED_EVENT_POST, CobblemonBridge::onExperience);
+        bind(CobblemonEvents.APRICORN_HARVESTED, event -> record(event.getPlayer(), "apricorn"));
+        bind(CobblemonEvents.BERRY_HARVEST, event -> {
+            if (!event.getDrops().isEmpty()) record(event.getPlayer(), "berry");
+        });
+        bind(CobblemonEvents.POKEMON_HEALED, CobblemonBridge::onHealing);
+        ServerTickEvents.END_SERVER_TICK.register(CobblemonBridge::finishHeals);
+        ServerLifecycleEvents.SERVER_STOPPING.register(server -> PENDING_HEALS.clear());
     }
 
-    private static void bind(Object holder, String name, Consumer<Object> eventHandler) {
-        try {
-            Field field = holder.getClass().getField(name);
-            Object observable = field.get(holder);
-            if (observable == null) {
-                throw new IllegalStateException("Event observable is null");
+    private static <T> void bind(Observable<T> observable, Consumer<T> handler) {
+        Consumer<T> safeHandler = event -> {
+            try {
+                handler.accept(event);
+            } catch (RuntimeException exception) {
+                CobbleverseChallenges.LOGGER.error("Could not process Cobblemon event {}.", event.getClass().getSimpleName(), exception);
             }
-            Method subscribe = null;
-            for (Method method : observable.getClass().getMethods()) {
-                if (method.getName().equals("subscribe")
-                    && method.getParameterCount() == 2
-                    && method.getParameterTypes()[0].isEnum()
-                    && method.getParameterTypes()[1] == Consumer.class) {
-                    subscribe = method;
+        };
+        observable.subscribe(Priority.LOWEST, safeHandler);
+    }
+
+    private static void onCaptured(PokemonCapturedEvent event) {
+        ServerPlayerEntity player = event.getPlayer();
+        Pokemon pokemon = event.getPokemon();
+        ChallengeManager manager = CobbleverseChallenges.manager();
+        manager.recordPokemon(player, "catch", pokemonTypes(pokemon), pokemon.getUuid());
+        manager.recordUnique(player, "catch_unique", pokemon.getSpecies().getResourceIdentifier().toString());
+        player.getWorld().getBiome(event.getPokeBallEntity().getBlockPos()).getKey().ifPresent(key ->
+            manager.recordUnique(player, "habitat_catch", key.getValue().toString()));
+    }
+
+    private static void onScanned(PokemonScannedEvent event) {
+        var scanned = event.getScannedPokemonEntityData();
+        Pokemon pokemon = scanned.getPokemon();
+        if (!event.isOwned() && pokemon != null && pokemon.isWild()) {
+            CobbleverseChallenges.manager().recordUnique(event.getPlayer(), "scan",
+                scanned.getApparentSpecies().getResourceIdentifier().toString());
+        }
+    }
+
+    private static void onExperience(ExperienceGainedEvent.Post event) {
+        if (event.getSource() instanceof BattleExperienceSource source && !source.getBattle().isPvP()
+            && event.getCurrentLevel() > event.getPreviousLevel()) {
+            CobbleverseChallenges.manager().record(event.getPokemon().getOwnerPlayer(), "train",
+                event.getCurrentLevel() - event.getPreviousLevel());
+        }
+    }
+
+    private static void onBattleVictory(BattleVictoryEvent event) {
+        if (event.getWasWildCapture() || event.getLosers().stream().noneMatch(actor -> actor.getType() == ActorType.NPC)) return;
+        Set<UUID> winners = new HashSet<>();
+        event.getWinners().forEach(actor -> actor.getPlayerUUIDs().forEach(winners::add));
+        for (UUID winner : winners) {
+            withPlayer(winner, player -> CobbleverseChallenges.manager().recordUnique(player, "battle",
+                event.getBattle().getBattleId().toString()));
+        }
+    }
+
+    private static void onBattleFainted(BattleFaintedEvent event) {
+        var defeated = event.getKilled();
+        var actor = defeated.getActor();
+        Pokemon pokemon = defeated.getOriginalPokemon();
+        if (actor.getType() == ActorType.PLAYER) {
+            for (var opponent : event.getBattle().getActors()) {
+                if (opponent.getSide() != actor.getSide() && opponent.getType() == ActorType.WILD) {
+                    UUID owner = pokemon.getOwnerUUID();
+                    if (owner != null) {
+                        withPlayer(owner, player -> CobbleverseChallenges.manager().noteBattleFaint(player, pokemon.getUuid()));
+                    }
                     break;
                 }
             }
-            if (subscribe == null) {
-                throw new NoSuchMethodException("No subscribe(Priority, Consumer) method on " + observable.getClass().getName());
-            }
-
-            Consumer<Object> safeHandler = event -> {
-                try {
-                    eventHandler.accept(event);
-                } catch (RuntimeException exception) {
-                    LOGGER.error("Failed to process Cobblemon event {}.", name, exception);
-                }
-            };
-            Object lowestPriority = subscribe.getParameterTypes()[0].getField("LOWEST").get(null);
-            subscribe.invoke(observable, lowestPriority, safeHandler);
-            LOGGER.info("Registered Cobblemon event {}.", name);
-        } catch (LinkageError | ReflectiveOperationException | RuntimeException exception) {
-            LOGGER.error("Could not register Cobblemon event {}; other event registrations will continue.", name, exception);
-        }
-    }
-
-    private static void onCaptured(Object event) {
-        if (invoke(event, "getPlayer") instanceof ServerPlayerEntity player) {
-            ChallengeManager manager = CobbleverseChallenges.manager();
-            if (manager != null) {
-                manager.recordPokemon(player, "catch", pokemonTypes(invoke(event, "getPokemon")));
-            }
-        }
-    }
-
-    private static void onEvolved(Object event) {
-        Object pokemon = invoke(event, "getPokemon");
-        recordPlayer(invoke(pokemon, "getOwnerPlayer"), "evolve");
-    }
-
-    private static void onTrade(Object event) {
-        recordUuid(invoke(invoke(event, "getTradeParticipant1"), "getUuid"), "trade");
-        recordUuid(invoke(invoke(event, "getTradeParticipant2"), "getUuid"), "trade");
-    }
-
-    private static void onEggCollected(Object event) {
-        if (!isCanceled(event)) {
-            recordPlayer(invoke(event, "getPlayer"), "breed");
-        }
-    }
-
-    private static void onBattleVictory(Object event) {
-        if (Boolean.TRUE.equals(invoke(event, "getWasWildCapture"))) {
             return;
         }
-        Object battle = invoke(event, "getBattle");
-        boolean trainerBattle = false;
-        for (Object actor : iterable(invoke(battle, "getActors"))) {
-            trainerBattle |= actorTypeIs(actor, "NPC");
+        if (actor.getType() != ActorType.WILD) return;
+        Set<UUID> opponents = new HashSet<>();
+        for (var opponent : event.getBattle().getActors()) {
+            if (opponent.getSide() != actor.getSide()) opponent.getPlayerUUIDs().forEach(opponents::add);
         }
-        if (!trainerBattle) {
-            return;
+        Set<String> types = pokemonTypes(pokemon);
+        String species = pokemon.getSpecies().getResourceIdentifier().toString();
+        for (UUID opponent : opponents) {
+            withPlayer(opponent, player -> {
+                ChallengeManager manager = CobbleverseChallenges.manager();
+                manager.recordPokemon(player, "defeat", types, pokemon.getUuid());
+                manager.recordUnique(player, "defeat_unique", species);
+            });
         }
-        for (Object actor : iterable(invoke(event, "getWinners"))) {
-            for (UUID playerId : playerIds(invoke(actor, "getPlayerUUIDs"))) {
-                recordUuid(playerId, "battle");
+    }
+
+    private static void onHealing(PokemonHealedEvent event) {
+        Pokemon pokemon = event.getPokemon();
+        int missing = pokemon.getMaxHealth() - pokemon.getCurrentHealth();
+        ServerPlayerEntity player = pokemon.getOwnerPlayer();
+        if (player == null || event.isCanceled() || missing * 2 < pokemon.getMaxHealth()
+            || (!event.isFullHeal() && event.getAmount() < missing)) return;
+        if (CobbleverseChallenges.manager().tracksHealing()) PENDING_HEALS.add(new PendingHeal(player, event));
+    }
+
+    private static void finishHeals(MinecraftServer server) {
+        PendingHeal heal;
+        while ((heal = PENDING_HEALS.poll()) != null) {
+            var pokemon = heal.event.getPokemon();
+            if (!heal.event.isCanceled() && pokemon.isFullHealth() && pokemon.getOwnerPlayer() == heal.player
+                && server.getPlayerManager().getPlayer(heal.player.getUuid()) == heal.player) {
+                CobbleverseChallenges.manager().recordBattleHeal(heal.player, pokemon.getUuid());
             }
         }
     }
 
-    private static void onBattleFainted(Object event) {
-        Object killed = invoke(event, "getKilled");
-        Object defeatedActor = invoke(killed, "getActor");
-        if (!actorTypeIs(defeatedActor, "WILD")) {
-            return;
-        }
-        Object defeatedSide = invoke(defeatedActor, "getSide");
-        Object battle = invoke(event, "getBattle");
-        Set<UUID> opposingPlayers = new HashSet<>();
-        for (Object actor : iterable(invoke(battle, "getActors"))) {
-            if (actor == defeatedActor || sameActor(actor, defeatedActor)) {
-                continue;
-            }
-            Object actorSide = invoke(actor, "getSide");
-            if (defeatedSide == null || actorSide == null || defeatedSide.equals(actorSide)) {
-                continue;
-            }
-            opposingPlayers.addAll(playerIds(invoke(actor, "getPlayerUUIDs")));
-        }
-        if (!opposingPlayers.isEmpty()) {
-            Set<String> types = pokemonTypes(invoke(killed, "getOriginalPokemon"));
-            for (UUID playerId : opposingPlayers) {
-                recordUuid(playerId, "defeat", types);
-            }
-        }
-    }
-
-    private static void onPokemonHealed(Object event) {
-        if (!isCanceled(event) && Boolean.TRUE.equals(invoke(event, "isHealed"))) {
-            Object pokemon = invoke(event, "getPokemon");
-            recordPlayer(invoke(pokemon, "getOwnerPlayer"), "heal");
-        }
-    }
-
-    private static boolean sameActor(Object first, Object second) {
-        Object firstId = invoke(first, "getUuid");
-        Object secondId = invoke(second, "getUuid");
-        return firstId != null && firstId.equals(secondId);
-    }
-
-    private static boolean actorTypeIs(Object actor, String expected) {
-        Object type = invoke(actor, "getType");
-        return type instanceof Enum<?> actorType && actorType.name().equals(expected);
-    }
-
-    private static boolean isCanceled(Object event) {
-        Object canceled = invoke(event, "isCanceled");
-        return Boolean.TRUE.equals(canceled);
-    }
-
-    private static List<?> iterable(Object value) {
-        if (value instanceof Iterable<?> iterable) {
-            ArrayList<Object> values = new ArrayList<>();
-            iterable.forEach(values::add);
-            return values;
-        }
-        return List.of();
-    }
-
-    private static Set<UUID> playerIds(Object value) {
-        HashSet<UUID> ids = new HashSet<>();
-        for (Object candidate : iterable(value)) {
-            if (candidate instanceof UUID id) {
-                ids.add(id);
-            }
-        }
-        return ids;
-    }
-
-    private static Set<String> pokemonTypes(Object pokemon) {
-        if (!(invoke(pokemon, "getTypes") instanceof Iterable<?> elementalTypes)) {
-            return Set.of();
-        }
+    private static Set<String> pokemonTypes(Pokemon pokemon) {
         Set<String> types = new HashSet<>();
-        for (Object elementalType : elementalTypes) {
-            if (invoke(elementalType, "getName") instanceof String name && !name.isBlank()) {
-                types.add(name);
-            }
-        }
-        return Set.copyOf(types);
+        for (ElementalType type : pokemon.getTypes()) types.add(type.getName());
+        return types;
     }
 
-    private static void recordPlayer(Object value, String action) {
-        if (value instanceof ServerPlayerEntity player) {
-            ChallengeManager manager = CobbleverseChallenges.manager();
-            if (manager != null) {
-                manager.record(player, action);
-            }
-        }
+    private static void record(ServerPlayerEntity player, String action) {
+        CobbleverseChallenges.manager().record(player, action);
     }
 
-    private static void recordUuid(Object value, String action) {
-        recordUuid(value, action, Set.of());
+    private static void recordUuid(UUID uuid, String action) {
+        withPlayer(uuid, player -> record(player, action));
     }
 
-    private static void recordUuid(Object value, String action, Set<String> types) {
-        if (!(value instanceof UUID uuid)) {
+    private static void withPlayer(UUID id, Consumer<ServerPlayerEntity> action) {
+        MinecraftServer server = CobbleverseChallenges.manager().server();
+        if (server == null) return;
+        if (!server.isOnThread()) {
+            server.execute(() -> withPlayer(id, action));
             return;
         }
-        ChallengeManager manager = CobbleverseChallenges.manager();
-        MinecraftServer server = manager == null ? null : manager.server();
-        if (server != null && !server.isOnThread()) {
-            server.execute(() -> recordUuid(uuid, action, types));
-            return;
-        }
-        ServerPlayerEntity player = server == null ? null : server.getPlayerManager().getPlayer(uuid);
-        if (player != null) {
-            if (types.isEmpty()) {
-                manager.record(player, action);
-            } else {
-                manager.recordPokemon(player, action, types);
-            }
-        }
+        ServerPlayerEntity player = server.getPlayerManager().getPlayer(id);
+        if (player != null) action.accept(player);
     }
 
-    private static Object invoke(Object target, String methodName) {
-        if (target == null) {
-            return null;
-        }
-        try {
-            return target.getClass().getMethod(methodName).invoke(target);
-        } catch (ReflectiveOperationException | RuntimeException exception) {
-            LOGGER.warn("Could not read {} from Cobblemon event object {}.", methodName, target.getClass().getName(), exception);
-            return null;
-        }
+    private record PendingHeal(ServerPlayerEntity player, PokemonHealedEvent event) {
     }
 }

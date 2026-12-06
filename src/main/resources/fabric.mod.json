@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "cobbleverse_challenges",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "name": "Daily Quest",
-  "description": "Daily and weekly synchronized challenges for every player.",
+  "description": "Cobblemon quests and permanent trainer progression.",
   "icon": "icon.png",
   "authors": [
     "Cobbleverse"
