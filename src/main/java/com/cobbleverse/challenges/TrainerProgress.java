@@ -1,5 +1,6 @@
 package com.cobbleverse.challenges;
 
+import com.google.gson.JsonObject;
 import java.io.IOException;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -99,12 +100,13 @@ public final class TrainerProgress {
 
     static final class Config {
         boolean enabled = true;
-        int easyXp = 45;
-        int normalXp = 80;
-        int hardXp = 115;
-        int eliteXp = 150;
-        int dailyBonusXp = 65;
-        int weeklyBonusXp = 180;
+        int balanceRevision = 2;
+        int easyXp = 10;
+        int normalXp = 18;
+        int hardXp = 28;
+        int eliteXp = 42;
+        int dailyBonusXp = 30;
+        int weeklyBonusXp = 65;
         int levelBaseXp = 180;
         int levelStepXp = 70;
         int maxLevel = 30;
@@ -114,6 +116,28 @@ public final class TrainerProgress {
             new Milestone(5, "cobblemon:ultra_ball", 5), new Milestone(10, "cobblemon:rare_candy", 2),
             new Milestone(16, "cobblemon:rare_candy", 3), new Milestone(24, "cobblemon:rare_candy", 4),
             new Milestone(30, "cobblemon:rare_candy", 5));
+
+        static boolean updateStockBalance(JsonObject data) {
+            if (data.has("balanceRevision")) return false;
+            Config defaults = new Config();
+            String[] keys = {"easyXp", "normalXp", "hardXp", "eliteXp", "dailyBonusXp", "weeklyBonusXp"};
+            int[] previous = {45, 80, 115, 150, 65, 180};
+            int[] revised = {defaults.easyXp, defaults.normalXp, defaults.hardXp, defaults.eliteXp,
+                defaults.dailyBonusXp, defaults.weeklyBonusXp};
+            for (int index = 0; index < keys.length; index++) {
+                var value = data.get(keys[index]);
+                if (value == null) continue;
+                if (!value.isJsonPrimitive() || !value.getAsJsonPrimitive().isNumber()) return false;
+                try {
+                    if (value.getAsBigDecimal().intValueExact() != previous[index]) return false;
+                } catch (ArithmeticException exception) {
+                    return false;
+                }
+            }
+            for (int index = 0; index < keys.length; index++) data.addProperty(keys[index], revised[index]);
+            data.addProperty("balanceRevision", defaults.balanceRevision);
+            return true;
+        }
 
         long threshold(int level) {
             long n = level - 1L;

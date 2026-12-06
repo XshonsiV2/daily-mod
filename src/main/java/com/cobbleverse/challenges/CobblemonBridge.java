@@ -13,15 +13,22 @@ import com.cobblemon.mod.common.api.pokemon.experience.BattleExperienceSource;
 import com.cobblemon.mod.common.api.reactive.Observable;
 import com.cobblemon.mod.common.api.types.ElementalType;
 import com.cobblemon.mod.common.pokemon.Pokemon;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.function.Consumer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.entity.Entity;
+import net.minecraft.registry.Registries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 
 public final class CobblemonBridge {
     private static final ConcurrentLinkedQueue<PendingHeal> PENDING_HEALS = new ConcurrentLinkedQueue<>();
@@ -32,7 +39,14 @@ public final class CobblemonBridge {
     public static void register() {
         bind(CobblemonEvents.POKEMON_CAPTURED, CobblemonBridge::onCaptured);
         bind(CobblemonEvents.POKEMON_SCANNED, CobblemonBridge::onScanned);
-        bind(CobblemonEvents.EVOLUTION_COMPLETE, event -> record(event.getPokemon().getOwnerPlayer(), "evolve"));
+        bind(CobblemonEvents.EVOLUTION_COMPLETE, event -> {
+            Pokemon result = event.getPokemon();
+            String source = species(event.getSourcePokemon());
+            Map<String, Set<String>> targets = pokemonTargets(result);
+            targets.put("source_species", Set.of(source));
+            CobbleverseChallenges.manager().record(result.getOwnerPlayer(), "evolve", 1, Map.copyOf(targets),
+                result.getUuid() + "/" + source + "/" + species(result));
+        });
         bind(CobblemonEvents.TRADE_EVENT_POST, event -> {
             recordUuid(event.getTradeParticipant1().getUuid(), "trade");
             recordUuid(event.getTradeParticipant2().getUuid(), "trade");
@@ -40,13 +54,32 @@ public final class CobblemonBridge {
         bind(CobblemonEvents.COLLECT_EGG, event -> {
             if (!event.isCanceled()) record(event.getPlayer(), "breed");
         });
-        bind(CobblemonEvents.HATCH_EGG_POST, event -> record(event.getPlayer(), "hatch"));
+        bind(CobblemonEvents.HATCH_EGG_POST, event -> {
+            Pokemon pokemon = event.getPokemon();
+            CobbleverseChallenges.manager().record(event.getPlayer(), "hatch", 1, pokemonTargets(pokemon),
+                pokemon.getUuid().toString());
+        });
         bind(CobblemonEvents.BATTLE_VICTORY, CobblemonBridge::onBattleVictory);
         bind(CobblemonEvents.BATTLE_FAINTED, CobblemonBridge::onBattleFainted);
         bind(CobblemonEvents.EXPERIENCE_GAINED_EVENT_POST, CobblemonBridge::onExperience);
-        bind(CobblemonEvents.APRICORN_HARVESTED, event -> record(event.getPlayer(), "apricorn"));
+        bind(CobblemonEvents.APRICORN_HARVESTED, event -> harvest(event.getPlayer(), "apricorn",
+            Registries.ITEM.getId(event.getApricorn().item()).toString(), event.getWorld(), event.getPos()));
         bind(CobblemonEvents.BERRY_HARVEST, event -> {
-            if (!event.getDrops().isEmpty()) record(event.getPlayer(), "berry");
+            if (!event.getDrops().isEmpty()) {
+                String berry = event.getBerry().getIdentifier().toString();
+                harvest(event.getPlayer(), "berry", berry, event.getWorld(), event.getPos());
+                var drops = new HashMap<String, Integer>();
+                for (var stack : event.getDrops()) {
+                    var item = Registries.ITEM.getId(stack.getItem());
+                    if (com.cobblemon.mod.common.api.berry.Berries.getByIdentifier(item) != null) {
+                        drops.merge(item.toString(), stack.getCount(), Integer::sum);
+                    }
+                }
+                for (var drop : drops.entrySet()) {
+                    CobbleverseChallenges.manager().record(event.getPlayer(), "berry_yield", drop.getValue(),
+                        Map.of("berry", Set.of(drop.getKey())), harvestKey(event.getWorld(), event.getPos()) + "/" + drop.getKey());
+                }
+            }
         });
         bind(CobblemonEvents.POKEMON_HEALED, CobblemonBridge::onHealing);
         ServerTickEvents.END_SERVER_TICK.register(CobblemonBridge::finishHeals);
@@ -68,36 +101,69 @@ public final class CobblemonBridge {
         ServerPlayerEntity player = event.getPlayer();
         Pokemon pokemon = event.getPokemon();
         ChallengeManager manager = CobbleverseChallenges.manager();
-        manager.recordPokemon(player, "catch", pokemonTypes(pokemon), pokemon.getUuid());
-        manager.recordUnique(player, "catch_unique", pokemon.getSpecies().getResourceIdentifier().toString());
-        player.getWorld().getBiome(event.getPokeBallEntity().getBlockPos()).getKey().ifPresent(key ->
-            manager.recordUnique(player, "habitat_catch", key.getValue().toString()));
+        Map<String, Set<String>> targets = pokemonTargets(pokemon);
+        String biome = biome(event.getPokeBallEntity());
+        if (biome != null) targets.put("biome", Set.of(biome));
+        targets.put("ball", Set.of(event.getPokeBallEntity().getPokeBall().getName().toString()));
+        Map<String, Set<String>> facts = Map.copyOf(targets);
+        manager.record(player, "catch", 1, facts, pokemon.getUuid().toString());
+        manager.record(player, "catch_unique", 1, facts, species(pokemon));
+        if (biome != null) manager.record(player, "habitat_catch", 1, facts, biome);
     }
 
     private static void onScanned(PokemonScannedEvent event) {
         var scanned = event.getScannedPokemonEntityData();
-        Pokemon pokemon = scanned.getPokemon();
-        if (!event.isOwned() && pokemon != null && pokemon.isWild()) {
-            CobbleverseChallenges.manager().recordUnique(event.getPlayer(), "scan",
-                scanned.getApparentSpecies().getResourceIdentifier().toString());
-        }
+        if (event.isOwned() || !scanned.getPokemon().isWild()) return;
+        String species = scanned.getApparentSpecies().getResourceIdentifier().toString();
+        var targets = new HashMap<String, Set<String>>();
+        targets.put("species", Set.of(species));
+        targets.put("pokemon_type", pokemonTypes(scanned.getApparentForm().getTypes()));
+        String biome = biome(event.getScannedEntity().resolveEntityScan());
+        if (biome != null) targets.put("biome", Set.of(biome));
+        Map<String, Set<String>> facts = Map.copyOf(targets);
+        CobbleverseChallenges.manager().record(event.getPlayer(), "scan", 1, facts, species);
+        CobbleverseChallenges.manager().record(event.getPlayer(), "scan_entity", 1, facts,
+            scanned.getPokemon().getUuid().toString());
     }
 
     private static void onExperience(ExperienceGainedEvent.Post event) {
-        if (event.getSource() instanceof BattleExperienceSource source && !source.getBattle().isPvP()
-            && event.getCurrentLevel() > event.getPreviousLevel()) {
-            CobbleverseChallenges.manager().record(event.getPokemon().getOwnerPlayer(), "train",
-                event.getCurrentLevel() - event.getPreviousLevel());
-        }
+        if (!(event.getSource() instanceof BattleExperienceSource source) || source.getBattle().isPvP()) return;
+        Pokemon pokemon = event.getPokemon();
+        var player = pokemon.getOwnerPlayer();
+        var manager = CobbleverseChallenges.manager();
+        var targets = pokemonTargets(pokemon);
+        String receipt = pokemon.getUuid() + "/" + source.getBattle().getBattleId();
+        manager.record(player, "train_xp", event.getExperience(), targets, receipt);
+        int levels = event.getCurrentLevel() - event.getPreviousLevel();
+        if (levels > 0) manager.record(player, "train", levels, targets, receipt);
+    }
+
+    private static String biome(Entity entity) {
+        return entity == null ? null : entity.getWorld().getBiome(entity.getBlockPos()).getKey()
+            .map(key -> key.getValue().toString()).orElse(null);
+    }
+
+    private static void harvest(ServerPlayerEntity player, String action, String id, World world, BlockPos pos) {
+        CobbleverseChallenges.manager().record(player, action, 1, Map.of(action, Set.of(id)), harvestKey(world, pos));
+    }
+
+    private static String harvestKey(World world, BlockPos pos) {
+        return world.getRegistryKey().getValue() + "/" + pos.asLong() + "/" + world.getTime();
     }
 
     private static void onBattleVictory(BattleVictoryEvent event) {
-        if (event.getWasWildCapture() || event.getLosers().stream().noneMatch(actor -> actor.getType() == ActorType.NPC)) return;
+        if (event.getWasWildCapture()) return;
+        boolean trainerBattle = event.getLosers().stream().anyMatch(actor -> actor.getType() == ActorType.NPC);
+        boolean wildBattle = event.getLosers().stream().anyMatch(actor -> actor.getType() == ActorType.WILD);
+        if (!trainerBattle && !wildBattle) return;
         Set<UUID> winners = new HashSet<>();
         event.getWinners().forEach(actor -> actor.getPlayerUUIDs().forEach(winners::add));
         for (UUID winner : winners) {
-            withPlayer(winner, player -> CobbleverseChallenges.manager().recordUnique(player, "battle",
-                event.getBattle().getBattleId().toString()));
+            withPlayer(winner, player -> {
+                String battleId = event.getBattle().getBattleId().toString();
+                if (trainerBattle) CobbleverseChallenges.manager().recordUnique(player, "battle", battleId);
+                if (wildBattle) CobbleverseChallenges.manager().recordUnique(player, "wild_battle", battleId);
+            });
         }
     }
 
@@ -122,13 +188,13 @@ public final class CobblemonBridge {
         for (var opponent : event.getBattle().getActors()) {
             if (opponent.getSide() != actor.getSide()) opponent.getPlayerUUIDs().forEach(opponents::add);
         }
-        Set<String> types = pokemonTypes(pokemon);
-        String species = pokemon.getSpecies().getResourceIdentifier().toString();
+        Map<String, Set<String>> targets = Map.copyOf(pokemonTargets(pokemon));
+        String species = species(pokemon);
         for (UUID opponent : opponents) {
             withPlayer(opponent, player -> {
                 ChallengeManager manager = CobbleverseChallenges.manager();
-                manager.recordPokemon(player, "defeat", types, pokemon.getUuid());
-                manager.recordUnique(player, "defeat_unique", species);
+                manager.record(player, "defeat", 1, targets, pokemon.getUuid().toString());
+                manager.record(player, "defeat_unique", 1, targets, species);
             });
         }
     }
@@ -153,10 +219,22 @@ public final class CobblemonBridge {
         }
     }
 
-    private static Set<String> pokemonTypes(Pokemon pokemon) {
+    private static String species(Pokemon pokemon) {
+        return pokemon.getSpecies().getResourceIdentifier().toString();
+    }
+
+    private static Map<String, Set<String>> pokemonTargets(Pokemon pokemon) {
+        var targets = new HashMap<String, Set<String>>();
+        targets.put("species", Set.of(species(pokemon)));
+        targets.put("pokemon_uuid", Set.of(pokemon.getUuid().toString()));
+        targets.put("pokemon_type", pokemonTypes(pokemon.getTypes()));
+        return targets;
+    }
+
+    private static Set<String> pokemonTypes(Iterable<ElementalType> elementalTypes) {
         Set<String> types = new HashSet<>();
-        for (ElementalType type : pokemon.getTypes()) types.add(type.getName());
-        return types;
+        for (ElementalType type : elementalTypes) types.add(type.getName().toLowerCase(Locale.ROOT));
+        return Set.copyOf(types);
     }
 
     private static void record(ServerPlayerEntity player, String action) {

@@ -88,7 +88,7 @@ final class ClientChallengeState {
         }
     }
 
-    record Mission(Details details, int progress, boolean claimed) {
+    record Mission(Details details, int progress, boolean claimed, List<String> stages) {
         boolean ready() {
             return !claimed && details.amount() > 0 && progress >= details.amount();
         }
@@ -117,7 +117,17 @@ final class ClientChallengeState {
                 string(row, "difficulty"),
                 string(row, "action"), amount, positiveInt(row.get("cobbleDollars")), positiveInt(row.get("trainerXp")),
                 row.has("optional") && row.get("optional").getAsBoolean(), readRewards(row));
-            missions.add(new Mission(details, Math.min(amount, positiveInt(row.get("progress"))), claimed));
+            List<String> stages = new ArrayList<>();
+            JsonElement stageData = row.get("stages");
+            if (stageData != null && stageData.isJsonArray()) {
+                for (JsonElement entry : stageData.getAsJsonArray()) {
+                    if (stages.size() >= 4 || !entry.isJsonObject()) break;
+                    var stage = entry.getAsJsonObject();
+                    int needed = positiveInt(stage.get("amount"));
+                    stages.add(Math.min(needed, positiveInt(stage.get("progress"))) + "/" + needed);
+                }
+            }
+            missions.add(new Mission(details, Math.min(amount, positiveInt(row.get("progress"))), claimed, List.copyOf(stages)));
         }
         return List.copyOf(missions);
     }

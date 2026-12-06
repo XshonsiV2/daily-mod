@@ -11,7 +11,7 @@ import java.util.Set;
 
 final class ChallengeCatalogUpgrade {
     private static final String VERSION_KEY = "catalog_version";
-    private static final int VERSION = 3;
+    private static final int VERSION = 4;
 
     private ChallengeCatalogUpgrade() {
     }
@@ -39,16 +39,23 @@ final class ChallengeCatalogUpgrade {
         catalog.addProperty(VERSION_KEY, VERSION);
     }
 
-    static JsonObject migrate(JsonObject configuration, JsonObject defaults, JsonObject v1, JsonObject v2)
+    static JsonObject migrate(JsonObject configuration, JsonObject defaults, JsonObject v1, JsonObject v2, JsonObject v3)
         throws IOException {
         if (!needsUpgrade(configuration)) return configuration.deepCopy();
 
         JsonObject merged = configuration.deepCopy();
-        boolean fromV1 = version(configuration) < 2;
+        int oldVersion = version(configuration);
+        boolean fromV1 = oldVersion < 2;
         JsonArray rows = new JsonArray();
         Map<String, JsonObject> previous = byId(v2.getAsJsonArray("challenges"));
         Map<String, JsonObject> original = fromV1 ? byId(v1.getAsJsonArray("challenges")) : Map.of();
         Set<String> retained = new HashSet<>();
+        Set<String> configuredIds = byId(merged.getAsJsonArray("challenges")).keySet();
+        boolean hasStandardPool = oldVersion < 3 || configuredIds.containsAll(byId(v3.getAsJsonArray("challenges")).keySet());
+        if (!hasStandardPool) {
+            markCurrent(merged);
+            return merged;
+        }
         for (JsonElement entry : merged.getAsJsonArray("challenges")) {
             JsonObject row = entry.getAsJsonObject();
             String id = row.get("id").getAsString();
@@ -63,6 +70,9 @@ final class ChallengeCatalogUpgrade {
             }
         }
         merged.add("challenges", rows);
+        if (!merged.has("rotation_mode") && defaults.has("rotation_mode")) {
+            merged.add("rotation_mode", defaults.get("rotation_mode").deepCopy());
+        }
         markCurrent(merged);
         return merged;
     }

@@ -507,6 +507,11 @@ public final class ChallengeScreen extends Screen {
             if (hovered && mouseY < y + BUTTON_TOP) {
                 tooltip = mouseX >= layout.buttonLeft() && mouseY >= y + 14
                     ? row.content.awardTip : row.content.descriptionTip;
+                if (!row.mission.stages().isEmpty() && tooltip == row.content.descriptionTip) {
+                    tooltip = new ArrayList<>(tooltip);
+                    tooltip.add(Text.translatable(UI + "stage_progress", String.join(" · ", row.mission.stages()))
+                        .formatted(Formatting.AQUA).asOrderedText());
+                }
             }
         }
         context.disableScissor();
@@ -743,14 +748,14 @@ public final class ChallengeScreen extends Screen {
     private static Icon actionIcon(String action) {
         return switch (action.toLowerCase(Locale.ROOT)) {
             case "catch", "catch_unique" -> Icon.CAPTURE;
-            case "defeat", "defeat_unique", "train" -> Icon.DEFEAT;
+            case "defeat", "defeat_unique", "train", "train_xp", "wild_battle" -> Icon.DEFEAT;
             case "evolve" -> Icon.EVOLVE;
             case "breed", "hatch" -> Icon.BREED;
             case "trade" -> Icon.TRADE;
             case "fish" -> Icon.FISH;
             case "mine" -> Icon.MINE;
-            case "craft", "apricorn", "berry" -> Icon.CRAFT;
-            case "explore", "habitat_catch", "scan" -> Icon.EXPLORE;
+            case "craft", "craft_ball", "apricorn", "berry", "berry_yield" -> Icon.CRAFT;
+            case "explore", "habitat_catch", "scan", "scan_entity" -> Icon.EXPLORE;
             case "heal" -> Icon.HEAL;
             case "battle" -> Icon.BATTLE;
             default -> Icon.JOURNAL;

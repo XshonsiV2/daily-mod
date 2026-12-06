@@ -1,0 +1,486 @@
+{
+  "catalog_version": 3,
+  "challenges": [
+    {
+      "id": "journey_first_throw",
+      "title": "First Throws",
+      "description": "Catch 2 wild Pokémon.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 2,
+      "weight": 1,
+      "rotation_slot": 1,
+      "rewards": {
+        "cobble_dollars": 45,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:poke_ball": 1
+        }
+      }
+    },
+    {
+      "id": "journey_new_faces",
+      "title": "New Faces",
+      "description": "Catch 3 different Pokémon species.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "catch_unique",
+      "amount": 3,
+      "weight": 1,
+      "rotation_slot": 1,
+      "rewards": {
+        "cobble_dollars": 55,
+        "rare_candy": 0,
+        "items": {}
+      }
+    },
+    {
+      "id": "journey_field_trip",
+      "title": "Field Trip",
+      "description": "Catch wild Pokémon in 2 different biomes.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "habitat_catch",
+      "amount": 2,
+      "weight": 1,
+      "rotation_slot": 1,
+      "rewards": {
+        "cobble_dollars": 60,
+        "rare_candy": 0,
+        "items": {}
+      }
+    },
+    {
+      "id": "journey_sparring",
+      "title": "Wild Sparring",
+      "description": "Defeat 4 wild Pokémon in battle.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "defeat",
+      "amount": 4,
+      "weight": 1,
+      "rotation_slot": 2,
+      "rewards": {
+        "cobble_dollars": 45,
+        "rare_candy": 0,
+        "items": {}
+      }
+    },
+    {
+      "id": "journey_opponents",
+      "title": "Varied Opponents",
+      "description": "Defeat 3 different wild Pokémon species.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "defeat_unique",
+      "amount": 3,
+      "weight": 1,
+      "rotation_slot": 2,
+      "rewards": {
+        "cobble_dollars": 55,
+        "rare_candy": 0,
+        "items": {}
+      }
+    },
+    {
+      "id": "journey_training_drills",
+      "title": "Training Drills",
+      "description": "Gain a Pokémon level through battle experience.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "train",
+      "amount": 1,
+      "weight": 1,
+      "rotation_slot": 2,
+      "rewards": {
+        "cobble_dollars": 55,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:potion": 1
+        }
+      }
+    },
+    {
+      "id": "journey_apricorn_picking",
+      "title": "Apricorn Picking",
+      "description": "Harvest 4 ripe apricorns.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "apricorn",
+      "amount": 4,
+      "weight": 1,
+      "rotation_slot": 3,
+      "rewards": {
+        "cobble_dollars": 35,
+        "rare_candy": 0,
+        "items": {}
+      }
+    },
+    {
+      "id": "journey_berries",
+      "title": "Berry Route",
+      "description": "Harvest 3 ripe berry plants.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "berry",
+      "amount": 3,
+      "weight": 1,
+      "rotation_slot": 3,
+      "rewards": {
+        "cobble_dollars": 35,
+        "rare_candy": 0,
+        "items": {}
+      }
+    },
+    {
+      "id": "journey_ball_workshop",
+      "title": "Ball Workshop",
+      "description": "Craft 4 Poké Balls.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "craft",
+      "amount": 4,
+      "weight": 1,
+      "rotation_slot": 3,
+      "rewards": {
+        "cobble_dollars": 35,
+        "rare_candy": 0,
+        "items": {}
+      },
+      "filters": {
+        "item": "cobblemon:poke_ball"
+      }
+    },
+    {
+      "id": "journey_premier_workshop",
+      "title": "Premier Workshop",
+      "description": "Craft 4 Premier Balls.",
+      "difficulty": "easy",
+      "period": "DAILY",
+      "action": "craft",
+      "amount": 4,
+      "weight": 1,
+      "rotation_slot": 3,
+      "rewards": {
+        "cobble_dollars": 45,
+        "rare_candy": 0,
+        "items": {}
+      },
+      "filters": {
+        "item": "cobblemon:premier_ball"
+      }
+    },
+    {
+      "id": "journey_capture_patrol",
+      "title": "Capture Patrol",
+      "description": "Catch 12 wild Pokémon.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "catch",
+      "amount": 12,
+      "weight": 1,
+      "rotation_slot": 1,
+      "rewards": {
+        "cobble_dollars": 110,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:great_ball": 2
+        }
+      }
+    },
+    {
+      "id": "journey_species_survey",
+      "title": "Species Survey",
+      "description": "Catch 8 different Pokémon species.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "catch_unique",
+      "amount": 8,
+      "weight": 1,
+      "rotation_slot": 1,
+      "rewards": {
+        "cobble_dollars": 130,
+        "rare_candy": 0,
+        "items": {}
+      }
+    },
+    {
+      "id": "journey_wild_circuit",
+      "title": "Wild Circuit",
+      "description": "Defeat 9 different wild Pokémon species.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "defeat_unique",
+      "amount": 9,
+      "weight": 1,
+      "rotation_slot": 1,
+      "rewards": {
+        "cobble_dollars": 120,
+        "rare_candy": 0,
+        "items": {}
+      }
+    },
+    {
+      "id": "journey_grass_specialist",
+      "title": "Grass Specialist",
+      "description": "Catch 5 wild Grass-type Pokémon.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "catch",
+      "amount": 5,
+      "weight": 1,
+      "rotation_slot": 1,
+      "rewards": {
+        "cobble_dollars": 120,
+        "rare_candy": 0,
+        "items": {}
+      },
+      "filters": {
+        "pokemon_type": "grass"
+      }
+    },
+    {
+      "id": "journey_water_specialist",
+      "title": "Water Specialist",
+      "description": "Catch 5 wild Water-type Pokémon.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "catch",
+      "amount": 5,
+      "weight": 1,
+      "rotation_slot": 1,
+      "rewards": {
+        "cobble_dollars": 120,
+        "rare_candy": 0,
+        "items": {}
+      },
+      "filters": {
+        "pokemon_type": "water"
+      }
+    },
+    {
+      "id": "journey_pokedex_fieldwork",
+      "title": "Pokédex Fieldwork",
+      "description": "Scan 12 different wild species with a Pokédex.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "scan",
+      "amount": 12,
+      "weight": 1,
+      "rotation_slot": 2,
+      "rewards": {
+        "cobble_dollars": 120,
+        "rare_candy": 0,
+        "items": {}
+      }
+    },
+    {
+      "id": "journey_regional_survey",
+      "title": "Habitat Survey",
+      "description": "Catch wild Pokémon in 5 different biomes.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "habitat_catch",
+      "amount": 5,
+      "weight": 1,
+      "rotation_slot": 2,
+      "rewards": {
+        "cobble_dollars": 140,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:great_ball": 2
+        }
+      }
+    },
+    {
+      "id": "journey_next_stage",
+      "title": "The Next Stage",
+      "description": "Evolve 2 Pokémon.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "evolve",
+      "amount": 2,
+      "weight": 1,
+      "rotation_slot": 3,
+      "rewards": {
+        "cobble_dollars": 130,
+        "rare_candy": 0,
+        "items": {}
+      }
+    },
+    {
+      "id": "journey_team_training",
+      "title": "Team Training",
+      "description": "Gain 6 Pokémon levels through battle experience.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "train",
+      "amount": 6,
+      "weight": 1,
+      "rotation_slot": 3,
+      "rewards": {
+        "cobble_dollars": 120,
+        "rare_candy": 0,
+        "items": {}
+      }
+    },
+    {
+      "id": "journey_endurance",
+      "title": "Endurance Circuit",
+      "description": "Defeat 20 wild Pokémon in battle.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "defeat",
+      "amount": 20,
+      "weight": 1,
+      "rotation_slot": 3,
+      "rewards": {
+        "cobble_dollars": 120,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:potion": 2
+        }
+      }
+    },
+    {
+      "id": "journey_orchard_round",
+      "title": "Orchard Round",
+      "description": "Harvest 20 ripe apricorns.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "apricorn",
+      "amount": 20,
+      "weight": 1,
+      "rotation_slot": 4,
+      "rewards": {
+        "cobble_dollars": 90,
+        "rare_candy": 0,
+        "items": {}
+      }
+    },
+    {
+      "id": "journey_berry_garden",
+      "title": "Berry Garden",
+      "description": "Harvest 14 ripe berry plants.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "berry",
+      "amount": 14,
+      "weight": 1,
+      "rotation_slot": 4,
+      "rewards": {
+        "cobble_dollars": 100,
+        "rare_candy": 0,
+        "items": {}
+      }
+    },
+    {
+      "id": "journey_great_workshop",
+      "title": "Great Ball Workshop",
+      "description": "Craft 8 Great Balls.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "craft",
+      "amount": 8,
+      "weight": 1,
+      "rotation_slot": 4,
+      "rewards": {
+        "cobble_dollars": 105,
+        "rare_candy": 0,
+        "items": {}
+      },
+      "filters": {
+        "item": "cobblemon:great_ball"
+      }
+    },
+    {
+      "id": "journey_lure_workshop",
+      "title": "Lure Ball Workshop",
+      "description": "Craft 8 Lure Balls.",
+      "difficulty": "normal",
+      "period": "WEEKLY",
+      "action": "craft",
+      "amount": 8,
+      "weight": 1,
+      "rotation_slot": 4,
+      "rewards": {
+        "cobble_dollars": 110,
+        "rare_candy": 0,
+        "items": {}
+      },
+      "filters": {
+        "item": "cobblemon:lure_ball"
+      }
+    },
+    {
+      "id": "journey_healing_station",
+      "title": "Field Clinic",
+      "description": "Craft a healing machine.",
+      "difficulty": "hard",
+      "period": "WEEKLY",
+      "action": "craft",
+      "amount": 1,
+      "weight": 1,
+      "rotation_slot": 4,
+      "rewards": {
+        "cobble_dollars": 150,
+        "rare_candy": 0,
+        "items": {}
+      },
+      "filters": {
+        "item": "cobblemon:healing_machine"
+      }
+    },
+    {
+      "id": "journey_egg_nursery",
+      "title": "Egg Nursery",
+      "description": "Hatch a Pokémon egg.",
+      "difficulty": "hard",
+      "period": "WEEKLY",
+      "action": "hatch",
+      "amount": 1,
+      "weight": 1,
+      "rotation_slot": 0,
+      "rewards": {
+        "cobble_dollars": 150,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:great_ball": 2
+        }
+      }
+    },
+    {
+      "id": "journey_trainer_duel",
+      "title": "Trainer Duels",
+      "description": "Win 2 battles against NPC trainers.",
+      "difficulty": "hard",
+      "period": "WEEKLY",
+      "action": "battle",
+      "amount": 2,
+      "weight": 1,
+      "rotation_slot": 0,
+      "rewards": {
+        "cobble_dollars": 160,
+        "rare_candy": 0,
+        "items": {}
+      }
+    },
+    {
+      "id": "journey_field_medic",
+      "title": "Field Medic",
+      "description": "Fully heal 3 different Pokémon after they faint in wild battles.",
+      "difficulty": "hard",
+      "period": "WEEKLY",
+      "action": "heal",
+      "amount": 3,
+      "weight": 1,
+      "rotation_slot": 0,
+      "rewards": {
+        "cobble_dollars": 140,
+        "rare_candy": 0,
+        "items": {}
+      }
+    }
+  ]
+}

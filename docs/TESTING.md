@@ -1,11 +1,35 @@
 # Pruebas de Daily Quest
 
-## Compilación y regresión
+## Catálogo final de 800 misiones
+
+La compilación aislada con Java 21 y Gradle 8.14.3 pasó **28 pruebas JUnit** con cero fallos. Cubren la distribución 600/200, la conservación de las 28 originales, ambas traducciones, las firmas funcionales sin cantidades, los filtros tipados, el progreso de objetivos compuestos, la rotación 10/5 y la economía a 7, 30 y 90 días. La prueba de cierre abrupto inicia otro proceso Java, termina tras guardar la reserva de un hito y verifica que la reapertura conserva los PX y rechaza una segunda reserva.
+
+El GameTest de servidor dedicado arrancó con Minecraft 1.21.1, Fabric, Cobblemon 1.8.4F y CobbleDollars. Validó las 800 definiciones con los registros cargados, encontró 571 candidatas a rotación en el mundo de la prueba y comprobó el reparto 10/5. [Informe XML de GameTest](qa/trainer-journey-final/gametest.xml).
+
+Las pruebas gráficas se ejecutaron en mundos de QA del perfil `CASINO PRUEBAS` de Modrinth App. Los comandos prepararon las condiciones del mundo y los eventos procedieron de acciones del juego.
+
+| Mundo | Resultado observado |
+| --- | --- |
+| `Codex QA 800 Migration` | Al abrir con el nuevo JAR conservó el tablero activo de 3 diarias y 5 semanales, los 200 PX, tres recompensas ya cobradas y tres entradas en el historial. Al vencer los ciclos en la copia, se aplicaron las nuevas cuotas 10/5 con los mismos PX y registros históricos. |
+| `Codex QA 800 Rotation` | El diario mostró 10 diarias y 5 semanales con la élite opcional. Dos cosechas de bayas Zidra completaron la primera etapa de una misión compuesta. El progreso pasó a 4/4 en esa etapa y a 1/2 en la misión. Los PX se mantuvieron hasta completar el objetivo entero. |
+| `Codex QA 800 Sources` | Una victoria real contra un PNJ de Cobblemon acreditó 1/1 y 10 PX. Un Raichu salvaje debilitó al Magikarp del equipo y el servidor guardó ese estado. El comando de curación de Cobblemon completó la misión de recuperación una sola vez e incrementó el total a 20 PX. Repetir la curación con el equipo sano conservó esos 20 PX. |
+
+Capturas del cliente a 1920 × 1080 con escalas de GUI 3 y 4, tomadas con F2. El diario permitió cambiar de pestaña, recorrer los objetivos, consultar descripciones largas, contadores por etapa y premios, y distinguir la dificultad élite.
+
+- [Tablero diario](qa/trainer-journey-final/diarias-gui3.png)
+- [Progreso de una misión compuesta](qa/trainer-journey-final/objetivos-compuestos-gui3.png)
+- [Tablero semanal y élite opcional](qa/trainer-journey-final/semanal-elite-gui3.png)
+- [Tablero diario, escala 4](qa/trainer-journey-final/diarias-gui4.png)
+- [Final del tablero semanal, escala 4](qa/trainer-journey-final/semanales-gui4.png)
+
+Quedan pendientes una eclosión real, una sesión multijugador por red y una interrupción durante la entrega real de un premio en Minecraft. El perfil carece de una integración de crianza identificada que emita el evento de eclosión. El cierre abrupto en JUnit cubre el guardado de la reserva del hito.
+
+## Compilación y regresión de la base 368688e
 
 - Java 21 y Gradle 8.14.3. `--offline clean test build` en una copia aislada bajo `build/trainer-qa/source`. Resultado de la última ejecución con los cambios de Trainer’s Journey. 18 pruebas, 0 fallos y JAR remapeado de 1.2.0.
 - Las pruebas cubren la rotación y el cálculo del calendario, la configuración migrada, las definiciones retiradas que siguen activas, los topes de progreso, el guardado atómico, los bonos por ciclo, la racha y el cobro de hitos tras serializar los datos.
 
-## Minecraft 1.21.1 en Modrinth App
+## Pruebas de la base 368688e en Modrinth App
 
 Perfil `CASINO PRUEBAS` con Fabric, Cobblemon 1.8.4F y CobbleDollars 2.0.0+Beta-6.1. Las pruebas usaron un mundo nuevo y dos copias de QA. Los comandos prepararon Pokémon, ingredientes y un bonguri maduro en esos mundos. Las acciones que acreditaron progreso se ejecutaron desde el cliente de juego.
 

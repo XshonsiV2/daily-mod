@@ -1,0 +1,44 @@
+# Daily Quest 1.2 · Catálogo y balance
+
+El banco bilingüe del ZIP se convirtió al esquema ejecutable del mod. Las 28 definiciones de `368688e` conservan sus identificadores, objetivos y premios. Las 772 nuevas usan los eventos y registros de Cobblemon 1.8.4F. La validación estructural compara las acciones, los filtros y los criterios de diversidad de cada objetivo sin usar las cantidades para distinguir misiones.
+
+| Dificultad | Diarias | Semanales | PX por misión |
+| --- | ---: | ---: | ---: |
+| Fácil | 220 | 20 | 10 |
+| Normal | 260 | 60 | 18 |
+| Difícil | 120 | 80 | 28 |
+| Élite | 0 | 40 | 42 |
+| Total | 600 | 200 | |
+
+La rotación selecciona 4 fáciles, 4 normales y 2 difíciles cada día. Cada semana selecciona 1 fácil, 1 normal, 2 difíciles y 1 élite opcional. La selección ponderada favorece actividades distintas y reparte los candidatos en grupos de cuatro ciclos. Si faltan candidatos en un grupo, se amplía la búsqueda determinista dentro de la misma dificultad. Los tableros y sus reglas se guardan hasta el siguiente reinicio.
+
+La rotación se apoya en los spawns habilitados por Cobblemon, las dimensiones y biomas disponibles en el generador y las recetas de fabricación cargadas. Las misiones que dependen de eclosión, PNJ o curación después de combate quedan disponibles en configuraciones administradas. La disponibilidad a distancia razonable del jugador depende de la generación y de los requisitos de aparición.
+
+El bono diario es de 30 PX y el semanal de 65 PX. Completar las 10 diarias da **198 PX** con su bono. Completar las 5 semanales da **191 PX** con el bono de las cuatro requeridas. El tramo de nivel mantiene 180 PX iniciales, el incremento de 70 PX y el nivel máximo 30. Si un mundo conservaba las seis tasas predeterminadas de la versión previa, se actualizan. Las tasas personalizadas, el XP acumulado, las reclamaciones, los rangos configurados y la curva se conservan.
+
+Las nuevas misiones tienen topes de 15, 22 y 32 CobbleDollars para las bandas diarias, y 35, 55, 75 y 110 para las semanales. Los premios incluyen Poké Balls, medicinas, bayas, caramelos y piedras evolutivas. Las nuevas misiones con fabricación de Poké Balls otorgan PX como recompensa para evitar ciclos de compra de ingredientes, fabricación y reventa. Las recompensas de las 28 misiones originales mantienen sus importes.
+
+## Simulación
+
+La prueba `ChallengeBalanceTest` ejecuta la rotación desde el 7 de diciembre de 2026 y suma los premios definidos en el catálogo. Excluye las misiones que requieren eclosión, PNJ o curación especial. Mide los CobbleDollars directos de Daily Quest. Las cifras varían con las misiones sorteadas, los registros del mundo, la reventa y los ingresos de otros mods.
+
+| Actividad | Días | PX | Nivel | CobbleDollars |
+| --- | ---: | ---: | ---: | ---: |
+| Ocasional | 7 | 124 | 1 | 184 |
+| Ocasional | 30 | 534 | 3 | 823 |
+| Ocasional | 90 | 1.602 | 6 | 2.453 |
+| Habitual | 7 | 742 | 3 | 937 |
+| Habitual | 30 | 3.212 | 8 | 4.128 |
+| Habitual | 90 | 9.590 | 15 | 12.585 |
+| Intensiva | 7 | 1.577 | 5 | 1.650 |
+| Intensiva | 30 | 6.704 | 12 | 7.144 |
+| Intensiva | 90 | 20.112 | 22 | 21.684 |
+
+La actividad ocasional completa dos fáciles y una normal en tres días por semana, más una semanal fácil. La habitual juega cinco días con una diaria completa, cuatro días de ocho misiones y tres semanales. La intensiva completa todos los tableros incluidos los extras. La semana se liquida al finalizar siete días en la simulación.
+
+## Adaptaciones del banco
+
+- La captura de Pidgey exige el hábitat de llanuras. La evolución de tipo Normal quedó definida como la transición de Rattata a Raticate.
+- El entrenamiento de tres Pokémon exige que cada uno gane un nivel por experiencia de combate. Los demás objetivos de PX de combate acreditan PX del evento real y los de nivel mantienen su contador aparte.
+- La recuperación exige curación completa tras debilitarse en combate salvaje. Los objetivos de bayas por cantidad usan los objetos que emitió la cosecha y los de variedad registran el cultivo.
+- Cada parte de una misión compuesta tiene su propio contador y sus claves de repetición. El bono, la experiencia y el cobro usan el estado completado de la misión entera.

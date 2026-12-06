@@ -1,5 +1,7 @@
 # Decisiones de trabajo
 
+## Base 368688e
+
 - Trainer’s Journey se desarrolla en `development/v1.2-trainers-journey` desde `583426a`. `downloads` contiene los artefactos de referencia.
 - Java 21, Minecraft 1.21.1, Fabric, Cobblemon 1.8.4F y CobbleDollars 2.0.0+Beta-6.1 siguen fijados como en 1.1.0. Kotlin stdlib 2.2.20 se usa únicamente para compilar firmas de la API tipada de Cobblemon.
 - Las diarias sortean una captura, un combate o entrenamiento y una actividad de suministros. Las semanales sortean cuatro objetivos centrales y un extra cuando hay candidatos. El intercambio se mantiene en configuraciones personalizadas y ciclos heredados. La racha requiere una diaria individual por ciclo.
@@ -7,3 +9,9 @@
 - La dificultad considera acceso al equipo, ingredientes, tiempo y esfuerzo. La captura inicial y las tareas de suministros dan una vía corta para la racha. El escaneo requiere Pokédex. La eclosión, los combates con PNJ y la recuperación tras un debilitamiento se ofrecen como extras. La recuperación exige un debilitamiento registrado frente a un Pokémon salvaje y una curación completa posterior.
 - La experiencia se abona al completar el objetivo y se guarda en la misma escritura que su progreso. Los hitos y recompensas de misiones se reservan en disco antes de entregar objetos o moneda. Ante un cierre abrupto entre ambos pasos puede quedar un cobro registrado con una entrega pendiente de revisar por un administrador. Un reintento automático en esa situación podría duplicar la entrega.
 - El perfil de QA es `CASINO PRUEBAS` en Modrinth App. Las pruebas usan un mundo nuevo y una copia de un mundo de QA 1.1.0.
+
+## Catálogo final
+
+- El catálogo de 800 conserva las 28 definiciones iniciales. La rotación predeterminada sigue cuotas por dificultad, favorece actividades distintas y deja la quinta semanal fuera del bono. Las plazas personalizadas anteriores mantienen sus reglas mientras sigan activas.
+- El balance final y su simulación están en [Catálogo y balance](BALANCE.md). El cálculo usa los premios ejecutables de las definiciones y conserva los importes de las 28 iniciales.
+- Las capturas de QA usan el capturador interno de Minecraft. Para controlar la interfaz de prueba, se identifica por adelantado el cliente con su título y el identificador de ventana.

@@ -1,6 +1,6 @@
 # Daily Quest
 
-Daily Quest 1.2.0 adds 28 curated Cobblemon objectives to Minecraft 1.21.1.
+Daily Quest 1.2.0 adds 800 curated Cobblemon missions to Minecraft 1.21.1.
 The Spanish and English journals show each player's active missions, trainer
 rank, experience, daily streak, milestones and claim history.
 
@@ -28,9 +28,10 @@ Cobblemon and CobbleDollars are required on both sides by their own mod metadata
 - Daily boards rotate at 17:00 UTC. Weekly boards rotate Monday at 17:00 UTC.
   Complete every core mission on a board for its XP bonus.
 
-The default rotation draws three core daily missions and four core weekly
-missions. An optional weekly mission may require breeding, NPC battles or
-battle recovery. Optional missions can grant XP and rewards of their own.
+The default rotation draws ten daily missions and five weekly missions across
+difficulty tiers. The fifth weekly mission is an optional Elite mission.
+Owned Pokémon training, wild observations and crafting also appear as stages
+inside compound missions, which require every stage to be completed.
 
 ## Server configuration and migration
 
@@ -38,8 +39,9 @@ Use `/challenges status` to inspect the active cycles. Use
 `/challenges reload` as an operator to reload the catalog and trainer settings.
 
 - `<world>/config/cobbleverse_challenges/catalog.json` defines missions and
-  rewards. Use `rotation_slot` 1–3 for daily core missions and 1–4 for weekly
-  core missions. Leave the field out or set it to 0 for optional rotation.
+  rewards. The default `rotation_mode` is `difficulty`. Custom catalogs can
+  keep the `slots` mode with `rotation_slot` 1–3 for daily core missions and
+  1–4 for weekly core missions. Use slot 0 for optional rotation.
 - `<world>/config/cobbleverse_challenges/progression.json` controls whether
   progression is enabled, XP by difficulty, board bonuses, the level curve,
   the level cap, ranks, and milestone item rewards. Rank entries use
@@ -48,27 +50,28 @@ Use `/challenges status` to inspect the active cycles. Use
 - `<world>/data/cobbleverse_challenges/state.json` stores the active boards
   and player progress, claims, history and trainer data.
 
-An upgrade from 1.1.0 backs up the configured catalog to
-`catalog.pre-1.2.0.json`, removes exact matches to old bundled definitions, and
-keeps customized definitions and settings. Existing missions remain active
-through the end of their cycle with their saved progress and rewards. The
-new catalog supplies the next cycle. Trainer progression starts at level 1.
-Previously completed objectives remain claimable based on their saved state.
+Catalog upgrades back up the configured catalog to
+`catalog.pre-final-rotation.json`. Upgrades from 1.1.0 remove exact matches to
+retired definitions. The standard 28-mission catalog grows to 800 definitions.
+Custom catalogs preserve their configuration. Active missions, progress and
+rewards last through the end of their cycle. Trainer XP and claims stay in the
+saved world.
 
 ## Progress sources
 
 Cobblemon's server events report captures, wild battle knockouts, NPC
 victories, evolution, egg collection and hatching, Pokédex scans, harvests,
-and Pokémon levels gained from battle. Unique-species and biome missions
-record distinct qualifying captures, knockouts or scans during the cycle.
+and Pokémon experience and levels gained from battle. Missions can combine
+species, type, habitat or capture ball predicates. Acquisition, diversity and
+multi-stage counters are stored separately for each active objective.
 Recovery credit requires a wild-battle faint followed by a full heal of
 that Pokémon, once per Pokémon and cycle.
 
 Crafting reads the server's crafted-item statistics. Legacy or custom mining,
 fishing, trade and exploration definitions remain supported. The
-optional `filters` object supports `pokemon_type` for `catch` and `defeat`,
-`item` for `craft`, `block` for `mine`, and `biome` for `explore`. Use one
-filter per mission.
+optional `filters` object supports the predicates applicable to each event.
+A compound mission uses the `objectives` array in the same order as its
+description. See the bundled catalog for examples.
 
 ## Build and tests
 

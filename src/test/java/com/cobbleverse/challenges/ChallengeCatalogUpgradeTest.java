@@ -30,7 +30,7 @@ class ChallengeCatalogUpgradeTest {
             """);
 
         assertTrue(ChallengeCatalogUpgrade.needsUpgrade(configured));
-        JsonObject result = ChallengeCatalogUpgrade.migrate(configured, defaults, v2, v2);
+        JsonObject result = ChallengeCatalogUpgrade.migrate(configured, defaults, v2, v2, v2);
         assertFalse(ChallengeCatalogUpgrade.needsUpgrade(result));
         assertTrue(result.get("admin_setting").getAsBoolean());
         var rows = result.getAsJsonArray("challenges");
@@ -39,7 +39,7 @@ class ChallengeCatalogUpgradeTest {
             assertEquals(configured.getAsJsonArray("challenges").get(index + 1), rows.get(index));
         }
         assertEquals("journey_new", rows.get(3).getAsJsonObject().get("id").getAsString());
-        assertEquals(result, ChallengeCatalogUpgrade.migrate(result, defaults, v2, v2));
+        assertEquals(result, ChallengeCatalogUpgrade.migrate(result, defaults, v2, v2, v2));
     }
 
     @Test
@@ -53,7 +53,32 @@ class ChallengeCatalogUpgradeTest {
         JsonObject defaults = parse("""
             {"challenges":[{"id":"journey_test","action":"catch"}]}
             """);
-        assertEquals(defaults.get("challenges"), ChallengeCatalogUpgrade.migrate(v1, defaults, v1, v2).get("challenges"));
+        assertEquals(defaults.get("challenges"), ChallengeCatalogUpgrade.migrate(v1, defaults, v1, v2, v2).get("challenges"));
+    }
+
+    @Test
+    void upgradesTheStandardV3PoolAndKeepsCustomV3Pools() throws Exception {
+        JsonObject old = parse("""
+            {"catalog_version":3,"challenges":[{"id":"base","description":"Stock"}]}
+            """);
+        JsonObject revised = parse("""
+            {"catalog_version":4,"rotation_mode":"difficulty","challenges":[
+              {"id":"base","description":"Stock"},{"id":"next","description":"New"}
+            ]}
+            """);
+        JsonObject edited = parse("""
+            {"catalog_version":3,"challenges":[{"id":"base","description":"Administrator text"}]}
+            """);
+        JsonObject upgraded = ChallengeCatalogUpgrade.migrate(edited, revised, old, old, old);
+        assertEquals("difficulty", upgraded.get("rotation_mode").getAsString());
+        assertEquals(2, upgraded.getAsJsonArray("challenges").size());
+        assertEquals(edited.getAsJsonArray("challenges").get(0), upgraded.getAsJsonArray("challenges").get(0));
+        JsonObject independent = parse("""
+            {"catalog_version":3,"challenges":[{"id":"custom","description":"Private pool"}]}
+            """);
+        JsonObject kept = ChallengeCatalogUpgrade.migrate(independent, revised, old, old, old);
+        assertFalse(kept.has("rotation_mode"));
+        assertEquals(independent.get("challenges"), kept.get("challenges"));
     }
 
     @Test

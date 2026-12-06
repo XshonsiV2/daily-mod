@@ -1,9 +1,10 @@
 # Arquitectura de Daily Quest
 
 - Fabric carga `CobbleverseChallenges` y `CobbleverseChallengesClient` desde `src/main`. `fabric.mod.json` declara ambos puntos de entrada.
-- `ChallengeManager` controla los ciclos, el progreso y los cobros en el hilo del servidor. `TrainerProgress` aplica la curva de niveles, los bonos por ciclo, las rachas y los hitos. El progreso, los recibos de experiencia y los cobros se guardan en un mismo archivo mediante `AtomicStateFile`.
-- `ChallengeCatalogUpgrade` elimina coincidencias exactas con los catálogos antiguos y mantiene entradas editadas y campos adicionales. El servidor guarda las definiciones activas antes de cambiar el catálogo para restaurarlas también tras reiniciar. El respaldo local conserva el catálogo previo.
-- `CobblemonBridge` usa eventos tipados de Cobblemon 1.8.4. `VanillaChallengeEvents` conserva las estadísticas de fabricación y las señales de misiones heredadas. Los objetivos por especie, hábitat o Pokémon guardan sus claves únicas por misión y ciclo.
-- `ChallengeNetworking` comunica el estado al diario. El cliente envía el identificador y el ciclo de la misión o el nivel del hito. El servidor comprueba disponibilidad, progreso y cobro previo. Un paquete de un ciclo vencido no puede cobrar en el siguiente.
-- `ChallengeScreen` y `ClientChallengeState` muestran el diario y la progresión del entrenador. Las traducciones antiguas siguen empaquetadas para el historial y los ciclos migrados.
-- Las pruebas unitarias viven en `src/test`.
+- `ChallengeManager` controla ciclos, progreso y cobros en el hilo del servidor. `TrainerProgress` aplica niveles, bonos, rachas e hitos. El estado compartido guarda progreso, recibos de experiencia y cobros mediante `AtomicStateFile`.
+- `ChallengeCatalogUpgrade` preserva las definiciones activas como instantáneas y mantiene las entradas personalizadas. La rotación que se aplicó al crear cada tablero forma parte de la instantánea. El respaldo local conserva el catálogo configurado antes de migrar.
+- `ChallengeRotation` aplica las cuotas por dificultad a los candidatos de `ChallengeAvailability`. La disponibilidad consulta spawns, dimensiones, biomas y recetas cargados. Los catálogos personalizados pueden mantener la rotación por plazas.
+- `ChallengeFilters` valida los filtros permitidos por cada acción. `CobblemonBridge` usa eventos tipados de Cobblemon 1.8.4F y `VanillaChallengeEvents` conserva las señales de fabricación y compatibilidad heredada.
+- Las misiones compuestas guardan el avance de cada objetivo bajo su propia clave en el mismo estado de ciclo. El identificador principal recibe el número de objetivos completos. La experiencia y el cobro comprueban la misión completa.
+- `ChallengeNetworking` sincroniza el estado del diario. Cada cobro comprueba en el servidor el ciclo activo, la disponibilidad, el avance y los recibos anteriores.
+- `ChallengeScreen` y `ClientChallengeState` muestran dificultad, recompensas y avance por etapas. Las traducciones antiguas siguen disponibles para el historial y las misiones migradas.

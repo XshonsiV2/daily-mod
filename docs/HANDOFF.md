@@ -1,7 +1,7 @@
 # Traspaso de Daily Quest
 
-1. Confirma `development/v1.2-trainers-journey` y la base `583426a` en [el estado](PROJECT_STATE.md).
-2. Consulta `graphify-out/graph.json` y Serena para navegar los símbolos. [Arquitectura](ARCHITECTURE.md) describe la migración, el guardado y la integración con Cobblemon.
-3. Usa el JAR de `build/libs/daily-quest-1.2.0.jar` con Java 21. La evidencia del cliente y la cobertura de casos están en [las pruebas](TESTING.md).
-4. Queda pendiente ampliar la prueba de juego a bayas, eclosión, curación, combate contra PNJ y multijugador en servidor dedicado. Las firmas de eventos corresponden al JAR fijado de Cobblemon 1.8.4F.
-5. El guardado reserva cada cobro antes de entregar el premio. Queda por verificar el comportamiento ante un cierre abrupto durante la entrega de objetos o CobbleDollars. El detalle de esa ventana está en [las decisiones](DECISIONS.md).
+1. Trabaja en `development/v1.2-trainers-journey`. La revisión del catálogo final parte de `368688e`. Consulta [el estado](PROJECT_STATE.md) y [el balance](BALANCE.md).
+2. Usa `graphify-out/graph.json` y Serena para localizar el motor de filtros, la rotación y los eventos de Cobblemon. [Arquitectura](ARCHITECTURE.md) describe el estado que debe conservarse durante el siguiente ciclo.
+3. El JAR remapeado está en `build/libs/daily-quest-1.2.0.jar`. Consulta [las pruebas](TESTING.md) antes de repetir QA.
+4. Verifica la eclosión con una integración de crianza que emita `HATCH_EGG_POST`. El perfil comprobado carga el evento de Cobblemon 1.8.4F y carece de un productor de eclosiones identificado.
+5. Queda por probar la conexión multijugador al servidor dedicado y la interrupción durante una entrega real de objetos o CobbleDollars. El arranque dedicado en GameTest y la interrupción del proceso de prueba tras reservar un hito tienen cobertura separada.

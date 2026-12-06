@@ -38,10 +38,10 @@ class ChallengeManagerTest {
 
         Set<String> dualType = Set.of("grass", "poison");
         assertTrue(ChallengeManager.updateProgress(board, progress, Set.of(), "catch",
-            challenge -> challenge.matchesTarget(dualType) ? 1 : 0));
+            challenge -> challenge.matchesTarget(Map.of("pokemon_type", dualType)) ? 1 : 0));
         assertEquals(Map.of("any", 1, "grass", 1), progress);
         assertTrue(ChallengeManager.updateProgress(board, progress, Set.of(), "catch",
-            challenge -> challenge.matchesTarget(Set.of()) ? 1 : 0));
+            challenge -> challenge.matchesTarget(Map.of()) ? 1 : 0));
         assertEquals(Map.of("any", 2, "grass", 1), progress);
     }
 
@@ -92,6 +92,9 @@ class ChallengeManagerTest {
         objective.amount = 3;
         objective.weight = 1;
         objective.filterValue = filterValue;
+        if (filterValue != null && action.equals("catch")) {
+            objective.validatedFilters = Map.of("pokemon_type", filterValue);
+        }
         return objective;
     }
 }

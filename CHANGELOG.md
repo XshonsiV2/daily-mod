@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 · Final catalog and balance
+
+- Expanded the catalog to 800 bilingual Cobblemon missions while preserving the original 28.
+- Added difficulty-based 10/5 rotations and an optional weekly Elite.
+- Added compound objectives, species and habitat filters, named harvests, and battle XP accounting.
+- Rebalanced default Trainer XP and rewards while preserving configured rates and saved progress.
+
 ## 1.2.0 · Trainer's Journey
 
 - Rebuilt the default catalog around 28 Cobblemon objectives and solo core rotations.
