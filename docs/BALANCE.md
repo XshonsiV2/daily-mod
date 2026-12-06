@@ -1,6 +1,6 @@
 # Daily Quest 1.2 · Catálogo y balance
 
-El banco bilingüe del ZIP se convirtió al esquema ejecutable del mod. Las 28 definiciones de `368688e` conservan sus identificadores, objetivos y premios. Las 772 nuevas usan los eventos y registros de Cobblemon 1.8.4F. La validación estructural compara las acciones, los filtros y los criterios de diversidad de cada objetivo sin usar las cantidades para distinguir misiones.
+El banco bilingüe del ZIP se convirtió al esquema ejecutable del mod. Las 28 definiciones de `368688e` conservan sus identificadores y objetivos. Las 772 nuevas usan los eventos y registros de Cobblemon 1.8.4F. La validación estructural compara las acciones, los filtros y los criterios de diversidad de cada objetivo sin usar las cantidades para distinguir misiones.
 
 | Dificultad | Diarias | Semanales | PX por misión |
 | --- | ---: | ---: | ---: |
@@ -16,7 +16,9 @@ La rotación se apoya en los spawns habilitados por Cobblemon, las dimensiones y
 
 El bono diario es de 30 PX y el semanal de 65 PX. Completar las 10 diarias da **198 PX** con su bono. Completar las 5 semanales da **191 PX** con el bono de las cuatro requeridas. El tramo de nivel mantiene 180 PX iniciales, el incremento de 70 PX y el nivel máximo 30. Si un mundo conservaba las seis tasas predeterminadas de la versión previa, se actualizan. Las tasas personalizadas, el XP acumulado, las reclamaciones, los rangos configurados y la curva se conservan.
 
-Las nuevas misiones tienen topes de 15, 22 y 32 CobbleDollars para las bandas diarias, y 35, 55, 75 y 110 para las semanales. Los premios incluyen Poké Balls, medicinas, bayas, caramelos y piedras evolutivas. Las nuevas misiones con fabricación de Poké Balls otorgan PX como recompensa para evitar ciclos de compra de ingredientes, fabricación y reventa. Las recompensas de las 28 misiones originales mantienen sus importes.
+Cada misión toma un paquete completo del catálogo 1.1.0 en `583426a`, con los mismos CobbleDollars, caramelos raros y objetos de ese paquete. Se conservan las coincidencias directas. Para los objetivos nuevos, la referencia se elige por período, dificultad y similitud de la actividad y el esfuerzo. Las diarias pagan 750, 1.750 o 3.500 CobbleDollars. Las semanales pagan 3.000, 7.000, 14.000 o 26.000. Ganar PX de entrenador y cobrar el paquete tradicional siguen siendo operaciones independientes.
+
+Al actualizar un mundo con el catálogo de `4fd9046`, los paquetes de las definiciones predeterminadas se sustituyen para los próximos ciclos. La migración conserva los premios prometidos en el tablero activo y las definiciones que editó el administrador.
 
 ## Simulación
 
@@ -24,15 +26,15 @@ La prueba `ChallengeBalanceTest` ejecuta la rotación desde el 7 de diciembre de
 
 | Actividad | Días | PX | Nivel | CobbleDollars |
 | --- | ---: | ---: | ---: | ---: |
-| Ocasional | 7 | 124 | 1 | 184 |
-| Ocasional | 30 | 534 | 3 | 823 |
-| Ocasional | 90 | 1.602 | 6 | 2.453 |
-| Habitual | 7 | 742 | 3 | 937 |
-| Habitual | 30 | 3.212 | 8 | 4.128 |
-| Habitual | 90 | 9.590 | 15 | 12.585 |
-| Intensiva | 7 | 1.577 | 5 | 1.650 |
-| Intensiva | 30 | 6.704 | 12 | 7.144 |
-| Intensiva | 90 | 20.112 | 22 | 21.684 |
+| Ocasional | 7 | 124 | 1 | 12.750 |
+| Ocasional | 30 | 534 | 3 | 54.250 |
+| Ocasional | 90 | 1.602 | 6 | 162.750 |
+| Habitual | 7 | 742 | 3 | 88.000 |
+| Habitual | 30 | 3.212 | 8 | 375.500 |
+| Habitual | 90 | 9.590 | 15 | 1.120.000 |
+| Intensiva | 7 | 1.577 | 5 | 183.000 |
+| Intensiva | 30 | 6.704 | 12 | 766.000 |
+| Intensiva | 90 | 20.112 | 22 | 2.298.000 |
 
 La actividad ocasional completa dos fáciles y una normal en tres días por semana, más una semanal fácil. La habitual juega cinco días con una diaria completa, cuatro días de ocho misiones y tres semanales. La intensiva completa todos los tableros incluidos los extras. La semana se liquida al finalizar siete días en la simulación.
 

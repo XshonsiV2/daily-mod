@@ -26,12 +26,14 @@ class ChallengeBalanceTest {
         ChallengeRotation.validate(catalog);
         for (int duration : List.of(7, 30, 90)) {
             long previous = 0;
+            long previousCash = 0;
             for (Activity activity : Activity.values()) {
                 Result result = simulate(catalog, duration, activity);
                 assertTrue(result.xp > previous);
                 assertTrue(result.level <= 22);
-                assertTrue(result.cash < duration * 300);
+                assertTrue(result.cash > previousCash);
                 previous = result.xp;
+                previousCash = result.cash;
                 System.out.printf("%s %d days: %d XP, level %d, %d CD%n",
                     activity, duration, result.xp, result.level, result.cash);
             }

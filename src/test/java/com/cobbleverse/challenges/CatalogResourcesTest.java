@@ -21,11 +21,6 @@ class CatalogResourcesTest {
         "DAILY/easy", 220, "DAILY/normal", 260, "DAILY/hard", 120, "WEEKLY/easy", 20,
         "WEEKLY/normal", 60, "WEEKLY/hard", 80, "WEEKLY/elite", 40
     );
-    private static final Map<String, Integer> CASH_CAPS = Map.of(
-        "DAILY/easy", 15, "DAILY/normal", 22, "DAILY/hard", 32, "WEEKLY/easy", 35,
-        "WEEKLY/normal", 55, "WEEKLY/hard", 75, "WEEKLY/elite", 110
-    );
-
     @Test
     void shipsEightHundredUniquePlayableDefinitionsWithBothLocales() throws Exception {
         JsonObject catalog = readResource("catalog.json");
@@ -47,14 +42,15 @@ class CatalogResourcesTest {
             String period = quest.get("period").getAsString();
             String band = period + "/" + quest.get("difficulty").getAsString();
             counts.merge(band, 1, Integer::sum);
-            if (index < original.size()) assertEquals(original.get(index), quest, id);
-            JsonObject rewards = quest.getAsJsonObject("rewards");
-            if (index >= original.size()) assertTrue(rewards.get("cobble_dollars").getAsInt() <= CASH_CAPS.get(band), id);
+            if (index < original.size()) {
+                JsonObject historic = original.get(index).getAsJsonObject().deepCopy();
+                historic.add("rewards", quest.get("rewards"));
+                assertEquals(historic, quest, id);
+            }
             boolean composite = quest.has("objectives");
             var parts = composite ? quest.getAsJsonArray("objectives").asList() : List.of(quest);
             if (composite) assertEquals(parts.size(), quest.get("amount").getAsInt(), id);
             List<String> predicates = new ArrayList<>();
-            boolean craftsBalls = false;
             for (var entry : parts) {
                 JsonObject part = entry.getAsJsonObject();
                 String action = part.get("action").getAsString();
@@ -64,13 +60,7 @@ class CatalogResourcesTest {
                 String distinct = part.has("distinct") ? part.get("distinct").getAsString() : null;
                 ChallengeFilters.validateDistinct(action, distinct, part.get("amount").getAsInt(), filters);
                 if (action.equals("craft")) assertTrue(filters.getOrDefault("item", "").startsWith("cobblemon:"), id);
-                if (action.equals("craft_ball")) craftsBalls = true;
                 predicates.add(action + "/" + distinct + "/" + new java.util.TreeMap<>(filters));
-            }
-            if (craftsBalls) {
-                assertEquals(0, rewards.get("cobble_dollars").getAsInt(), id);
-                assertEquals(0, rewards.get("rare_candy").getAsInt(), id);
-                assertEquals(0, rewards.getAsJsonObject("items").size(), id);
             }
             predicates.sort(String::compareTo);
             assertTrue(signatures.add(new Objective(period, List.copyOf(predicates))), id);
@@ -81,6 +71,50 @@ class CatalogResourcesTest {
             }
         }
         assertEquals(COUNTS, counts);
+    }
+
+    @Test
+    void restoresAnEntireElevenRewardPackageForEveryQuest() throws Exception {
+        var historical = readResource("catalog-v2.json").getAsJsonArray("challenges");
+        Map<String, Set<JsonObject>> packages = new HashMap<>();
+        for (var entry : historical) {
+            JsonObject quest = entry.getAsJsonObject();
+            packages.computeIfAbsent(rewardBand(quest), key -> new HashSet<>()).add(quest.getAsJsonObject("rewards"));
+        }
+
+        var catalog = readResource("catalog.json");
+        var quests = catalog.getAsJsonArray("challenges");
+        var previousRewards = readResource("catalog-v4-rewards.json");
+        assertEquals(800, previousRewards.size());
+        Set<String> awardedItems = new HashSet<>();
+        for (var entry : quests) {
+            JsonObject quest = entry.getAsJsonObject();
+            String id = quest.get("id").getAsString();
+            JsonObject reward = quest.getAsJsonObject("rewards");
+            JsonObject items = reward.getAsJsonObject("items");
+            assertTrue(packages.get(rewardBand(quest)).contains(reward), id);
+            assertTrue(reward.get("cobble_dollars").getAsInt()
+                > previousRewards.getAsJsonObject(id).get("cobble_dollars").getAsInt(), id);
+            assertFalse(items.isEmpty(), id);
+            awardedItems.addAll(items.keySet());
+            for (var item : items.entrySet()) assertTrue(item.getValue().getAsInt() > 0, id + ": " + item.getKey());
+            if (id.equals("journey_sparring")) assertEquals(historical.get(1).getAsJsonObject().get("rewards"), reward);
+        }
+        assertTrue(awardedItems.containsAll(Set.of("cobblemon:poke_ball", "cobblemon:great_ball", "cobblemon:ultra_ball",
+            "cobblemon:potion", "cobblemon:oran_berry", "cobblemon:revive", "cobblemon:rare_candy",
+            "cobblemon:exp_candy_xs", "cobblemon:exp_candy_m", "cobblemon:exp_candy_xl")));
+
+        JsonObject oldCatalog = catalog.deepCopy();
+        oldCatalog.addProperty("catalog_version", 4);
+        for (var entry : oldCatalog.getAsJsonArray("challenges")) {
+            JsonObject quest = entry.getAsJsonObject();
+            quest.add("rewards", previousRewards.get(quest.get("id").getAsString()));
+        }
+        assertEquals(catalog, ChallengeCatalogUpgrade.updateRewards(oldCatalog, catalog, previousRewards));
+    }
+
+    private static String rewardBand(JsonObject quest) {
+        return quest.get("period").getAsString() + "/" + quest.get("difficulty").getAsString();
     }
 
     private JsonObject readResource(String path) throws Exception {

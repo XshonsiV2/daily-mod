@@ -190,16 +190,21 @@ public final class ChallengeManager {
                 AtomicStateFile.write(config, GSON, configured, MAX_CATALOG_BYTES);
             } else if (this.stateWritable && ChallengeCatalogUpgrade.needsUpgrade(configured)) {
                 try {
-                    JsonObject merged = ChallengeCatalogUpgrade.migrate(configured, readBundledCatalog("catalog.json"),
-                        readBundledCatalog("catalog-v1.json"), readBundledCatalog("catalog-v2.json"), readBundledCatalog("catalog-v3.json"));
+                    boolean rewardsOnly = ChallengeCatalogUpgrade.needsRewardUpdate(configured);
+                    JsonObject defaults = readBundledCatalog("catalog.json");
+                    JsonObject merged = rewardsOnly
+                        ? ChallengeCatalogUpgrade.updateRewards(configured, defaults, readBundledCatalog("catalog-v4-rewards.json"))
+                        : ChallengeCatalogUpgrade.migrate(configured, defaults, readBundledCatalog("catalog-v1.json"),
+                            readBundledCatalog("catalog-v2.json"), readBundledCatalog("catalog-v3.json"));
                     List<Challenge> validated = this.parseCatalog(merged);
                     boolean usesDifficulty = usesDifficultyRotation(merged);
                     List<Challenge> eligible = usesDifficulty ? eligiblePool(validated) : List.of();
-                    Path backup = config.resolveSibling("catalog.pre-final-rotation.json");
+                    Path backup = config.resolveSibling(rewardsOnly
+                        ? "catalog.pre-reward-restore.json" : "catalog.pre-final-rotation.json");
                     if (!Files.exists(backup)) AtomicStateFile.write(backup, GSON, configured, MAX_CATALOG_BYTES);
                     Path state = this.statePath();
                     if (state != null && (!this.dailyCycle.isEmpty() || !this.weeklyCycle.isEmpty())) {
-                        // Freeze active definitions before retiring them from the catalog.
+                        // Preserve the definitions and rewards promised for the active cycles.
                         this.writeProgress(state, nextDaily, nextWeekly);
                     }
                     AtomicStateFile.write(config, GSON, merged, MAX_CATALOG_BYTES);

@@ -11,13 +11,17 @@ import java.util.Set;
 
 final class ChallengeCatalogUpgrade {
     private static final String VERSION_KEY = "catalog_version";
-    private static final int VERSION = 4;
+    private static final int VERSION = 5;
 
     private ChallengeCatalogUpgrade() {
     }
 
     static boolean needsUpgrade(JsonObject catalog) throws IOException {
         return version(catalog) < VERSION;
+    }
+
+    static boolean needsRewardUpdate(JsonObject catalog) throws IOException {
+        return version(catalog) == 4;
     }
 
     private static int version(JsonObject catalog) throws IOException {
@@ -72,6 +76,25 @@ final class ChallengeCatalogUpgrade {
         merged.add("challenges", rows);
         if (!merged.has("rotation_mode") && defaults.has("rotation_mode")) {
             merged.add("rotation_mode", defaults.get("rotation_mode").deepCopy());
+        }
+        markCurrent(merged);
+        return merged;
+    }
+
+    static JsonObject updateRewards(JsonObject configuration, JsonObject defaults, JsonObject previousRewards)
+        throws IOException {
+        JsonObject merged = configuration.deepCopy();
+        if (!needsRewardUpdate(configuration)) return merged;
+
+        Map<String, JsonObject> stock = byId(defaults.getAsJsonArray("challenges"));
+        for (var entry : byId(merged.getAsJsonArray("challenges")).entrySet()) {
+            String id = entry.getKey();
+            JsonObject current = entry.getValue();
+            JsonObject updated = stock.get(id);
+            if (updated == null || !previousRewards.has(id)) continue;
+            JsonObject previous = updated.deepCopy();
+            previous.add("rewards", previousRewards.get(id));
+            if (current.equals(previous)) current.add("rewards", updated.get("rewards").deepCopy());
         }
         markCurrent(merged);
         return merged;

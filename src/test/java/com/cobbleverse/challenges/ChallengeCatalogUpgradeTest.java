@@ -88,6 +88,42 @@ class ChallengeCatalogUpgradeTest {
             """)));
     }
 
+    @Test
+    void restoresOnlyUnmodifiedRewardsOnTheExistingCatalog() throws Exception {
+        JsonObject configured = parse("""
+            {"catalog_version":4,"rotation_mode":"slots","owner_setting":true,"challenges":[
+              {"id":"stock","action":"catch","rewards":{"cobble_dollars":15}},
+              {"id":"priced","action":"catch","rewards":{"cobble_dollars":99}},
+              {"id":"edited","action":"catch","amount":5,"rewards":{"cobble_dollars":15}},
+              {"id":"custom","action":"catch","rewards":{"cobble_dollars":15}}
+            ]}
+            """);
+        JsonObject defaults = parse("""
+            {"catalog_version":5,"challenges":[
+              {"id":"stock","action":"catch","rewards":{"cobble_dollars":750}},
+              {"id":"priced","action":"catch","rewards":{"cobble_dollars":750}},
+              {"id":"edited","action":"catch","amount":1,"rewards":{"cobble_dollars":750}},
+              {"id":"excluded","action":"catch","rewards":{"cobble_dollars":750}}
+            ]}
+            """);
+        JsonObject oldRewards = parse("""
+            {"stock":{"cobble_dollars":15},"priced":{"cobble_dollars":15},"edited":{"cobble_dollars":15}}
+            """);
+        JsonObject result = ChallengeCatalogUpgrade.updateRewards(configured, defaults, oldRewards);
+        assertFalse(ChallengeCatalogUpgrade.needsUpgrade(result));
+        assertEquals("slots", result.get("rotation_mode").getAsString());
+        assertTrue(result.get("owner_setting").getAsBoolean());
+        var rows = result.getAsJsonArray("challenges");
+        var original = configured.getAsJsonArray("challenges");
+        assertEquals(original.size(), rows.size());
+        assertEquals(defaults.getAsJsonArray("challenges").get(0), rows.get(0));
+        assertEquals(15, original.get(0).getAsJsonObject().getAsJsonObject("rewards").get("cobble_dollars").getAsInt());
+        for (int index = 1; index < original.size(); index++) {
+            assertEquals(original.get(index), rows.get(index));
+        }
+        assertEquals(result, ChallengeCatalogUpgrade.updateRewards(result, defaults, oldRewards));
+    }
+
     private static JsonObject parse(String json) {
         return JsonParser.parseString(json).getAsJsonObject();
     }
