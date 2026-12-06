@@ -1,7 +1,11 @@
 # Traspaso de Daily Quest
 
-1. Trabaja en `development/v1.2-trainers-journey`. La revisión del catálogo final parte de `368688e`. Consulta [el estado](PROJECT_STATE.md) y [el balance](BALANCE.md).
-2. Usa `graphify-out/graph.json` y Serena para localizar el motor de filtros, la rotación y los eventos de Cobblemon. [Arquitectura](ARCHITECTURE.md) describe el estado que debe conservarse durante el siguiente ciclo.
-3. El JAR remapeado está en `build/libs/daily-quest-1.2.0.jar`. Consulta [las pruebas](TESTING.md) antes de repetir QA.
-4. Verifica la eclosión con una integración de crianza que emita `HATCH_EGG_POST`. El perfil comprobado carga el evento de Cobblemon 1.8.4F y carece de un productor de eclosiones identificado.
-5. Queda por probar la conexión multijugador al servidor dedicado y la interrupción durante una entrega real de objetos o CobbleDollars. El arranque dedicado en GameTest y la interrupción del proceso de prueba tras reservar un hito tienen cobertura separada.
+Trabaja en `development/v1.2-trainers-journey`. El JAR remapeado está en `build/libs/daily-quest-1.2.0.jar`. La compilación aislada con Java 21 pasó 32 pruebas. Se verificaron el catálogo de 800 misiones, sus traducciones, los paquetes históricos y los diez hitos. [Balance](BALANCE.md) · [Pruebas anteriores en Minecraft](TESTING.md).
+
+La entrega ahora conserva el sobrante de una pila y lo reserva al jugador. Las solicitudes de conexiones cerradas se descartan. Los cobros de misiones e hitos guardan la reserva antes de entregar premios. La prueba de cierre abrupto cubre esa reserva. Si el juego se interrumpe entre la reserva y la entrega, un administrador debe revisar el cobro antes de compensarlo manualmente.
+
+Pendiente en Minecraft
+
+- Instalar el JAR al cerrar la sesión abierta de `CASINO PRUEBAS`. Revisar la tarjeta dorada del nivel 30 y el cobro con inventario parcialmente lleno.
+- Probar una sesión multijugador por red y un cierre durante la entrega real de objetos o CobbleDollars.
+- Verificar la eclosión con una integración de crianza que emita `HATCH_EGG_POST`. El perfil no tiene un productor de eclosiones identificado.

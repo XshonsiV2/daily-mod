@@ -1033,10 +1033,14 @@ public final class ChallengeManager {
         for (int remaining = count; remaining > 0; remaining -= stackSize) {
             stackSize = Math.min(remaining, item.getMaxCount());
             ItemStack stack = new ItemStack((ItemConvertible)item, stackSize);
-            if (!player.getInventory().insertStack(stack) && player.dropItem(stack, false) == null) {
+            player.getInventory().insertStack(stack);
+            if (stack.isEmpty()) continue;
+            var overflow = player.dropItem(stack, false);
+            if (overflow == null) {
                 CobbleverseChallenges.LOGGER.error("Could not deliver item {} to player {} for challenge.", itemId, player.getUuid());
                 return false;
             }
+            overflow.setOwner(player.getUuid());
         }
         return true;
     }
@@ -1045,6 +1049,7 @@ public final class ChallengeManager {
         if (player == null || request == null || request.length() > 128 || this.server == null || !this.server.isOnThread()) {
             return;
         }
+        if (this.server.getPlayerManager().getPlayer(player.getUuid()) != player) return;
         PlayerState state = this.players.computeIfAbsent(player.getUuid(), ignored -> new PlayerState());
         long now = System.nanoTime();
         if (state.lastRequestNanos != 0L && now - state.lastRequestNanos < 250_000_000L) {
