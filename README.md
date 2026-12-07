@@ -33,6 +33,23 @@ difficulty tiers. The fifth weekly mission is an optional Elite mission.
 Owned Pokémon training, wild observations and crafting also appear as stages
 inside compound missions, which require every stage to be completed.
 
+## Default trainer milestones
+
+Claim each milestone once from the Trainer tab. If your inventory is full, the journal marks the reward as pending and delivers the remaining items when space is available.
+
+| Level | CobbleDollars | Items |
+| ---: | ---: | --- |
+| 3 | 5,000 | 10 Great Balls, 5 Exp. Candy S |
+| 5 | 10,000 | 10 Ultra Balls, 5 Exp. Candy M |
+| 8 | 15,000 | 5 Dusk Balls, 5 Rare Candies |
+| 10 | 25,000 | 10 Ultra Balls, 10 Exp. Candy M |
+| 13 | 35,000 | 5 Luxury Balls, 8 Rare Candies |
+| 16 | 50,000 | 10 Quick Balls, 10 Exp. Candy L |
+| 20 | 75,000 | 15 Ultra Balls, 15 Rare Candies |
+| 24 | 100,000 | 1 Ability Capsule, 10 Exp. Candy XL |
+| 27 | 150,000 | 1 Ability Patch, 20 Rare Candies |
+| 30 | 250,000 | 1 Master Ball, 30 Rare Candies, 20 Exp. Candy XL |
+
 ## Server configuration and migration
 
 Use `/challenges status` to inspect the active cycles. Use
@@ -44,9 +61,11 @@ Use `/challenges status` to inspect the active cycles. Use
   1–4 for weekly core missions. Use slot 0 for optional rotation.
 - `<world>/config/cobbleverse_challenges/progression.json` controls whether
   progression is enabled, XP by difficulty, board bonuses, the level curve,
-  the level cap, ranks, and milestone item rewards. Rank entries use
-  `level` and `label`. Milestone entries use `level`, `item` and `count`.
-  Milestone claim records are keyed by level.
+  the level cap, ranks, and milestone rewards. Rank entries use
+  `level` and `label`. Milestones use `level`, `cobbleDollars` and an `items`
+  array of objects with `item` and `count`. Existing custom milestones retain
+  their rewards. The six previous defaults migrate to the ten above. Claims
+  are keyed by level, so previously claimed milestones remain claimed.
 - `<world>/data/cobbleverse_challenges/state.json` stores the active boards
   and player progress, claims, history and trainer data.
 

@@ -1,19 +1,12 @@
 # Changelog
 
-## 1.2.0 · Final catalog and balance
+## 1.2.0 · Trainer’s Journey
 
-- Expanded the catalog to 800 bilingual Cobblemon missions while preserving the original 28.
-- Added difficulty-based 10/5 rotations and an optional weekly Elite.
-- Added compound objectives, species and habitat filters, named harvests, and battle XP accounting.
-- Rebalanced default Trainer XP and rewards while preserving configured rates and saved progress.
-
-## 1.2.0 · Trainer's Journey
-
-- Rebuilt the default catalog around 28 Cobblemon objectives and solo core rotations.
-- Added permanent trainer XP, levels, ranks, streaks, board bonuses and milestone rewards.
-- Added the Trainer tab and server-side progression settings.
-- Rebalanced default CobbleDollars and item rewards. Preserved older active missions,
-  custom definitions, progress, claims and history during migration.
+- Added 800 Cobblemon missions in English and Spanish, with captures, Pokédex research, battles, training, evolution, harvesting, crafting and multi-stage objectives.
+- Added deterministic boards with ten daily missions and five weekly missions. The weekly Elite is optional for the weekly bonus.
+- Added trainer XP up to level 30, ranks, daily streaks, board bonuses and ten configurable milestones with CobbleDollars and multiple items.
+- Restored 1.1.0-scale mission rewards alongside trainer XP.
+- Added recovery for pending mission and milestone rewards across saves and reconnects. Existing worlds retain active boards, progress, history and claims.
 
 ## 1.1.0
 
