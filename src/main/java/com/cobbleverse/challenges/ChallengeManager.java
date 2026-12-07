@@ -140,6 +140,11 @@ public final class ChallengeManager {
                 this.pendingSync.add(player.getUuid());
             }
         }
+        if (this.stateWritable && server.getTicks() % 20 == 0) {
+            for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
+                this.deliverMilestones(player);
+            }
+        }
         long now = System.nanoTime();
         if (this.dirty && now >= this.nextSaveAttemptNanos) {
             if (!this.saveProgress()) {
@@ -1049,7 +1054,8 @@ public final class ChallengeManager {
         if (player == null || request == null || request.length() > 128 || this.server == null || !this.server.isOnThread()) {
             return;
         }
-        if (this.server.getPlayerManager().getPlayer(player.getUuid()) != player) return;
+        if (this.server.getPlayerManager().getPlayer(player.getUuid()) != player
+            || player.networkHandler == null || !player.networkHandler.isConnectionOpen()) return;
         PlayerState state = this.players.computeIfAbsent(player.getUuid(), ignored -> new PlayerState());
         long now = System.nanoTime();
         if (state.lastRequestNanos != 0L && now - state.lastRequestNanos < 250_000_000L) {
@@ -1075,26 +1081,45 @@ public final class ChallengeManager {
     private void claimMilestone(ServerPlayerEntity player, int level) {
         this.reconcile(player);
         TrainerProgress trainer = this.players.get(player.getUuid()).trainer;
+        if (trainer.pendingMilestones == null) trainer.pendingMilestones = new HashMap<>();
         TrainerProgress.Milestone milestone = trainer.reserveMilestone(this.progressionConfig, level);
-        if (milestone == null) {
-            this.sync(player);
-            return;
+        if (milestone != null) {
+            trainer.pendingMilestones.put(level, milestone);
+            this.dirty = true;
+            if (!this.saveProgress()) {
+                trainer.pendingMilestones.remove(level);
+                trainer.claimedMilestones.remove(level);
+                player.sendMessage(Text.translatable("message.cobbleverse_challenges.save_failed"), false);
+                return;
+            }
         }
-        this.dirty = true;
-        if (!this.saveProgress()) {
-            trainer.claimedMilestones.remove(level);
-            player.sendMessage(Text.translatable("message.cobbleverse_challenges.save_failed"), false);
-            return;
-        }
-        boolean delivered = milestone.cobbleDollars() == 0 || this.addCobbleDollars(player, milestone.cobbleDollars());
-        for (TrainerProgress.MilestoneItem reward : milestone.items()) {
-            delivered &= this.giveItem(player, reward.item(), reward.count());
-        }
-        if (!delivered) {
-            CobbleverseChallenges.LOGGER.error("Could not fully deliver milestone {} to {}.", level, player.getUuid());
-            player.sendMessage(Text.translatable("message.cobbleverse_challenges.reward_error"), false);
+        this.deliverMilestones(player);
+        if (trainer.pendingMilestones.containsKey(level)) {
+            player.sendMessage(Text.translatable("message.cobbleverse_challenges.milestone_pending"), false);
         }
         this.sync(player);
+    }
+
+    private void deliverMilestones(ServerPlayerEntity player) {
+        PlayerState state = this.players.get(player.getUuid());
+        if (!this.stateWritable || !player.isAlive() || state == null || state.trainer == null
+            || player.networkHandler == null || !player.networkHandler.isConnectionOpen()) return;
+        var pending = state.trainer.pendingMilestones;
+        if (pending == null || pending.isEmpty()) return;
+        var iterator = pending.entrySet().iterator();
+        while (iterator.hasNext()) {
+            var reward = iterator.next();
+            try {
+                if (MilestonePayout.deliver(this.server, player, reward.getValue())) {
+                    iterator.remove();
+                    this.dirty = true;
+                }
+            } catch (IOException | RuntimeException exception) {
+                CobbleverseChallenges.LOGGER.error("Could not checkpoint milestone {} for {}.",
+                    reward.getKey(), player.getUuid(), exception);
+                return;
+            }
+        }
     }
 
     public void sync(ServerPlayerEntity player) {

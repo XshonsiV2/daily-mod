@@ -1651,6 +1651,7 @@
   "message.cobbleverse_challenges.not_active": "This challenge is no longer active.",
   "message.cobbleverse_challenges.not_complete": "This challenge is incomplete or already claimed.",
   "message.cobbleverse_challenges.save_failed": "Could not save your claim. No reward was issued; try again.",
+  "message.cobbleverse_challenges.milestone_pending": "Milestone reward pending. Make room in your inventory to receive the remaining items.",
   "message.cobbleverse_challenges.reward_error": "Your claim was saved, but some rewards could not be delivered. Contact an administrator.",
   "message.cobbleverse_challenges.claimed": "Claimed reward: %s",
   "message.cobbleverse_challenges.catalog_reloaded": "Challenge catalog reloaded.",

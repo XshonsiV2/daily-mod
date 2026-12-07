@@ -16,7 +16,7 @@ class RewardCheckpointTest {
     @TempDir Path world;
 
     @Test
-    void abruptlyStoppingAfterReservationStillBlocksASecondDelivery() throws Exception {
+    void abruptlyStoppingAfterReservationKeepsThePayoutAndBlocksASecondReservation() throws Exception {
         Path state = world.resolve("trainer.json");
         String classes = String.join(File.pathSeparator, List.of(
             location(InterruptedClaim.class), location(TrainerProgress.class), location(Gson.class)));
@@ -31,6 +31,7 @@ class RewardCheckpointTest {
         var restored = AtomicStateFile.read(state, new Gson(), TrainerProgress.class);
         assertEquals(900, restored.xp);
         assertEquals(java.util.Set.of(3), restored.claimedMilestones);
+        assertEquals(new TrainerProgress.Config().milestones.getFirst(), restored.pendingMilestones.get(3));
         assertNull(restored.reserveMilestone(new TrainerProgress.Config(), 3));
     }
 
@@ -42,7 +43,9 @@ class RewardCheckpointTest {
         public static void main(String[] args) throws Exception {
             var trainer = new TrainerProgress();
             trainer.xp = 900;
-            if (trainer.reserveMilestone(new TrainerProgress.Config(), 3) == null) throw new IllegalStateException();
+            var payout = trainer.reserveMilestone(new TrainerProgress.Config(), 3);
+            if (payout == null) throw new IllegalStateException();
+            trainer.pendingMilestones.put(3, payout);
             AtomicStateFile.write(Path.of(args[0]), new Gson(), trainer);
             Runtime.getRuntime().halt(41);
         }

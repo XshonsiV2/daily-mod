@@ -1,5 +1,12 @@
 # Pruebas de Daily Quest
 
+## Auditoría local desde b12a0ca
+
+- JUnit selectivo con Java 21 y Gradle 8.14.3. Pasaron 12 pruebas de catálogo, rotación, bonos, rachas, progresión, migración y reserva persistente. Las 800 recompensas se contrastaron con los paquetes de 1.1.0. Los textos del catálogo EN-US y ES-ES y los diez hitos se validaron contra los datos locales.
+- El GameTest dedicado de `src/test/gametest/MilestonePayoutGameTest.java` usó Fabric, Cobblemon 1.8.4F y CobbleDollars. Verificó los 13 IDs de los hitos en el registro real y cubrió inventario lleno, inserción parcial, recarga de NBT, reversión tras fallo de escritura y reintento sin duplicar dinero ni objetos.
+- Las fases `-Ddailyquest.gametest.restart=halt` y `-Ddailyquest.gametest.restart=resume` iniciaron dos procesos dedicados aislados. El primero terminó con código 42 después de persistir 5.000 CD y antes de entregar los objetos. El segundo cargó ese NBT, mantuvo los 5.000 CD y entregó exactamente 10 Super Balls y 5 caramelos Exp. S pendientes.
+- El GameTest se compila en una copia aislada, incorporando su clase y el punto de entrada `fabric-gametest`. El JAR de producción se construye sin esa clase ni ese punto de entrada. Quedan por comprobar la presentación de los hitos en un cliente y la conexión por red. [Traspaso](HANDOFF.md)
+
 ## Catálogo final de 800 misiones
 
 La compilación aislada con Java 21 y Gradle 8.14.3 pasó **28 pruebas JUnit** con cero fallos. Cubren la distribución 600/200, la conservación de las 28 originales, ambas traducciones, las firmas funcionales sin cantidades, los filtros tipados, el progreso de objetivos compuestos, la rotación 10/5 y la economía a 7, 30 y 90 días. La prueba de cierre abrupto inicia otro proceso Java, termina tras guardar la reserva de un hito y verifica que la reapertura conserva los PX y rechaza una segunda reserva.

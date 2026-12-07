@@ -32,6 +32,7 @@ implements ModInitializer {
     public void onInitialize() {
         manager = new ChallengeManager();
         ChallengeNetworking.registerServer();
+        MilestonePayout.register();
         VanillaChallengeEvents.register(manager);
         CobblemonBridge.register();
         ServerLifecycleEvents.SERVER_STARTED.register(manager::start);

@@ -6,8 +6,10 @@ import java.io.IOException;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.temporal.TemporalAdjusters;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public final class TrainerProgress {
@@ -23,6 +25,7 @@ public final class TrainerProgress {
     String lastDailyBonus = "";
     String lastWeeklyBonus = "";
     Set<Integer> claimedMilestones = new HashSet<>();
+    Map<Integer, Milestone> pendingMilestones = new HashMap<>();
 
     void complete(Config config, String day, String difficulty, boolean streakDay,
                   boolean dailyBoard, boolean weeklyBoard) {
