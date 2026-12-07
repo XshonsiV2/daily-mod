@@ -1651,6 +1651,8 @@
   "message.cobbleverse_challenges.not_active": "Este desafío ya no está activo.",
   "message.cobbleverse_challenges.not_complete": "El desafío no está completo o ya fue reclamado.",
   "message.cobbleverse_challenges.save_failed": "No se pudo guardar la reclamación. No se entregó la recompensa; inténtalo de nuevo.",
+  "screen.cobbleverse_challenges.payout_pending": "Pendiente",
+  "message.cobbleverse_challenges.mission_reward_pending": "Premio de misión pendiente. Deja espacio en el inventario para recibir los objetos restantes.",
   "message.cobbleverse_challenges.milestone_pending": "Premio de hito pendiente. Deja espacio en el inventario para recibir los objetos restantes.",
   "message.cobbleverse_challenges.reward_error": "La reclamación se guardó, pero no se pudieron entregar algunas recompensas. Contacta con un administrador.",
   "message.cobbleverse_challenges.claimed": "Recompensa reclamada: %s",

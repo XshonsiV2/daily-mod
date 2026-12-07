@@ -15,7 +15,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -33,7 +32,6 @@ import java.util.UUID;
 import java.util.function.ToIntFunction;
 import java.util.regex.Pattern;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemConvertible;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryKeys;
@@ -143,6 +141,7 @@ public final class ChallengeManager {
         if (this.stateWritable && server.getTicks() % 20 == 0) {
             for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
                 this.deliverMilestones(player);
+                this.deliverMissionRewards(player);
             }
         }
         long now = System.nanoTime();
@@ -557,6 +556,7 @@ public final class ChallengeManager {
         if (state.craftedByItem == null) {
             state.craftedByItem = new HashMap<>();
         }
+        if (state.pendingMissionRewards == null) state.pendingMissionRewards = new HashMap<>();
         if (state.history == null) {
             state.history = new ArrayList<HistoryEntry>();
         }
@@ -942,6 +942,8 @@ public final class ChallengeManager {
             return false;
         }
         claimed.add(challenge.id);
+        String payoutKey = challenge.period.name() + "/" + (daily ? this.dailyCycle : this.weeklyCycle) + "/" + challenge.id;
+        state.pendingMissionRewards.put(payoutKey, challenge.rewards);
         HistoryEntry history = new HistoryEntry();
         history.id = challenge.id;
         history.title = challenge.title;
@@ -958,6 +960,7 @@ public final class ChallengeManager {
         this.dirty = true;
         if (!this.saveProgress()) {
             claimed.remove(challenge.id);
+            state.pendingMissionRewards.remove(payoutKey);
             state.history.remove(history);
             if (evicted != null) {
                 state.history.add(evicted);
@@ -965,11 +968,11 @@ public final class ChallengeManager {
             player.sendMessage(Text.translatable("message.cobbleverse_challenges.save_failed"), false);
             return false;
         }
-        boolean rewardsDelivered = this.giveRewards(player, challenge);
-        if (rewardsDelivered) {
+        this.deliverMissionRewards(player);
+        if (!state.pendingMissionRewards.containsKey(payoutKey)) {
             player.sendMessage(Text.translatable("message.cobbleverse_challenges.claimed", challenge.title), true);
         } else {
-            player.sendMessage(Text.translatable("message.cobbleverse_challenges.reward_error"), false);
+            player.sendMessage(Text.translatable("message.cobbleverse_challenges.mission_reward_pending"), false);
         }
         this.sync(player);
         return true;
@@ -987,67 +990,32 @@ public final class ChallengeManager {
         return null;
     }
 
-    private boolean giveRewards(ServerPlayerEntity player, Challenge challenge) {
-        boolean success = true;
-        int cobbleDollars = challenge.rewards == null ? 0 : Math.max(0, challenge.rewards.cobble_dollars);
-        if (cobbleDollars > 0 && !this.addCobbleDollars(player, cobbleDollars)) {
-            CobbleverseChallenges.LOGGER.error("Could not deliver {} CobbleDollars to player {} for challenge {}.", cobbleDollars, player.getUuid(), challenge.id);
-            success = false;
-        }
-        if (challenge.rewards != null && challenge.rewards.rare_candy > 0) {
-            success &= this.giveItem(player, "cobblemon:rare_candy", challenge.rewards.rare_candy);
-        }
-        if (challenge.rewards != null && challenge.rewards.items != null) {
-            for (Map.Entry<String, Integer> entry : challenge.rewards.items.entrySet()) {
-                success &= this.giveItem(player, entry.getKey(), Math.max(0, entry.getValue()));
+    private void deliverMissionRewards(ServerPlayerEntity player) {
+        PlayerState state = this.players.get(player.getUuid());
+        if (!this.stateWritable || !player.isAlive() || state == null || player.networkHandler == null
+            || !player.networkHandler.isConnectionOpen() || state.pendingMissionRewards.isEmpty()) return;
+        var completed = new HashMap<String, Reward>();
+        for (var entry : state.pendingMissionRewards.entrySet()) {
+            try {
+                Reward reward = entry.getValue();
+                if (MilestonePayout.deliver(this.server, player, entry.getKey(), reward.cobble_dollars, reward.payoutItems())) {
+                    completed.put(entry.getKey(), reward);
+                }
+            } catch (IOException | RuntimeException exception) {
+                CobbleverseChallenges.LOGGER.error("Could not checkpoint mission reward {} for {}.",
+                    entry.getKey(), player.getUuid(), exception);
+                break;
             }
         }
-        return success;
-    }
-
-    private boolean addCobbleDollars(ServerPlayerEntity player, int amount) {
-        try {
-            Class<?> api = Class.forName("fr.harmex.cobbledollars.common.utils.CobbleDollarsPlayer", false, player.getClass().getClassLoader());
-            if (!api.isInstance(player)) {
-                return false;
-            }
-            BigInteger balance = (BigInteger)api.getMethod("cobbleDollars$getCobbleDollars", new Class[0]).invoke((Object)player, new Object[0]);
-            api.getMethod("cobbleDollars$setCobbleDollars", BigInteger.class).invoke((Object)player, balance.add(BigInteger.valueOf(amount)));
-            return true;
+        if (completed.isEmpty()) return;
+        state.pendingMissionRewards.keySet().removeAll(completed.keySet());
+        this.dirty = true;
+        // Discard receipts only after the completed payouts are removed from the durable queue.
+        if (this.saveProgress()) {
+            completed.keySet().forEach(key -> MilestonePayout.forgetReceipt(player, key));
+        } else {
+            state.pendingMissionRewards.putAll(completed);
         }
-        catch (LinkageError | ReflectiveOperationException | RuntimeException exception) {
-            CobbleverseChallenges.LOGGER.error("No se pudo acceder a la API de CobbleDollars.", exception);
-            return false;
-        }
-    }
-
-    private boolean giveItem(ServerPlayerEntity player, String itemId, int count) {
-        int stackSize;
-        if (count <= 0) {
-            return true;
-        }
-        if (itemId == null) {
-            return false;
-        }
-        Identifier id = Identifier.tryParse((String)itemId);
-        if (id == null || !Registries.ITEM.containsId(id)) {
-            CobbleverseChallenges.LOGGER.error("Skipping invalid reward item ID: {}", itemId);
-            return false;
-        }
-        Item item = (Item)Registries.ITEM.get(id);
-        for (int remaining = count; remaining > 0; remaining -= stackSize) {
-            stackSize = Math.min(remaining, item.getMaxCount());
-            ItemStack stack = new ItemStack((ItemConvertible)item, stackSize);
-            player.getInventory().insertStack(stack);
-            if (stack.isEmpty()) continue;
-            var overflow = player.dropItem(stack, false);
-            if (overflow == null) {
-                CobbleverseChallenges.LOGGER.error("Could not deliver item {} to player {} for challenge.", itemId, player.getUuid());
-                return false;
-            }
-            overflow.setOwner(player.getUuid());
-        }
-        return true;
     }
 
     public void handleClientRequest(ServerPlayerEntity player, String request) {
@@ -1106,20 +1074,23 @@ public final class ChallengeManager {
             || player.networkHandler == null || !player.networkHandler.isConnectionOpen()) return;
         var pending = state.trainer.pendingMilestones;
         if (pending == null || pending.isEmpty()) return;
+        boolean changed = false;
         var iterator = pending.entrySet().iterator();
         while (iterator.hasNext()) {
             var reward = iterator.next();
             try {
                 if (MilestonePayout.deliver(this.server, player, reward.getValue())) {
                     iterator.remove();
+                    changed = true;
                     this.dirty = true;
                 }
             } catch (IOException | RuntimeException exception) {
                 CobbleverseChallenges.LOGGER.error("Could not checkpoint milestone {} for {}.",
                     reward.getKey(), player.getUuid(), exception);
-                return;
+                break;
             }
         }
+        if (changed) this.pendingSync.add(player.getUuid());
     }
 
     public void sync(ServerPlayerEntity player) {
@@ -1348,6 +1319,7 @@ public final class ChallengeManager {
         Set<String> weeklyCredited;
         TrainerProgress trainer;
         Set<UUID> faintedInBattle = new HashSet<>();
+        Map<String, Reward> pendingMissionRewards = new HashMap<>();
         transient boolean normalized;
         transient long lastRequestNanos;
         List<HistoryEntry> history = new ArrayList<HistoryEntry>();
@@ -1377,6 +1349,13 @@ public final class ChallengeManager {
         Map<String, Integer> items = new HashMap<String, Integer>();
 
         private Reward() {
+        }
+
+        List<TrainerProgress.MilestoneItem> payoutItems() {
+            var contents = new java.util.TreeMap<>(items);
+            if (rare_candy > 0) contents.merge("cobblemon:rare_candy", rare_candy, Integer::sum);
+            return contents.entrySet().stream().filter(entry -> entry.getValue() > 0)
+                .map(entry -> new TrainerProgress.MilestoneItem(entry.getKey(), entry.getValue())).toList();
         }
     }
 

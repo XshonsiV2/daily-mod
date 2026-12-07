@@ -501,8 +501,10 @@ public final class ChallengeScreen extends Screen {
             context.drawText(textRenderer, icon.count, x + 17, iconY + 4, CARD_TEXT, false);
         }
         boolean available = reward.unlocked() && !reward.claimed();
-        String label = trim(translate(reward.claimed() ? "claimed" : available ? "claim" : "locked"), button.width() - 4);
-        int fill = reward.claimed() ? COMPLETE_BACKGROUND : available ? (hovered ? CLAIM_HOVER : CLAIM_BUTTON) : TRACK;
+        String label = trim(translate(reward.pending() ? "payout_pending"
+            : reward.claimed() ? "claimed" : available ? "claim" : "locked"), button.width() - 4);
+        int fill = reward.pending() ? MILESTONE_GOLD_BACKGROUND
+            : reward.claimed() ? COMPLETE_BACKGROUND : available ? (hovered ? CLAIM_HOVER : CLAIM_BUTTON) : TRACK;
         stepFill(context, button.left, button.top, button.right, button.bottom, fill);
         context.drawText(textRenderer, label, button.left + (button.width() - textRenderer.getWidth(label)) / 2,
             button.top + 4, available ? WHITE : CARD_TEXT, false);

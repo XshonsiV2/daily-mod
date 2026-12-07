@@ -1,5 +1,12 @@
 # Pruebas de Daily Quest
 
+## Cierre de lanzamiento desde 4c5dec6
+
+- Regresión selectiva de cobros, persistencia y progresión con Java 21 y Gradle 8.14.3. El catálogo de 800 misiones y sus recompensas coinciden con `4c5dec6`.
+- El cliente de `CASINO PRUEBAS` mostró los diez hitos, sus importes, cantidades, iconos, el nivel 30 dorado y los estados bloqueado, disponible, reclamado y pendiente. Revisado en EN-US y ES-ES a 1920 × 1080 con escalas 2, 3 y 4.
+- En un mundo aislado de un jugador, se cobraron una diaria de 750 CD y el hito de nivel 5 de 10.000 CD con el inventario lleno. Tras guardar, salir, volver a entrar y liberar espacio, el saldo siguió en 10.941 CD. El anfitrión recibió una poción, diez Ultra Balls y cinco caramelos Exp. M. Las dos entregas quedaron cerradas.
+- `MissionReconnectGameTest` abrió TCP únicamente en loopback. El cliente de Modrinth cobró una misión con el inventario lleno, se desconectó y volvió a entrar por una conexión nueva. El servidor confirmó que el dinero se había acreditado una vez y entregó los objetos pendientes al liberar espacio. El JAR de producción excluye la clase y su punto de entrada de pruebas.
+
 ## Auditoría local desde b12a0ca
 
 - JUnit selectivo con Java 21 y Gradle 8.14.3. Pasaron 12 pruebas de catálogo, rotación, bonos, rachas, progresión, migración y reserva persistente. Las 800 recompensas se contrastaron con los paquetes de 1.1.0. Los textos del catálogo EN-US y ES-ES y los diez hitos se validaron contra los datos locales.

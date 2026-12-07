@@ -38,6 +38,10 @@ La prueba `ChallengeBalanceTest` ejecuta la rotación desde el 7 de diciembre de
 
 La actividad ocasional completa dos fáciles y una normal en tres días por semana, más una semanal fácil. La habitual juega cinco días con una diaria completa, cuatro días de ocho misiones y tres semanales. La intensiva completa todos los tableros incluidos los extras. La semana se liquida al finalizar siete días en la simulación.
 
+### Mínimo teórico para el nivel 30
+
+Desde cero se requieren **33.640 PX**. Con 198 PX por tablero diario y 191 PX por tablero semanal incluida la élite, 148 diarias y los 22 semanales que pueden coincidir con ellas suman 33.506 PX. El objetivo se alcanza en el **día de rotación 149**, aproximadamente 21 semanas. Con 149 diarias y 22 semanales se obtienen 33.704 PX. Una alineación que abarque un lunes adicional permite completar 23 semanales y sumar 33.895 PX. El cálculo usa los reinicios UTC y supone que todos los objetivos están disponibles y se completan al abrir cada tablero.
+
 ## Adaptaciones del banco
 
 - La captura de Pidgey exige el hábitat de llanuras. La evolución de tipo Normal quedó definida como la transición de Rattata a Raticate.

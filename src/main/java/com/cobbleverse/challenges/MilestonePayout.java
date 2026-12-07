@@ -1,6 +1,7 @@
 package com.cobbleverse.challenges;
 
 import com.cobbleverse.challenges.TrainerProgress.Milestone;
+import com.cobbleverse.challenges.TrainerProgress.MilestoneItem;
 import fr.harmex.cobbledollars.common.utils.CobbleDollarsPlayer;
 import java.io.IOException;
 import java.math.BigInteger;
@@ -10,6 +11,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
+import java.util.List;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -39,7 +41,11 @@ final class MilestonePayout {
     }
 
     static boolean deliver(MinecraftServer server, ServerPlayerEntity player, Milestone milestone) throws IOException {
-        String key = Integer.toString(milestone.level());
+        return deliver(server, player, Integer.toString(milestone.level()), milestone.cobbleDollars(), milestone.items());
+    }
+
+    static boolean deliver(MinecraftServer server, ServerPlayerEntity player, String key, int dollars,
+                           List<MilestoneItem> items) throws IOException {
         NbtCompound before = player.getAttached(receiptsAttachment);
         NbtCompound receipts = before == null ? new NbtCompound() : before.copy();
         NbtCompound receipt = receipts.getCompound(key);
@@ -51,18 +57,18 @@ final class MilestonePayout {
         var wallet = (CobbleDollarsPlayer) player;
         BigInteger previousBalance = null;
         try {
-            if (!receipt.getBoolean("Currency") && milestone.cobbleDollars() > 0) {
+            if (!receipt.getBoolean("Currency") && dollars > 0) {
                 previousBalance = wallet.cobbleDollars$getCobbleDollars();
-                wallet.cobbleDollars$setCobbleDollars(previousBalance.add(BigInteger.valueOf(milestone.cobbleDollars())));
+                wallet.cobbleDollars$setCobbleDollars(previousBalance.add(BigInteger.valueOf(dollars)));
                 receipt.putBoolean("Currency", true);
             }
 
             int[] delivered = receipt.getIntArray("Items");
-            if (delivered.length != milestone.items().size()) delivered = new int[milestone.items().size()];
+            if (delivered.length != items.size()) delivered = new int[items.size()];
             boolean changed = previousBalance != null;
             boolean complete = true;
             for (int i = 0; i < delivered.length; i++) {
-                var reward = milestone.items().get(i);
+                var reward = items.get(i);
                 int remaining = reward.count() - delivered[i];
                 if (remaining <= 0) continue;
                 var id = Identifier.tryParse(reward.item());
@@ -89,6 +95,14 @@ final class MilestonePayout {
             if (previousBalance != null) wallet.cobbleDollars$setCobbleDollars(previousBalance);
             throw exception;
         }
+    }
+
+    static void forgetReceipt(ServerPlayerEntity player, String key) {
+        NbtCompound saved = player.getAttached(receiptsAttachment);
+        if (saved == null || !saved.contains(key)) return;
+        NbtCompound updated = saved.copy();
+        updated.remove(key);
+        player.setAttached(receiptsAttachment, updated);
     }
 
     // Leave uninserted items in the durable payout instead of spawning independent entities.

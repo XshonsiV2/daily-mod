@@ -74,7 +74,8 @@ public final class TrainerProgress {
         int currentStreak = lastStreakDay.compareTo(LocalDate.parse(day).minusDays(1).toString()) >= 0 ? streak : 0;
         List<MilestoneView> rewards = config.milestones.stream()
             .map(reward -> new MilestoneView(reward.level, reward.cobbleDollars, reward.items,
-                level >= reward.level, claimedMilestones.contains(reward.level)))
+                level >= reward.level, claimedMilestones.contains(reward.level),
+                pendingMilestones != null && pendingMilestones.containsKey(reward.level)))
             .toList();
         return new View(config.enabled, level, rank.label, xp, earned, needed,
             currentStreak, bestStreak, missions, dailyBoards, weeklyBoards, config.dailyBonusXp, config.weeklyBonusXp, rewards);
@@ -93,7 +94,7 @@ public final class TrainerProgress {
                        int dailyBonusXp, int weeklyBonusXp, List<MilestoneView> milestones) {
     }
 
-    public record MilestoneView(int level, int cobbleDollars, List<MilestoneItem> items, boolean unlocked, boolean claimed) {
+    public record MilestoneView(int level, int cobbleDollars, List<MilestoneItem> items, boolean unlocked, boolean claimed, boolean pending) {
     }
 
     record Rank(int level, String label) {
