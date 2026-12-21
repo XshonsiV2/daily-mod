@@ -57,12 +57,13 @@ public final class ChallengeManager {
     private static final Set<String> DIFFICULTIES = Set.of("easy", "normal", "hard", "elite");
     private static final Set<String> ACTIONS = Set.of(
         "catch", "defeat", "evolve", "breed", "trade", "fish", "mine", "craft", "explore", "heal", "battle",
-        "catch_unique", "habitat_catch", "defeat_unique", "scan", "scan_entity", "train", "train_xp", "apricorn", "berry", "berry_yield", "craft_ball", "hatch", "wild_battle"
+        "catch_unique", "habitat_catch", "defeat_unique", "scan", "scan_entity", "train", "train_xp", "apricorn", "berry", "berry_yield", "craft_ball", "hatch", "wild_battle", "catch_train", "own"
     );
     private static final Set<String> OPTIONAL_LEGACY_ACTIONS = Set.of("trade", "battle", "breed", "hatch", "heal");
     private MinecraftServer server;
     private TrainerProgress.Config progressionConfig = new TrainerProgress.Config();
     private boolean stateWritable;
+    private List<Challenge> campaign = List.of();
     private final List<Challenge> catalog = new ArrayList<Challenge>();
     private final List<Challenge> activeDaily = new ArrayList<Challenge>();
     private final List<Challenge> activeWeekly = new ArrayList<Challenge>();
@@ -88,6 +89,7 @@ public final class ChallengeManager {
 
     public void start(MinecraftServer server) {
         this.server = server;
+        this.campaign = List.of();
         this.catalog.clear();
         this.activeDaily.clear();
         this.activeWeekly.clear();
@@ -117,6 +119,7 @@ public final class ChallengeManager {
         boolean changed = false;
         for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
             changed |= this.reconcile(player);
+            CobblemonBridge.checkCompanion(player);
             this.trackCrafting(player);
             this.sync(player);
         }
@@ -163,6 +166,7 @@ public final class ChallengeManager {
         if (this.reconcile(player)) {
             this.saveProgress();
         }
+        CobblemonBridge.checkCompanion(player);
         this.trackCrafting(player);
         this.sync(player);
     }
@@ -194,17 +198,20 @@ public final class ChallengeManager {
                 AtomicStateFile.write(config, GSON, configured, MAX_CATALOG_BYTES);
             } else if (this.stateWritable && ChallengeCatalogUpgrade.needsUpgrade(configured)) {
                 try {
-                    boolean rewardsOnly = ChallengeCatalogUpgrade.needsRewardUpdate(configured);
                     JsonObject defaults = readBundledCatalog("catalog.json");
-                    JsonObject merged = rewardsOnly
-                        ? ChallengeCatalogUpgrade.updateRewards(configured, defaults, readBundledCatalog("catalog-v4-rewards.json"))
-                        : ChallengeCatalogUpgrade.migrate(configured, defaults, readBundledCatalog("catalog-v1.json"),
-                            readBundledCatalog("catalog-v2.json"), readBundledCatalog("catalog-v3.json"));
+                    JsonObject v5 = readBundledCatalog("catalog-v5.json");
+                    JsonObject staged = configured;
+                    if (ChallengeCatalogUpgrade.needsLegacyMigration(configured)) {
+                        staged = ChallengeCatalogUpgrade.needsRewardUpdate(configured)
+                            ? ChallengeCatalogUpgrade.updateRewards(configured, v5, readBundledCatalog("catalog-v4-rewards.json"))
+                            : ChallengeCatalogUpgrade.migrate(configured, v5, readBundledCatalog("catalog-v1.json"),
+                                readBundledCatalog("catalog-v2.json"), readBundledCatalog("catalog-v3.json"));
+                    }
+                    JsonObject merged = ChallengeCatalogUpgrade.upgradeToSix(staged, defaults, v5);
                     List<Challenge> validated = this.parseCatalog(merged);
                     boolean usesDifficulty = usesDifficultyRotation(merged);
                     List<Challenge> eligible = usesDifficulty ? eligiblePool(validated) : List.of();
-                    Path backup = config.resolveSibling(rewardsOnly
-                        ? "catalog.pre-reward-restore.json" : "catalog.pre-final-rotation.json");
+                    Path backup = config.resolveSibling("catalog.pre-v6.json");
                     if (!Files.exists(backup)) AtomicStateFile.write(backup, GSON, configured, MAX_CATALOG_BYTES);
                     Path state = this.statePath();
                     if (state != null && (!this.dailyCycle.isEmpty() || !this.weeklyCycle.isEmpty())) {
@@ -220,6 +227,11 @@ public final class ChallengeManager {
                     CobbleverseChallenges.LOGGER.error("Could not upgrade challenge catalog at {}; using the configured catalog.", config, exception);
                 }
             }
+            List<Challenge> reserved = new ArrayList<>(nextCatalog);
+            reserved.addAll(nextDaily);
+            reserved.addAll(nextWeekly);
+            boolean campaignLoaded = this.loadCampaign(config.resolveSibling("campaign.json"), reserved);
+            if (!campaignLoaded && syncPlayers) return false;
             this.catalog.clear();
             this.catalog.addAll(nextCatalog);
             this.difficultyRotation = nextDifficultyRotation;
@@ -237,6 +249,7 @@ public final class ChallengeManager {
             CobbleverseChallenges.LOGGER.info("Loaded {} validated challenges.", this.catalog.size());
             if (syncPlayers && this.server != null) {
                 for (ServerPlayerEntity player : this.server.getPlayerManager().getPlayerList()) {
+                    CobblemonBridge.checkCompanion(player);
                     this.trackCrafting(player);
                     this.sync(player);
                 }
@@ -247,6 +260,27 @@ public final class ChallengeManager {
             CobbleverseChallenges.LOGGER.error("Could not load challenge catalog from {}; keeping the previous catalog.", config, exception);
             return false;
         }
+    }
+
+    private boolean loadCampaign(Path config, List<Challenge> reserved) {
+        try {
+            boolean creating = !Files.exists(config);
+            JsonObject root = creating ? readBundledCatalog("campaign.json") : readCatalog(config);
+            List<Challenge> next = parseCampaign(root, reserved, true);
+            if (creating) AtomicStateFile.write(config, GSON, root, MAX_CATALOG_BYTES);
+            this.campaign = next;
+            CobbleverseChallenges.LOGGER.info("Loaded {} permanent quests.", next.size());
+            return true;
+        } catch (Exception exception) {
+            CobbleverseChallenges.LOGGER.error("Cannot load campaign at {}. Keeping previous campaign.", config, exception);
+            return false;
+        }
+    }
+
+    List<Challenge> parseCampaign(JsonObject root, List<Challenge> reserved, boolean validateRegistries) throws IOException {
+        List<Challenge> quests = Campaign.flatten(GSON.fromJson(root, Campaign.Catalog.class), reserved);
+        this.validateCatalog(quests, validateRegistries);
+        return quests;
     }
 
     private boolean reloadProgression() {
@@ -330,7 +364,7 @@ public final class ChallengeManager {
             if (challenge == null || challenge.id == null || !CHALLENGE_ID.matcher(challenge.id).matches() || !ids.add(challenge.id)) {
                 throw new IOException("Catalog contains a missing, invalid, or duplicate challenge ID");
             }
-            if (challenge.period == null || challenge.action == null || !ACTIONS.contains(challenge.action.toLowerCase(Locale.ROOT))) {
+            if ((challenge.period == null && challenge.chapter == null) || challenge.action == null || !ACTIONS.contains(challenge.action.toLowerCase(Locale.ROOT))) {
                 throw new IOException("Challenge " + challenge.id + " has an unsupported period or action");
             }
             challenge.action = challenge.action.toLowerCase(Locale.ROOT);
@@ -341,6 +375,10 @@ public final class ChallengeManager {
             }
             if (challenge.difficulty == null || !DIFFICULTIES.contains(challenge.difficulty.toLowerCase(Locale.ROOT))) {
                 throw new IOException("Challenge " + challenge.id + " has an unsupported difficulty");
+            }
+            if ((challenge.story != null && challenge.story.length() > 512)
+                || (challenge.ending != null && challenge.ending.length() > 512)) {
+                throw new IOException("Story too long for " + challenge.id);
             }
             challenge.difficulty = challenge.difficulty.toLowerCase(Locale.ROOT);
             if (challenge.rotation_slot != null && (challenge.rotation_slot < 0
@@ -391,6 +429,7 @@ public final class ChallengeManager {
                 throw new IOException("Invalid objective " + (index + 1) + " for " + challenge.id);
             }
             objective.id = challenge.id + "/" + index;
+            objective.chapter = challenge.chapter;
             this.validateFilter(objective, validateRegistries);
         }
     }
@@ -399,6 +438,13 @@ public final class ChallengeManager {
         try {
             challenge.validatedFilters = ChallengeFilters.validate(challenge.action, challenge.amount, challenge.filters,
                 (key, id) -> !validateRegistries || this.isRegisteredFilter(key, id));
+            if (challenge.action.equals("own") && (challenge.chapter == null || challenge.amount != 1)) {
+                throw new IOException("Companion possession needs a permanent objective of one");
+            }
+            if (challenge.validatedFilters.containsKey("category")
+                && (challenge.chapter == null || !challenge.chapter.optional() || !challenge.action.equals("catch_unique"))) {
+                throw new IOException("Legendary captures must be optional, distinct campaign objectives");
+            }
             ChallengeFilters.validateDistinct(challenge.action, challenge.distinct, challenge.amount, challenge.validatedFilters);
             challenge.filterValue = switch (challenge.action) {
                 case "craft", "craft_ball" -> challenge.validatedFilters.get("item");
@@ -535,6 +581,11 @@ public final class ChallengeManager {
 
     private boolean reconcile(ServerPlayerEntity player) {
         PlayerState state = this.players.computeIfAbsent(player.getUuid(), ignored -> new PlayerState());
+        boolean changed = false;
+        if (state.campaign == null) {
+            state.campaign = new Campaign.Progress();
+            changed = true;
+        }
         if (state.dailyProgress == null) {
             state.dailyProgress = new HashMap<String, Integer>();
         }
@@ -569,7 +620,6 @@ public final class ChallengeManager {
             }
             state.normalized = true;
         }
-        boolean changed = false;
         if (state.trainer == null) {
             state.trainer = new TrainerProgress();
             changed = true;
@@ -658,11 +708,24 @@ public final class ChallengeManager {
         if (!this.hasActiveAction(actionKey)) return;
         boolean stateChanged = this.reconcile(player);
         PlayerState state = this.players.get(player.getUuid());
-        boolean changed = updateProgress(this.activeDaily, state.dailyProgress, state.dailyClaimed, actionKey,
-            challenge -> gain(challenge, targets, amount, uniqueKey, state.dailyVisited))
-            | updateProgress(this.activeWeekly, state.weeklyProgress, state.weeklyClaimed, actionKey,
-                challenge -> gain(challenge, targets, amount, uniqueKey, state.weeklyVisited));
+        boolean changed = recordObjectives(this.activeDaily, state.dailyProgress, state.dailyClaimed, state.dailyVisited,
+                actionKey, amount, targets, uniqueKey)
+            | recordObjectives(this.activeWeekly, state.weeklyProgress, state.weeklyClaimed, state.weeklyVisited,
+                actionKey, amount, targets, uniqueKey)
+            | state.campaign.record(this.campaign, actionKey, amount, targets, uniqueKey);
         this.markProgress(player, stateChanged, changed);
+    }
+
+    static boolean recordObjectives(List<Challenge> quests, Map<String, Integer> progress, Set<String> completed,
+                                    Set<String> visited, String action, int amount, Map<String, Set<String>> targets,
+                                    String uniqueKey) {
+        boolean changed = updateProgress(quests, progress, completed, action,
+            stage -> gain(stage, targets, amount, uniqueKey, visited));
+        if (action.equals("catch") || action.equals("train")) {
+            String pokemon = targets.getOrDefault("pokemon_uuid", Set.of()).stream().findFirst().orElse(null);
+            changed |= PartnerTraining.record(quests, progress, completed, visited, action, pokemon, uniqueKey, amount);
+        }
+        return changed;
     }
 
     static int gain(Challenge challenge, Map<String, Set<String>> targets, int amount, String uniqueKey,
@@ -719,6 +782,7 @@ public final class ChallengeManager {
     private void markProgress(ServerPlayerEntity player, boolean stateChanged, boolean progressChanged) {
         if (progressChanged) {
             PlayerState state = this.players.get(player.getUuid());
+            state.campaign.complete(this.campaign, state.trainer, this.progressionConfig, this.dailyCycle);
             awardCompletions(this.activeDaily, state.dailyProgress, state.dailyCredited, state.trainer, true);
             awardCompletions(this.activeWeekly, state.weeklyProgress, state.weeklyCredited, state.trainer, false);
             this.pendingSync.add(player.getUuid());
@@ -789,6 +853,12 @@ public final class ChallengeManager {
             state.dailyVisited, region, matchingBiome)
             | updateExploration(this.activeWeekly, state.weeklyProgress, state.weeklyClaimed,
                 state.weeklyVisited, region, matchingBiome);
+        for (Challenge quest : state.campaign.active(this.campaign)) {
+            changed |= updateProgress(List.of(quest), state.campaign.counts, state.campaign.completed, "explore", stage -> {
+                if (stage.filterValue != null && !stage.filterValue.equals(matchingBiome)) return 0;
+                return state.campaign.visited.add(stage.id + "/" + region) ? 1 : 0;
+            });
+        }
         this.markProgress(player, stateChanged, changed);
     }
 
@@ -870,7 +940,8 @@ public final class ChallengeManager {
         ToIntFunction<Challenge> gained = challenge -> challenge.filterValue == null
             ? allItems : itemGains.getOrDefault(challenge.filterValue, 0);
         boolean changed = updateProgress(this.activeDaily, state.dailyProgress, state.dailyClaimed, "craft", gained)
-            | updateProgress(this.activeWeekly, state.weeklyProgress, state.weeklyClaimed, "craft", gained);
+            | updateProgress(this.activeWeekly, state.weeklyProgress, state.weeklyClaimed, "craft", gained)
+            | updateProgress(state.campaign.active(this.campaign), state.campaign.counts, state.campaign.completed, "craft", gained);
         this.markProgress(player, stateChanged, changed);
         for (var crafted : itemGains.entrySet()) {
             String itemId = crafted.getKey();
@@ -887,9 +958,14 @@ public final class ChallengeManager {
         Set<String> actions = new HashSet<>();
         List<Challenge> active = new ArrayList<>(this.activeDaily);
         active.addAll(this.activeWeekly);
+        active.addAll(this.campaign);
         List<Challenge> objectives = active.stream().flatMap(challenge -> challenge.stages().stream()).toList();
         for (Challenge challenge : objectives) {
             actions.add(challenge.action);
+            if (challenge.action.equals("catch_train")) {
+                actions.add("catch");
+                actions.add("train");
+            }
             if (challenge.action.equals("craft")) {
                 if (challenge.filterValue == null) {
                     this.tracksGenericCrafting = true;
@@ -934,21 +1010,23 @@ public final class ChallengeManager {
             return false;
         }
         PlayerState state = this.players.get(player.getUuid());
+        boolean main = challenge.chapter != null;
         boolean daily = challenge.period == ChallengePeriod.DAILY;
-        Map<String, Integer> progress = daily ? state.dailyProgress : state.weeklyProgress;
-        Set<String> claimed = daily ? state.dailyClaimed : state.weeklyClaimed;
-        if (!ChallengeRules.canClaim(progress.getOrDefault(challenge.id, 0), challenge.amount, claimed.contains(challenge.id))) {
+        Map<String, Integer> progress = main ? state.campaign.counts : daily ? state.dailyProgress : state.weeklyProgress;
+        Set<String> claimed = main ? state.campaign.claimed : daily ? state.dailyClaimed : state.weeklyClaimed;
+        if ((main && !state.campaign.completed.contains(challenge.id))
+            || !ChallengeRules.canClaim(progress.getOrDefault(challenge.id, 0), challenge.amount, claimed.contains(challenge.id))) {
             player.sendMessage(Text.translatable("message.cobbleverse_challenges.not_complete"), false);
             return false;
         }
         claimed.add(challenge.id);
-        String payoutKey = challenge.period.name() + "/" + (daily ? this.dailyCycle : this.weeklyCycle) + "/" + challenge.id;
+        String payoutKey = main ? "MAIN/" + challenge.id : challenge.period.name() + "/" + (daily ? this.dailyCycle : this.weeklyCycle) + "/" + challenge.id;
         state.pendingMissionRewards.put(payoutKey, challenge.rewards);
         HistoryEntry history = new HistoryEntry();
         history.id = challenge.id;
         history.title = challenge.title;
         history.objective = challenge.description;
-        history.description = Text.translatable(
+        history.description = main ? "Main • " + challenge.chapter.id() : Text.translatable(
             daily ? "screen.cobbleverse_challenges.daily" : "screen.cobbleverse_challenges.weekly"
         ).getString() + " \u2022 " + (daily ? this.dailyCycle : this.weeklyCycle);
         history.difficulty = challenge.difficulty;
@@ -986,6 +1064,9 @@ public final class ChallengeManager {
         for (Challenge challenge : this.activeWeekly) {
             if (!challenge.id.equals(id)) continue;
             return challenge;
+        }
+        for (Challenge challenge : this.campaign) {
+            if (challenge.id.equals(id)) return challenge;
         }
         return null;
     }
@@ -1037,7 +1118,8 @@ public final class ChallengeManager {
             if (parts.length != 3 || !CHALLENGE_ID.matcher(parts[2]).matches()) return;
             Challenge candidate = this.findActive(parts[2]);
             if (candidate == null) return;
-            String cycle = candidate.period == ChallengePeriod.DAILY ? this.dailyCycle : this.weeklyCycle;
+            String cycle = candidate.chapter != null ? "main"
+                : candidate.period == ChallengePeriod.DAILY ? this.dailyCycle : this.weeklyCycle;
             if (cycle.equals(parts[1])) this.claim(player, candidate.id);
             else this.sync(player);
         } else if (request.startsWith("milestone:")) {
@@ -1111,8 +1193,19 @@ public final class ChallengeManager {
         root.addProperty("weeklyReset", (Number)this.nextWeeklyReset().toEpochMilli());
         root.add("daily", (JsonElement)this.view(this.activeDaily, state.dailyProgress, state.dailyClaimed, this.dailyDifficultyRotation));
         root.add("weekly", (JsonElement)this.view(this.activeWeekly, state.weeklyProgress, state.weeklyClaimed, this.weeklyDifficultyRotation));
-        root.add("history", (JsonElement)GSON.toJsonTree(state.history).getAsJsonArray());
-        return GSON.toJson((JsonElement)root);
+        JsonArray main = this.view(this.campaign, state.campaign.counts, state.campaign.claimed, false);
+        for (int i = 0; i < main.size(); i++) {
+            Challenge quest = this.campaign.get(i);
+            JsonObject item = main.get(i).getAsJsonObject();
+            item.addProperty("chapter", quest.chapter.id());
+            item.addProperty("chapterTitle", quest.chapter.title());
+            item.addProperty("optional", quest.chapter.optional());
+            item.addProperty("locked", !state.campaign.unlocked(quest));
+            item.add("requires", GSON.toJsonTree(quest.requires));
+        }
+        root.add("main", main);
+        root.add("history", GSON.toJsonTree(state.history));
+        return root.toString();
     }
 
     private JsonArray view(List<Challenge> challenges, Map<String, Integer> progress, Set<String> claimed,
@@ -1124,6 +1217,8 @@ public final class ChallengeManager {
             item.addProperty("id", challenge.id);
             item.addProperty("title", challenge.title == null ? challenge.id : challenge.title);
             item.addProperty("description", challenge.description == null ? "" : challenge.description);
+            if (challenge.story != null) item.addProperty("story", challenge.story);
+            if (challenge.ending != null) item.addProperty("ending", challenge.ending);
             item.addProperty("difficulty", challenge.difficulty == null ? "" : challenge.difficulty);
             item.addProperty("action", challenge.action == null ? "" : challenge.action);
             item.addProperty("amount", (Number)Math.max(0, challenge.amount));
@@ -1170,7 +1265,7 @@ public final class ChallengeManager {
     }
 
     public String status() {
-        return "UTC: " + String.valueOf(ZonedDateTime.now(ZoneOffset.UTC)) + " | ciclo diario: " + this.dailyCycle + " | ciclo semanal: " + this.weeklyCycle + " | diarias: " + this.activeDaily.size() + " | semanales: " + this.activeWeekly.size() + " | jugadores guardados: " + this.players.size();
+        return "UTC: " + String.valueOf(ZonedDateTime.now(ZoneOffset.UTC)) + " | ciclo diario: " + this.dailyCycle + " | ciclo semanal: " + this.weeklyCycle + " | diarias: " + this.activeDaily.size() + " | semanales: " + this.activeWeekly.size() + " | principales: " + this.campaign.size() + " | jugadores guardados: " + this.players.size();
     }
 
     private void loadState() {
@@ -1274,6 +1369,10 @@ public final class ChallengeManager {
         String id;
         String title;
         String description;
+        String story;
+        String ending;
+        List<String> requires;
+        transient Campaign.Chapter chapter;
         String difficulty;
         ChallengePeriod period;
         String action;
@@ -1318,6 +1417,7 @@ public final class ChallengeManager {
         Set<String> dailyCredited;
         Set<String> weeklyCredited;
         TrainerProgress trainer;
+        Campaign.Progress campaign = new Campaign.Progress();
         Set<UUID> faintedInBattle = new HashSet<>();
         Map<String, Reward> pendingMissionRewards = new HashMap<>();
         transient boolean normalized;

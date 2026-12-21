@@ -11,6 +11,7 @@ public final class CobbleverseChallengesClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ClientChallengeState.register();
+        QuestHud.register();
         KeyBinding openChallenges = KeyBindingHelper.registerKeyBinding(
             new KeyBinding("key.cobbleverse_challenges.open", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_K, "key.categories.misc")
         );

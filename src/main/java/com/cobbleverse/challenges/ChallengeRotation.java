@@ -7,8 +7,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 final class ChallengeRotation {
     private static final int ROTATION_GROUPS = 4;
@@ -37,24 +39,25 @@ final class ChallengeRotation {
         int group = Math.floorMod(cycle, ROTATION_GROUPS);
         List<Challenge> selected = new ArrayList<>();
         Map<String, Integer> activityCounts = new HashMap<>();
+        Map<Set<String>, Integer> combinationCounts = new HashMap<>();
+        Comparator<Candidate> priority = Comparator.comparingInt(Candidate::distance)
+            .thenComparingInt(item -> combinationCounts.getOrDefault(item.activities, 0))
+            .thenComparingDouble(item -> item.averageFrequency(activityCounts));
         for (Quota quota : quotas(period)) {
-            List<Challenge> candidates = new ArrayList<>(catalog.stream()
+            List<Candidate> candidates = new ArrayList<>(catalog.stream()
                 .filter(quest -> eligible(quest, period, quota))
-                .sorted(Comparator.comparing(quest -> quest.id)).toList());
+                .sorted(Comparator.comparing(quest -> quest.id))
+                .map(quest -> new Candidate(quest, groupDistance(quest.id, group), activities(quest))).toList());
 
             for (int index = 0; index < quota.count && !candidates.isEmpty(); index++) {
-                int nearestGroup = candidates.stream().mapToInt(quest -> groupDistance(quest.id, group)).min().orElseThrow();
-                List<Challenge> due = candidates.stream()
-                    .filter(quest -> groupDistance(quest.id, group) == nearestGroup).toList();
-                int fewest = due.stream().mapToInt(quest -> activityCounts.getOrDefault(activity(quest), 0))
-                    .min().orElseThrow();
-                List<Challenge> varied = due.stream()
-                    .filter(quest -> activityCounts.getOrDefault(activity(quest), 0) == fewest).toList();
+                Candidate first = candidates.stream().min(priority).orElseThrow();
+                List<Candidate> varied = candidates.stream().filter(item -> priority.compare(item, first) == 0).toList();
                 String seed = period.name() + ":" + quota.difficulty + ":" + index;
-                Challenge quest = ChallengeRules.selectWeighted(varied, 1, cycleKey, seed, item -> item.weight).getFirst();
-                selected.add(quest);
-                candidates.remove(quest);
-                activityCounts.merge(activity(quest), 1, Integer::sum);
+                Candidate chosen = ChallengeRules.selectWeighted(varied, 1, cycleKey, seed, item -> item.quest.weight).getFirst();
+                selected.add(chosen.quest);
+                candidates.remove(chosen);
+                combinationCounts.merge(chosen.activities, 1, Integer::sum);
+                for (String activity : chosen.activities) activityCounts.merge(activity, 1, Integer::sum);
             }
         }
         return selected;
@@ -69,7 +72,8 @@ final class ChallengeRotation {
     }
 
     private static boolean eligible(Challenge quest, ChallengePeriod period, Quota quota) {
-        return quest.period == period && quest.difficulty.equals(quota.difficulty) && !quest.action.equals("trade");
+        return quest.period == period && quest.difficulty.equals(quota.difficulty) && !quest.action.equals("trade")
+            && quest.stages().stream().noneMatch(stage -> stage.action.equals("trade"));
     }
 
     private static int groupDistance(String id, int group) {
@@ -77,8 +81,21 @@ final class ChallengeRotation {
         return Math.floorMod(Math.floorMod(id.hashCode(), ROTATION_GROUPS) - group, ROTATION_GROUPS);
     }
 
-    private static String activity(Challenge quest) {
-        return switch (quest.action) {
+    private static Set<String> activities(Challenge quest) {
+        Set<String> result = new HashSet<>();
+        for (Challenge stage : quest.stages()) {
+            if (stage.action.equals("catch_train")) {
+                result.add("catch");
+                result.add("train");
+            } else {
+                result.add(activity(stage.action));
+            }
+        }
+        return Set.copyOf(result);
+    }
+
+    private static String activity(String action) {
+        return switch (action) {
             case "catch_unique", "habitat_catch" -> "catch";
             case "defeat_unique" -> "defeat";
             case "apricorn", "berry", "berry_yield" -> "harvest";
@@ -87,8 +104,17 @@ final class ChallengeRotation {
             case "craft_ball" -> "craft";
             case "wild_battle" -> "defeat";
             case "breed", "hatch" -> "breed";
-            default -> quest.action;
+            default -> action;
         };
+    }
+
+    private record Candidate(Challenge quest, int distance, Set<String> activities) {
+        // Compare how often each activity appeared without penalizing missions with more stages.
+        double averageFrequency(Map<String, Integer> counts) {
+            int total = 0;
+            for (String activity : activities) total += counts.getOrDefault(activity, 0);
+            return (double) total / activities.size();
+        }
     }
 
     private record Quota(String difficulty, int count) {

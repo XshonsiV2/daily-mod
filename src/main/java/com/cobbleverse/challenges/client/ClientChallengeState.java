@@ -29,7 +29,10 @@ final class ClientChallengeState {
 
     static void register() {
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) ->
-            client.execute(() -> update(client, Snapshot.EMPTY)));
+            client.execute(() -> {
+                QuestHud.clear();
+                update(client, Snapshot.EMPTY);
+            }));
         ClientPlayNetworking.registerGlobalReceiver(ChallengeNetworking.STATE_ID, (payload, context) ->
             context.client().execute(() -> {
                 if (!payload.data().startsWith(SYNC_PREFIX)) return;
@@ -48,15 +51,20 @@ final class ClientChallengeState {
 
     private static void update(MinecraftClient client, Snapshot next) {
         if (next.equals(snapshot)) return;
+        if (snapshot != Snapshot.EMPTY && next != Snapshot.EMPTY) {
+            QuestHud.update(snapshot, next);
+            String notice = QuestHud.notice(snapshot, next);
+            if (notice != null && client.player != null) client.player.sendMessage(net.minecraft.text.Text.literal(notice), true);
+        }
         snapshot = next;
         if (client.currentScreen instanceof ChallengeScreen screen) {
             screen.update(next);
         }
     }
 
-    static void requestClaim(String id, boolean weekly) {
+    static void requestClaim(String id, String tab) {
         if (id == null || !CHALLENGE_ID.matcher(id).matches()) return;
-        String cycle = weekly ? snapshot.weeklyCycle() : snapshot.dailyCycle();
+        String cycle = snapshot.cycle(tab);
         if (!cycle.isEmpty()) sendRequest("claim:" + cycle + ":" + id);
     }
 
@@ -77,25 +85,49 @@ final class ClientChallengeState {
     }
 
     record Snapshot(long dailyReset, long weeklyReset, String dailyCycle, String weeklyCycle,
-                    List<Mission> daily, List<Mission> weekly, List<Mission> history, View trainer) {
-        private static final Snapshot EMPTY = new Snapshot(0, 0, "", "", List.of(), List.of(), List.of(), null);
+                    List<Mission> main, List<Mission> daily, List<Mission> weekly, List<Mission> history, View trainer) {
+        private static final Snapshot EMPTY = new Snapshot(0, 0, "", "", List.of(), List.of(), List.of(), List.of(), null);
 
-        private static Snapshot read(JsonObject json) {
+        String cycle(String tab) {
+            return switch (tab) {
+                case "main" -> "main";
+                case "weekly" -> weeklyCycle;
+                case "daily" -> dailyCycle;
+                default -> "";
+            };
+        }
+
+        static Snapshot read(JsonObject json) {
             return new Snapshot(number(json.get("dailyReset")), number(json.get("weeklyReset")),
                 string(json, "dailyCycle"), string(json, "weeklyCycle"),
-                readMissions(json.get("daily"), false), readMissions(json.get("weekly"), false),
+                readMissions(json.get("main"), false), readMissions(json.get("daily"), false), readMissions(json.get("weekly"), false),
                 readMissions(json.get("history"), true), GSON.fromJson(json.get("trainer"), View.class));
         }
     }
 
-    record Mission(Details details, int progress, boolean claimed, List<String> stages) {
+    record Stage(int progress, int amount) {
+        String counter() {
+            return progress + "/" + amount;
+        }
+
+        boolean complete() {
+            return amount > 0 && progress >= amount;
+        }
+    }
+
+    record Mission(Details details, int progress, boolean claimed, boolean locked, List<Stage> stages) {
         boolean ready() {
-            return !claimed && details.amount() > 0 && progress >= details.amount();
+            return !locked && !claimed && details.amount() > 0 && progress >= details.amount();
+        }
+
+        boolean finished() {
+            return claimed || ready();
         }
     }
 
     record Details(String id, String title, String description, String objective, String difficulty, String action,
-                   int amount, int dollars, int trainerXp, boolean optional, List<Reward> rewards) {
+                   int amount, int dollars, int trainerXp, boolean optional, List<Reward> rewards,
+                   String chapter, String chapterTitle, List<String> requires, String story, String ending) {
     }
 
     record Reward(String itemId, int count) {
@@ -107,8 +139,7 @@ final class ClientChallengeState {
         for (JsonElement element : array.getAsJsonArray()) {
             if (!element.isJsonObject()) continue;
             JsonObject row = element.getAsJsonObject();
-            JsonElement claimedElement = row.get("claimed");
-            boolean claimed = claimedElement != null && claimedElement.isJsonPrimitive() && claimedElement.getAsBoolean();
+            boolean claimed = flag(row, "claimed");
             if (history && !claimed) continue;
             String id = string(row, "id");
             if (!CHALLENGE_ID.matcher(id).matches()) continue;
@@ -116,20 +147,38 @@ final class ClientChallengeState {
             Details details = new Details(id, string(row, "title"), string(row, "description"), string(row, "objective"),
                 string(row, "difficulty"),
                 string(row, "action"), amount, positiveInt(row.get("cobbleDollars")), positiveInt(row.get("trainerXp")),
-                row.has("optional") && row.get("optional").getAsBoolean(), readRewards(row));
-            List<String> stages = new ArrayList<>();
+                flag(row, "optional"), readRewards(row), string(row, "chapter"), string(row, "chapterTitle"),
+                prerequisites(row), string(row, "story"), string(row, "ending"));
+            List<Stage> stages = new ArrayList<>();
             JsonElement stageData = row.get("stages");
             if (stageData != null && stageData.isJsonArray()) {
                 for (JsonElement entry : stageData.getAsJsonArray()) {
                     if (stages.size() >= 4 || !entry.isJsonObject()) break;
                     var stage = entry.getAsJsonObject();
                     int needed = positiveInt(stage.get("amount"));
-                    stages.add(Math.min(needed, positiveInt(stage.get("progress"))) + "/" + needed);
+                    stages.add(new Stage(Math.min(needed, positiveInt(stage.get("progress"))), needed));
                 }
             }
-            missions.add(new Mission(details, Math.min(amount, positiveInt(row.get("progress"))), claimed, List.copyOf(stages)));
+            missions.add(new Mission(details, Math.min(amount, positiveInt(row.get("progress"))), claimed,
+                flag(row, "locked"), List.copyOf(stages)));
         }
         return List.copyOf(missions);
+    }
+
+    private static boolean flag(JsonObject object, String key) {
+        JsonElement element = object.get(key);
+        return element != null && element.isJsonPrimitive() && element.getAsBoolean();
+    }
+
+    private static List<String> prerequisites(JsonObject row) {
+        if (!(row.get("requires") instanceof com.google.gson.JsonArray array)) return List.of();
+        List<String> ids = new ArrayList<>();
+        for (JsonElement element : array) {
+            if (element.isJsonPrimitive() && CHALLENGE_ID.matcher(element.getAsString()).matches()) {
+                ids.add(element.getAsString());
+            }
+        }
+        return List.copyOf(ids);
     }
 
     private static List<Reward> readRewards(JsonObject row) {

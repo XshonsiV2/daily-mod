@@ -1,6 +1,8 @@
 package com.cobbleverse.challenges.client;
 
 import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.Map;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.resource.ResourceManager;
 import net.minecraft.util.Identifier;
@@ -15,10 +17,14 @@ final class QuestScreenTextures {
     private static final int FRAME_HEIGHT = 207;
     private static final int FRAME_EDGE = 20;
 
+    private static final Identifier BOOK = Identifier.of("cobbleverse_challenges", "textures/gui/chapters/main.png");
+    private final ResourceManager resources;
+    private final Map<String, Identifier> chapterIcons = new HashMap<>();
     private final boolean frameAvailable;
     private final EnumSet<Icon> cobblemonIcons = EnumSet.noneOf(Icon.class);
 
     QuestScreenTextures(ResourceManager resources) {
+        this.resources = resources;
         frameAvailable = resources.getResource(FRAME).isPresent();
         for (Icon icon : Icon.values()) {
             if (icon.texture != null && resources.getResource(icon.texture).isPresent()) {
@@ -56,6 +62,15 @@ final class QuestScreenTextures {
                                    int u, int v, int sourceWidth, int sourceHeight) {
         context.drawTexture(FRAME, x, y, width, height, (float) u, (float) v,
             sourceWidth, sourceHeight, FRAME_WIDTH, FRAME_HEIGHT);
+    }
+
+    void drawBadge(DrawContext context, String name, int x, int y) {
+        Identifier icon = chapterIcons.computeIfAbsent(name, key -> {
+            if (!key.matches("[a-z0-9_-]+")) return BOOK;
+            Identifier texture = Identifier.of("cobbleverse_challenges", "textures/gui/chapters/" + key + ".png");
+            return resources.getResource(texture).isPresent() ? texture : BOOK;
+        });
+        context.drawTexture(icon, x, y, 0, 0, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE);
     }
 
     void drawIcon(DrawContext context, Icon icon, int x, int y, boolean highlighted) {

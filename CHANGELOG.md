@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0 · The Lost Atlas
+
+- Added 56 story quests, 24 optional quests, legendary expeditions and 20 pixel-art icons.
+- Added 150 daily and 50 weekly quests. Kept every 1.2 mission and enriched 60 existing research assignments.
+- Added bilingual chapter navigation, detailed objectives, field notes, tracking and completion notices.
+- Preserved rotation quotas, XP rates and level rewards. Corrected the weekly evolution package and improved selection across compound objectives.
+- Added world-specific campaigns with persistent claims, companion detection and individual partner training.
+
+
 ## 1.2.0 · Trainer’s Journey
 
 - Added 800 Cobblemon missions in English and Spanish, with captures, Pokédex research, battles, training, evolution, harvesting, crafting and multi-stage objectives.

@@ -55,6 +55,71 @@ class ChallengeRotationTest {
         }
     }
 
+    @Test
+    void countsAllStagesAndAvoidsEquivalentPairsInEitherOrder() {
+        // All these ids share a rotation group. Three rows use the same pair of activities.
+        var linked = quest("a", "catch_train");
+        var samePair = quest("e", "catch_unique", "train_xp");
+        var reversed = quest("i", "train", "habitat_catch");
+        linked.weight = samePair.weight = reversed.weight = 100_000;
+        var alternatives = List.of(quest("m", "catch", "scan"), quest("q", "catch", "evolve"),
+            quest("u", "catch", "craft_ball"));
+        var pool = new ArrayList<>(alternatives);
+        pool.addAll(List.of(linked, samePair, reversed));
+        var selected = ChallengeRotation.select(pool, ChallengePeriod.DAILY, "2026-12-07");
+        assertEquals(4, selected.size());
+        assertTrue(selected.containsAll(alternatives));
+        assertEquals(selected, ChallengeRotation.select(pool.reversed(), ChallengePeriod.DAILY, "2026-12-07"));
+    }
+
+    @Test
+    void avoidsOverusingASecondaryStageAcrossDifficultyBands() {
+        var easy = quest("a", "catch", "train");
+        var common = quest("e", "scan", "train_xp");
+        var fresh = quest("i", "scan", "craft");
+        easy.period = common.period = fresh.period = ChallengePeriod.WEEKLY;
+        common.difficulty = fresh.difficulty = "normal";
+        common.weight = 100_000;
+        var selected = ChallengeRotation.select(List.of(easy, common, fresh), ChallengePeriod.WEEKLY, "2026-12-07");
+        assertEquals(List.of(easy, fresh), selected);
+    }
+
+    @Test
+    void keepsWeightsWithinTiesAndFillsSmallPoolsWithoutCompoundTrades() {
+        var likely = quest("a", "catch");
+        var rare = quest("e", "catch_unique");
+        var trade = quest("i", "scan", "trade");
+        likely.weight = 100;
+        int first = 0;
+        var start = LocalDate.of(2026, 12, 7);
+        for (int day = 0; day < 100; day++) {
+            var selected = ChallengeRotation.select(List.of(rare, trade, likely), ChallengePeriod.DAILY,
+                start.plusDays(day).toString());
+            assertEquals(2, selected.size());
+            assertFalse(selected.contains(trade));
+            if (selected.getFirst() == likely) first++;
+        }
+        assertTrue(first > 90);
+    }
+
+    private static Challenge quest(String id, String... actions) {
+        var quest = new Challenge();
+        quest.id = id;
+        quest.period = ChallengePeriod.DAILY;
+        quest.action = actions[0];
+        quest.difficulty = "easy";
+        quest.weight = 1;
+        if (actions.length > 1) {
+            quest.objectives = new ArrayList<>();
+            for (String action : actions) {
+                var stage = new Challenge();
+                stage.action = action;
+                quest.objectives.add(stage);
+            }
+        }
+        return quest;
+    }
+
     private static Map<String, Long> difficulties(List<Challenge> quests) {
         return quests.stream().collect(Collectors.groupingBy(quest -> quest.difficulty, Collectors.counting()));
     }

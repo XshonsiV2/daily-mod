@@ -25,7 +25,7 @@ final class ChallengeFilters {
                                         BiPredicate<String, Identifier> registered) throws IOException {
         if (filters == null) return Map.of();
         Set<String> keys = switch (action) {
-            case "catch", "catch_unique" -> Set.of("pokemon_type", "species", "biome", "ball");
+            case "catch", "catch_unique" -> Set.of("pokemon_type", "species", "biome", "ball", "category");
             case "scan", "scan_entity" -> HABITAT_FILTERS;
             case "defeat", "defeat_unique", "habitat_catch", "train", "train_xp", "hatch" -> SPECIES_FILTERS;
             case "evolve" -> Set.of("species", "source_species", "pokemon_type");
@@ -51,7 +51,9 @@ final class ChallengeFilters {
                 throw new IOException("Expected a string for " + key);
             }
             String target = value.getAsString();
-            if (key.equals("pokemon_type")) {
+            if (key.equals("category")) {
+                if (!target.equals("legendary")) throw new IOException("Unsupported capture category " + target);
+            } else if (key.equals("pokemon_type")) {
                 target = target.toLowerCase(Locale.ROOT);
                 if (!POKEMON_TYPES.contains(target)) throw new IOException("Unknown Pokémon type " + target);
             } else {

@@ -1,3 +1,18 @@
+# Daily Quest 1.3 · El atlas perdido
+
+La rotación v6 tiene 750 diarias (270 fáciles, 320 normales y 160 difíciles) y 250 semanales (25 fáciles, 75 normales, 100 difíciles y 50 élite). Conserva las 800 misiones de la versión 1.2. El encargo de evolucionar dos Pokémon pasa al paquete semanal normal de 7.000 CD desde el siguiente ciclo.
+
+| Objetivos permanentes | Misiones | CobbleDollars | PX |
+| --- | ---: | ---: | ---: |
+| Historia de ocho capítulos | 56 | 145.750 | 1.072 |
+| Huerto, escuela, equipo y primeras leyendas | 8 | 74.500 | 196 |
+| Cuatro expediciones legendarias | 16 | 230.000 | 504 |
+| Total de una sola entrega por jugador y mundo | 80 | 450.250 | 1.772 |
+
+Cada capítulo abre un encargo, dos en paralelo, otros tres y un cierre. No hay tiempos de espera. Las capturas legendarias anteriores al desbloqueo se guardan por especie desde la actualización. Una misma captura puede servir al archivo general y a su expedición. Cada misión solo paga una vez. Las cuatro expediciones pagan 3.500 CD por la preparación, 14.000 por cada una de las dos primeras capturas y 26.000 al completar el trío.
+
+Los premios permanentes se contabilizan aparte. La simulación de 7, 30 y 90 días de la rotación v6 reproduce los nueve resultados de la versión 1.2 que se detallan más abajo. El mínimo teórico sin campaña sigue correspondiendo a la rotación por sí sola.
+
 # Daily Quest 1.2 · Catálogo y balance
 
 El banco bilingüe del ZIP se convirtió al esquema ejecutable del mod. Las 28 definiciones de `368688e` conservan sus identificadores y objetivos. Las 772 nuevas usan los eventos y registros de Cobblemon 1.8.4F. La validación estructural compara las acciones, los filtros y los criterios de diversidad de cada objetivo sin usar las cantidades para distinguir misiones.

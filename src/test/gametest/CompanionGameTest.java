@@ -1,0 +1,95 @@
+package com.cobbleverse.challenges;
+
+import com.cobblemon.mod.common.Cobblemon;
+import com.cobblemon.mod.common.api.pokemon.PokemonSpecies;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.util.Set;
+import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.test.GameTest;
+import net.minecraft.test.TestContext;
+import net.minecraft.util.Identifier;
+
+public final class CompanionGameTest implements FabricGameTest {
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
+    public void firstPartyMemberAndReturningPcOwner(TestContext context) {
+        var storage = Cobblemon.INSTANCE.getStorage();
+        var player = context.createMockCreativeServerPlayerInWorld();
+        var initial = snapshot(player);
+        context.assertEquals(80, initial.getAsJsonArray("main").size(), "Complete campaign loaded");
+        context.assertEquals(10, initial.getAsJsonArray("daily").size(), "Daily board loaded");
+        context.assertEquals(5, initial.getAsJsonArray("weekly").size(), "Weekly board loaded");
+        context.assertEquals(0, companionProgress(initial), "Empty party and PC grant no progress");
+
+        var partner = PokemonSpecies.getByIdentifier(Identifier.of("cobblemon", "bulbasaur")).create(5);
+        context.assertTrue(storage.getParty(player).add(partner), "Added partner to the party");
+        var gained = snapshot(player);
+        context.assertEquals(1, companionProgress(gained), "Party addition emitted a gain event");
+        CobbleverseChallenges.manager().onJoin(player);
+        context.assertEquals(gained.getAsJsonObject("trainer").get("totalXp").getAsLong(),
+            snapshot(player).getAsJsonObject("trainer").get("totalXp").getAsLong(), "Join does not award XP again");
+
+        var returning = context.createMockCreativeServerPlayerInWorld();
+        var legend = PokemonSpecies.getByIdentifier(Identifier.of("cobblemon", "mewtwo")).create(70);
+        context.assertTrue(storage.getPC(returning).add(legend), "Added a Pokémon directly to the PC");
+        context.assertFalse(storage.getParty(returning).iterator().hasNext(), "Returning player's party is empty");
+        CobbleverseChallenges.manager().onJoin(returning);
+        context.assertEquals(1, companionProgress(snapshot(returning)), "PC ownership counts on join");
+
+        var normal = CobblemonBridge.captureTargets(partner, null, "cobblemon:poke_ball");
+        context.assertFalse(normal.containsKey("category"), "An ordinary catch is not legendary");
+        var legendary = CobblemonBridge.captureTargets(legend, "minecraft:plains", "cobblemon:ultra_ball");
+        context.assertEquals(Set.of("legendary"), legendary.get("category"), "Real legendary species label");
+        context.assertEquals(Set.of("cobblemon:mewtwo"), legendary.get("species"), "Capture retains species");
+        context.assertEquals(Set.of("minecraft:plains"), legendary.get("biome"), "Capture retains habitat");
+        context.assertEquals(Set.of("cobblemon:ultra_ball"), legendary.get("ball"), "Capture retains ball");
+        context.complete();
+    }
+
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
+    public void permanentClaimsAndEarlyLegendaryProgress(TestContext context) {
+        var manager = CobbleverseChallenges.manager();
+        var player = context.createMockCreativeServerPlayerInWorld();
+        var other = context.createMockCreativeServerPlayerInWorld();
+        var wallet = (fr.harmex.cobbledollars.common.utils.CobbleDollarsPlayer) player;
+        var initial = wallet.cobbleDollars$getCobbleDollars();
+        var partner = PokemonSpecies.getByIdentifier(Identifier.of("cobblemon", "articuno")).create(50);
+        context.assertTrue(Cobblemon.INSTANCE.getStorage().getParty(player).add(partner), "Party member added");
+        String id = "main_companion_1";
+        var first = snapshot(player);
+        context.assertEquals(0, progress(first, "main_storm_2"), "Ownership is not a legendary capture");
+        context.assertTrue(manager.claim(player, id), "First reward accepted");
+        context.assertFalse(manager.claim(player, id), "Repeated claim refused");
+        context.assertEquals(initial.add(java.math.BigInteger.valueOf(750)), wallet.cobbleDollars$getCobbleDollars(),
+            "Exactly one payment");
+        var facts = CobblemonBridge.captureTargets(partner, "minecraft:plains", "cobblemon:ultra_ball");
+        manager.record(player, "catch_unique", 1, facts, "cobblemon:articuno");
+        manager.record(player, "catch_unique", 1, facts, "cobblemon:articuno");
+        var next = snapshot(player);
+        context.assertEquals(1, progress(next, "main_storm_2"), "Locked capture is recorded");
+        context.assertEquals(1, progress(next, "main_legends_2"), "A species only counts once");
+        context.assertFalse(manager.claim(player, "main_storm_2"), "Cannot pay for locked quests");
+        context.assertEquals(0, progress(snapshot(other), "main_legends_2"), "Progress is private per UUID");
+        context.assertEquals(0, companionProgress(snapshot(other)), "Other player has no partner");
+        context.assertTrue(manager.reloadCatalog(), "World configuration reloads");
+        context.assertFalse(manager.claim(player, id), "Reload retains claims");
+        context.assertEquals(1, progress(snapshot(player), "main_storm_2"), "Reload retains the capture");
+        context.assertTrue(manager.snapshot(player).length() < 150000, "Journal fits the payload with history headroom");
+        context.complete();
+    }
+
+    private static int progress(JsonObject snapshot, String id) {
+        return snapshot.getAsJsonArray("main").asList().stream().map(row -> row.getAsJsonObject())
+            .filter(row -> id.equals(row.get("id").getAsString()))
+            .findFirst().orElseThrow().get("progress").getAsInt();
+    }
+
+    private static JsonObject snapshot(ServerPlayerEntity player) {
+        return JsonParser.parseString(CobbleverseChallenges.manager().snapshot(player)).getAsJsonObject();
+    }
+
+    private static int companionProgress(JsonObject snapshot) {
+        return progress(snapshot, "main_companion_1");
+    }
+}

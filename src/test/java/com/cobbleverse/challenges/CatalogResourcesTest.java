@@ -18,14 +18,14 @@ import org.junit.jupiter.api.Test;
 class CatalogResourcesTest {
     private static final String ASSETS = "assets/cobbleverse_challenges/";
     private static final Map<String, Integer> COUNTS = Map.of(
-        "DAILY/easy", 220, "DAILY/normal", 260, "DAILY/hard", 120, "WEEKLY/easy", 20,
-        "WEEKLY/normal", 60, "WEEKLY/hard", 80, "WEEKLY/elite", 40
+        "DAILY/easy", 270, "DAILY/normal", 320, "DAILY/hard", 160, "WEEKLY/easy", 25,
+        "WEEKLY/normal", 75, "WEEKLY/hard", 100, "WEEKLY/elite", 50
     );
     @Test
-    void shipsEightHundredUniquePlayableDefinitionsWithBothLocales() throws Exception {
+    void shipsOneThousandUniquePlayableDefinitionsWithBothLocales() throws Exception {
         JsonObject catalog = readResource("catalog.json");
         JsonArray quests = catalog.getAsJsonArray("challenges");
-        assertEquals(800, quests.size());
+        assertEquals(1000, quests.size());
         assertEquals("difficulty", catalog.get("rotation_mode").getAsString());
         var original = readResource("catalog-v3.json").getAsJsonArray("challenges");
         assertEquals(28, original.size());
@@ -74,6 +74,38 @@ class CatalogResourcesTest {
     }
 
     @Test
+    void keepsEveryOriginalAndPaysTheCorrectBandForAllRotatingQuests() throws Exception {
+        var old = readResource("catalog-v5.json").getAsJsonArray("challenges");
+        var next = readResource("catalog.json").getAsJsonArray("challenges");
+        var english = readResource("lang/en_us.json");
+        var spanish = readResource("lang/es_es.json");
+        Map<String,Integer> rates = Map.of("DAILY/easy",750, "DAILY/normal",1750, "DAILY/hard",3500,
+            "WEEKLY/easy",3000, "WEEKLY/normal",7000, "WEEKLY/hard",14000, "WEEKLY/elite",26000);
+        int enriched = 0;
+        for (int i = 0; i < next.size(); i++) {
+            var row = next.get(i).getAsJsonObject();
+            String id = row.get("id").getAsString();
+            assertEquals(rates.get(rewardBand(row)), row.getAsJsonObject("rewards").get("cobble_dollars").getAsInt(), id);
+            if (i < old.size()) {
+                var copy = row.deepCopy();
+                if (copy.remove("story") != null) enriched++;
+                copy.remove("ending");
+                if (id.equals("journey_next_stage")) copy.add("rewards", old.get(i).getAsJsonObject().get("rewards"));
+                assertEquals(old.get(i), copy, id);
+            }
+            String prefix = "challenge." + id + ".";
+            if (i >= old.size() || row.has("story")) for (String field : List.of("story", "ending")) {
+                assertEquals(row.get(field), english.get(prefix + field), id);
+                assertFalse(spanish.get(prefix + field).getAsString().isBlank(), id);
+            }
+            if (row.has("objectives")) for (int j = 0; j < row.getAsJsonArray("objectives").size(); j++) {
+                assertTrue(english.has(prefix+"stage."+j) && spanish.has(prefix+"stage."+j), id);
+            }
+        }
+        assertTrue(enriched >= 60);
+    }
+
+    @Test
     void restoresAnEntireElevenRewardPackageForEveryQuest() throws Exception {
         var historical = readResource("catalog-v2.json").getAsJsonArray("challenges");
         Map<String, Set<JsonObject>> packages = new HashMap<>();
@@ -82,7 +114,7 @@ class CatalogResourcesTest {
             packages.computeIfAbsent(rewardBand(quest), key -> new HashSet<>()).add(quest.getAsJsonObject("rewards"));
         }
 
-        var catalog = readResource("catalog.json");
+        var catalog = readResource("catalog-v5.json");
         var quests = catalog.getAsJsonArray("challenges");
         var previousRewards = readResource("catalog-v4-rewards.json");
         assertEquals(800, previousRewards.size());

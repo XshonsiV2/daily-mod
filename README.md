@@ -1,6 +1,6 @@
 # Daily Quest
 
-Daily Quest 1.2.0 adds 800 curated Cobblemon missions to Minecraft 1.21.1.
+Daily Quest 1.3.0 · The Lost Atlas includes 1,080 Cobblemon missions for Minecraft 1.21.1.
 The Spanish and English journals show each player's active missions, trainer
 rank, experience, daily streak, milestones and claim history.
 
@@ -20,6 +20,14 @@ Cobblemon and CobbleDollars are required on both sides by their own mod metadata
 ## Usage
 
 - Press **K** to open the journal. The key can be rebound in Controls.
+- Open **Main → Story** for 56 permanent quests across eight chapters. Complete a
+  mission to unlock its successors. Collect rewards at your own pace.
+- **Main → Special quests** adds 24 optional quests. Four extra expeditions
+  follow the legendary birds, beasts, weather trio and creation trio. Your
+  server must provide encounters for the corresponding species. This mod
+  does not change spawn rules or introduce new dependencies.
+- Open a card for its story, goals and rewards. Track one active mission on
+  the HUD. The pin clears when claimed, on rotation or upon disconnect.
 - Complete one solo daily mission to extend your streak. The Trainer tab shows
   your running streak and personal best.
 - Claim mission items and CobbleDollars in the journal or with
@@ -53,12 +61,16 @@ Claim each milestone once from the Trainer tab. If your inventory is full, the j
 ## Server configuration and migration
 
 Use `/challenges status` to inspect the active cycles. Use
-`/challenges reload` as an operator to reload the catalog and trainer settings.
+`/challenges reload` as an operator to reload both catalogs and trainer settings.
 
 - `<world>/config/cobbleverse_challenges/catalog.json` defines missions and
   rewards. The default `rotation_mode` is `difficulty`. Custom catalogs can
   keep the `slots` mode with `rotation_slot` 1–3 for daily core missions and
   1–4 for weekly core missions. Use slot 0 for optional rotation.
+- `<world>/config/cobbleverse_challenges/campaign.json` defines ordered
+  chapters with unique IDs. Each mission has a list of earlier mission IDs
+  in `requires`. Keep IDs stable across edits. Required chapters cannot
+  depend on optional quests. Missions omit the rotation period and slot.
 - `<world>/config/cobbleverse_challenges/progression.json` controls whether
   progression is enabled, XP by difficulty, board bonuses, the level curve,
   the level cap, ranks, and milestone rewards. Rank entries use
@@ -70,13 +82,20 @@ Use `/challenges status` to inspect the active cycles. Use
   and player progress, claims, history and trainer data.
 
 Catalog upgrades back up the configured catalog to
-`catalog.pre-final-rotation.json`. Upgrades from 1.1.0 remove exact matches to
-retired definitions. The standard 28-mission catalog grows to 800 definitions.
+`catalog.pre-v6.json`. Upgrades from 1.1.0 remove exact matches to
+retired definitions. All 800 missions from 1.2 remain in the expanded 1,000-entry rotation.
 Custom catalogs preserve their configuration. Active missions, progress and
 rewards last through the end of their cycle. Trainer XP and claims stay in the
 saved world.
 
 ## Progress sources
+
+The first partner counts from your party or PC. A legendary capture counts
+from the time this version is installed, even before its quest opens. Trades,
+gifts and Pokédex ownership cannot prove that you caught a legendary yourself.
+The `catch_train` objective tracks battle levels per Pokémon caught during
+the quest and displays the best individual total. Permanent quests never reset
+or earn board bonuses or daily streak credit.
 
 Cobblemon's server events report captures, wild battle knockouts, NPC
 victories, evolution, egg collection and hatching, Pokédex scans, harvests,
@@ -95,7 +114,7 @@ description. See the bundled catalog for examples.
 ## Build and tests
 
 Run `gradle test build` with JDK 21. Gradle 8.14.3 was used for this release.
-The remapped artifact is `build/libs/daily-quest-1.2.0.jar`.
+The remapped artifact is `build/libs/daily-quest-1.3.0.jar`.
 
 ## License
 

@@ -1,5 +1,14 @@
 # Pruebas de Daily Quest
 
+## 1.3.0 · El atlas perdido
+
+- Java 21 y Gradle 8.14.3 completaron `gradle test build` con 50 pruebas JUnit sin fallos. Se cubrieron el recorrido de las 80 misiones mediante eventos simulados, la independencia de los ciclos, el progreso de un solo compañero, los requisitos, las traducciones, las insignias, los cobros y la economía a 7, 30 y 90 días. Las pruebas de cliente cubren lectura de datos, misiones bloqueadas, seguimiento y geometría de las cinco pestañas a 1920 × 1080 con escalas 2, 3 y 4.
+- Fabric Loader 0.17.2, Fabric API 0.116.18, Fabric GameTest API 2.0.5, Minecraft 1.21.1, Cobblemon 1.8.4F y CobbleDollars 2.0.0 Beta 6.1 ejecutaron [tres pruebas de servidor](qa/lost-atlas/gametest.xml) con jugadores simulados. El servidor reconoció equipo y PC, registró solo una captura temprana por especie, rechazó un cobro bloqueado, conservó el pago de 750 CD tras recargar y aisló los datos por UUID. La prueba de entrega parcial conservó saldo y objetos pendientes al recargar NBT.
+- El mundo de prueba cargó las 80 permanentes. La actualización del catálogo v5 a v6 elevó de 571 a 744 las candidatas disponibles en ese mundo y conservó los tableros 10/5. El respaldo coincide con el catálogo anterior y la migración coincide con las 1.000 definiciones del nuevo catálogo.
+- Para repetir el GameTest, en una copia aislada del proyecto incorpora `CompanionGameTest` y `MilestonePayoutGameTest` de `src/test/gametest` al paquete principal y registra ambas clases como entradas `fabric-gametest`. Compila con `gradle remapJar`. Instala el JAR de prueba con Fabric GameTest API y los mods indicados, y ejecuta la prueba con `java -Dfabric-api.gametest -Dfabric-api.gametest.report-file=report.xml -jar fabric-server-launch.jar nogui`. El JAR distribuible excluye ambas clases y sus entradas.
+- [Insignias de los capítulos](qa/lost-atlas/insignias.png). Falta probar el cliente gráfico y las apariciones específicas de Cobbleverse en una sesión real. Las 3 a 5 semanas de duración son un objetivo de diseño pendiente de medición.
+
+
 ## Cierre de lanzamiento desde 4c5dec6
 
 - Regresión selectiva de cobros, persistencia y progresión con Java 21 y Gradle 8.14.3. El catálogo de 800 misiones y sus recompensas coinciden con `4c5dec6`.

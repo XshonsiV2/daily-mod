@@ -11,13 +11,18 @@ import java.util.Set;
 
 final class ChallengeCatalogUpgrade {
     private static final String VERSION_KEY = "catalog_version";
-    private static final int VERSION = 5;
+    private static final int LEGACY_TARGET = 5;
+    private static final int VERSION = 6;
 
     private ChallengeCatalogUpgrade() {
     }
 
     static boolean needsUpgrade(JsonObject catalog) throws IOException {
         return version(catalog) < VERSION;
+    }
+
+    static boolean needsLegacyMigration(JsonObject catalog) throws IOException {
+        return version(catalog) < LEGACY_TARGET;
     }
 
     static boolean needsRewardUpdate(JsonObject catalog) throws IOException {
@@ -39,27 +44,22 @@ final class ChallengeCatalogUpgrade {
         }
     }
 
-    static void markCurrent(JsonObject catalog) {
-        catalog.addProperty(VERSION_KEY, VERSION);
-    }
-
     static JsonObject migrate(JsonObject configuration, JsonObject defaults, JsonObject v1, JsonObject v2, JsonObject v3)
         throws IOException {
-        if (!needsUpgrade(configuration)) return configuration.deepCopy();
+        if (!needsLegacyMigration(configuration)) return configuration.deepCopy();
 
         JsonObject merged = configuration.deepCopy();
         int oldVersion = version(configuration);
         boolean fromV1 = oldVersion < 2;
         JsonArray rows = new JsonArray();
-        Map<String, JsonObject> previous = byId(v2.getAsJsonArray("challenges"));
+        Map<String, JsonObject> previous = byId((oldVersion == 3 ? v3 : v2).getAsJsonArray("challenges"));
         Map<String, JsonObject> original = fromV1 ? byId(v1.getAsJsonArray("challenges")) : Map.of();
         Set<String> retained = new HashSet<>();
         Set<String> configuredIds = byId(merged.getAsJsonArray("challenges")).keySet();
-        boolean hasStandardPool = oldVersion < 3 || configuredIds.containsAll(byId(v3.getAsJsonArray("challenges")).keySet());
-        if (!hasStandardPool) {
-            markCurrent(merged);
-            return merged;
-        }
+        boolean hasStandardPool = oldVersion == 3 ? configuredIds.containsAll(previous.keySet())
+            : configuredIds.stream().anyMatch(id -> previous.containsKey(id) || original.containsKey(id));
+        merged.addProperty(VERSION_KEY, LEGACY_TARGET);
+        if (!hasStandardPool) return merged;
         for (JsonElement entry : merged.getAsJsonArray("challenges")) {
             JsonObject row = entry.getAsJsonObject();
             String id = row.get("id").getAsString();
@@ -77,7 +77,6 @@ final class ChallengeCatalogUpgrade {
         if (!merged.has("rotation_mode") && defaults.has("rotation_mode")) {
             merged.add("rotation_mode", defaults.get("rotation_mode").deepCopy());
         }
-        markCurrent(merged);
         return merged;
     }
 
@@ -96,7 +95,34 @@ final class ChallengeCatalogUpgrade {
             previous.add("rewards", previousRewards.get(id));
             if (current.equals(previous)) current.add("rewards", updated.get("rewards").deepCopy());
         }
-        markCurrent(merged);
+        merged.addProperty(VERSION_KEY, LEGACY_TARGET);
+        return merged;
+    }
+
+    static JsonObject upgradeToSix(JsonObject configured, JsonObject defaults, JsonObject v5) throws IOException {
+        if (needsLegacyMigration(configured)) throw new IOException("Migrate to catalog v5 before v6");
+        JsonObject merged = configured.deepCopy();
+        if (!needsUpgrade(configured)) return merged;
+        merged.addProperty(VERSION_KEY, VERSION);
+        JsonArray rows = merged.getAsJsonArray("challenges");
+        Map<String, JsonObject> current = byId(rows);
+        Map<String, JsonObject> previous = byId(v5.getAsJsonArray("challenges"));
+        // A curated subset is a custom pool. Do not reintroduce removed content or change its rotation.
+        if (!current.keySet().containsAll(previous.keySet())) return merged;
+
+        JsonArray bundled = defaults.getAsJsonArray("challenges");
+        Map<String, JsonObject> updated = byId(bundled);
+        for (int index = 0; index < rows.size(); index++) {
+            JsonObject row = rows.get(index).getAsJsonObject();
+            String id = row.get("id").getAsString();
+            if (row.equals(previous.get(id)) && updated.containsKey(id)) {
+                rows.set(index, updated.get(id).deepCopy());
+            }
+        }
+        for (JsonElement entry : bundled) {
+            String id = entry.getAsJsonObject().get("id").getAsString();
+            if (!current.containsKey(id)) rows.add(entry.deepCopy());
+        }
         return merged;
     }
 

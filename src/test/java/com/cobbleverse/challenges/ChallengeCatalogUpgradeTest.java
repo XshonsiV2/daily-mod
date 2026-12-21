@@ -5,6 +5,9 @@ import static org.junit.jupiter.api.Assertions.*;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class ChallengeCatalogUpgradeTest {
@@ -31,7 +34,8 @@ class ChallengeCatalogUpgradeTest {
 
         assertTrue(ChallengeCatalogUpgrade.needsUpgrade(configured));
         JsonObject result = ChallengeCatalogUpgrade.migrate(configured, defaults, v2, v2, v2);
-        assertFalse(ChallengeCatalogUpgrade.needsUpgrade(result));
+        assertFalse(ChallengeCatalogUpgrade.needsLegacyMigration(result));
+        assertTrue(ChallengeCatalogUpgrade.needsUpgrade(result));
         assertTrue(result.get("admin_setting").getAsBoolean());
         var rows = result.getAsJsonArray("challenges");
         assertEquals(4, rows.size());
@@ -110,7 +114,8 @@ class ChallengeCatalogUpgradeTest {
             {"stock":{"cobble_dollars":15},"priced":{"cobble_dollars":15},"edited":{"cobble_dollars":15}}
             """);
         JsonObject result = ChallengeCatalogUpgrade.updateRewards(configured, defaults, oldRewards);
-        assertFalse(ChallengeCatalogUpgrade.needsUpgrade(result));
+        assertFalse(ChallengeCatalogUpgrade.needsLegacyMigration(result));
+        assertTrue(ChallengeCatalogUpgrade.needsUpgrade(result));
         assertEquals("slots", result.get("rotation_mode").getAsString());
         assertTrue(result.get("owner_setting").getAsBoolean());
         var rows = result.getAsJsonArray("challenges");
@@ -122,6 +127,89 @@ class ChallengeCatalogUpgradeTest {
             assertEquals(original.get(index), rows.get(index));
         }
         assertEquals(result, ChallengeCatalogUpgrade.updateRewards(result, defaults, oldRewards));
+    }
+
+    @Test
+    void upgradesShippedPoolsFromEveryVersionThroughFiveExactlyOnce() throws Exception {
+        JsonObject v1 = resource("catalog-v1");
+        JsonObject v2 = resource("catalog-v2");
+        v2.addProperty("catalog_version", 2);
+        JsonObject v3 = resource("catalog-v3");
+        JsonObject v5 = resource("catalog-v5");
+        JsonObject v6 = resource("catalog");
+        JsonObject rewards = resource("catalog-v4-rewards");
+        JsonObject v4 = v5.deepCopy();
+        v4.addProperty("catalog_version", 4);
+        for (var entry : v4.getAsJsonArray("challenges")) {
+            var row = entry.getAsJsonObject();
+            row.add("rewards", rewards.get(row.get("id").getAsString()));
+        }
+        assertEquals(800, v5.getAsJsonArray("challenges").size());
+        assertEquals(1000, v6.getAsJsonArray("challenges").size());
+        for (var original : List.of(v1, v2, v3, v4, v5)) {
+            JsonObject staged = ChallengeCatalogUpgrade.needsRewardUpdate(original)
+                ? ChallengeCatalogUpgrade.updateRewards(original, v5, rewards)
+                : ChallengeCatalogUpgrade.migrate(original, v5, v1, v2, v3);
+            assertEquals(v5, staged);
+            JsonObject result = ChallengeCatalogUpgrade.upgradeToSix(staged, v6, v5);
+            assertFalse(ChallengeCatalogUpgrade.needsUpgrade(result));
+            assertEquals(v6, result);
+            assertEquals(result, ChallengeCatalogUpgrade.upgradeToSix(result, v6, v5));
+        }
+    }
+
+    @Test
+    void onlyRefreshesExactV5RowsAndKeepsSettingsAndCollidingCustomIds() throws Exception {
+        var v5 = parse("""
+            {"catalog_version":5,"challenges":[{"id":"first","amount":1},{"id":"later","amount":2}]}
+            """);
+        var v6 = parse("""
+            {"catalog_version":6,"rotation_mode":"difficulty","challenges":[
+              {"id":"first","amount":1,"story":"Beginning"},
+              {"id":"later","amount":3,"story":"Next"},
+              {"id":"collision","amount":3},{"id":"new","amount":4}]}
+            """);
+        var world = parse("""
+            {"catalog_version":5,"rotation_mode":"slots","admin_setting":31,"challenges":[
+              {"id":"collision","amount":24},{"id":"later","amount":30},
+              {"id":"first","amount":1},{"id":"private","amount":1}]}
+            """);
+        JsonObject before = world.deepCopy();
+        JsonObject result = ChallengeCatalogUpgrade.upgradeToSix(world, v6, v5);
+        assertEquals(before, world);
+        assertEquals("slots", result.get("rotation_mode").getAsString());
+        assertEquals(31, result.get("admin_setting").getAsInt());
+        var rows = result.getAsJsonArray("challenges");
+        assertEquals(5, rows.size());
+        for (int index : List.of(0, 1, 3)) assertEquals(before.getAsJsonArray("challenges").get(index), rows.get(index));
+        assertEquals(v6.getAsJsonArray("challenges").get(0), rows.get(2));
+        assertEquals(v6.getAsJsonArray("challenges").get(3), rows.get(4));
+
+        world.getAsJsonArray("challenges").remove(1);
+        var subset = ChallengeCatalogUpgrade.upgradeToSix(world, v6, v5);
+        assertEquals(world.get("challenges"), subset.get("challenges"));
+        assertFalse(ChallengeCatalogUpgrade.needsUpgrade(subset));
+    }
+
+    @Test
+    void leavesIndependentUnversionedPoolsIntactAndRejectsSkippingTheLegacyUpgrade() throws Exception {
+        JsonObject world = parse("""
+            {"challenges":[{"id":"private","action":"fish"}]}
+            """);
+        JsonObject base = parse("""
+            {"challenges":[{"id":"original","action":"catch"}]}
+            """);
+        assertThrows(IOException.class, () -> ChallengeCatalogUpgrade.upgradeToSix(world, base, base));
+        var staged = ChallengeCatalogUpgrade.migrate(world, base, base, base, base);
+        assertEquals(world.get("challenges"), ChallengeCatalogUpgrade.upgradeToSix(staged, base, base).get("challenges"));
+    }
+
+    private static JsonObject resource(String name) throws IOException {
+        String path = "/assets/cobbleverse_challenges/" + name + ".json";
+        try (var input = ChallengeCatalogUpgradeTest.class.getResourceAsStream(path)) {
+            assertNotNull(input, path);
+            return JsonParser.parseReader(new InputStreamReader(input, StandardCharsets.UTF_8)).getAsJsonObject();
+        }
     }
 
     private static JsonObject parse(String json) {

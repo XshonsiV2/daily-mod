@@ -1,4 +1,9 @@
-# Estado de Daily Quest
+# Estado de Daily Quest 1.3
+
+La rama `development/v1.3-lost-atlas` parte de `0fa045b`. El catálogo v6 contiene 1.000 misiones rotativas. El archivo de campaña independiente incorpora 80 misiones permanentes. El JAR para cliente y servidor se genera en `build/libs/daily-quest-1.3.0.jar`. Consulta [balance](BALANCE.md) y [pruebas](TESTING.md).
+
+## Referencia de la versión anterior
+
 
 Daily Quest 1.2.0 Trainer’s Journey tiene el catálogo final de 800 misiones en `development/v1.2-trainers-journey`. La revisión del banco bilingüe parte de `368688e`. El repositorio oficial es `XshonsiV2/daily-mod` y `downloads` contiene los binarios históricos.
 

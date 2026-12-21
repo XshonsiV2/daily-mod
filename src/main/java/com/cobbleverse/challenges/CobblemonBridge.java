@@ -1,5 +1,6 @@
 package com.cobbleverse.challenges;
 
+import com.cobblemon.mod.common.Cobblemon;
 import com.cobblemon.mod.common.api.Priority;
 import com.cobblemon.mod.common.api.battles.model.actor.ActorType;
 import com.cobblemon.mod.common.api.events.CobblemonEvents;
@@ -37,6 +38,7 @@ public final class CobblemonBridge {
     }
 
     public static void register() {
+        bind(CobblemonEvents.POKEMON_GAINED, event -> withPlayer(event.getPlayerId(), CobblemonBridge::checkCompanion));
         bind(CobblemonEvents.POKEMON_CAPTURED, CobblemonBridge::onCaptured);
         bind(CobblemonEvents.POKEMON_SCANNED, CobblemonBridge::onScanned);
         bind(CobblemonEvents.EVOLUTION_COMPLETE, event -> {
@@ -97,15 +99,33 @@ public final class CobblemonBridge {
         observable.subscribe(Priority.LOWEST, safeHandler);
     }
 
+    static void checkCompanion(ServerPlayerEntity player) {
+        // A transferred Pokémon also counts as a companion, but never as a capture.
+        try {
+            var storage = Cobblemon.INSTANCE.getStorage();
+            if (!storage.getParty(player).iterator().hasNext() && !storage.getPC(player).iterator().hasNext()) return;
+        } catch (RuntimeException exception) {
+            CobbleverseChallenges.LOGGER.warn("Could not check Pokémon storage for {}.", player.getUuid(), exception);
+            return;
+        }
+        CobbleverseChallenges.manager().record(player, "own", 1);
+    }
+
+    static Map<String, Set<String>> captureTargets(Pokemon pokemon, String biome, String ball) {
+        var targets = pokemonTargets(pokemon);
+        if (pokemon.isLegendary()) targets.put("category", Set.of("legendary"));
+        if (biome != null) targets.put("biome", Set.of(biome));
+        targets.put("ball", Set.of(ball));
+        return Map.copyOf(targets);
+    }
+
     private static void onCaptured(PokemonCapturedEvent event) {
         ServerPlayerEntity player = event.getPlayer();
         Pokemon pokemon = event.getPokemon();
         ChallengeManager manager = CobbleverseChallenges.manager();
-        Map<String, Set<String>> targets = pokemonTargets(pokemon);
         String biome = biome(event.getPokeBallEntity());
-        if (biome != null) targets.put("biome", Set.of(biome));
-        targets.put("ball", Set.of(event.getPokeBallEntity().getPokeBall().getName().toString()));
-        Map<String, Set<String>> facts = Map.copyOf(targets);
+        String ball = event.getPokeBallEntity().getPokeBall().getName().toString();
+        Map<String, Set<String>> facts = captureTargets(pokemon, biome, ball);
         manager.record(player, "catch", 1, facts, pokemon.getUuid().toString());
         manager.record(player, "catch_unique", 1, facts, species(pokemon));
         if (biome != null) manager.record(player, "habitat_catch", 1, facts, biome);
