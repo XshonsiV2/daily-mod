@@ -6103,5 +6103,18 @@
   "challenge.field_final_bell.stage.2": "Earn 1200 battle XP with your Pokémon",
   "challenge.main_school_2.stage.0": "Catch a new Pokémon and raise it 7 levels in battle.",
   "challenge.main_school_2.stage.1": "Win 5 wild battles without catching the opponents.",
-  "screen.cobbleverse_challenges.chapter_complete": "Chapter complete"
+  "screen.cobbleverse_challenges.chapter_complete": "Chapter complete",
+  "screen.cobbleverse_challenges.field_hint": "Cobbleverse field notes",
+  "challenge.main_storm_2.hint": "Follow the frost to the tower. Use %s to find the altar.",
+  "challenge.main_storm_3.hint": "Use %s to locate the tower. Look for the altar where the lightning strikes.",
+  "challenge.main_storm_4.hint": "Take %s to the Nether. The last tower rises above a sea of lava.",
+  "challenge.main_tower_2.hint": "Find the Burned Tower with %s. Thunderstorms improve your chances of finding Raikou.",
+  "challenge.main_tower_3.hint": "Return to the Burned Tower with %s. Entei is more likely to appear by day.",
+  "challenge.main_tower_4.hint": "Use %s to reach the Burned Tower. Rain makes a Suicune sighting more likely.",
+  "challenge.main_tides_2.hint": "Pack supplies for a deep dive. Follow %s to the altar beneath the waves.",
+  "challenge.main_tides_3.hint": "Use %s to chart a course to the volcanic island. Look for the altar among the lava flows.",
+  "challenge.main_tides_4.hint": "One trail leads to Sky Pillar. Use %s to find the summit where the winds meet.",
+  "challenge.main_cosmos_2.hint": "Use %s to reach Spear Pillar. Look for the altar where time and space meet.",
+  "challenge.main_cosmos_3.hint": "The two signals share a source. Use %s to return to Spear Pillar and investigate the second signal.",
+  "challenge.main_cosmos_4.hint": "Enter the Distortion World, then use %s to find the island beyond the reflection."
 }

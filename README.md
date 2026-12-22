@@ -1,5 +1,7 @@
 # Daily Quest
 
+[Guía de juego en español](docs/GUIA.md)
+
 Daily Quest 1.3.0 · The Lost Atlas includes 1,080 Cobblemon missions for Minecraft 1.21.1.
 The Spanish and English journals show each player's active missions, trainer
 rank, experience, daily streak, milestones and claim history.
@@ -11,7 +13,7 @@ rank, experience, daily streak, milestones and claim history.
 - Fabric Loader 0.17.2 or newer
 - Fabric API 0.116.6+1.21.1 or newer
 - Cobblemon 1.8.4+1.21.1 or newer
-- CobbleDollars 2.0.0+Beta-6.1+1.21.1 or newer
+- CobbleDollars for Minecraft 1.21.1 (tested with 2.0.0 Beta 5.1 and Beta 6.1)
 
 Install Daily Quest on **both the client and the dedicated server**. The server
 owns progress, rewards, and saved state; the client includes the quest screen.
@@ -26,6 +28,9 @@ Cobblemon and CobbleDollars are required on both sides by their own mod metadata
   follow the legendary birds, beasts, weather trio and creation trio. Your
   server must provide encounters for the corresponding species. This mod
   does not change spawn rules or introduce new dependencies.
+- On Cobbleverse 1.8.1, open an active legendary capture to see a field clue
+  and the matching LumyMon radar. Hints require the radar item on the client.
+  Encounter rules can differ on servers with custom datapacks.
 - Open a card for its story, goals and rewards. Track one active mission on
   the HUD. The pin clears when claimed, on rotation or upon disconnect.
 - Complete one solo daily mission to extend your streak. The Trainer tab shows

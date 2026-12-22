@@ -40,6 +40,24 @@ final class QuestText {
         return localize(prefix + ".description", history ? mission.objective() : mission.description());
     }
 
+    // Optional LumyMon integration. Keep server-authored objectives free of bundled clues.
+    static String radar(Details mission) {
+        if (!mission.optional() || mission.chapter().isEmpty()
+            || !original("challenge." + mission.id() + ".description", mission.description())) return "";
+        return switch (mission.id()) {
+            case "main_storm_2" -> "articuno_radar";
+            case "main_storm_3" -> "zapdos_radar";
+            case "main_storm_4" -> "moltres_radar";
+            case "main_tower_2", "main_tower_3", "main_tower_4" -> "burned_radar";
+            case "main_tides_2" -> "kyogre_radar";
+            case "main_tides_3" -> "groudon_radar";
+            case "main_tides_4" -> "rayquaza_radar";
+            case "main_cosmos_2", "main_cosmos_3" -> "space_time_radar";
+            case "main_cosmos_4" -> "giratina_radar";
+            default -> "";
+        };
+    }
+
     static String stage(Details mission, int index) {
         String prefix = "challenge." + mission.id();
         String key = prefix + ".stage." + index;

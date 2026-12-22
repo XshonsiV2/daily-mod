@@ -24,6 +24,6 @@
     "java": "21",
     "fabric-api": ">=0.116.6+1.21.1",
     "cobblemon": ">=1.8.4+1.21.1",
-    "cobbledollars": ">=2.0.0+Beta-6.1+1.21.1"
+    "cobbledollars": ">=2.0.0+Beta-5.1+1.21.1"
   }
 }

@@ -66,6 +66,15 @@ final class QuestPage {
             if (label.isEmpty()) label = translate("goal_number", index + 1);
             paragraph((stage.complete() ? "✓ " : "• ") + stage.counter() + "  " + label, stage.complete() ? GREEN : TEXT);
         }
+        if (!mission.locked() && !mission.finished()) {
+            String radar = QuestText.radar(details);
+            if (!radar.isEmpty()) {
+                Registries.ITEM.getOrEmpty(Identifier.of("lumymon", radar)).ifPresent(item -> {
+                    heading("field_hint", TEAL);
+                    paragraph(Text.translatable(key + ".hint", item.getName()).getString(), SUBTLE);
+                });
+            }
+        }
         if (mission.finished() && !details.ending().isBlank()) {
             heading("outcome", GREEN);
             paragraph(localize(key + ".ending", details.ending()), GREEN);

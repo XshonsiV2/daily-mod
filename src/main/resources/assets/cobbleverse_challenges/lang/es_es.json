@@ -6103,5 +6103,18 @@
   "challenge.field_final_bell.stage.2": "Gana 1200 PX de combate con tus Pokémon",
   "challenge.main_school_2.stage.0": "Captura un Pokémon nuevo y haz que suba 7 niveles en combate.",
   "challenge.main_school_2.stage.1": "Gana 5 combates salvajes sin capturar a los rivales.",
-  "screen.cobbleverse_challenges.chapter_complete": "Capítulo completo"
+  "screen.cobbleverse_challenges.chapter_complete": "Capítulo completo",
+  "screen.cobbleverse_challenges.field_hint": "Pistas de Cobbleverse",
+  "challenge.main_storm_2.hint": "Sigue la escarcha hasta la torre. Usa el objeto «%s» para encontrar el altar.",
+  "challenge.main_storm_3.hint": "Busca la torre con «%s». Sigue los relámpagos hasta el altar.",
+  "challenge.main_storm_4.hint": "Lleva «%s» al Nether. La última torre se alza sobre un mar de lava.",
+  "challenge.main_tower_2.hint": "Localiza la Torre Quemada con «%s». Es más fácil encontrar a Raikou durante una tormenta eléctrica.",
+  "challenge.main_tower_3.hint": "Vuelve a la Torre Quemada con «%s». Entei aparece con más frecuencia de día.",
+  "challenge.main_tower_4.hint": "Regresa a la Torre Quemada con «%s». La lluvia favorece los encuentros con Suicune.",
+  "challenge.main_tides_2.hint": "Prepárate para bucear. Sigue la señal de «%s» hasta el altar bajo las olas.",
+  "challenge.main_tides_3.hint": "Pon rumbo a la isla volcánica con «%s». Busca el altar entre las coladas de lava.",
+  "challenge.main_tides_4.hint": "Una de las pistas conduce al Pilar Celeste. Busca la cima donde se cruzan los vientos con «%s».",
+  "challenge.main_cosmos_2.hint": "Sigue la señal de «%s» hasta la Columna Lanza. Busca el altar donde se cruzan el tiempo y el espacio.",
+  "challenge.main_cosmos_3.hint": "Las dos señales tienen el mismo origen. Regresa a la Columna Lanza con «%s» para investigar la segunda.",
+  "challenge.main_cosmos_4.hint": "Entra en el Mundo Distorsión y usa «%s» allí para localizar la isla al otro lado del reflejo."
 }

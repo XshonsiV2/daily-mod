@@ -5,6 +5,7 @@
 - Added 56 story quests, 24 optional quests, legendary expeditions and 20 pixel-art icons.
 - Added 150 daily and 50 weekly quests. Kept every 1.2 mission and enriched 60 existing research assignments.
 - Added bilingual chapter navigation, detailed objectives, field notes, tracking and completion notices.
+- Added optional LumyMon radar clues for twelve legendary captures in Cobbleverse.
 - Preserved rotation quotas, XP rates and level rewards. Corrected the weekly evolution package and improved selection across compound objectives.
 - Added world-specific campaigns with persistent claims, companion detection and individual partner training.
 

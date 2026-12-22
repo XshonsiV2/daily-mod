@@ -1,7 +1,10 @@
 package com.cobbleverse.challenges;
 
 import com.cobblemon.mod.common.Cobblemon;
+import com.cobblemon.mod.common.api.events.CobblemonEvents;
+import com.cobblemon.mod.common.api.events.pokemon.PokemonCapturedEvent;
 import com.cobblemon.mod.common.api.pokemon.PokemonSpecies;
+import com.cobblemon.mod.common.entity.pokeball.EmptyPokeBallEntity;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.util.Set;
@@ -76,6 +79,35 @@ public final class CompanionGameTest implements FabricGameTest {
         context.assertFalse(manager.claim(player, id), "Reload retains claims");
         context.assertEquals(1, progress(snapshot(player), "main_storm_2"), "Reload retains the capture");
         context.assertTrue(manager.snapshot(player).length() < 150000, "Journal fits the payload with history headroom");
+        context.complete();
+    }
+
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
+    public void allLegendaryCaptureEventsReachTheirQuests(TestContext context) {
+        var player = context.createMockCreativeServerPlayerInWorld();
+        String[][] routes = {
+            {"storm", "articuno", "zapdos", "moltres"},
+            {"tower", "raikou", "entei", "suicune"},
+            {"tides", "kyogre", "groudon", "rayquaza"},
+            {"cosmos", "dialga", "palkia", "giratina"}
+        };
+        int distinct = 0;
+        for (String[] route : routes) {
+            for (int i = 1; i < route.length; i++) {
+                String id = "main_" + route[0] + "_" + (i + 1);
+                context.assertEquals(0, progress(snapshot(player), id), "Other species do not advance " + id);
+                var pokemon = PokemonSpecies.getByIdentifier(Identifier.of("cobblemon", route[i])).create(70);
+                var ball = new EmptyPokeBallEntity(player.getWorld());
+                var event = new PokemonCapturedEvent(pokemon, player, ball);
+                CobblemonEvents.POKEMON_CAPTURED.post(event);
+                CobblemonEvents.POKEMON_CAPTURED.post(event);
+                var state = snapshot(player);
+                context.assertEquals(1, progress(state, id), "Capture registered for " + route[i]);
+                context.assertEquals(Math.min(++distinct, 3), progress(state, "main_legends_2"),
+                    "Only distinct legendary species count toward the trio");
+                context.assertFalse(CobbleverseChallenges.manager().claim(player, id), "Prerequisites still apply");
+            }
+        }
         context.complete();
     }
 
