@@ -66,10 +66,10 @@ final class QuestPage {
         if (!mission.locked() && !mission.finished()) {
             String radar = QuestText.radar(details);
             if (!radar.isEmpty()) {
-                Registries.ITEM.getOrEmpty(Identifier.of("lumymon", radar)).ifPresent(item -> {
-                    heading("field_hint", TAB_SELECTED);
-                    paragraph(Text.translatable(key + ".hint", item.getName()).getString(), CARD_MUTED);
-                });
+                heading("field_hint", TAB_SELECTED);
+                Registries.ITEM.getOrEmpty(Identifier.of("lumymon", radar)).ifPresentOrElse(
+                    item -> paragraph(Text.translatable(key + ".hint", item.getName()).getString(), CARD_MUTED),
+                    () -> paragraph(translate("legendary_source"), CARD_MUTED));
             }
         }
         if (mission.finished() && !details.ending().isBlank()) {

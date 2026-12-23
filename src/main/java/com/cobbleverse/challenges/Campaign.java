@@ -33,6 +33,9 @@ final class Campaign {
                     || quest.period != null || quest.rotation_slot != null || quest.requires == null) {
                     throw new IOException("Invalid campaign mission or conflicting ID in " + chapter.id);
                 }
+                if (new HashSet<>(quest.requires).size() != quest.requires.size()) {
+                    throw new IOException("Repeated prerequisite for " + quest.id);
+                }
                 for (String id : quest.requires) {
                     Challenge parent = previous.get(id);
                     if (parent == null || (!chapter.optional && parent.chapter.optional)) {
@@ -74,6 +77,24 @@ final class Campaign {
                         ? ChallengeManager.gain(stage, targets, amount, uniqueKey, visited) : 0);
             }
             return changed;
+        }
+
+        // Stage IDs and actions are stable. Lower targets may already have been met on an old save.
+        boolean recount(List<Challenge> missions, TrainerProgress trainer, TrainerProgress.Config config, String day) {
+            if (counts.isEmpty()) return false;
+            boolean changed = false;
+            for (Challenge quest : missions) {
+                if (quest.objectives == null || completed.contains(quest.id)) continue;
+                int met = 0;
+                for (Challenge stage : quest.objectives) {
+                    if (counts.getOrDefault(stage.id, 0) >= stage.amount) met++;
+                }
+                if (met > counts.getOrDefault(quest.id, 0)) {
+                    counts.put(quest.id, met);
+                    changed = true;
+                }
+            }
+            return complete(missions, trainer, config, day) || changed;
         }
 
         boolean complete(List<Challenge> missions, TrainerProgress trainer, TrainerProgress.Config config, String day) {

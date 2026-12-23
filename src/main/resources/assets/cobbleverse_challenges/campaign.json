@@ -9,7 +9,7 @@
           "id": "main_companion_1",
           "title": "Two signatures",
           "description": "Have a Pokémon in your party or PC.",
-          "story": "Lía, a field researcher, found an atlas with eight missing pages. The first line calls for a trainer and a partner.",
+          "story": "Lía finds eight torn stubs in the atlas. A paw print stains the first one. Sign beside it with your partner to see where the trail begins.",
           "ending": "Your partner leaves a print beside your name. Lía turns the page.",
           "difficulty": "easy",
           "weight": 1,
@@ -137,7 +137,7 @@
           "title": "The first page",
           "description": "Defeat 2 wild Pokémon.",
           "story": "Lía has room for a small battle scene between the sketches. Give Mara something to draw.",
-          "ending": "Page one is dry. A tiny workshop hides in the corner of the drawing.",
+          "ending": "The ink dries around two prints. In the corner, a wisp of smoke curls from a tiny workshop.",
           "difficulty": "easy",
           "weight": 1,
           "requires": [
@@ -166,7 +166,7 @@
           "id": "main_steps_1",
           "title": "The shuttered workshop",
           "description": "Harvest 4 ripe apricorns.",
-          "story": "Tilo recognizes the old workshop. He can teach you how the shells were made if you bring the fruit.",
+          "story": "The tiny workshop on page one has Tilo’s crooked chimney. He still has the original tools, but the fruit basket is empty.",
           "ending": "Tilo cracks the first apricorn. The scent fills the workshop.",
           "difficulty": "easy",
           "weight": 1,
@@ -308,7 +308,7 @@
           "title": "Field edition",
           "description": "Catch 3 different wild species. Scan 3 different wild species.",
           "story": "Lía needs three fresh records to illustrate the workshop manual.",
-          "ending": "Page two folds out into a workshop guide. Six empty portraits line its back.",
+          "ending": "Tilo stamps the workshop guide onto page two. On the back, six empty frames wait for a team.",
           "difficulty": "normal",
           "weight": 1,
           "requires": [
@@ -347,7 +347,7 @@
           "id": "main_team_1",
           "title": "The first warm-up",
           "description": "Gain 2 Pokémon levels in battle across your team.",
-          "story": "Ada chalks six circles on the ground. A short warm-up will help her plan the lineup.",
+          "story": "Ada lays the six blank portraits on the grass. After a warm-up battle, she will sketch the first face.",
           "ending": "The circles now carry the names of six positions.",
           "difficulty": "easy",
           "weight": 1,
@@ -510,7 +510,7 @@
           "title": "A portrait out of date",
           "description": "Evolve a Pokémon. Scan 4 different wild species.",
           "story": "Mara suspects one of the portraits is about to change. Help her document an evolution.",
-          "ending": "Page three shows the team before and after. A compass rose sits between the portraits.",
+          "ending": "Ada finishes the sixth portrait. A compass rose appears where the edges of the sketches meet.",
           "difficulty": "normal",
           "weight": 1,
           "requires": [
@@ -549,7 +549,7 @@
           "id": "main_routes_1",
           "title": "The wandering needle",
           "description": "Catch wild Pokémon in 2 different biomes.",
-          "story": "The compass spins. Lía suggests marking two nearby habitats to get your bearings.",
+          "story": "The compass between the portraits spins in place. Lía needs two landmarks in different habitats to set it straight.",
           "ending": "The needle points toward the next blank page.",
           "difficulty": "easy",
           "weight": 1,
@@ -733,7 +733,7 @@
           "title": "The five crossings",
           "description": "Catch wild Pokémon in 5 different biomes. Scan 10 different wild species. Craft 8 Poké Balls of any kind.",
           "story": "Lía has joined the trails. Check all five crossings before she inks the map.",
-          "ending": "Page four unfolds into a route map. Its longest trail ends at a spiral.",
+          "ending": "Lía joins the last two landmarks. A trail in the shape of a spiral leads off the edge of page four.",
           "difficulty": "hard",
           "weight": 1,
           "requires": [
@@ -776,7 +776,7 @@
           "id": "main_evolution_1",
           "title": "A ring in the rock",
           "description": "Catch a new Pokémon and raise it 4 levels in battle.",
-          "story": "Mara sketches the spiral on a stone. Each ring is wider than the last. Compare it with a new partner’s growth.",
+          "story": "Mara traces the spiral at the end of your route. Follow one new partner through four levels and mark each turn together.",
           "ending": "Four fresh rings fill the margin of her sketch.",
           "difficulty": "normal",
           "weight": 1,
@@ -966,7 +966,7 @@
           "title": "The moving picture",
           "description": "Evolve 3 different Pokémon. Catch 5 different wild species. Defeat 8 different wild species.",
           "story": "Mara needs three transformations and a cast of wild rivals to animate the spiral.",
-          "ending": "Flip page five quickly and the team seems to move. A ribbon of colors follows.",
+          "ending": "Flip page five and the sketches of your partner seem to move. A ribbon of colors slips out of the binding.",
           "difficulty": "hard",
           "weight": 1,
           "requires": [
@@ -1010,7 +1010,7 @@
           "id": "main_specialist_1",
           "title": "The color bracket",
           "description": "Catch wild Pokémon of 4 different types. Defeat 8 wild Pokémon.",
-          "story": "Ada opens the Spectrum Cup. The first qualifier rewards variety in the field.",
+          "story": "The ribbon on page five is a ticket to Ada’s Spectrum Cup. The judges want to see how you adapt to different types.",
           "ending": "Four stripes appear on your tournament sash.",
           "difficulty": "normal",
           "weight": 1,
@@ -1217,7 +1217,7 @@
           "title": "The Spectrum Cup",
           "description": "Catch wild Pokémon of 8 different types. Level up 6 different Pokémon in battle. Scan 12 different wild species.",
           "story": "Ada sets the final test. Read the field, recruit across types and train a full team.",
-          "ending": "Page six bears the cup’s seal. A folded invitation to the great expedition slips out.",
+          "ending": "Ada seals page six with the cup emblem. An invitation to the expedition is tucked beneath the seal.",
           "difficulty": "hard",
           "weight": 1,
           "requires": [
@@ -1262,7 +1262,7 @@
           "id": "main_expedition_1",
           "title": "The last supply stop",
           "description": "Craft 12 Poké Balls of any kind. Harvest 15 berries. Harvest apricorns of 3 different colors.",
-          "story": "Tilo counts the packs twice. The next station lies far beyond the end of the road.",
+          "story": "Inside the invitation, Tilo finds the coordinates of a supply cache. Pack enough for the walk to the first camp.",
           "ending": "The team sets out before first light.",
           "difficulty": "normal",
           "weight": 1,
@@ -1364,7 +1364,7 @@
         {
           "id": "main_expedition_4",
           "title": "Night watch",
-          "description": "Win 18 wild battles without catching the opponents. Defeat 12 different wild species. Gain 12 Pokémon levels in battle across your team.",
+          "description": "Win 14 wild battles without catching the opponents. Defeat 12 different wild species. Gain 9 Pokémon levels in battle across your team.",
           "story": "Ada is assigning night watches. She wants everyone prepared before the next shift.",
           "ending": "The watch changes hands without a hitch.",
           "difficulty": "hard",
@@ -1385,7 +1385,7 @@
           "objectives": [
             {
               "action": "wild_battle",
-              "amount": 18
+              "amount": 14
             },
             {
               "action": "defeat_unique",
@@ -1393,7 +1393,7 @@
             },
             {
               "action": "train",
-              "amount": 12
+              "amount": 9
             }
           ]
         },
@@ -1477,9 +1477,9 @@
         {
           "id": "main_expedition_7",
           "title": "The eight camps",
-          "description": "Catch wild Pokémon in 8 different biomes. Catch 12 different wild species. Scan 20 different wild species. Evolve 4 different Pokémon.",
+          "description": "Catch wild Pokémon in 8 different biomes. Catch 12 different wild species. Scan 16 different wild species. Evolve 4 different Pokémon.",
           "story": "Lía spreads out the map. Connect the camps and record how the team changes on the way.",
-          "ending": "Page seven shows all eight camps. The lines between them form the outline of a book.",
+          "ending": "Eight lights shine on page seven. From the last camp you can finally see the shape they draw together.",
           "difficulty": "hard",
           "weight": 1,
           "requires": [
@@ -1508,7 +1508,7 @@
             },
             {
               "action": "scan",
-              "amount": 20
+              "amount": 16
             },
             {
               "action": "evolve",
@@ -1528,7 +1528,7 @@
           "id": "main_master_1",
           "title": "A blank byline",
           "description": "Catch 3 wild Pokémon. Level up 3 different Pokémon in battle. Win 5 wild battles without catching the opponents.",
-          "story": "Mara has left a space for your name. Show her how you would teach a new trainer.",
+          "story": "Mara folds the map along the lines between the eight camps. It becomes a book small enough for a new trainer. Show them how to begin.",
           "ending": "Mara gives you her pencil again. This time you write the lesson.",
           "difficulty": "normal",
           "weight": 1,
@@ -1674,7 +1674,7 @@
         {
           "id": "main_master_5",
           "title": "Return to the workshop",
-          "description": "Craft 24 Poké Balls of any kind. Harvest apricorns of 5 different colors. Harvest 30 berries.",
+          "description": "Craft 20 Poké Balls of any kind. Harvest apricorns of 5 different colors. Harvest 22 berries.",
           "story": "Tilo is reopening the workshop for the next class. Leave enough supplies for a full course.",
           "ending": "The shutters swing open. Two students are already waiting.",
           "difficulty": "hard",
@@ -1695,7 +1695,7 @@
           "objectives": [
             {
               "action": "craft_ball",
-              "amount": 24
+              "amount": 20
             },
             {
               "action": "apricorn",
@@ -1704,14 +1704,14 @@
             },
             {
               "action": "berry_yield",
-              "amount": 30
+              "amount": 22
             }
           ]
         },
         {
           "id": "main_master_6",
           "title": "A live finale",
-          "description": "Win 20 wild battles without catching the opponents. Scan 18 different wild species. Gain 15 Pokémon levels in battle across your team.",
+          "description": "Win 16 wild battles without catching the opponents. Scan 18 different wild species. Gain 12 Pokémon levels in battle across your team.",
           "story": "Zuri has invited the whole route to listen. Recreate the excitement of your first field report.",
           "ending": "For a moment, every camp on the route is cheering together.",
           "difficulty": "hard",
@@ -1732,7 +1732,7 @@
           "objectives": [
             {
               "action": "wild_battle",
-              "amount": 20
+              "amount": 16
             },
             {
               "action": "scan",
@@ -1740,16 +1740,16 @@
             },
             {
               "action": "train",
-              "amount": 15
+              "amount": 12
             }
           ]
         },
         {
           "id": "main_master_7",
           "title": "The lost atlas",
-          "description": "Catch 24 different wild species. Scan 35 different wild species. Defeat 20 different wild species. Earn 5000 battle XP with your Pokémon.",
+          "description": "Catch 24 different wild species. Scan 28 different wild species. Defeat 18 different wild species. Earn 5000 battle XP with your Pokémon.",
           "story": "Lía leaves the last page to you. Bring together your discoveries, your battles and the work of your team.",
-          "ending": "The atlas is whole. The first two signatures now appear on its cover. Another trainer is waiting to borrow it.",
+          "ending": "The two prints from the first page reappear on the cover. Lía hands the finished atlas to your apprentice, who opens it beside a new partner.",
           "difficulty": "elite",
           "weight": 1,
           "requires": [
@@ -1773,11 +1773,11 @@
             },
             {
               "action": "scan",
-              "amount": 35
+              "amount": 28
             },
             {
               "action": "defeat_unique",
-              "amount": 20
+              "amount": 18
             },
             {
               "action": "train_xp",

@@ -134,6 +134,43 @@ class CampaignTest {
     }
 
     @Test
+    void oldStagesKeepTheirMeaningAndCreditLowerTargetsOnlyOnce() throws IOException {
+        var old = new ChallengeManager().parseCampaign(read("campaign-v1"), List.of(), false);
+        var next = missions();
+        assertEquals(old.size(), next.size());
+        int reduced = 0;
+        for (int i = 0; i < next.size(); i++) {
+            var a = old.get(i);
+            var b = next.get(i);
+            assertEquals(a.id, b.id);
+            assertEquals(a.requires, b.requires);
+            assertEquals(a.difficulty, b.difficulty);
+            assertEquals(a.rewards.cobble_dollars, b.rewards.cobble_dollars);
+            assertEquals(a.stages().size(), b.stages().size());
+            for (int j = 0; j < a.stages().size(); j++) {
+                var first = a.stages().get(j);
+                var second = b.stages().get(j);
+                assertEquals(first.id, second.id);
+                assertEquals(first.action, second.action);
+                assertEquals(first.validatedFilters, second.validatedFilters);
+                assertEquals(first.distinct, second.distinct);
+                assertTrue(second.amount <= first.amount);
+                if (second.amount < first.amount) reduced++;
+            }
+        }
+        assertEquals(9, reduced);
+        var quest = next.stream().filter(q -> q.id.equals("main_master_7")).findFirst().orElseThrow();
+        var progress = new Campaign.Progress();
+        progress.completed.addAll(quest.requires);
+        for (var stage : quest.stages()) progress.counts.put(stage.id, stage.amount);
+        assertTrue(progress.recount(next, trainer, config, DAY));
+        assertTrue(progress.completed.contains(quest.id));
+        assertFalse(progress.recount(next, trainer, config, DAY));
+        assertEquals(1, trainer.missions);
+        assertTrue(progress.claimed.isEmpty());
+    }
+
+    @Test
     void rejectsUnknownAndCircularDependencies() throws IOException {
         var root = read("campaign");
         var first = root.getAsJsonArray("chapters").get(0).getAsJsonObject().getAsJsonArray("missions").get(0).getAsJsonObject();

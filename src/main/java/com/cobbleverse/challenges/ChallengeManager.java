@@ -268,8 +268,14 @@ public final class ChallengeManager {
         try {
             boolean creating = !Files.exists(config);
             JsonObject root = creating ? readBundledCatalog("campaign.json") : readCatalog(config);
+            boolean stock = !creating && root.equals(readBundledCatalog("campaign-v1.json"));
+            if (stock) root = readBundledCatalog("campaign.json");
             List<Challenge> next = parseCampaign(root, reserved, true);
-            if (creating) AtomicStateFile.write(config, GSON, root, MAX_CATALOG_BYTES);
+            if (stock) {
+                Path backup = config.resolveSibling("campaign.pre-1.3.1.json");
+                if (!Files.exists(backup)) Files.copy(config, backup);
+            }
+            if (creating || stock) AtomicStateFile.write(config, GSON, root, MAX_CATALOG_BYTES);
             this.campaign = next;
             CobbleverseChallenges.LOGGER.info("Loaded {} permanent quests.", next.size());
             return true;
@@ -613,7 +619,12 @@ public final class ChallengeManager {
         if (state.history == null) {
             state.history = new ArrayList<HistoryEntry>();
         }
+        if (state.trainer == null) {
+            state.trainer = new TrainerProgress();
+            changed = true;
+        }
         if (!state.normalized) {
+            changed |= state.campaign.recount(campaign, state.trainer, progressionConfig, dailyCycle);
             state.dailyProgress.entrySet().removeIf(entry -> entry.getKey() == null || entry.getValue() == null || entry.getValue() < 0);
             state.weeklyProgress.entrySet().removeIf(entry -> entry.getKey() == null || entry.getValue() == null || entry.getValue() < 0);
             state.history.removeIf(java.util.Objects::isNull);
@@ -621,10 +632,6 @@ public final class ChallengeManager {
                 state.history.subList(100, state.history.size()).clear();
             }
             state.normalized = true;
-        }
-        if (state.trainer == null) {
-            state.trainer = new TrainerProgress();
-            changed = true;
         }
         if (state.dailyCredited == null) {
             state.dailyCredited = completedIds(this.activeDaily, state.dailyProgress, state.dailyClaimed);
