@@ -115,7 +115,7 @@ final class ClientChallengeState {
         }
     }
 
-    record Mission(Details details, int progress, boolean claimed, boolean locked, List<Stage> stages) {
+    record Mission(Details details, int progress, boolean claimed, boolean locked, boolean pending, List<Stage> stages) {
         boolean ready() {
             return !locked && !claimed && details.amount() > 0 && progress >= details.amount();
         }
@@ -160,7 +160,7 @@ final class ClientChallengeState {
                 }
             }
             missions.add(new Mission(details, Math.min(amount, positiveInt(row.get("progress"))), claimed,
-                flag(row, "locked"), List.copyOf(stages)));
+                flag(row, "locked"), claimed && flag(row, "pending"), List.copyOf(stages)));
         }
         return List.copyOf(missions);
     }

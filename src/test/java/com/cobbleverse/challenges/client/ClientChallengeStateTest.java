@@ -8,6 +8,17 @@ import org.junit.jupiter.api.Test;
 
 class ClientChallengeStateTest {
     @Test
+    void pendingItemsAreNotClaimableAndDoNotAffectLegacyRows() {
+        Snapshot data = Snapshot.read(JsonParser.parseString("""
+            {"main":[{"id":"pending","amount":1,"progress":1,"claimed":true,"pending":true},
+                     {"id":"legacy","amount":1,"progress":1,"claimed":true}]}
+            """).getAsJsonObject());
+        assertTrue(data.main().getFirst().pending());
+        assertFalse(data.main().getFirst().ready());
+        assertFalse(data.main().getLast().pending());
+    }
+
+    @Test
     void lockedCaptureIsNotClaimableUntilItsChapterOpens() {
         var root = JsonParser.parseString("""
             {"main":[{"id":"main_storm_2","chapter":"storm","optional":true,"locked":true,

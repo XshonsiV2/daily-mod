@@ -1,5 +1,6 @@
 package com.cobbleverse.challenges.client;
 
+import static com.cobbleverse.challenges.client.QuestTheme.*;
 import static com.cobbleverse.challenges.client.QuestText.localize;
 import static com.cobbleverse.challenges.client.QuestText.translate;
 
@@ -19,11 +20,6 @@ import net.minecraft.util.Identifier;
 
 /** Pre-wrapped, scrollable mission detail. The navigation and actions remain fixed outside this viewport. */
 final class QuestPage {
-    private static final int TEXT = 0xFF183C45;
-    private static final int SUBTLE = 0xFF345862;
-    private static final int TEAL = 0xFF155E61;
-    private static final int GOLD = 0xFF874D0B;
-    private static final int GREEN = 0xFF186143;
     private static final int LINE_HEIGHT = 11;
     private final TextRenderer font;
     private final int width;
@@ -37,8 +33,9 @@ final class QuestPage {
         this.mission = mission;
         var details = mission.details();
         String key = "challenge." + details.id();
+        if (mission.pending()) paragraph(Text.translatable("message.cobbleverse_challenges.mission_reward_pending").getString(), GOLD_INK);
         if (mission.locked()) {
-            heading("requirements", GOLD);
+            heading("requirements", GOLD_INK);
             for (String required : details.requires()) {
                 Mission previous = snapshot.main().stream().filter(m -> m.details().id().equals(required)).findFirst().orElse(null);
                 boolean done = previous != null && previous.finished();
@@ -47,40 +44,40 @@ final class QuestPage {
                     var chapter = previous.details();
                     label = localize("chapter." + chapter.chapter() + ".title", chapter.chapterTitle()) + " · " + label;
                 }
-                paragraph((done ? "✓ " : "• ") + label, done ? GREEN : GOLD);
+                paragraph((done ? "✓ " : "• ") + label, done ? COMPLETE : GOLD_INK);
             }
         } else if (!details.story().isBlank()) {
-            paragraph(localize(key + ".story", details.story()), SUBTLE);
+            paragraph(localize(key + ".story", details.story()), CARD_MUTED);
         }
 
-        heading("goals", TEAL);
+        heading("goals", TAB_SELECTED);
         List<String> labels = new ArrayList<>();
         for (int index = 0; index < mission.stages().size(); index++) labels.add(QuestText.stage(details, index));
         if (labels.isEmpty() || labels.contains("")) {
             String count = labels.isEmpty() ? mission.progress() + "/" + details.amount() + "  " : "";
-            paragraph(count + QuestText.description(details, false), TEXT);
+            paragraph(count + QuestText.description(details, false), CARD_TEXT);
         }
         for (int index = 0; index < labels.size(); index++) {
             var stage = mission.stages().get(index);
             String label = labels.get(index);
             if (label.isEmpty()) label = translate("goal_number", index + 1);
-            paragraph((stage.complete() ? "✓ " : "• ") + stage.counter() + "  " + label, stage.complete() ? GREEN : TEXT);
+            paragraph((stage.complete() ? "✓ " : "• ") + stage.counter() + "  " + label, stage.complete() ? COMPLETE : CARD_TEXT);
         }
         if (!mission.locked() && !mission.finished()) {
             String radar = QuestText.radar(details);
             if (!radar.isEmpty()) {
                 Registries.ITEM.getOrEmpty(Identifier.of("lumymon", radar)).ifPresent(item -> {
-                    heading("field_hint", TEAL);
-                    paragraph(Text.translatable(key + ".hint", item.getName()).getString(), SUBTLE);
+                    heading("field_hint", TAB_SELECTED);
+                    paragraph(Text.translatable(key + ".hint", item.getName()).getString(), CARD_MUTED);
                 });
             }
         }
         if (mission.finished() && !details.ending().isBlank()) {
-            heading("outcome", GREEN);
-            paragraph(localize(key + ".ending", details.ending()), GREEN);
+            heading("outcome", COMPLETE);
+            paragraph(localize(key + ".ending", details.ending()), COMPLETE);
         }
 
-        heading("prizes", GOLD);
+        heading("prizes", GOLD_INK);
         List<String> amounts = new ArrayList<>();
         if (details.dollars() > 0) amounts.add(translate("reward_currency", money.format(details.dollars())));
         if (details.trainerXp() > 0) amounts.add(translate("xp_reward", money.format(details.trainerXp())));
@@ -89,7 +86,7 @@ final class QuestPage {
             Item item = id == null ? null : Registries.ITEM.getOrEmpty(id).orElse(null);
             amounts.add(reward.count() + " × " + (item == null ? reward.itemId() : item.getName().getString()));
         }
-        paragraph(amounts.isEmpty() ? translate("none") : String.join("  ·  ", amounts), TEXT);
+        paragraph(amounts.isEmpty() ? translate("none") : String.join("  ·  ", amounts), CARD_TEXT);
     }
 
     Mission mission() { return mission; }

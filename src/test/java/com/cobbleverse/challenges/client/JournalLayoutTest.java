@@ -6,6 +6,29 @@ import org.junit.jupiter.api.Test;
 
 class JournalLayoutTest {
     @Test
+    void supportsWindowedThroughUhdAndOddWidths() {
+        for (int width : new int[]{1280, 1366, 1600, 1920, 2560, 3840}) {
+            for (int scale = 1; scale <= width * 9 / 16 / 240; scale++) {
+                var layout = ChallengeScreen.Layout.create(Math.ceilDiv(width, scale), Math.ceilDiv(width * 9 / 16, scale));
+                assertTrue(layout.list().height() >= 130);
+                assertTrue(layout.textWidth() >= 210);
+                assertEquals(layout.header().right(), layout.tabs()[4].right());
+                assertEquals(layout.list().right() - 7, layout.buttonLeft() + layout.buttonWidth());
+                assertTrue(layout.shell().bottom() <= Math.ceilDiv(width * 9 / 16, scale));
+            }
+        }
+    }
+
+    @Test
+    void trainerJourneyPaletteIncludesOriginalAlphaAndHoverStates() {
+        assertEquals(0xAE10242E, QuestTheme.SCRIM);
+        assertEquals(0xFF2F6877, QuestTheme.DISPLAY);
+        assertEquals(0xFF396B7B, QuestTheme.TAB_HOVER);
+        assertEquals(0xFFE3F6EF, QuestTheme.CARD_HOVER);
+        assertEquals(0xFF215768, QuestTheme.CLAIM_HOVER);
+    }
+
+    @Test
     void fiveTabsAndDetailControlsFitAtAllSupportedScales() {
         for (int scale : new int[]{2, 3, 4}) {
             int width = 1920 / scale;

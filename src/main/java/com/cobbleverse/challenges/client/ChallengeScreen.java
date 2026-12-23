@@ -1,5 +1,6 @@
 package com.cobbleverse.challenges.client;
 
+import static com.cobbleverse.challenges.client.QuestTheme.*;
 import static com.cobbleverse.challenges.client.QuestScreenTextures.ICON_SIZE;
 import static com.cobbleverse.challenges.client.QuestText.UI;
 import static com.cobbleverse.challenges.client.QuestText.localize;
@@ -37,7 +38,6 @@ import org.lwjgl.glfw.GLFW;
 public final class ChallengeScreen extends Screen {
     private static final int NAV_HEIGHT = 22;
     private static final int FOOTER_HEIGHT = 24;
-    private static final int GOLD = 0xFFFFD57C;
     private static final Identifier POKEDEX_CLICK = Identifier.of("cobblemon", "item.pokedex.click");
     private static final String CYCLE_SEPARATOR = " • ";
     private static final Pattern CYCLE_DATE = Pattern.compile("[0-9]{4}-[0-9]{2}-[0-9]{2}");
@@ -45,8 +45,6 @@ public final class ChallengeScreen extends Screen {
     private static final int TRAINER_STATS_HEIGHT = 99;
     private static final int MILESTONE_ITEM_WIDTH = 34;
     private static final int MILESTONE_ITEM_HEIGHT = 19;
-    private static final int MILESTONE_GOLD = 0xFFB4771D;
-    private static final int MILESTONE_GOLD_BACKGROUND = 0xFFFFEDB0;
     private static final ItemStack MILESTONE_CURRENCY_ICON = new ItemStack(Items.GOLD_NUGGET);
     private static final int ROW_HEIGHT = 56;
     private static final int CARD_HEIGHT = 52;
@@ -54,33 +52,21 @@ public final class ChallengeScreen extends Screen {
     private static final int BUTTON_HEIGHT = 14;
     private static final int ICON_TEXT_GAP = 4;
 
-    private static final int OUTLINE = 0xFF153542;
-    private static final int DISPLAY = 0xFF2F6877;
-    private static final int HEADER = 0xFF204B5B;
-    private static final int TAB_IDLE = 0xFF2A5666;
-    private static final int TAB_HOVER = 0xFF396B7B;
-    private static final int TAB_SELECTED = 0xFF17667B;
-    private static final int WHITE = 0xFFECFCFC;
-    private static final int AQUA = 0xFF89F0EB;
-    private static final int DISPLAY_MUTED = 0xFFBFE7E5;
-    private static final int CARD = 0xFFD0EAE5;
-    private static final int CARD_HOVER = 0xFFE3F6EF;
-    private static final int CARD_EDGE = 0xFF376674;
-    private static final int CARD_TEXT = 0xFF183C45;
-    private static final int CARD_MUTED = 0xFF345862;
-    private static final int TRACK = 0xFF9DBEBF;
-    private static final int CLAIM_BUTTON = 0xFF256978;
-    private static final int CLAIM_HOVER = 0xFF215768;
-    private static final int COMPLETE = 0xFF207054;
-    private static final int COMPLETE_BACKGROUND = 0xFFADE2CC;
 
     private static final Tab[] TABS = Tab.values();
-
 
     private final EnumMap<Tab, TabRows> rowsByTab = new EnumMap<>(Tab.class);
     private final int[] scrollPositions = new int[TABS.length];
     private Snapshot snapshot = ClientChallengeState.snapshot();
-    private Tab tab = Tab.MAIN;
+    private static Tab lastTab = Tab.MAIN;
+    private Tab tab = lastTab;
+    private int focus = -1;
+    private long tabChangedAt;
+    private String atlasCount = "";
+    private String atlasName = "";
+    private int atlasCountWidth, atlasRuleWidth;
+    private String storyLabel, specialsLabel, backLabel;
+    private final boolean[] tabReady = new boolean[TABS.length];
     private boolean specials;
     private String chapterId;
     private List<Chapter> chapters = List.of();
@@ -106,6 +92,9 @@ public final class ChallengeScreen extends Screen {
     private final boolean[] tabHasIcons = new boolean[TABS.length];
     private String emptyMessage;
     private int emptyMessageWidth;
+    private record TrainerLabels(String rank, String level, String xp, String streak, String totals,
+                                 String boards, String bonuses, String milestones) {}
+    private TrainerLabels trainerLabels;
     private List<MilestoneRow> milestones = List.of();
     private int thumbDragOffset = -1;
 
@@ -140,7 +129,9 @@ public final class ChallengeScreen extends Screen {
             return;
         }
         detail = null;
-        tab = next;
+        tab = lastTab = next;
+        focus = -1;
+        tabChangedAt = System.nanoTime();
         thumbDragOffset = -1;
         refreshRows();
         updateCountdown();
@@ -171,11 +162,26 @@ public final class ChallengeScreen extends Screen {
             tabLabels[index] = trim(label, availableWidth);
             tabLabelWidths[index] = textRenderer.getWidth(tabLabels[index]);
         }
+        // Keep the strip uniform when only some translated labels fit beside an icon.
+        for (boolean fits : tabHasIcons) {
+            if (!fits) {
+                java.util.Arrays.fill(tabHasIcons, false);
+                break;
+            }
+        }
+        storyLabel = translate("story");
+        specialsLabel = translate("specials");
+        backLabel = "‹ " + translate("back");
         rowsByTab.clear();
         refreshRows();
     }
 
     private void refreshRows() {
+        tabReady[Tab.MAIN.ordinal()] = snapshot.main().stream().anyMatch(Mission::ready);
+        tabReady[Tab.DAILY.ordinal()] = snapshot.daily().stream().anyMatch(Mission::ready);
+        tabReady[Tab.WEEKLY.ordinal()] = snapshot.weekly().stream().anyMatch(Mission::ready);
+        tabReady[Tab.TRAINER.ordinal()] = snapshot.trainer() != null && snapshot.trainer().milestones().stream()
+            .anyMatch(m -> m.unlocked() && !m.claimed());
         if (tab == Tab.MAIN) {
             var grouped = new LinkedHashMap<String, List<Mission>>();
             for (Mission mission : snapshot.main()) {
@@ -186,6 +192,13 @@ public final class ChallengeScreen extends Screen {
             chapters = grouped.entrySet().stream()
                 .map(entry -> Chapter.of(entry.getKey(), entry.getValue())).toList();
             if (!grouped.containsKey(chapterId)) chapterId = null;
+            int done = 0, total = 0;
+            for (Chapter ch : chapters) { done += ch.done; total += ch.missions.size(); }
+            atlasCount = done + " / " + total;
+            atlasCountWidth = textRenderer.getWidth(atlasCount);
+            atlasName = trim(translate("atlas"), layout.header.width() - 47 - atlasCountWidth);
+            atlasRuleWidth = layout.header.width() - atlasCountWidth - textRenderer.getWidth(atlasName) - 57;
+            prepareTiles();
         }
         List<Mission> missions = switch (tab) {
             case MAIN -> inChapter() ? chapters.get(chapterIndex()).missions : List.of();
@@ -206,6 +219,7 @@ public final class ChallengeScreen extends Screen {
         emptyMessageWidth = textRenderer.getWidth(emptyMessage);
         if (tab == Tab.TRAINER) {
             View trainer = snapshot.trainer();
+            if (trainer != null && trainer.enabled()) trainerLabels = prepareTrainer(trainer);
             milestones = trainer == null || !trainer.enabled() ? List.of() : trainer.milestones().stream()
                 .map(this::prepareMilestone).toList();
         }
@@ -234,7 +248,10 @@ public final class ChallengeScreen extends Screen {
                 tooltip.add(Text.literal(reward.count() + " × " + name).asOrderedText());
             }
         }
-        return new MilestoneRow(milestone, amount, List.copyOf(icons), List.copyOf(tooltip));
+        String level = translate("trainer_level", milestone.level());
+        String label = translate(milestone.pending() ? "payout_pending"
+            : milestone.claimed() ? "claimed" : milestone.unlocked() ? "claim" : "locked");
+        return new MilestoneRow(milestone, level, trim(label, milestoneButton(0).width() - 4), amount, List.copyOf(icons), List.copyOf(tooltip));
     }
 
     private List<CardRow> prepareRows(List<Mission> missions, List<CardRow> previous) {
@@ -249,9 +266,20 @@ public final class ChallengeScreen extends Screen {
             CardContent content = old != null && mission.details().equals(old.mission.details())
                 ? old.content : prepareCard(mission.details());
             String progress = trim(mission.progress() + "/" + mission.details().amount(), layout.progressWidth());
-            String status = translate(mission.locked() ? "mission_locked" : mission.claimed() ? "claimed" : mission.ready() ? "claim" : "in_progress");
+            String status = translate(mission.pending() ? "payout_pending" : mission.locked() ? "mission_locked" : mission.claimed() ? "claimed" : mission.ready() ? "claim" : "in_progress");
             status = trim(status, layout.buttonWidth - 6);
-            prepared.add(new CardRow(mission, content, progress, textRenderer.getWidth(progress),
+            List<OrderedText> tip = content.descriptionTip;
+            if (!mission.stages().isEmpty() || mission.pending()) {
+                tip = new ArrayList<>(tip);
+                if (mission.pending()) tip.add(Text.translatable("message.cobbleverse_challenges.mission_reward_pending")
+                    .formatted(Formatting.GOLD).asOrderedText());
+                if (!mission.stages().isEmpty()) {
+                    var counts = mission.stages().stream().map(ClientChallengeState.Stage::counter).toList();
+                    tip.add(Text.translatable(UI + "stage_progress", String.join(" · ", counts))
+                        .formatted(Formatting.AQUA).asOrderedText());
+                }
+            }
+            prepared.add(new CardRow(mission, content, List.copyOf(tip), progress, textRenderer.getWidth(progress),
                 status, textRenderer.getWidth(status)));
         }
         return List.copyOf(prepared);
@@ -304,7 +332,7 @@ public final class ChallengeScreen extends Screen {
             String name = item == null ? reward.itemId() : item.getName().getString();
             awardTip.add(Text.literal(reward.count() + " × " + name).asOrderedText());
             if (item != null && icons.size() < 2 && (icons.size() + 1) * 17 <= iconSpace) {
-                icons.add(item.getDefaultStack());
+                icons.add(new ItemStack(item, reward.count()));
             }
         }
         if (tab != Tab.HISTORY && dollars.isEmpty() && icons.isEmpty() && !awardTip.isEmpty()) {
@@ -357,7 +385,7 @@ public final class ChallengeScreen extends Screen {
 
     @Override
     public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
-        context.fill(0, 0, width, height, 0xAE10242E);
+        context.fill(0, 0, width, height, SCRIM);
     }
 
     @Override
@@ -365,10 +393,10 @@ public final class ChallengeScreen extends Screen {
         super.render(context, mouseX, mouseY, delta);
         if (language != Language.getInstance()) prepareLanguage();
         Rect shell = layout.shell;
-        stepFill(context, shell.left + 2, shell.top + 3, shell.right + 2, shell.bottom + 3, 0xD0142027);
+        stepFill(context, shell.left + 2, shell.top + 3, shell.right + 2, shell.bottom + 3, SHADOW);
         context.fill(shell.left + 5, shell.top + 5, shell.right - 5, shell.bottom - 5, DISPLAY);
         if (!textures.drawFrame(context, shell.left, shell.top, shell.right, shell.bottom)) {
-            plate(context, shell.left, shell.top, shell.right, shell.bottom, OUTLINE, 0xFFB3433F);
+            plate(context, shell.left, shell.top, shell.right, shell.bottom, OUTLINE, CASING);
             context.fill(shell.left + 13, shell.top + 14, shell.right - 13, shell.bottom - 12, DISPLAY);
         }
         drawHeader(context);
@@ -385,9 +413,9 @@ public final class ChallengeScreen extends Screen {
     private void drawHeader(DrawContext context) {
         Rect header = layout.header;
         plate(context, header.left, header.top, header.right, header.bottom, OUTLINE, HEADER);
-        context.fill(header.left + 2, header.bottom - 2, header.right - 2, header.bottom - 1, 0xFF589EAA);
+        context.fill(header.left + 2, header.bottom - 2, header.right - 2, header.bottom - 1, HEADER_LINE);
         int centerY = (header.top + header.bottom) / 2;
-        plate(context, header.left + 5, centerY - 11, header.left + 27, centerY + 11, 0xFF559CAB, OUTLINE);
+        plate(context, header.left + 5, centerY - 11, header.left + 27, centerY + 11, LENS, OUTLINE);
         if (tab == Tab.MAIN) {
             textures.drawBadge(context, chapterId == null ? "main" : chapterId, header.left + 8, centerY - 8);
             drawAtlasHeading(context, header, centerY);
@@ -416,8 +444,13 @@ public final class ChallengeScreen extends Screen {
             boolean current = view == tab;
             int fill = current ? TAB_SELECTED : button.contains(mouseX, mouseY) ? TAB_HOVER : TAB_IDLE;
             plate(context, button.left, button.top, button.right, button.bottom, OUTLINE, fill);
+            if (tabReady[index]) {
+                context.fill(button.right - 5, button.top + 2, button.right - 2, button.top + 5, MILESTONE_GOLD_BACKGROUND);
+            }
             if (current) {
-                context.fill(button.left + 3, button.bottom - 2, button.right - 3, button.bottom - 1, AQUA);
+                float phase = Math.clamp((System.nanoTime() - tabChangedAt) / 140_000_000f, 0f, 1f);
+                int inset = 3 + (int) ((button.width() - 6) * .5f * (1 - phase) * (1 - phase));
+                context.fill(button.left + inset, button.bottom - 2, button.right - inset, button.bottom - 1, AQUA);
             }
             int labelWidth = tabLabelWidths[index];
             int iconsWidth = tabHasIcons[index] ? ICON_SIZE + ICON_TEXT_GAP : 0;
@@ -453,6 +486,7 @@ public final class ChallengeScreen extends Screen {
 
     private void setChapter(String id) {
         if (id != null) indexScroll = scroll();
+        focus = -1;
         chapterId = id;
         thumbDragOffset = -1;
         refreshRows();
@@ -504,16 +538,33 @@ public final class ChallengeScreen extends Screen {
         plate(c, r.left, r.top, r.right, r.bottom, OUTLINE, fill);
         String caption = trim(label, r.width() - 8);
         c.drawText(textRenderer, caption, r.left + (r.width() - textRenderer.getWidth(caption))/2,
-            r.top + (r.height()-8)/2, selected ? GOLD : enabled ? WHITE : DISPLAY_MUTED, false);
+            r.top + (r.height()-8)/2, selected ? AQUA : enabled ? WHITE : DISPLAY_MUTED, false);
     }
 
     private void drawAtlasHeading(DrawContext c, Rect r, int y) {
-        int done = 0, total = 0;
-        for (Chapter ch : chapters) { done += ch.done; total += ch.missions.size(); }
-        String count = done + " / " + total;
-        int right = r.right - 8 - textRenderer.getWidth(count);
-        c.drawText(textRenderer, count, right, y-4, GOLD, false);
-        c.drawText(textRenderer, trim(translate("atlas"), right-r.left-39), r.left+33, y-4, WHITE, false);
+        int right = r.right - 8 - atlasCountWidth;
+        c.drawText(textRenderer, atlasCount, right, y - 4, AQUA, false);
+        c.drawText(textRenderer, atlasName, r.left + 33, y - 4, WHITE, false);
+        int length = atlasRuleWidth;
+        if (length > 12) c.fill(right - length - 5, y, right - 5, y + 1, DISPLAY);
+    }
+
+    private record TileText(String title, String state, String count, int countWidth, int color) {}
+    private List<TileText> tileText = List.of();
+
+    private void prepareTiles() {
+        var labels = new ArrayList<TileText>(chapters.size());
+        for (int i = 0; i < chapters.size(); i++) {
+            Chapter ch = chapters.get(i);
+            boolean locked = ch.missions.stream().allMatch(Mission::locked);
+            boolean complete = ch.done == ch.missions.size();
+            int space = tile(i).width() - 38;
+            String state = locked ? "mission_locked" : complete ? "chapter_complete" : ch.ready ? "claim" : "in_progress";
+            String count = (ch.ready ? "★ " : "") + ch.done + "/" + ch.missions.size();
+            labels.add(new TileText(trim((i + 1) + ". " + ch.title, space), trim(translate(state), space),
+                count, textRenderer.getWidth(count), ch.ready ? GOLD_INK : complete ? COMPLETE : CARD_MUTED));
+        }
+        tileText = List.copyOf(labels);
     }
 
     private Rect section(boolean extra) {
@@ -541,6 +592,7 @@ public final class ChallengeScreen extends Screen {
             return true;
         }
         if (section(false).contains(x,y) || section(true).contains(x,y)) {
+            focus = -1;
             specials = section(true).contains(x,y);
             refreshRows();
             setScroll(0);
@@ -554,8 +606,8 @@ public final class ChallengeScreen extends Screen {
     }
 
     private void drawIndex(DrawContext c, int mx, int my) {
-        control(c, section(false), translate("story"), true, !specials, mx, my);
-        control(c, section(true), translate("specials"), true, specials, mx, my);
+        control(c, section(false), storyLabel, true, !specials, mx, my);
+        control(c, section(true), specialsLabel, true, specials, mx, my);
         Rect v = viewport();
         c.enableScissor(v.left, v.top, v.right, v.bottom);
         if (chapters.isEmpty()) c.drawText(textRenderer, emptyMessage, v.left+6, v.top+6, WHITE, false);
@@ -563,28 +615,24 @@ public final class ChallengeScreen extends Screen {
             Rect r = tile(i);
             if (r.top >= v.bottom || r.bottom <= v.top) continue;
             Chapter ch = chapters.get(i);
-            boolean locked = ch.missions.getFirst().locked();
-            int bg = ch.ready ? MILESTONE_GOLD_BACKGROUND : locked ? 0xFFADC6CE
-                : specials ? 0xFFF9E7C8 : CARD;
-            plate(c, r.left, r.top, r.right, r.bottom, OUTLINE,
+            boolean locked = ch.missions.getFirst().locked() && ch.done == 0;
+            int bg = ch.ready ? MILESTONE_GOLD_BACKGROUND : locked ? NEUTRAL : ch.done == ch.missions.size() ? COMPLETE_BACKGROUND : CARD;
+            plate(c, r.left, r.top, r.right, r.bottom, focus == i ? AQUA : OUTLINE,
                 v.contains(mx, my) && r.contains(mx, my) ? CARD_HOVER : bg);
             int middle = (r.top + r.bottom) / 2;
             plate(c, r.left + 5, middle - 11, r.left + 28, middle + 12, CARD_EDGE, HEADER);
-            textures.drawBadge(c, ch.id, r.left + 8, middle - 8);
+            textures.drawBadge(c, locked && r.height() < 42 ? "locked" : ch.id, r.left + 8, middle - 8);
             int start = r.left + 32;
             int end = r.right - 6;
-            String name = (i + 1) + ". " + ch.title;
-            c.drawText(textRenderer, trim(name, end - start), start, r.top + 5, CARD_TEXT, false);
+            TileText label = tileText.get(i);
+            c.drawText(textRenderer, label.title, start, r.top + 5, CARD_TEXT, false);
             if (r.height() >= 42) {
-                String state = locked ? "mission_locked" : ch.ready ? "claim"
-                    : ch.done == ch.missions.size() ? "chapter_complete" : "in_progress";
-                c.drawText(textRenderer, trim(translate(state), end - start), start, r.top + 17,
-                    ch.ready ? MILESTONE_GOLD : CARD_MUTED, false);
+                c.drawText(textRenderer, label.state, start, r.top + 17, label.color, false);
+
             }
-            String count = (ch.ready ? "★ " : "") + ch.done + "/" + ch.missions.size();
-            int barEnd = end - textRenderer.getWidth(count) - 5;
+            int barEnd = end - label.countWidth - 5;
             int y = r.bottom - 14;
-            c.drawText(textRenderer, count, barEnd + 5, y, ch.ready ? MILESTONE_GOLD : CARD_MUTED, false);
+            c.drawText(textRenderer, label.count, barEnd + 5, y, label.color, false);
             c.fill(start, y + 2, barEnd, y + 6, TRACK);
             if (ch.done > 0) c.fill(start, y + 2, start + (barEnd - start) * ch.done / ch.missions.size(), y + 6, COMPLETE);
         }
@@ -594,7 +642,7 @@ public final class ChallengeScreen extends Screen {
 
     private void navigation(DrawContext c, String title, int mx, int my) {
         Rect b = backButton();
-        control(c,b,"‹ " + translate("back"),true,false,mx,my);
+        control(c,b,backLabel,true,false,mx,my);
         c.drawText(textRenderer,trim(title,layout.list.right-b.right-7),b.right+6,b.top+6,WHITE,false);
     }
 
@@ -612,7 +660,7 @@ public final class ChallengeScreen extends Screen {
         c.disableScissor();
         drawScrollbar(c);
         control(c,pinButton(),translate(QuestHud.pinned(m) ? "unpin" : "pin"),canPin(),QuestHud.pinned(m),x,y);
-        String status = m.locked() ? "mission_locked" : m.claimed() ? "claimed" : m.ready() ? "claim" : "in_progress";
+        String status = m.pending() ? "payout_pending" : m.locked() ? "mission_locked" : m.claimed() ? "claimed" : m.ready() ? "claim" : "in_progress";
         control(c,claimButton(),translate(status),m.ready(),m.ready(),x,y);
     }
 
@@ -646,34 +694,41 @@ public final class ChallengeScreen extends Screen {
         if (!tooltip.isEmpty() && thumbDragOffset < 0) context.drawOrderedTooltip(textRenderer, tooltip, mouseX, mouseY);
     }
 
-    private void drawTrainerStats(DrawContext context, View trainer, int y) {
-        Rect view = layout.list;
-        int left = view.left + 8;
-        int right = view.right - 8;
-        int space = Math.max(0, right - left);
+    private TrainerLabels prepareTrainer(View trainer) {
+        int space = layout.list.width() - 16;
         int labelWidth = space - 52;
         String level = Text.translatable(UI + "trainer_level", trainer.level()).getString();
         String rank = Text.translatableWithFallback(UI + "rank." + trainer.rank(), trainer.rank()).getString();
         String xp = trainer.needed() > 0 ? Text.translatable(UI + "xp_bar",
             moneyFormat.format(trainer.earned()), moneyFormat.format(trainer.needed())).getString() : translate("max_level");
-        plate(context, view.left, y, view.right, y + 87, OUTLINE, HEADER);
-        context.drawText(textRenderer, trim(rank, labelWidth), left, y + 7, AQUA, false);
-        level = trim(level, 50);
-        context.drawText(textRenderer, level, right - textRenderer.getWidth(level), y + 7, WHITE, false);
-        context.drawText(textRenderer, trim(xp, space), left, y + 19, WHITE, false);
-        int fill = trainer.needed() > 0 ? (int) (space * Math.min(trainer.earned(), trainer.needed()) / trainer.needed()) : space;
-        context.fill(left, y + 31, right, y + 36, OUTLINE);
-        if (fill > 0) context.fill(left, y + 31, left + fill, y + 36, AQUA);
         String streakKey = trainer.streak() == 1 ? "streaks_one" : "streaks";
         String streak = Text.translatable(UI + streakKey, trainer.streak(), trainer.bestStreak()).getString();
         String completed = Text.translatable(UI + "trainer_totals", trainer.missions(), moneyFormat.format(trainer.totalXp())).getString();
         String boards = Text.translatable(UI + "trainer_boards", trainer.dailyBoards(), trainer.weeklyBoards()).getString();
         String bonuses = Text.translatable(UI + "trainer_bonuses", trainer.dailyBonusXp(), trainer.weeklyBonusXp()).getString();
-        context.drawText(textRenderer, trim(streak, space), left, y + 41, WHITE, false);
-        context.drawText(textRenderer, trim(completed, space), left, y + 52, DISPLAY_MUTED, false);
-        context.drawText(textRenderer, trim(boards, space), left, y + 63, DISPLAY_MUTED, false);
-        context.drawText(textRenderer, trim(bonuses, space), left, y + 74, DISPLAY_MUTED, false);
-        context.drawText(textRenderer, trim(translate("milestones"), space), left, y + 89, WHITE, false);
+        return new TrainerLabels(trim(rank, labelWidth), trim(level, 50), trim(xp, space),
+            trim(streak, space), trim(completed, space), trim(boards, space), trim(bonuses, space),
+            trim(translate("milestones"), space));
+    }
+
+    private void drawTrainerStats(DrawContext context, View trainer, int y) {
+        Rect view = layout.list;
+        int left = view.left + 8;
+        int right = view.right - 8;
+        int space = Math.max(0, right - left);
+        TrainerLabels labels = trainerLabels;
+        plate(context, view.left, y, view.right, y + 87, OUTLINE, HEADER);
+        context.drawText(textRenderer, labels.rank, left, y + 7, AQUA, false);
+        context.drawText(textRenderer, labels.level, right - textRenderer.getWidth(labels.level), y + 7, WHITE, false);
+        context.drawText(textRenderer, labels.xp, left, y + 19, WHITE, false);
+        int fill = trainer.needed() > 0 ? (int) (space * Math.min(trainer.earned(), trainer.needed()) / trainer.needed()) : space;
+        context.fill(left, y + 31, right, y + 36, OUTLINE);
+        if (fill > 0) context.fill(left, y + 31, left + fill, y + 36, AQUA);
+        context.drawText(textRenderer, labels.streak, left, y + 41, WHITE, false);
+        context.drawText(textRenderer, labels.totals, left, y + 52, DISPLAY_MUTED, false);
+        context.drawText(textRenderer, labels.boards, left, y + 63, DISPLAY_MUTED, false);
+        context.drawText(textRenderer, labels.bonuses, left, y + 74, DISPLAY_MUTED, false);
+        context.drawText(textRenderer, labels.milestones, left, y + 89, WHITE, false);
     }
 
     private void drawMilestone(DrawContext context, MilestoneRow row, int y, boolean hovered) {
@@ -685,9 +740,9 @@ public final class ChallengeScreen extends Screen {
             gold ? MILESTONE_GOLD_BACKGROUND : CARD);
         if (gold) context.fill(view.left + 2, y + 4, view.left + 4, y + milestoneRowHeight() - 7, MILESTONE_GOLD);
         int labelLeft = view.left + 8;
-        String level = Text.translatable(UI + "trainer_level", reward.level()).getString();
+        String level = row.level;
         context.drawText(textRenderer, trim(level, button.left - labelLeft - 4), labelLeft, y + 8,
-            gold ? 0xFF784207 : CARD_TEXT, false);
+            gold ? GOLD_INK : CARD_TEXT, false);
         if (!row.currency.isEmpty()) {
             context.drawItemWithoutEntity(MILESTONE_CURRENCY_ICON, labelLeft, y + 18);
             context.drawText(textRenderer, row.currency, labelLeft + 19, y + 22, CARD_TEXT, false);
@@ -701,8 +756,7 @@ public final class ChallengeScreen extends Screen {
             context.drawText(textRenderer, icon.count, x + 17, iconY + 4, CARD_TEXT, false);
         }
         boolean available = reward.unlocked() && !reward.claimed();
-        String label = trim(translate(reward.pending() ? "payout_pending"
-            : reward.claimed() ? "claimed" : available ? "claim" : "locked"), button.width() - 4);
+        String label = row.label;
         int fill = reward.pending() ? MILESTONE_GOLD_BACKGROUND
             : reward.claimed() ? COMPLETE_BACKGROUND : available ? (hovered ? CLAIM_HOVER : CLAIM_BUTTON) : TRACK;
         stepFill(context, button.left, button.top, button.right, button.bottom, fill);
@@ -744,16 +798,10 @@ public final class ChallengeScreen extends Screen {
             int y = cardTop(index);
             CardRow row = rows.get(index);
             boolean hovered = pointerInList && mouseY >= y && mouseY < y + CARD_HEIGHT;
-            drawCard(context, row, y, hovered, mouseX, mouseY);
+            drawCard(context, row, y, index == focus, hovered, mouseX, mouseY);
             if (hovered && mouseY < y + BUTTON_TOP) {
                 tooltip = mouseX >= layout.buttonLeft() && mouseY >= y + 14
-                    ? row.content.awardTip : row.content.descriptionTip;
-                if (!row.mission.stages().isEmpty() && tooltip == row.content.descriptionTip) {
-                    tooltip = new ArrayList<>(tooltip);
-                    var counts = row.mission.stages().stream().map(ClientChallengeState.Stage::counter).toList();
-                    tooltip.add(Text.translatable(UI + "stage_progress", String.join(" · ", counts))
-                        .formatted(Formatting.AQUA).asOrderedText());
-                }
+                    ? row.content.awardTip : row.tooltip;
             }
         }
         context.disableScissor();
@@ -763,13 +811,13 @@ public final class ChallengeScreen extends Screen {
         }
     }
 
-    private void drawCard(DrawContext context, CardRow row, int y, boolean hovered, int mouseX, int mouseY) {
+    private void drawCard(DrawContext context, CardRow row, int y, boolean selected, boolean hovered, int mouseX, int mouseY) {
         Rect list = layout.list;
         CardContent text = row.content;
         Tier tier = text.tier;
-        int surface = row.mission.locked() ? 0xFFB6CCD0 : row.mission.ready() ? MILESTONE_GOLD_BACKGROUND : CARD;
-        plate(context, list.left, y, list.right, y + CARD_HEIGHT, OUTLINE, hovered ? CARD_HOVER : surface);
-        context.fill(list.left + 4, y + 1, list.right - 3, y + 2, 0xFFF0FBF5);
+        int surface = row.mission.locked() ? NEUTRAL : row.mission.ready() ? MILESTONE_GOLD_BACKGROUND : CARD;
+        plate(context, list.left, y, list.right, y + CARD_HEIGHT, selected ? AQUA : OUTLINE, hovered ? CARD_HOVER : surface);
+        context.fill(list.left + 4, y + 1, list.right - 3, y + 2, HIGHLIGHT);
         context.fill(list.left + 1, y + 4, list.left + 3, y + CARD_HEIGHT - 4, tier.accent);
         plate(context, list.left + 7, y + 8, list.left + 29, y + 30, CARD_EDGE, HEADER);
         String badge = row.mission.locked() ? "locked" : row.mission.finished() ? "finished"
@@ -789,7 +837,10 @@ public final class ChallengeScreen extends Screen {
         int dollarsRight = iconsLeft - (text.awardIcons.isEmpty() ? 0 : 3);
         context.drawText(textRenderer, text.dollars, dollarsRight - text.dollarsWidth, y + 21, CARD_TEXT, false);
         for (int index = 0; index < text.awardIcons.size(); index++) {
-            context.drawItemWithoutEntity(text.awardIcons.get(index), iconsLeft + index * 17, y + 17);
+            ItemStack stack = text.awardIcons.get(index);
+            int iconX = iconsLeft + index * 17;
+            context.drawItemWithoutEntity(stack, iconX, y + 17);
+            if (stack.getCount() > 1) context.drawItemInSlot(textRenderer, stack, iconX, y + 17);
         }
 
         int buttonLeft = layout.buttonLeft();
@@ -801,12 +852,18 @@ public final class ChallengeScreen extends Screen {
             int fill = (int) ((long) (barRight - barLeft) * row.mission.progress() / Math.max(1, row.mission.details().amount()));
             context.fill(barLeft, y + 39, barRight, y + 45, TRACK);
             if (fill > 0) context.fill(barLeft, y + 39, barLeft + fill, y + 45, claimed ? COMPLETE : tier.accent);
+            int segments = row.mission.stages().size();
+            for (int i = 1; i < segments; i++) {
+                int x = barLeft + (barRight - barLeft) * i / segments;
+                context.fill(x, y + 39, x + 1, y + 45, CARD);
+            }
         }
         context.drawText(textRenderer, row.progress, progressLeft, y + 38, CARD_TEXT, false);
         boolean ready = row.mission.ready() && tab != Tab.HISTORY;
         boolean buttonHover = hovered && overClaim(y, mouseX, mouseY);
-        int button = ready ? (buttonHover ? CLAIM_HOVER : CLAIM_BUTTON) : claimed ? COMPLETE_BACKGROUND : 0xFFBDDAD6;
-        int label = ready ? WHITE : claimed ? COMPLETE : CARD_MUTED;
+        int button = ready ? (buttonHover ? CLAIM_HOVER : CLAIM_BUTTON) : claimed ? COMPLETE_BACKGROUND : INACTIVE;
+        if (row.mission.pending()) button = MILESTONE_GOLD_BACKGROUND;
+        int label = row.mission.pending() ? GOLD_INK : ready ? WHITE : claimed ? COMPLETE : CARD_MUTED;
         if (ready) {
             plate(context, buttonLeft, y + BUTTON_TOP, right, y + BUTTON_TOP + BUTTON_HEIGHT, OUTLINE, button);
         } else {
@@ -836,6 +893,12 @@ public final class ChallengeScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        focus = -1;
+        if (button == GLFW.GLFW_MOUSE_BUTTON_RIGHT && (detail != null || inChapter())) {
+            if (detail != null) closeDetail();
+            else setChapter(null);
+            return true;
+        }
         if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT) return super.mouseClicked(mouseX, mouseY, button);
         for (Tab view : TABS) {
             if (layout.tabs[view.ordinal()].contains(mouseX, mouseY)) {
@@ -913,6 +976,7 @@ public final class ChallengeScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
         if (verticalAmount != 0 && (layout.list.contains(mouseX, mouseY) || scrollbar().contains(mouseX, mouseY))) {
+            focus = -1;
             setScroll(scroll() - (int) Math.round(verticalAmount * 29));
             return true;
         }
@@ -925,6 +989,35 @@ public final class ChallengeScreen extends Screen {
             if (detail != null) closeDetail();
             else if (inChapter()) setChapter(null);
             else return super.keyPressed(keyCode, scanCode, modifiers);
+            return true;
+        }
+        if (keyCode >= GLFW.GLFW_KEY_1 && keyCode <= GLFW.GLFW_KEY_5) {
+            switchTab(TABS[keyCode - GLFW.GLFW_KEY_1]);
+            return true;
+        }
+        boolean index = tab == Tab.MAIN && !inChapter();
+        int size = index ? chapters.size() : rows.size();
+        if (detail == null && keyCode == GLFW.GLFW_KEY_TAB && size > 0 && tab != Tab.HISTORY) {
+            focus = focus < 0 ? (hasShiftDown() ? size - 1 : 0)
+                : Math.floorMod(focus + (hasShiftDown() ? -1 : 1), size);
+            int top = index ? tile(focus).top : cardTop(focus);
+            int bottom = index ? tile(focus).bottom : top + CARD_HEIGHT;
+            Rect v = viewport();
+            setScroll(scroll() + (top < v.top ? top - v.top : Math.max(0, bottom - v.bottom)));
+            return true;
+        }
+        if (detail == null && focus >= 0 && focus < size && keyCode == GLFW.GLFW_KEY_ENTER) {
+            if (index) setChapter(chapters.get(focus).id);
+            else {
+                detail = page(rows.get(focus).mission);
+                detailScroll = 0;
+                playClick();
+            }
+            return true;
+        }
+        if (detail != null && keyCode == GLFW.GLFW_KEY_P && canPin()) {
+            QuestHud.toggle(tab.key, detail.mission());
+            playClick();
             return true;
         }
         switch (keyCode) {
@@ -1036,24 +1129,6 @@ public final class ChallengeScreen extends Screen {
         };
     }
 
-    private enum Tier {
-        EASY(0xFF18573F, 0xFFABE0C6, 0xFF348B67),
-        NORMAL(0xFF1C5268, 0xFFAADBE8, 0xFF30859E),
-        HARD(0xFF793E22, 0xFFF4D1AA, 0xFFAD6541),
-        ELITE(0xFF5B3E77, 0xFFDBCDF0, 0xFF8462A5),
-        UNKNOWN(CARD_MUTED, 0xFFC6DDDA, CARD_EDGE);
-
-        final int ink;
-        final int badge;
-        final int accent;
-
-        Tier(int ink, int badge, int accent) {
-            this.ink = ink;
-            this.badge = badge;
-            this.accent = accent;
-        }
-    }
-
     private enum Tab {
         MAIN("main", Icon.JOURNAL),
         DAILY("daily", Icon.DAILY),
@@ -1071,12 +1146,12 @@ public final class ChallengeScreen extends Screen {
     }
 
     private record MilestoneIcon(ItemStack stack, String count) {}
-    private record MilestoneRow(MilestoneView milestone, String currency, List<MilestoneIcon> icons,
+    private record MilestoneRow(MilestoneView milestone, String level, String label, String currency, List<MilestoneIcon> icons,
                                 List<OrderedText> tooltip) {}
 
     private record TabRows(List<Mission> missions, List<CardRow> cards) {}
 
-    private record CardRow(Mission mission, CardContent content, String progress,
+    private record CardRow(Mission mission, CardContent content, List<OrderedText> tooltip, String progress,
                            int progressWidth, String status, int statusWidth) {}
 
     private record CardContent(OrderedText title, OrderedText description, OrderedText descriptionLine2,

@@ -153,13 +153,15 @@ public final class ChallengeManager {
                 this.nextSaveAttemptNanos = now + 5_000_000_000L;
             }
         }
-        for (UUID playerId : this.pendingSync) {
+        if (this.pendingSync.isEmpty()) return;
+        var updates = List.copyOf(this.pendingSync);
+        this.pendingSync.clear();
+        for (UUID playerId : updates) {
             ServerPlayerEntity player = server.getPlayerManager().getPlayer(playerId);
             if (player != null) {
                 this.sync(player);
             }
         }
-        this.pendingSync.clear();
     }
 
     public void onJoin(ServerPlayerEntity player) {
@@ -1020,7 +1022,7 @@ public final class ChallengeManager {
             return false;
         }
         claimed.add(challenge.id);
-        String payoutKey = main ? "MAIN/" + challenge.id : challenge.period.name() + "/" + (daily ? this.dailyCycle : this.weeklyCycle) + "/" + challenge.id;
+        String payoutKey = payoutKey(challenge);
         state.pendingMissionRewards.put(payoutKey, challenge.rewards);
         HistoryEntry history = new HistoryEntry();
         history.id = challenge.id;
@@ -1054,6 +1056,12 @@ public final class ChallengeManager {
         }
         this.sync(player);
         return true;
+    }
+
+    private String payoutKey(Challenge challenge) {
+        if (challenge.chapter != null) return "MAIN/" + challenge.id;
+        String cycle = challenge.period == ChallengePeriod.DAILY ? dailyCycle : weeklyCycle;
+        return challenge.period.name() + "/" + cycle + "/" + challenge.id;
     }
 
     private Challenge findActive(String id) {
@@ -1094,6 +1102,7 @@ public final class ChallengeManager {
         // Discard receipts only after the completed payouts are removed from the durable queue.
         if (this.saveProgress()) {
             completed.keySet().forEach(key -> MilestonePayout.forgetReceipt(player, key));
+            pendingSync.add(player.getUuid());
         } else {
             state.pendingMissionRewards.putAll(completed);
         }
@@ -1176,6 +1185,7 @@ public final class ChallengeManager {
     }
 
     public void sync(ServerPlayerEntity player) {
+        this.pendingSync.remove(player.getUuid());
         ChallengeNetworking.send(player, "sync:" + this.snapshot(player));
     }
 
@@ -1191,9 +1201,9 @@ public final class ChallengeManager {
         root.add("trainer", GSON.toJsonTree(state.trainer.view(this.progressionConfig, this.dailyCycle)));
         root.addProperty("dailyReset", (Number)this.nextDailyReset().toEpochMilli());
         root.addProperty("weeklyReset", (Number)this.nextWeeklyReset().toEpochMilli());
-        root.add("daily", (JsonElement)this.view(this.activeDaily, state.dailyProgress, state.dailyClaimed, this.dailyDifficultyRotation));
-        root.add("weekly", (JsonElement)this.view(this.activeWeekly, state.weeklyProgress, state.weeklyClaimed, this.weeklyDifficultyRotation));
-        JsonArray main = this.view(this.campaign, state.campaign.counts, state.campaign.claimed, false);
+        root.add("daily", (JsonElement)this.view(this.activeDaily, state.dailyProgress, state.dailyClaimed, this.dailyDifficultyRotation, state.pendingMissionRewards));
+        root.add("weekly", (JsonElement)this.view(this.activeWeekly, state.weeklyProgress, state.weeklyClaimed, this.weeklyDifficultyRotation, state.pendingMissionRewards));
+        JsonArray main = this.view(this.campaign, state.campaign.counts, state.campaign.claimed, false, state.pendingMissionRewards);
         for (int i = 0; i < main.size(); i++) {
             Challenge quest = this.campaign.get(i);
             JsonObject item = main.get(i).getAsJsonObject();
@@ -1209,7 +1219,7 @@ public final class ChallengeManager {
     }
 
     private JsonArray view(List<Challenge> challenges, Map<String, Integer> progress, Set<String> claimed,
-                           boolean difficultyRotation) {
+                           boolean difficultyRotation, Map<String, Reward> pending) {
         JsonArray result = new JsonArray();
         boolean slotted = challenges.stream().anyMatch(challenge -> challenge.rotation_slot != null && challenge.rotation_slot > 0);
         for (Challenge challenge : challenges) {
@@ -1235,7 +1245,11 @@ public final class ChallengeManager {
             }
             item.addProperty("optional", !requiredForBonus(challenge, slotted, difficultyRotation));
             item.addProperty("trainerXp", this.progressionConfig.enabled ? this.progressionConfig.missionXp(challenge.difficulty) : 0);
-            item.addProperty("claimed", Boolean.valueOf(claimed.contains(challenge.id)));
+            boolean collected = claimed.contains(challenge.id);
+            item.addProperty("claimed", collected);
+            if (collected && !pending.isEmpty() && pending.containsKey(payoutKey(challenge))) {
+                item.addProperty("pending", true);
+            }
             item.addProperty("cobbleDollars", (Number)(challenge.rewards == null ? 0 : Math.max(0, challenge.rewards.cobble_dollars)));
             item.addProperty("rareCandy", (Number)(challenge.rewards == null ? 0 : Math.max(0, challenge.rewards.rare_candy)));
             item.add("items", (JsonElement)(challenge.rewards == null || challenge.rewards.items == null ? new JsonObject() : GSON.toJsonTree(challenge.rewards.items).getAsJsonObject()));
