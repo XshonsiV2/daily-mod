@@ -117,6 +117,32 @@ public final class CompanionGameTest implements FabricGameTest {
             .findFirst().orElseThrow().get("progress").getAsInt();
     }
 
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
+    public void twoPlayersClaimInOneTickWithoutDoubleCredit(TestContext context) {
+        var manager = CobbleverseChallenges.manager();
+        var first = context.createMockCreativeServerPlayerInWorld();
+        var second = context.createMockCreativeServerPlayerInWorld();
+        var players = java.util.List.of(first, second);
+        var initial = new java.util.HashMap<java.util.UUID, java.math.BigInteger>();
+        for (var player : players) {
+            var wallet = (fr.harmex.cobbledollars.common.utils.CobbleDollarsPlayer) player;
+            initial.put(player.getUuid(), wallet.cobbleDollars$getCobbleDollars());
+            var partner = PokemonSpecies.getByIdentifier(Identifier.of("cobblemon", "bulbasaur")).create(5);
+            Cobblemon.INSTANCE.getStorage().getParty(player).add(partner);
+        }
+        for (var player : players) {
+            context.assertTrue(manager.claim(player, "main_companion_1"), "Independent claim");
+        }
+        for (var player : players.reversed()) {
+            context.assertFalse(manager.claim(player, "main_companion_1"), "Same tick replay rejected");
+            var wallet = (fr.harmex.cobbledollars.common.utils.CobbleDollarsPlayer) player;
+            context.assertEquals(initial.get(player.getUuid()).add(java.math.BigInteger.valueOf(750)),
+                wallet.cobbleDollars$getCobbleDollars(), "Exactly one payout per player");
+            context.assertEquals(1, snapshot(player).getAsJsonArray("history").size(), "One history entry");
+        }
+        context.complete();
+    }
+
     private static JsonObject snapshot(ServerPlayerEntity player) {
         return JsonParser.parseString(CobbleverseChallenges.manager().snapshot(player)).getAsJsonObject();
     }

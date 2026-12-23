@@ -67,6 +67,7 @@ public final class MissionReconnectGameTest implements FabricGameTest {
                 if (!mission.get("claimed").getAsBoolean()) return;
                 context.assertEquals(phases.balance, wallet.cobbleDollars$getCobbleDollars(), "Cash credited once");
                 context.assertEquals(0, player.getInventory().count(phases.item), "Full inventory defers the item reward");
+                context.assertTrue(mission.get("pending").getAsBoolean(), "Deferred status reaches journal");
                 phases.credited = true;
                 CobbleverseChallenges.LOGGER.info("QA_PENDING mission {}", phases.mission);
             } else if (phases.disconnected) {
@@ -77,6 +78,9 @@ public final class MissionReconnectGameTest implements FabricGameTest {
                 context.waitAndRun(50, () -> {
                     context.assertEquals(phases.balance, wallet.cobbleDollars$getCobbleDollars(), "No duplicate cash on retry");
                     context.assertEquals(phases.amount, player.getInventory().count(phases.item), "Pending items delivered once after reconnect");
+                    var updated = JsonParser.parseString(manager.snapshot(player)).getAsJsonObject();
+                    context.assertFalse(updated.getAsJsonArray("daily").asList().stream()
+                        .anyMatch(row -> row.getAsJsonObject().has("pending")), "Delivery clears pending status");
                     CobbleverseChallenges.LOGGER.info("QA_RECOVERED mission {}", phases.mission);
                     context.complete();
                 });
