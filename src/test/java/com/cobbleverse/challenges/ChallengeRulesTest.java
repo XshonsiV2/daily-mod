@@ -49,6 +49,17 @@ class ChallengeRulesTest {
     }
 
     @Test
+    void dailyCheckSurvivesYearEndAndTheMondayBoundary() {
+        var edge = ZonedDateTime.parse("2029-01-01T17:00:00Z");
+        var before = edge.minusNanos(1);
+        assertEquals(edge.toInstant(), ChallengeManager.nextDailyReset(before));
+        assertEquals(edge.plusDays(1).toInstant(), ChallengeManager.nextDailyReset(edge));
+        assertEquals("2028-12-31", ChallengeRules.dailyCycleKey(before));
+        assertEquals("2028-12-25", ChallengeRules.weeklyCycleKey(before));
+        assertEquals("2029-01-01", ChallengeRules.weeklyCycleKey(edge));
+    }
+
+    @Test
     void cyclesChangeAtTheConfiguredUtcResets() {
         ZonedDateTime beforeDaily = ZonedDateTime.of(2025, 1, 2, 16, 59, 0, 0, ZoneOffset.UTC);
         ZonedDateTime atDaily = beforeDaily.plusMinutes(1);

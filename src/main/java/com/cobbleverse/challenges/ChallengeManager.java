@@ -86,9 +86,11 @@ public final class ChallengeManager {
     private Set<String> trackedBiomes = Set.of();
     private boolean dirty;
     private long nextSaveAttemptNanos;
+    private long nextCycleCheckMillis;
 
     public void start(MinecraftServer server) {
         this.server = server;
+        this.nextCycleCheckMillis = 0;
         this.campaign = List.of();
         this.catalog.clear();
         this.activeDaily.clear();
@@ -129,8 +131,11 @@ public final class ChallengeManager {
     }
 
     public void stop() {
+        // Persist tracking baselines even when no quest changed during the final tick.
         this.saveProgress();
         this.server = null;
+        players.clear();
+        pendingSync.clear();
     }
 
     public void tick(MinecraftServer server) {
@@ -277,6 +282,9 @@ public final class ChallengeManager {
             }
             if (creating || stock) AtomicStateFile.write(config, GSON, root, MAX_CATALOG_BYTES);
             this.campaign = next;
+            for (PlayerState player : players.values()) {
+                if (player.campaign != null) player.campaign.invalidate();
+            }
             CobbleverseChallenges.LOGGER.info("Loaded {} permanent quests.", next.size());
             return true;
         } catch (Exception exception) {
@@ -479,7 +487,11 @@ public final class ChallengeManager {
     }
 
     private boolean refreshActiveCycles() {
-        ZonedDateTime now = ZonedDateTime.now(ZoneOffset.UTC);
+        long millis = System.currentTimeMillis();
+        if (millis < nextCycleCheckMillis) return false;
+        ZonedDateTime now = Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC);
+        // Monday's weekly rollover shares the daily 17:00 UTC boundary.
+        nextCycleCheckMillis = nextDailyReset(now).toEpochMilli();
         String nextDaily = ChallengeManager.dailyCycleKey(now);
         String nextWeekly = ChallengeManager.weeklyCycleKey(now);
         boolean changed = false;
@@ -862,12 +874,11 @@ public final class ChallengeManager {
             state.dailyVisited, region, matchingBiome)
             | updateExploration(this.activeWeekly, state.weeklyProgress, state.weeklyClaimed,
                 state.weeklyVisited, region, matchingBiome);
-        for (Challenge quest : state.campaign.active(this.campaign)) {
-            changed |= updateProgress(List.of(quest), state.campaign.counts, state.campaign.completed, "explore", stage -> {
+        changed |= updateProgress(state.campaign.active(this.campaign), state.campaign.counts,
+            state.campaign.completed, "explore", stage -> {
                 if (stage.filterValue != null && !stage.filterValue.equals(matchingBiome)) return 0;
                 return state.campaign.visited.add(stage.id + "/" + region) ? 1 : 0;
             });
-        }
         this.markProgress(player, stateChanged, changed);
     }
 
@@ -930,29 +941,32 @@ public final class ChallengeManager {
             state.craftedTotal = -1L;
         }
         stateChanged |= state.craftedByItem.keySet().retainAll(this.trackedCraftItems.keySet());
-        Map<String, Integer> itemGains = new HashMap<>();
+        Map<String, Integer> itemGains = null;
         for (Map.Entry<String, Stat<Item>> tracked : this.trackedCraftItems.entrySet()) {
             String itemId = tracked.getKey();
             int total = player.getStatHandler().getStat(tracked.getValue());
-            Integer previous = state.craftedByItem.put(itemId, total);
-            if (previous == null) {
-                stateChanged = true;
-            } else if (total > previous) {
+            Integer previous = state.craftedByItem.get(itemId);
+            if (previous != null && previous == total) continue;
+            state.craftedByItem.put(itemId, total);
+            stateChanged = true;
+            if (previous != null && total > previous) {
+                if (itemGains == null) itemGains = new HashMap<>();
                 itemGains.put(itemId, total - previous);
             }
         }
-        if (genericGain == 0 && itemGains.isEmpty()) {
+        if (genericGain == 0 && itemGains == null) {
             this.markProgress(player, stateChanged, false);
             return;
         }
         int allItems = genericGain;
+        Map<String, Integer> gains = itemGains == null ? Map.of() : itemGains;
         ToIntFunction<Challenge> gained = challenge -> challenge.filterValue == null
-            ? allItems : itemGains.getOrDefault(challenge.filterValue, 0);
+            ? allItems : gains.getOrDefault(challenge.filterValue, 0);
         boolean changed = updateProgress(this.activeDaily, state.dailyProgress, state.dailyClaimed, "craft", gained)
             | updateProgress(this.activeWeekly, state.weeklyProgress, state.weeklyClaimed, "craft", gained)
             | updateProgress(state.campaign.active(this.campaign), state.campaign.counts, state.campaign.completed, "craft", gained);
         this.markProgress(player, stateChanged, changed);
-        for (var crafted : itemGains.entrySet()) {
+        for (var crafted : gains.entrySet()) {
             String itemId = crafted.getKey();
             if (this.trackedBallItems.contains(itemId)) {
                 this.record(player, "craft_ball", crafted.getValue(), Map.of("item", Set.of(itemId)), null);
@@ -1206,7 +1220,7 @@ public final class ChallengeManager {
         root.addProperty("dailyCycle", this.dailyCycle);
         root.addProperty("weeklyCycle", this.weeklyCycle);
         root.add("trainer", GSON.toJsonTree(state.trainer.view(this.progressionConfig, this.dailyCycle)));
-        root.addProperty("dailyReset", (Number)this.nextDailyReset().toEpochMilli());
+        root.addProperty("dailyReset", nextDailyReset(ZonedDateTime.now(ZoneOffset.UTC)).toEpochMilli());
         root.addProperty("weeklyReset", (Number)this.nextWeeklyReset().toEpochMilli());
         root.add("daily", (JsonElement)this.view(this.activeDaily, state.dailyProgress, state.dailyClaimed, this.dailyDifficultyRotation, state.pendingMissionRewards));
         root.add("weekly", (JsonElement)this.view(this.activeWeekly, state.weeklyProgress, state.weeklyClaimed, this.weeklyDifficultyRotation, state.pendingMissionRewards));
@@ -1265,9 +1279,8 @@ public final class ChallengeManager {
         return result;
     }
 
-    private Instant nextDailyReset() {
+    static Instant nextDailyReset(ZonedDateTime now) {
         ZonedDateTime reset;
-        ZonedDateTime now = ZonedDateTime.now(ZoneOffset.UTC);
         reset = now.withHour(17).withMinute(0).withSecond(0).withNano(0);
         return (now.isBefore(reset) ? reset : reset.plusDays(1L)).toInstant();
     }
@@ -1412,8 +1425,10 @@ public final class ChallengeManager {
         }
 
         boolean matchesTarget(Map<String, Set<String>> targets) {
-            return this.validatedFilters.entrySet().stream()
-                .allMatch(filter -> targets.getOrDefault(filter.getKey(), Set.of()).contains(filter.getValue()));
+            for (var filter : validatedFilters.entrySet()) {
+                if (!targets.getOrDefault(filter.getKey(), Set.of()).contains(filter.getValue())) return false;
+            }
+            return true;
         }
     }
 

@@ -171,6 +171,22 @@ class CampaignTest {
     }
 
     @Test
+    void activeCacheFollowsCompletionReloadAndSerialization() throws IOException {
+        var quests = missions();
+        var progress = new Campaign.Progress();
+        var first = progress.active(quests);
+        assertSame(first, progress.active(quests));
+        progress.completed.add("main_companion_1");
+        assertNotSame(first, progress.active(quests));
+        assertTrue(progress.active(quests).stream().anyMatch(q -> q.id.equals("main_companion_2")));
+        var fresh = missions();
+        assertSame(fresh.get(1), progress.active(fresh).getFirst());
+        var gson = new Gson();
+        assertFalse(gson.toJson(progress).contains("available"));
+        assertEquals(progress.active(fresh), gson.fromJson(gson.toJson(progress), Campaign.Progress.class).active(fresh));
+    }
+
+    @Test
     void rejectsUnknownAndCircularDependencies() throws IOException {
         var root = read("campaign");
         var first = root.getAsJsonArray("chapters").get(0).getAsJsonObject().getAsJsonArray("missions").get(0).getAsJsonObject();

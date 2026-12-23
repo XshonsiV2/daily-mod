@@ -44,6 +44,28 @@ class ChallengeBalanceTest {
     }
 
     @Test
+    void fullCatalogAvoidsTheThreePreviousBoardsAndKeepsBudgetsStable() throws Exception {
+        var catalog = catalog();
+        for (var period : ChallengePeriod.values()) {
+            var recent = new ArrayList<Set<String>>();
+            int step = period == ChallengePeriod.DAILY ? 1 : 7;
+            int budget = -1;
+            for (int cycle = 0; cycle < 90; cycle++) {
+                var day = LocalDate.of(2026, 12, 7).plusDays((long) cycle * step);
+                var board = ChallengeRotation.select(catalog, period, day.toString());
+                var ids = Set.copyOf(ChallengeManager.challengeIds(board));
+                assertEquals(step == 1 ? 10 : 5, ids.size());
+                for (var previous : recent) assertTrue(java.util.Collections.disjoint(previous, ids));
+                recent.add(ids);
+                if (recent.size() > 3) recent.removeFirst();
+                int cash = board.stream().mapToInt(q -> q.rewards.cobble_dollars).sum();
+                if (budget == -1) budget = cash;
+                assertEquals(budget, cash);
+            }
+        }
+    }
+
+    @Test
     void updatesStockXpRatesAndPreservesAdministratorRatesAndCurve() {
         var original = JsonParser.parseString("""
             {"easyXp":45,"normalXp":80,"hardXp":115,"eliteXp":150,"dailyBonusXp":65,"weeklyBonusXp":180,

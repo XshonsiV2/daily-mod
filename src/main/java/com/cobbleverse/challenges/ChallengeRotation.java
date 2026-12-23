@@ -39,23 +39,35 @@ final class ChallengeRotation {
         int group = Math.floorMod(cycle, ROTATION_GROUPS);
         List<Challenge> selected = new ArrayList<>();
         Map<String, Integer> activityCounts = new HashMap<>();
+        Map<String, Integer> leadCounts = new HashMap<>();
         Map<Set<String>, Integer> combinationCounts = new HashMap<>();
         Comparator<Candidate> priority = Comparator.comparingInt(Candidate::distance)
             .thenComparingInt(item -> combinationCounts.getOrDefault(item.activities, 0))
-            .thenComparingDouble(item -> item.averageFrequency(activityCounts));
+            .thenComparingDouble(item -> item.averageFrequency(activityCounts))
+            .thenComparingInt(item -> leadCounts.getOrDefault(item.lead, 0));
         for (Quota quota : quotas(period)) {
-            List<Candidate> candidates = new ArrayList<>(catalog.stream()
-                .filter(quest -> eligible(quest, period, quota))
-                .sorted(Comparator.comparing(quest -> quest.id))
-                .map(quest -> new Candidate(quest, groupDistance(quest.id, group), activities(quest))).toList());
-
+            // Build only the groups we need. A short custom pool may spill into older groups.
+            List<Candidate> candidates = new ArrayList<>();
+            for (int distance = 0; distance < ROTATION_GROUPS && candidates.size() < quota.count; distance++) {
+                for (Challenge quest : catalog) {
+                    if (quest.period != period || groupDistance(quest.id, group) != distance || !eligible(quest, period, quota)) continue;
+                    candidates.add(new Candidate(quest, distance, activities(quest), activity(quest.stages().getFirst().action)));
+                }
+            }
+            candidates.sort(Comparator.comparing(item -> item.quest.id));
+            List<Candidate> varied = new ArrayList<>();
             for (int index = 0; index < quota.count && !candidates.isEmpty(); index++) {
-                Candidate first = candidates.stream().min(priority).orElseThrow();
-                List<Candidate> varied = candidates.stream().filter(item -> priority.compare(item, first) == 0).toList();
+                varied.clear();
+                for (Candidate candidate : candidates) {
+                    int order = varied.isEmpty() ? -1 : priority.compare(candidate, varied.getFirst());
+                    if (order < 0) varied.clear();
+                    if (order <= 0) varied.add(candidate);
+                }
                 String seed = period.name() + ":" + quota.difficulty + ":" + index;
                 Candidate chosen = ChallengeRules.selectWeighted(varied, 1, cycleKey, seed, item -> item.quest.weight).getFirst();
                 selected.add(chosen.quest);
                 candidates.remove(chosen);
+                leadCounts.merge(chosen.lead, 1, Integer::sum);
                 combinationCounts.merge(chosen.activities, 1, Integer::sum);
                 for (String activity : chosen.activities) activityCounts.merge(activity, 1, Integer::sum);
             }
@@ -72,8 +84,11 @@ final class ChallengeRotation {
     }
 
     private static boolean eligible(Challenge quest, ChallengePeriod period, Quota quota) {
-        return quest.period == period && quest.difficulty.equals(quota.difficulty) && !quest.action.equals("trade")
-            && quest.stages().stream().noneMatch(stage -> stage.action.equals("trade"));
+        if (quest.period != period || !quest.difficulty.equals(quota.difficulty) || quest.action.equals("trade")) return false;
+        if (quest.objectives != null) {
+            for (Challenge stage : quest.objectives) if (stage.action.equals("trade")) return false;
+        }
+        return true;
     }
 
     private static int groupDistance(String id, int group) {
@@ -82,6 +97,7 @@ final class ChallengeRotation {
     }
 
     private static Set<String> activities(Challenge quest) {
+        if (quest.objectives == null && !quest.action.equals("catch_train")) return Set.of(activity(quest.action));
         Set<String> result = new HashSet<>();
         for (Challenge stage : quest.stages()) {
             if (stage.action.equals("catch_train")) {
@@ -108,7 +124,7 @@ final class ChallengeRotation {
         };
     }
 
-    private record Candidate(Challenge quest, int distance, Set<String> activities) {
+    private record Candidate(Challenge quest, int distance, Set<String> activities, String lead) {
         // Compare how often each activity appeared without penalizing missions with more stages.
         double averageFrequency(Map<String, Integer> counts) {
             int total = 0;

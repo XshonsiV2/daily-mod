@@ -21,7 +21,10 @@ public final class CobbleverseChallengesClient implements ClientModInitializer {
                 openRequested = true;
             }
             if (openRequested && !(client.currentScreen instanceof ChallengeScreen)) {
-                ClientChallengeState.requestSync();
+                // Join, progression, delivery and rollover already push authoritative snapshots.
+                var state = ClientChallengeState.snapshot();
+                long now = System.currentTimeMillis();
+                if (state.dailyReset() <= now || state.weeklyReset() <= now) ClientChallengeState.requestSync();
                 client.setScreen(new ChallengeScreen());
             }
         });

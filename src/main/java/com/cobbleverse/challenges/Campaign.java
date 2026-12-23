@@ -56,12 +56,27 @@ final class Campaign {
         final Set<String> completed = new HashSet<>();
         final Set<String> claimed = new HashSet<>();
 
+        // Catalog lists are immutable. Completion is monotonic and the cache is never serialized.
+        private transient List<Challenge> source;
+        private transient List<Challenge> available;
+        private transient int completionCount;
+
+        void invalidate() {
+            source = null;
+            available = null;
+        }
+
         boolean unlocked(Challenge quest) {
             return completed.contains(quest.id) || completed.containsAll(quest.requires);
         }
 
         List<Challenge> active(List<Challenge> missions) {
-            return missions.stream().filter(q -> !completed.contains(q.id) && unlocked(q)).toList();
+            if (source != missions || completionCount != completed.size()) {
+                source = missions;
+                completionCount = completed.size();
+                available = missions.stream().filter(q -> !completed.contains(q.id) && unlocked(q)).toList();
+            }
+            return available;
         }
 
         boolean record(List<Challenge> missions, String action, int amount,
