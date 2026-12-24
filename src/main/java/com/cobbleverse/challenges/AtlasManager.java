@@ -1,6 +1,10 @@
 package com.cobbleverse.challenges;
 
+import com.cobblemon.mod.common.api.fossil.Fossil;
+import com.cobblemon.mod.common.api.fossil.Fossils;
 import com.cobblemon.mod.common.api.pokemon.PokemonSpecies;
+import com.cobblemon.mod.common.api.spawning.CobblemonSpawnPools;
+import com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail;
 import com.cobblemon.mod.common.pokemon.Species;
 import com.cobbleverse.challenges.AtlasCatalog.Row;
 import com.cobbleverse.challenges.AtlasRules.Evidence;
@@ -8,21 +12,30 @@ import com.cobbleverse.challenges.AtlasRules.Node;
 import com.cobbleverse.challenges.AtlasRules.Progress;
 import com.cobbleverse.challenges.AtlasRules.Task;
 import com.cobbleverse.challenges.TrainerProgress.MilestoneItem;
+import com.cobbleverse.challenges.atlas133.CodexGuide;
+import com.cobbleverse.challenges.atlas133.CodexRoutes;
+import com.cobbleverse.challenges.atlas133.CodexRoutes.Capability;
+import com.cobbleverse.challenges.atlas133.CodexRoutes.Entry;
+import com.cobbleverse.challenges.atlas133.CodexRoutes.Partial;
+import com.cobbleverse.challenges.atlas133.CodexRoutes.Point;
+import com.cobbleverse.challenges.atlas133.CodexRoutes.Route;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.SecureRandom;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.random.RandomGenerator;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.advancement.AdvancementEntry;
 import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryKeys;
@@ -31,27 +44,35 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.WorldSavePath;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.gen.structure.Structure;
 
 /**
  * Server-authoritative adapter for the 294 Legendary Codex quests and 67 progression gates.
- * Evaluates live server capabilities (items, advancements, structures, species, forms),
- * applies documented discrepancy overrides (e.g. Moltres Tower), tracks per-player progress,
- * persists rolled loot before delivery, and serializes a compact bitset-encoded client view.
+ * Supports original routes by default and optional server-verified alternative expeditions
+ * (CodexRoutes) when explicitly enabled in legends.json. Never modifies rotating boards,
+ * never fakes modpack advancements/structures, and persists rolled loot before delivery.
  */
 public final class AtlasManager {
     static final int PROTOCOL_VERSION = 1;
+    static final int ROUTE_REVISION = 1;
     static final String RESOURCE_PATH = "/data/cobbleverse_challenges/atlas/atlas.json";
+    static final String ROUTES_RESOURCE_PATH = "/data/cobbleverse_challenges/atlas133/routes.json";
     static final String MOLTRES_TOWER_ID = "cv52_2d3bf583b8b93eda";
     static final String MOLTRES_STRUCTURE = "cobbleverse:legendary/moltres";
+    private static final Set<String> KANTO_BIRDS = Set.of("cobblemon:articuno", "cobblemon:zapdos", "cobblemon:moltres");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final long MAX_CONFIG_BYTES = 2L * 1024 * 1024;
 
     private final RandomGenerator rng;
+    private final Map<UUID, SurveyAnchor> surveyAnchors = new ConcurrentHashMap<>();
     private AtlasCatalog catalog;
+    private Map<String, Entry> routeEntries = Map.of();
+    private CodexGuide guide;
     private AtlasRules.Index index;
     private Config config = new Config();
     private Map<String, String> activeOverrides = Map.of();
+    private Map<String, Route> routesByNode = Map.of();
     private Map<String, String> disabledReasons = Map.of();
     private boolean ftbQuestsLoaded;
 
@@ -64,43 +85,40 @@ public final class AtlasManager {
     }
 
     boolean isLoaded() {
-        return catalog != null && index != null;
+        return catalog != null && index != null && guide != null;
     }
 
-    AtlasCatalog catalog() {
-        return catalog;
+    AtlasCatalog catalog() { return catalog; }
+    CodexGuide guide() { return guide; }
+    AtlasRules.Index index() { return index; }
+    Config config() { return config; }
+    Map<String, Entry> routeEntries() { return routeEntries; }
+    Map<String, Route> routesByNode() { return routesByNode; }
+    Map<String, String> disabledReasons() { return disabledReasons; }
+    Map<String, String> activeOverrides() { return activeOverrides; }
+
+    void clearTransientTracking() {
+        surveyAnchors.clear();
     }
 
-    AtlasRules.Index index() {
-        return index;
-    }
-
-    Config config() {
-        return config;
-    }
-
-    Map<String, String> disabledReasons() {
-        return disabledReasons;
-    }
-
-    Map<String, String> activeOverrides() {
-        return activeOverrides;
-    }
-
-    /** Load catalog and resolve capabilities against the running server's registries. */
+    /** Load catalog + alternative route definitions and resolve live server capabilities. */
     boolean reload(MinecraftServer server) {
         try {
             AtlasCatalog loaded = loadBundledCatalog();
+            Map<String, Entry> loadedRoutes = loadBundledRoutes();
             Config nextConfig = loadConfig(server);
             boolean ftbPresent = isFtbQuestsLoaded();
-            CapabilityCheck check = evaluateCapabilities(loaded, nextConfig, server, ftbPresent);
+            CapabilityCheck check = evaluateCapabilities(loaded, loadedRoutes, nextConfig, server, ftbPresent);
             this.catalog = loaded;
+            this.routeEntries = loadedRoutes;
+            this.guide = buildGuide(loaded);
             this.config = nextConfig;
             this.activeOverrides = check.appliedOverrides;
             this.index = check.index;
+            this.routesByNode = check.routes;
             this.disabledReasons = check.reasons;
             this.ftbQuestsLoaded = ftbPresent;
-            logSummary(loaded, check);
+            logSummary(loaded, check, nextConfig.enableAlternativeExpeditions);
             return true;
         } catch (Exception exception) {
             CobbleverseChallenges.LOGGER.error("Could not load Legendary Codex catalog; keeping previous state.", exception);
@@ -109,12 +127,16 @@ public final class AtlasManager {
     }
 
     /** Package-private loader for unit tests without a running MinecraftServer. */
-    void loadForTest(AtlasCatalog loaded, Config testConfig, CapabilityResolver resolver, boolean ftbPresent) {
-        CapabilityCheck check = evaluateCapabilities(loaded, testConfig, resolver, ftbPresent);
+    void loadForTest(AtlasCatalog loaded, Config testConfig, CapabilityResolver resolver, boolean ftbPresent) throws IOException {
+        Map<String, Entry> loadedRoutes = loadBundledRoutes();
+        CapabilityCheck check = evaluateCapabilities(loaded, loadedRoutes, testConfig, resolver, ftbPresent);
         this.catalog = loaded;
+        this.routeEntries = loadedRoutes;
+        this.guide = buildGuide(loaded);
         this.config = testConfig;
         this.activeOverrides = check.appliedOverrides;
         this.index = check.index;
+        this.routesByNode = check.routes;
         this.disabledReasons = check.reasons;
         this.ftbQuestsLoaded = ftbPresent;
     }
@@ -123,6 +145,34 @@ public final class AtlasManager {
         try (InputStream input = AtlasManager.class.getResourceAsStream(RESOURCE_PATH)) {
             return AtlasCatalog.load(input);
         }
+    }
+
+    public static Map<String, Entry> loadBundledRoutes() throws IOException {
+        try (InputStream input = AtlasManager.class.getResourceAsStream(ROUTES_RESOURCE_PATH)) {
+            if (input == null) throw new IOException("Missing bundled Codex routes " + ROUTES_RESOURCE_PATH);
+            try (var reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
+                CodexRoutes.Catalog parsed = GSON.fromJson(reader, CodexRoutes.Catalog.class);
+                if (parsed == null) throw new IOException("Empty Codex routes");
+                return parsed.index();
+            }
+        } catch (RuntimeException exception) {
+            throw new IOException("Invalid Codex routes", exception);
+        }
+    }
+
+    public static CodexGuide buildGuide(AtlasCatalog catalog) {
+        List<CodexGuide.Node> nodes = new ArrayList<>(catalog.orderedRows().size());
+        for (Row row : catalog.orderedRows()) {
+            nodes.add(new CodexGuide.Node(
+                row.id(),
+                row.chapter() == null ? "" : row.chapter(),
+                "any".equals(row.mode()),
+                row.requires(),
+                row.shiny(),
+                row.relatedCampaign() != null && !row.relatedCampaign().isBlank()
+            ));
+        }
+        return new CodexGuide(nodes);
     }
 
     private Config loadConfig(MinecraftServer server) {
@@ -157,11 +207,76 @@ public final class AtlasManager {
         boolean hasAdvancement(Identifier id);
         boolean hasStructure(Identifier id);
         boolean hasSpecies(Identifier id, String requiredForm);
+
+        default Capability structureReachability(Identifier id) {
+            return hasStructure(id) ? Capability.VERIFIED : Capability.MISSING;
+        }
+
+        default Capability biomeAvailability(Identifier id) {
+            return Capability.MISSING;
+        }
+
+        default Capability wildSpeciesAvailability(int requiredDistinct) {
+            return Capability.MISSING;
+        }
+
+        default Capability naturalSpawnAvailability(Identifier speciesId, String requiredForm) {
+            return hasSpecies(speciesId, requiredForm) ? Capability.UNKNOWN : Capability.MISSING;
+        }
+
+        default Capability fossilAvailability(Identifier speciesId, boolean shiny) {
+            return Capability.MISSING;
+        }
     }
 
-    private static CapabilityCheck evaluateCapabilities(AtlasCatalog catalog, Config cfg, MinecraftServer server, boolean ftbPresent) {
+    private static CapabilityCheck evaluateCapabilities(AtlasCatalog catalog, Map<String, Entry> routes,
+                                                        Config cfg, MinecraftServer server, boolean ftbPresent) {
         var structureRegistry = server.getRegistryManager().get(RegistryKeys.STRUCTURE);
+        var structureSetRegistry = server.getRegistryManager().get(RegistryKeys.STRUCTURE_SET);
         var advancementLoader = server.getAdvancementLoader();
+
+        // Collect structures referenced by any loaded StructureSet (distinguishes registered vs reachable).
+        Set<Identifier> placedStructures = new HashSet<>();
+        for (var set : structureSetRegistry) {
+            for (var entry : set.structures()) {
+                entry.structure().getKey().ifPresent(k -> placedStructures.add(k.getValue()));
+            }
+        }
+
+        // Collect all biomes actually generated by loaded ServerWorlds.
+        Set<Identifier> loadedBiomes = new HashSet<>();
+        for (ServerWorld world : server.getWorlds()) {
+            world.getChunkManager().getChunkGenerator().getBiomeSource().getBiomes().forEach(b ->
+                b.getKey().ifPresent(k -> loadedBiomes.add(k.getValue())));
+        }
+
+        // Collect real natural spawnable species and forms from Cobblemon's world spawn pool.
+        Set<String> spawnableSpecies = new HashSet<>();
+        Set<String> spawnableForms = new HashSet<>();
+        for (var detail : CobblemonSpawnPools.INSTANCE.getWORLD_SPAWN_POOL().getDetails()) {
+            if (!(detail instanceof PokemonSpawnDetail pokemon) || detail.getWeight() <= 0 || !detail.isValid()) continue;
+            var props = pokemon.getPokemon();
+            String spName = props.getSpecies();
+            if (spName == null || spName.isBlank()) continue;
+            Identifier spId = Identifier.tryParse(spName.contains(":") ? spName : "cobblemon:" + spName);
+            if (spId == null) continue;
+            Species species = PokemonSpecies.getByIdentifier(spId);
+            if (species == null) continue;
+            String canonical = species.getResourceIdentifier().toString();
+            spawnableSpecies.add(canonical);
+            String formTag = resolveSpawnFormTag(canonical, props.getForm(), props.getAspects());
+            spawnableForms.add(canonical + "|" + formTag);
+        }
+
+        // Collect real registered fossil recipes from Cobblemon's Fossils registry.
+        Set<String> fossilSpecies = new HashSet<>();
+        for (Fossil fossil : Fossils.all()) {
+            String spName = fossil.getResult().getSpecies();
+            if (spName == null || spName.isBlank()) continue;
+            Identifier spId = Identifier.tryParse(spName.contains(":") ? spName : "cobblemon:" + spName);
+            if (spId != null) fossilSpecies.add(spId.toString());
+        }
+
         CapabilityResolver resolver = new CapabilityResolver() {
             @Override
             public boolean hasItem(Identifier id) {
@@ -179,20 +294,70 @@ public final class AtlasManager {
             }
 
             @Override
+            public Capability structureReachability(Identifier id) {
+                if (!structureRegistry.containsId(id)) return Capability.MISSING;
+                return placedStructures.isEmpty() || placedStructures.contains(id)
+                    ? Capability.VERIFIED : Capability.UNKNOWN;
+            }
+
+            @Override
             public boolean hasSpecies(Identifier id, String requiredForm) {
                 Species species = PokemonSpecies.getByIdentifier(id);
                 if (species == null) return false;
                 if (requiredForm == null || requiredForm.isBlank()) return true;
                 String wanted = requiredForm.toLowerCase(Locale.ROOT);
+                if (wanted.equals("kanto") && KANTO_BIRDS.contains(id.toString())) return true;
                 return species.getForms().stream().anyMatch(form ->
                     form.getName().toLowerCase(Locale.ROOT).contains(wanted)
                         || form.getAspects().stream().anyMatch(a -> a.toLowerCase(Locale.ROOT).contains(wanted)));
             }
+
+            @Override
+            public Capability biomeAvailability(Identifier id) {
+                return loadedBiomes.contains(id) ? Capability.VERIFIED : Capability.MISSING;
+            }
+
+            @Override
+            public Capability wildSpeciesAvailability(int requiredDistinct) {
+                return spawnableSpecies.size() >= requiredDistinct ? Capability.VERIFIED : Capability.MISSING;
+            }
+
+            @Override
+            public Capability naturalSpawnAvailability(Identifier speciesId, String requiredForm) {
+                if (!hasSpecies(speciesId, requiredForm)) return Capability.MISSING;
+                String key = speciesId.toString();
+                if (!spawnableSpecies.contains(key)) return Capability.UNKNOWN;
+                if (requiredForm == null || requiredForm.isBlank()) return Capability.VERIFIED;
+                return spawnableForms.contains(key + "|" + requiredForm.toLowerCase(Locale.ROOT))
+                    ? Capability.VERIFIED : Capability.UNKNOWN;
+            }
+
+            @Override
+            public Capability fossilAvailability(Identifier speciesId, boolean shiny) {
+                return fossilSpecies.contains(speciesId.toString()) ? Capability.VERIFIED : Capability.MISSING;
+            }
         };
-        return evaluateCapabilities(catalog, cfg, resolver, ftbPresent);
+        return evaluateCapabilities(catalog, routes, cfg, resolver, ftbPresent);
     }
 
-    private static CapabilityCheck evaluateCapabilities(AtlasCatalog catalog, Config cfg, CapabilityResolver resolver, boolean ftbPresent) {
+    private static String resolveSpawnFormTag(String speciesId, String rawForm, Set<String> aspects) {
+        if (aspects != null) {
+            for (String a : aspects) {
+                String norm = normalizeForm(a);
+                if (norm.equals("galarian") || norm.equals("alolan") || norm.equals("hisuian") || norm.equals("paldean")) {
+                    return norm;
+                }
+            }
+        }
+        String norm = normalizeForm(rawForm);
+        if (KANTO_BIRDS.contains(speciesId) && (norm.isEmpty() || norm.equals("normal") || norm.equals("kanto"))) {
+            return "kanto";
+        }
+        return "normal".equals(norm) ? "" : norm;
+    }
+
+    private static CapabilityCheck evaluateCapabilities(AtlasCatalog catalog, Map<String, Entry> routeEntries,
+                                                        Config cfg, CapabilityResolver resolver, boolean ftbPresent) {
         Map<String, String> overrides = new LinkedHashMap<>();
         if (cfg.structureOverrides != null) {
             for (var entry : cfg.structureOverrides.entrySet()) {
@@ -205,27 +370,58 @@ public final class AtlasManager {
         overrides.putIfAbsent(MOLTRES_TOWER_ID, MOLTRES_STRUCTURE);
 
         Set<String> approved = new HashSet<>();
+        Map<String, Route> directRoutes = new LinkedHashMap<>();
         Map<String, String> directReasons = new LinkedHashMap<>();
 
         for (Row row : catalog.orderedRows()) {
             Node effective = row.nodeWithOverrides(overrides);
-            String missing = checkNodeTasks(effective, resolver);
-            if (missing == null) {
-                approved.add(row.id());
+            List<Task> required = effective.tasks().stream().filter(t -> !t.optional()).toList();
+            TaskCheck originalCheck = checkNodeTasks(effective, resolver);
+            Entry candidate = required.size() == 1 ? routeEntries.get(row.id()) : null;
+
+            Route chosen;
+            String reason = originalCheck.reason;
+            if (candidate != null) {
+                Task only = required.getFirst();
+                AltCheck altCheck = checkAlternative(candidate, resolver);
+                chosen = CodexRoutes.choose(row.id(), only.kind(), only.target(), candidate,
+                    originalCheck.capability, altCheck.capability, cfg.enableAlternativeExpeditions);
+                if (chosen == Route.UNVERIFIED && originalCheck.capability == Capability.MISSING) {
+                    reason = altCheck.reason;
+                } else if (chosen == Route.UNAVAILABLE && originalCheck.capability == Capability.MISSING
+                    && cfg.enableAlternativeExpeditions && altCheck.reason != null) {
+                    reason = altCheck.reason;
+                }
             } else {
-                directReasons.put(row.id(), missing);
+                chosen = switch (originalCheck.capability) {
+                    case VERIFIED -> Route.ORIGINAL;
+                    case UNKNOWN -> Route.UNVERIFIED;
+                    case MISSING -> Route.UNAVAILABLE;
+                };
+            }
+
+            directRoutes.put(row.id(), chosen);
+            if (chosen == Route.ORIGINAL || chosen == Route.FIELD) {
+                approved.add(row.id());
+            } else if (reason != null) {
+                directReasons.put(row.id(), reason);
             }
         }
 
         AtlasRules.Index idx = catalog.index(approved, overrides);
+        Map<String, Route> finalRoutes = new LinkedHashMap<>();
         Map<String, String> allReasons = new LinkedHashMap<>();
         for (Row row : catalog.orderedRows()) {
-            if (!idx.enabled(row.id())) {
-                allReasons.put(row.id(), directReasons.getOrDefault(row.id(), "blocked_prerequisite"));
+            String id = row.id();
+            if (idx.enabled(id)) {
+                finalRoutes.put(id, directRoutes.get(id));
+            } else {
+                Route raw = directRoutes.get(id);
+                finalRoutes.put(id, raw == Route.UNVERIFIED ? Route.UNVERIFIED : Route.UNAVAILABLE);
+                allReasons.put(id, directReasons.getOrDefault(id, "blocked_prerequisite"));
             }
         }
 
-        // Audit reward items & loot tables once at load time (warn, never generate unknown items).
         Set<String> missingRewardItems = new TreeSet<>();
         for (Row q : catalog.quests()) {
             if (q.reward() == null) continue;
@@ -241,68 +437,100 @@ public final class AtlasManager {
             }
         }
         if (!missingRewardItems.isEmpty()) {
-            CobbleverseChallenges.LOGGER.info("Legendary Codex: {} optional reward item IDs not registered on this server (skipped safely on claim): {}",
+            CobbleverseChallenges.LOGGER.info("Legendary Codex: {} optional reward item IDs not registered on this server (reported without silent substitution): {}",
                 missingRewardItems.size(), missingRewardItems);
         }
         if (ftbPresent && cfg.avoidDuplicateFtbPayouts) {
             CobbleverseChallenges.LOGGER.info("Legendary Codex: FTB Quests detected; duplicate payouts can be suppressed via legends.json.");
         }
 
-        return new CapabilityCheck(idx, Collections.unmodifiableMap(overrides), Collections.unmodifiableMap(allReasons));
+        return new CapabilityCheck(idx, Collections.unmodifiableMap(overrides),
+            Collections.unmodifiableMap(finalRoutes), Collections.unmodifiableMap(allReasons));
     }
 
-    private static String checkNodeTasks(Node node, CapabilityResolver resolver) {
+    private static TaskCheck checkNodeTasks(Node node, CapabilityResolver resolver) {
         for (Task task : node.tasks()) {
             if (task.optional()) continue;
             String kind = task.kind();
             String target = task.target();
             if (kind.equals("start")) continue;
             Identifier id = Identifier.tryParse(target);
-            if (id == null) return "missing_" + kind + ":" + target;
-            boolean ok = switch (kind) {
-                case "item" -> resolver.hasItem(id);
-                case "advancement" -> resolver.hasAdvancement(id);
-                case "structure" -> resolver.hasStructure(id);
-                case "catch", "revive_fossil", "evolve_into" -> resolver.hasSpecies(id, task.form());
-                default -> false;
+            if (id == null) return new TaskCheck(Capability.MISSING, "missing_" + kind + ":" + target);
+            Capability cap = switch (kind) {
+                case "item" -> resolver.hasItem(id) ? Capability.VERIFIED : Capability.MISSING;
+                case "advancement" -> resolver.hasAdvancement(id) ? Capability.VERIFIED : Capability.MISSING;
+                case "structure" -> resolver.structureReachability(id);
+                case "catch", "revive_fossil", "evolve_into" -> resolver.hasSpecies(id, task.form()) ? Capability.VERIFIED : Capability.MISSING;
+                default -> Capability.MISSING;
             };
-            if (!ok) {
+            if (cap != Capability.VERIFIED) {
                 String code = switch (kind) {
                     case "item" -> "missing_item";
                     case "advancement" -> "missing_advancement";
-                    case "structure" -> "missing_structure";
+                    case "structure" -> cap == Capability.UNKNOWN ? "unverified_structure" : "missing_structure";
                     default -> "missing_species";
                 };
-                return code + ":" + target;
+                return new TaskCheck(cap, code + ":" + target);
             }
         }
-        return null;
+        return new TaskCheck(Capability.VERIFIED, null);
     }
 
-    private static void logSummary(AtlasCatalog loaded, CapabilityCheck check) {
-        int activeQuests = 0;
+    private static AltCheck checkAlternative(Entry entry, CapabilityResolver resolver) {
+        return switch (entry.kind()) {
+            case "survey" -> {
+                Identifier id = Identifier.tryParse(entry.target());
+                Capability cap = id == null ? Capability.MISSING : resolver.biomeAvailability(id);
+                yield new AltCheck(cap, cap == Capability.VERIFIED ? null : "missing_biome:" + entry.target());
+            }
+            case "species" -> {
+                Capability cap = resolver.wildSpeciesAvailability(entry.count());
+                yield new AltCheck(cap, cap == Capability.VERIFIED ? null : "unverified_spawn:wild_victory");
+            }
+            case "catch" -> {
+                Identifier id = Identifier.tryParse(entry.target());
+                Capability cap = id == null ? Capability.MISSING : resolver.naturalSpawnAvailability(id, entry.form());
+                String reason = switch (cap) {
+                    case VERIFIED -> null;
+                    case UNKNOWN -> "unverified_spawn:" + entry.target();
+                    case MISSING -> "missing_species:" + entry.target();
+                };
+                yield new AltCheck(cap, reason);
+            }
+            case "revive_fossil" -> {
+                Identifier id = Identifier.tryParse(entry.target());
+                Capability cap = id == null ? Capability.MISSING : resolver.fossilAvailability(id, entry.shiny());
+                yield new AltCheck(cap, cap == Capability.VERIFIED ? null : "missing_fossil:" + entry.target());
+            }
+            default -> new AltCheck(Capability.MISSING, "missing_species:" + entry.target());
+        };
+    }
+
+    private static void logSummary(AtlasCatalog loaded, CapabilityCheck check, boolean altEnabled) {
+        int origTotal = 0, fieldTotal = 0, unverifiedTotal = 0, unavailTotal = 0;
         StringBuilder perChapter = new StringBuilder();
         for (var chapter : loaded.chapters()) {
-            int total = 0;
-            int active = 0;
+            int orig = 0, field = 0, unv = 0, unav = 0;
             for (Row q : loaded.quests()) {
-                if (q.chapter().equals(chapter.id())) {
-                    total++;
-                    if (check.index.enabled(q.id())) {
-                        active++;
-                        activeQuests++;
-                    }
+                if (!q.chapter().equals(chapter.id())) continue;
+                Route r = check.routes.getOrDefault(q.id(), Route.UNAVAILABLE);
+                switch (r) {
+                    case ORIGINAL -> { orig++; origTotal++; }
+                    case FIELD -> { field++; fieldTotal++; }
+                    case UNVERIFIED -> { unv++; unverifiedTotal++; }
+                    case UNAVAILABLE -> { unav++; unavailTotal++; }
                 }
             }
             if (!perChapter.isEmpty()) perChapter.append(", ");
-            perChapter.append(chapter.id()).append('=').append(active).append('/').append(total);
+            perChapter.append(chapter.id()).append('=').append(orig).append("orig/").append(field).append("alt/").append(unv + unav).append("pend");
         }
-        CobbleverseChallenges.LOGGER.info("Legendary Codex loaded: {}/{} quests active ({} total nodes). Chapters: [{}]",
-            activeQuests, loaded.quests().size(), loaded.orderedRows().size(), perChapter);
+        CobbleverseChallenges.LOGGER.info(
+            "Legendary Codex 1.3.3 loaded (alternatives={}): {}/294 accessible [original={}, field={}, unverified={}, unavailable={}]. Regions: [{}]",
+            altEnabled, origTotal + fieldTotal, origTotal, fieldTotal, unverifiedTotal, unavailTotal, perChapter);
     }
 
     // -------------------------------------------------------------------------
-    // Server-side evidence evaluation
+    // Server-side evidence evaluation (ORIGINAL via AtlasRules, FIELD via CodexRoutes)
     // -------------------------------------------------------------------------
 
     boolean acceptCharter(ServerPlayerEntity player, AtlasState state) {
@@ -316,7 +544,15 @@ public final class AtlasManager {
 
     boolean onCatch(ServerPlayerEntity player, AtlasState state, String species, boolean shiny, String form, Set<String> types) {
         if (!isLoaded() || species == null) return false;
-        boolean changed = applyEvidence(state, new Evidence("catch", species, 1, shiny, normalizeForm(form), types));
+        String normalizedForm = normalizeForm(form);
+        // 1. Original AtlasRules evaluation (uses "" for Kanto birds, "galarian" for Galarian birds)
+        String originalForm = "kanto".equals(normalizedForm) ? "" : normalizedForm;
+        boolean changed = applyEvidence(state, new Evidence("catch", species, 1, shiny, originalForm, types));
+
+        // 2. Alternative FIELD catch routes (strict Kanto form check; Galarian NEVER substitutes Kanto!)
+        String fieldForm = normalizeFieldBirdForm(species, normalizedForm);
+        changed |= applyFieldEvent(state, new CodexRoutes.Event("catch", species, shiny, fieldForm, null, null, false));
+
         if (changed && player != null) {
             changed |= checkDurable(player, state, false);
         }
@@ -325,7 +561,9 @@ public final class AtlasManager {
 
     boolean onReviveFossil(ServerPlayerEntity player, AtlasState state, String species, boolean shiny, String form, Set<String> types) {
         if (!isLoaded() || species == null) return false;
-        boolean changed = applyEvidence(state, new Evidence("revive_fossil", species, 1, shiny, normalizeForm(form), types));
+        String normalizedForm = normalizeForm(form);
+        boolean changed = applyEvidence(state, new Evidence("revive_fossil", species, 1, shiny, normalizedForm, types));
+        changed |= applyFieldEvent(state, new CodexRoutes.Event("revive_fossil", species, shiny, "", null, null, false));
         if (changed && player != null) {
             changed |= checkDurable(player, state, false);
         }
@@ -355,10 +593,107 @@ public final class AtlasManager {
         return changed;
     }
 
+    /** Verified server-side wild Pokémon defeat for the 8 regional FIELD training gates. */
+    boolean onWildVictory(ServerPlayerEntity player, AtlasState state, String defeatedSpecies) {
+        if (!isLoaded() || state == null || defeatedSpecies == null || defeatedSpecies.isBlank()) return false;
+        boolean changed = applyFieldEvent(state, new CodexRoutes.Event("species", "wild_victory", false, "", defeatedSpecies, null, true));
+        if (changed && player != null) {
+            changed |= checkDurable(player, state, false);
+        }
+        return changed;
+    }
+
+    /**
+     * Verified server-side biome survey point check (grounded or swimming, no flight/spectator/teleport,
+     * >= 64 horizontal blocks from all prior points in the same dimension). Runs only when player has
+     * at least one unlocked, incomplete FIELD survey node.
+     */
+    boolean checkSurvey(ServerPlayerEntity player, AtlasState state, long serverTick) {
+        if (!isLoaded() || player == null || state == null || !config.enableAlternativeExpeditions) return false;
+        if (!hasUnlockedFieldKind(state, "survey")) return false;
+
+        ServerWorld world = player.getServerWorld();
+        String dim = world.getRegistryKey().getValue().toString();
+        BlockPos pos = player.getBlockPos();
+        SurveyAnchor previous = surveyAnchors.put(player.getUuid(), new SurveyAnchor(dim, pos.getX(), pos.getZ(), serverTick));
+
+        if (!player.isAlive() || player.isSpectator() || player.getAbilities().flying || player.isFallFlying()) {
+            return false;
+        }
+        boolean groundedOrSwimming = player.isOnGround() || player.isTouchingWater();
+        if (!groundedOrSwimming) return false;
+
+        // Guard against teleports: require prior anchor in same dimension within realistic travel speed.
+        if (previous != null) {
+            if (!previous.dimension.equals(dim)) return false;
+            long dt = Math.max(1L, serverTick - previous.tick);
+            double dx = (double) pos.getX() - previous.x;
+            double dz = (double) pos.getZ() - previous.z;
+            double maxAllowed = Math.max(48.0, dt * 3.0);
+            if (dx * dx + dz * dz > maxAllowed * maxAllowed) return false;
+        }
+
+        String biome = world.getBiome(pos).getKey().map(k -> k.getValue().toString()).orElse(null);
+        if (biome == null) return false;
+
+        boolean changed = applyFieldEvent(state, new CodexRoutes.Event(
+            "survey", biome, false, "", null, new Point(dim, pos.getX(), pos.getZ()), true));
+        if (changed) {
+            changed |= checkDurable(player, state, false);
+        }
+        return changed;
+    }
+
+    private boolean hasUnlockedFieldKind(AtlasState state, String kind) {
+        for (var pair : routeEntries.entrySet()) {
+            String id = pair.getKey();
+            if (!pair.getValue().kind().equals(kind)) continue;
+            if (routesByNode.get(id) != Route.FIELD) continue;
+            if (state.completed.contains(id)) continue;
+            Node node = index.node(id);
+            if (node != null && node.unlocked(state.completed)) return true;
+        }
+        return false;
+    }
+
+    /** Applies a verified server event to all matching unlocked FIELD routes via CodexRoutes.apply. */
+    boolean applyFieldEvent(AtlasState state, CodexRoutes.Event event) {
+        if (!isLoaded() || state == null || event == null || !config.enableAlternativeExpeditions) return false;
+        state.normalize();
+        boolean changed = false;
+        for (var pair : routeEntries.entrySet()) {
+            String id = pair.getKey();
+            Entry entry = pair.getValue();
+            Route mode = routesByNode.getOrDefault(id, Route.UNAVAILABLE);
+            if (mode != Route.FIELD || !entry.kind().equals(event.kind()) || !entry.target().equals(event.target())) {
+                continue;
+            }
+            Node node = index.node(id);
+            boolean unlocked = node != null && node.unlocked(state.completed);
+            boolean completed = state.completed.contains(id);
+            String partialKey = fieldProgressKey(id);
+            Partial before = state.partialFor(partialKey, entry);
+            Partial after = CodexRoutes.apply(entry, mode, unlocked, completed, before, event);
+            if (after == before) continue;
+            changed = true;
+            if (after.done(entry)) {
+                state.completed.add(id);
+                state.fieldProgress.remove(partialKey);
+            } else {
+                state.putPartial(partialKey, entry, after);
+            }
+        }
+        return changed;
+    }
+
+    static String fieldProgressKey(String nodeId) {
+        return nodeId + "@r" + ROUTE_REVISION;
+    }
+
     /**
      * Checks durable server evidence (inventory counts, advancements, and optionally current structure)
-     * for currently unlocked, enabled, incomplete nodes. Never consumes items and never uses biomes
-     * as a substitute for structures. Loops when newly completed nodes unlock downstream nodes.
+     * for currently unlocked, enabled ORIGINAL nodes. Never consumes items and never uses biomes
+     * as a substitute for original structures.
      */
     boolean checkDurable(ServerPlayerEntity player, AtlasState state, boolean checkStructures) {
         if (!isLoaded() || player == null || state == null) return false;
@@ -374,7 +709,8 @@ public final class AtlasManager {
         do {
             passChanged = false;
             for (Node node : index.nodes()) {
-                if (!index.enabled(node.id()) || state.completed.contains(node.id()) || !node.unlocked(state.completed)) {
+                if (routesByNode.get(node.id()) != Route.ORIGINAL
+                    || state.completed.contains(node.id()) || !node.unlocked(state.completed)) {
                     continue;
                 }
                 for (Task task : node.tasks()) {
@@ -443,7 +779,20 @@ public final class AtlasManager {
         if (lower.contains("alola")) return "alolan";
         if (lower.contains("hisui")) return "hisuian";
         if (lower.contains("paldea")) return "paldean";
+        if (lower.equals("kanto") || lower.equals("kantonian")) return "kanto";
         return lower;
+    }
+
+    /**
+     * Normalizes Articuno, Zapdos and Moltres to "kanto" ONLY after confirming they are in their
+     * original (non-regional) form. Galarian birds NEVER normalize to "kanto".
+     */
+    static String normalizeFieldBirdForm(String species, String normalizedForm) {
+        if (!KANTO_BIRDS.contains(species)) return normalizedForm;
+        if (normalizedForm == null || normalizedForm.isEmpty() || normalizedForm.equals("normal") || normalizedForm.equals("kanto")) {
+            return "kanto";
+        }
+        return normalizedForm;
     }
 
     // -------------------------------------------------------------------------
@@ -460,26 +809,32 @@ public final class AtlasManager {
         FTB_MANAGED
     }
 
-    record ClaimPreparation(ClaimStatus status, Row row, PendingPayout payout) {}
+    record ClaimPreparation(ClaimStatus status, Row row, PendingPayout payout, List<String> missingItems) {}
 
-    ClaimPreparation prepareClaim(AtlasState state, String questId, boolean claimAllMode, java.util.function.Predicate<Identifier> itemRegistered) {
-        if (!isLoaded() || state == null || questId == null) return new ClaimPreparation(ClaimStatus.NOT_FOUND, null, null);
+    ClaimPreparation prepareClaim(AtlasState state, String questId, boolean claimAllMode,
+                                  java.util.function.Predicate<Identifier> itemRegistered) {
+        if (!isLoaded() || state == null || questId == null) return new ClaimPreparation(ClaimStatus.NOT_FOUND, null, null, List.of());
         Row row = catalog.row(questId);
-        if (row == null || row.reward() == null) return new ClaimPreparation(ClaimStatus.NOT_FOUND, null, null);
-        if (!index.enabled(questId)) return new ClaimPreparation(ClaimStatus.UNAVAILABLE, row, null);
+        if (row == null || row.reward() == null) return new ClaimPreparation(ClaimStatus.NOT_FOUND, null, null, List.of());
         Node node = index.node(questId);
-        if (!node.separatePayout()) return new ClaimPreparation(ClaimStatus.LINKED_TO_CAMPAIGN, row, null);
+        if (!node.separatePayout()) return new ClaimPreparation(ClaimStatus.LINKED_TO_CAMPAIGN, row, null, List.of());
         if (ftbQuestsLoaded && config.avoidDuplicateFtbPayouts && config.ftbManagedIds.contains(questId)) {
-            return new ClaimPreparation(ClaimStatus.FTB_MANAGED, row, null);
+            return new ClaimPreparation(ClaimStatus.FTB_MANAGED, row, null, List.of());
         }
-        if (state.claimed.contains(questId)) return new ClaimPreparation(ClaimStatus.ALREADY_CLAIMED, row, null);
-        if (!state.completed.contains(questId)) return new ClaimPreparation(ClaimStatus.NOT_COMPLETE, row, null);
+        if (state.claimed.contains(questId)) return new ClaimPreparation(ClaimStatus.ALREADY_CLAIMED, row, null, List.of());
+        // Preserve already-earned completions even if the server later changed mode or removed an optional addon.
+        if (!state.completed.contains(questId)) {
+            return new ClaimPreparation(index.enabled(questId) ? ClaimStatus.NOT_COMPLETE : ClaimStatus.UNAVAILABLE, row, null, List.of());
+        }
 
         Map<String, Integer> mergedItems = new TreeMap<>();
+        List<String> missing = new ArrayList<>();
         for (var stack : row.reward().items()) {
             Identifier id = Identifier.tryParse(stack.item());
             if (id != null && itemRegistered.test(id)) {
                 mergedItems.merge(stack.item(), stack.count(), Integer::sum);
+            } else {
+                missing.add(stack.item());
             }
         }
         for (var draw : row.reward().draws()) {
@@ -488,13 +843,15 @@ public final class AtlasManager {
             Identifier id = Identifier.tryParse(rolled.item());
             if (id != null && itemRegistered.test(id)) {
                 mergedItems.merge(rolled.item(), rolled.count(), Integer::sum);
+            } else {
+                missing.add(rolled.item());
             }
         }
         List<MilestoneItem> payoutItems = mergedItems.entrySet().stream()
             .filter(e -> e.getValue() > 0)
             .map(e -> new MilestoneItem(e.getKey(), e.getValue()))
             .toList();
-        return new ClaimPreparation(ClaimStatus.OK, row, new PendingPayout(row.reward().cobbleDollars(), payoutItems));
+        return new ClaimPreparation(ClaimStatus.OK, row, new PendingPayout(row.reward().cobbleDollars(), payoutItems), List.copyOf(missing));
     }
 
     static String payoutKey(String worldName, String questId) {
@@ -503,7 +860,7 @@ public final class AtlasManager {
     }
 
     // -------------------------------------------------------------------------
-    // Compact network view (Base64 bitsets + deduplicated reasons -> ~1 KB)
+    // Compact network view (preserves original catalog indices; Base64 bitsets)
     // -------------------------------------------------------------------------
 
     JsonObject compactView(AtlasState state) {
@@ -515,10 +872,13 @@ public final class AtlasManager {
         }
         root.addProperty("loaded", true);
         root.addProperty("hash", catalog.hash());
+        root.addProperty("altEnabled", config.enableAlternativeExpeditions);
 
         List<Row> rows = catalog.orderedRows();
         List<String> tasks = catalog.orderedTaskIds();
         BitSet enabledBits = new BitSet(rows.size());
+        BitSet fieldBits = new BitSet(rows.size());
+        BitSet unverifiedBits = new BitSet(rows.size());
         BitSet completedBits = new BitSet(rows.size());
         BitSet claimedBits = new BitSet(rows.size());
         BitSet doneTaskBits = new BitSet(tasks.size());
@@ -526,14 +886,17 @@ public final class AtlasManager {
         List<String> reasonDict = new ArrayList<>();
         Map<String, Integer> reasonIndex = new HashMap<>();
         JsonObject reasonMap = new JsonObject();
+        JsonObject partialMap = new JsonObject();
 
         for (int i = 0; i < rows.size(); i++) {
             String id = rows.get(i).id();
-            if (index.enabled(id)) {
+            Route route = routesByNode.getOrDefault(id, Route.UNAVAILABLE);
+            if (route == Route.ORIGINAL || route == Route.FIELD) {
                 enabledBits.set(i);
+                if (route == Route.FIELD) fieldBits.set(i);
             } else {
+                if (route == Route.UNVERIFIED) unverifiedBits.set(i);
                 String rawReason = disabledReasons.getOrDefault(id, "blocked_prerequisite");
-                // Send compact reason category only; client derives specific target from local atlas.json.
                 int colon = rawReason.indexOf(':');
                 String reason = colon < 0 ? rawReason : rawReason.substring(0, colon);
                 int code = reasonIndex.computeIfAbsent(reason, r -> {
@@ -545,6 +908,13 @@ public final class AtlasManager {
             if (state != null) {
                 if (state.completed.contains(id)) completedBits.set(i);
                 if (state.claimed.contains(id)) claimedBits.set(i);
+                if (route == Route.FIELD && !state.completed.contains(id)) {
+                    Entry entry = routeEntries.get(id);
+                    if (entry != null) {
+                        int amount = state.partialFor(fieldProgressKey(id), entry).amount(entry);
+                        if (amount > 0) partialMap.addProperty(id, amount);
+                    }
+                }
             }
         }
         if (state != null) {
@@ -554,9 +924,12 @@ public final class AtlasManager {
         }
 
         root.addProperty("enabled", encodeBits(enabledBits));
+        root.addProperty("fieldRoutes", encodeBits(fieldBits));
+        root.addProperty("unverifiedRoutes", encodeBits(unverifiedBits));
         root.addProperty("completed", encodeBits(completedBits));
         root.addProperty("claimed", encodeBits(claimedBits));
         root.addProperty("doneTasks", encodeBits(doneTaskBits));
+        if (!partialMap.isEmpty()) root.add("partial", partialMap);
 
         JsonArray pending = new JsonArray();
         if (state != null && state.pendingRewards != null) {
@@ -596,17 +969,62 @@ public final class AtlasManager {
     // Serializable state & config records
     // -------------------------------------------------------------------------
 
+    static final class PartialRecord {
+        int revision;
+        String kind;
+        String target;
+        Set<String> species = new HashSet<>();
+        List<Point> locations = new ArrayList<>();
+        boolean encounter;
+
+        Partial toPartial() {
+            return new Partial(
+                species == null ? Set.of() : species,
+                locations == null ? List.of() : locations,
+                encounter
+            );
+        }
+
+        static PartialRecord from(int revision, Entry entry, Partial partial) {
+            PartialRecord rec = new PartialRecord();
+            rec.revision = revision;
+            rec.kind = entry.kind();
+            rec.target = entry.target();
+            rec.species = new HashSet<>(partial.species());
+            rec.locations = new ArrayList<>(partial.locations());
+            rec.encounter = partial.encounter();
+            return rec;
+        }
+    }
+
     static final class AtlasState {
         Set<String> completed = new HashSet<>();
         Set<String> doneTasks = new HashSet<>();
         Set<String> claimed = new HashSet<>();
         Map<String, PendingPayout> pendingRewards = new HashMap<>();
+        Map<String, PartialRecord> fieldProgress = new HashMap<>();
 
         void normalize() {
             if (completed == null) completed = new HashSet<>();
             if (doneTasks == null) doneTasks = new HashSet<>();
             if (claimed == null) claimed = new HashSet<>();
             if (pendingRewards == null) pendingRewards = new HashMap<>();
+            if (fieldProgress == null) fieldProgress = new HashMap<>();
+        }
+
+        Partial partialFor(String key, Entry entry) {
+            normalize();
+            PartialRecord rec = fieldProgress.get(key);
+            if (rec == null || rec.revision != ROUTE_REVISION
+                || !entry.kind().equals(rec.kind) || !entry.target().equals(rec.target)) {
+                return Partial.empty();
+            }
+            return rec.toPartial();
+        }
+
+        void putPartial(String key, Entry entry, Partial partial) {
+            normalize();
+            fieldProgress.put(key, PartialRecord.from(ROUTE_REVISION, entry, partial));
         }
 
         Progress toProgress() {
@@ -623,6 +1041,7 @@ public final class AtlasManager {
     record PendingPayout(int cobbleDollars, List<MilestoneItem> items) {}
 
     static final class Config {
+        boolean enableAlternativeExpeditions = false;
         boolean allowManaphyPhioneHatch = false;
         boolean allowMelmetalEvolution = false;
         boolean avoidDuplicateFtbPayouts = true;
@@ -636,5 +1055,9 @@ public final class AtlasManager {
         }
     }
 
-    private record CapabilityCheck(AtlasRules.Index index, Map<String, String> appliedOverrides, Map<String, String> reasons) {}
+    private record SurveyAnchor(String dimension, int x, int z, long tick) {}
+    private record TaskCheck(Capability capability, String reason) {}
+    private record AltCheck(Capability capability, String reason) {}
+    private record CapabilityCheck(AtlasRules.Index index, Map<String, String> appliedOverrides,
+                                   Map<String, Route> routes, Map<String, String> reasons) {}
 }

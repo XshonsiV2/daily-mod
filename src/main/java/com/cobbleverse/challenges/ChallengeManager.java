@@ -140,6 +140,7 @@ public final class ChallengeManager {
     public void stop() {
         // Persist tracking baselines even when no quest changed during the final tick.
         this.saveProgress();
+        this.atlas.clearTransientTracking();
         this.server = null;
         players.clear();
         pendingSync.clear();
@@ -160,9 +161,13 @@ public final class ChallengeManager {
                 this.deliverMissionRewards(player);
                 this.deliverAtlasRewards(player);
                 PlayerState state = this.players.get(player.getUuid());
-                if (state != null && this.atlas.checkDurable(player, state.atlas, checkStructures)) {
-                    this.dirty = true;
-                    this.pendingSync.add(player.getUuid());
+                if (state != null) {
+                    boolean atlasChanged = this.atlas.checkDurable(player, state.atlas, checkStructures)
+                        | this.atlas.checkSurvey(player, state.atlas, server.getTicks());
+                    if (atlasChanged) {
+                        this.dirty = true;
+                        this.pendingSync.add(player.getUuid());
+                    }
                 }
             }
         }
@@ -1104,6 +1109,10 @@ public final class ChallengeManager {
         runAtlasEvent(player, state -> this.atlas.onHatch(player, state.atlas, species, shiny, form, types));
     }
 
+    void recordAtlasWildVictory(ServerPlayerEntity player, String defeatedSpecies) {
+        runAtlasEvent(player, state -> this.atlas.onWildVictory(player, state.atlas, defeatedSpecies));
+    }
+
     private void runAtlasEvent(ServerPlayerEntity player, java.util.function.Predicate<PlayerState> action) {
         if (player == null || !this.atlas.isLoaded()) return;
         MinecraftServer currentServer = this.server;
@@ -1175,6 +1184,10 @@ public final class ChallengeManager {
             return false;
         }
         this.deliverAtlasRewards(player);
+        if (!prep.missingItems().isEmpty()) {
+            CobbleverseChallenges.LOGGER.warn("Codex claim {} for {} skipped unregistered optional reward items: {}",
+                questId, player.getUuid(), prep.missingItems());
+        }
         if (!state.atlas.pendingRewards.containsKey(payoutKey)) {
             player.sendMessage(Text.translatable("message.cobbleverse_challenges.atlas_claimed", row.en_us().title()), true);
         } else {

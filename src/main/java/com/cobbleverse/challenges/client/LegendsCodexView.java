@@ -7,13 +7,18 @@ import com.cobbleverse.challenges.AtlasCatalog;
 import com.cobbleverse.challenges.AtlasCatalog.Chapter;
 import com.cobbleverse.challenges.AtlasCatalog.Row;
 import com.cobbleverse.challenges.AtlasRules.Task;
+import com.cobbleverse.challenges.atlas133.CodexGuide;
+import com.cobbleverse.challenges.atlas133.CodexGuide.Labels;
+import com.cobbleverse.challenges.atlas133.CodexGuide.Slot;
+import com.cobbleverse.challenges.atlas133.CodexGuide.State;
+import com.cobbleverse.challenges.atlas133.CodexGuide.Totals;
+import com.cobbleverse.challenges.atlas133.CodexRoutes.Entry;
 import com.cobbleverse.challenges.client.ChallengeScreen.Rect;
 import java.text.NumberFormat;
 import java.util.*;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
 import net.minecraft.text.OrderedText;
 import net.minecraft.text.Text;
@@ -22,25 +27,55 @@ import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * Integrated Legendary Codex browser displayed inside Main -> Specials.
- * Uses strictly the Daily Quest 1.2.0 palette (QuestTheme), supports region/chapter
- * filtering, live search, shiny filter, clickable prerequisite navigation, and real
- * server-verified claim / campaign-link actions.
+ * Integrated Legendary Codex browser & interactive Region Map inside Main -> Specials.
+ * Uses strictly the Daily Quest 1.2.0 palette (QuestTheme) and CodexGuide for region column
+ * layouts, totals, accent-insensitive search, visual complexity tiers, and portrait motion.
  */
 final class LegendsCodexView {
     private static final int ROW_HEIGHT = 46;
     private static final int CARD_HEIGHT = 42;
     private static final int LINE_HEIGHT = 11;
 
+    // Region Map node geometry
+    private static final int MAP_NODE_W = 108;
+    private static final int MAP_NODE_H = 34;
+    private static final int MAP_COL_GAP = 22;
+    private static final int MAP_ROW_GAP = 10;
+    private static final int MAP_PAD = 10;
+
+    private static final State[] STATE_CYCLE = {null, State.ACTIVE, State.DONE, State.LOCKED, State.UNAVAILABLE};
+    private static final String[] TIER_CYCLE = {"", "easy", "normal", "hard", "elite"};
+
     private final Deque<String> detailStack = new ArrayDeque<>();
-    private int chapterFilter = -1; // -1 = All regions, 0..9 = specific chapter
+    private boolean mapMode;
+    private boolean reducedMotion;
+    private int chapterFilter = -1; // -1 = All regions (List), 0..9 = specific region
+    private int stateFilterIdx;
+    private int tierFilterIdx;
     private String searchQuery = "";
     private boolean searchFocused;
     private boolean shinyOnly;
-    private boolean activeOnly;
     private int listScroll;
     private int detailScroll;
+    private int mapScrollX;
+    private int mapScrollY;
+    private boolean draggingMap;
+    private double dragStartX;
+    private double dragStartY;
+    private int dragOriginScrollX;
+    private int dragOriginScrollY;
+    private boolean mapDraggedMoved;
+    private long detailOpenedAtMs;
+
+    // Precomputed caches (never rebuilt per frame)
+    private Map<String, Labels> cachedLabels = Map.of();
+    private boolean labelsSpanish;
     private List<Row> filteredRows = List.of();
+    private List<Slot> mapSlots = List.of();
+    private Map<String, Slot> mapSlotById = Map.of();
+    private List<String> mapGates = List.of();
+    private int mapContentW;
+    private int mapContentH;
     private List<DetailLine> detailLines = List.of();
     private int detailContentHeight;
     private String builtDetailId;
@@ -60,96 +95,151 @@ final class LegendsCodexView {
     void reset() {
         detailStack.clear();
         searchFocused = false;
+        draggingMap = false;
         detailScroll = 0;
         builtDetailId = null;
     }
 
-    boolean inDetail() {
-        return !detailStack.isEmpty();
-    }
-
-    boolean isSearchFocused() {
-        return searchFocused && !inDetail();
-    }
+    boolean inDetail() { return !detailStack.isEmpty(); }
+    boolean isSearchFocused() { return searchFocused && !inDetail() && !mapMode; }
 
     void refresh(Host host) {
         AtlasCatalog catalog = ClientAtlasState.catalog();
+        CodexGuide guide = ClientAtlasState.guide();
         ClientAtlasState atlas = host.atlas();
-        if (catalog == null) {
+        if (catalog == null || guide == null) {
             filteredRows = List.of();
+            mapSlots = List.of();
+            mapSlotById = Map.of();
+            mapGates = List.of();
             return;
         }
-        List<Chapter> chapters = catalog.chapters();
-        String targetChapter = chapterFilter >= 0 && chapterFilter < chapters.size()
-            ? chapters.get(chapterFilter).id() : null;
-        String query = searchQuery.trim().toLowerCase(Locale.ROOT);
         boolean es = host.isSpanish();
-
-        List<Row> result = new ArrayList<>();
-        for (Row q : catalog.quests()) {
-            if (targetChapter != null && !q.chapter().equals(targetChapter)) continue;
-            if (shinyOnly && !q.shiny()) continue;
-            if (activeOnly && !atlas.isEnabled(q.id())) continue;
-            if (!query.isEmpty() && !matchesQuery(q, query, es)) continue;
-            result.add(q);
+        if (cachedLabels.isEmpty() || labelsSpanish != es) {
+            Map<String, Labels> built = new HashMap<>(catalog.quests().size());
+            for (Row q : catalog.quests()) {
+                String species = extractSpeciesHint(q);
+                built.put(q.id(), new Labels(
+                    ClientAtlasState.localizedTitle(q, es) + " " + ClientAtlasState.localizedTitle(q, !es),
+                    species,
+                    atlas.visualTier(q)
+                ));
+            }
+            cachedLabels = Map.copyOf(built);
+            labelsSpanish = es;
         }
-        filteredRows = List.copyOf(result);
+
+        List<Chapter> chapters = catalog.chapters();
+        String regionId = chapterFilter >= 0 && chapterFilter < chapters.size()
+            ? chapters.get(chapterFilter).id() : "";
+        State stateFilter = STATE_CYCLE[stateFilterIdx];
+        String tierFilter = TIER_CYCLE[tierFilterIdx];
+
+        List<String> matchedIds = guide.search(cachedLabels, atlas.guideStates(), searchQuery,
+            regionId, tierFilter, stateFilter, shinyOnly);
+        List<Row> rows = new ArrayList<>(matchedIds.size());
+        for (String id : matchedIds) {
+            Row r = catalog.row(id);
+            if (r != null) rows.add(r);
+        }
+        filteredRows = List.copyOf(rows);
+
+        // Build Region Map slots & non-mission prerequisite gates for selected region
+        String mapRegion = !regionId.isEmpty() ? regionId : (chapters.isEmpty() ? "" : chapters.getFirst().id());
+        if (!mapRegion.isEmpty()) {
+            List<Slot> slots = guide.layout(mapRegion);
+            Map<String, Slot> byId = new HashMap<>(slots.size());
+            int maxCol = 0, maxRow = 0;
+            LinkedHashSet<String> gates = new LinkedHashSet<>();
+            for (Slot s : slots) {
+                byId.put(s.id(), s);
+                maxCol = Math.max(maxCol, s.column());
+                maxRow = Math.max(maxRow, s.row());
+                for (String parent : s.incoming()) {
+                    if (parent.startsWith("gate52_")) gates.add(parent);
+                }
+            }
+            mapSlots = slots;
+            mapSlotById = Map.copyOf(byId);
+            mapGates = List.copyOf(gates);
+            mapContentW = MAP_PAD * 2 + (maxCol + 1) * MAP_NODE_W + maxCol * MAP_COL_GAP;
+            mapContentH = MAP_PAD * 2 + (maxRow + 1) * MAP_NODE_H + maxRow * MAP_ROW_GAP;
+        } else {
+            mapSlots = List.of();
+            mapSlotById = Map.of();
+            mapGates = List.of();
+            mapContentW = 0;
+            mapContentH = 0;
+        }
+
         builtDetailId = null;
     }
 
-    private static boolean matchesQuery(Row row, String query, boolean es) {
-        if (row.id().toLowerCase(Locale.ROOT).contains(query)) return true;
-        if (row.chapter().toLowerCase(Locale.ROOT).contains(query)) return true;
-        if (ClientAtlasState.localizedTitle(row, es).toLowerCase(Locale.ROOT).contains(query)) return true;
-        if (ClientAtlasState.localizedObjective(row, es).toLowerCase(Locale.ROOT).contains(query)) return true;
-        if (ClientAtlasState.localizedHint(row, es).toLowerCase(Locale.ROOT).contains(query)) return true;
-        // Also match the other language & task targets so English species names always find Spanish entries.
-        if (ClientAtlasState.localizedTitle(row, !es).toLowerCase(Locale.ROOT).contains(query)) return true;
-        for (Task t : row.tasks()) {
-            if (t.target().toLowerCase(Locale.ROOT).contains(query)) return true;
+    private static String extractSpeciesHint(Row q) {
+        StringBuilder sb = new StringBuilder();
+        for (Task t : q.tasks()) {
+            if (!sb.isEmpty()) sb.append(' ');
+            sb.append(t.target());
         }
-        return false;
+        return sb.toString();
     }
 
     // -------------------------------------------------------------------------
-    // Geometry helpers (responsive at 720p, 1080p, scales 2/3/4)
+    // Responsive Geometry (720p, 1080p, 1440p across GUI scales 2..4)
     // -------------------------------------------------------------------------
 
     private Rect backButton(Rect area) {
-        return new Rect(area.left(), area.top(), area.left() + 52, area.top() + 18);
+        return new Rect(area.left(), area.top(), area.left() + 48, area.top() + 17);
+    }
+
+    private Rect viewModeButton(Rect area) {
+        return new Rect(area.left() + 51, area.top(), area.left() + 92, area.top() + 17);
+    }
+
+    private Rect motionButton(Rect area) {
+        int w = Math.min(54, Math.max(40, area.width() / 7));
+        return new Rect(area.right() - w, area.top(), area.right(), area.top() + 17);
     }
 
     private Rect prevChapterButton(Rect area) {
-        return new Rect(area.left() + 56, area.top(), area.left() + 72, area.top() + 18);
+        return new Rect(area.left() + 95, area.top(), area.left() + 109, area.top() + 17);
     }
 
     private Rect nextChapterButton(Rect area) {
-        return new Rect(area.right() - 16, area.top(), area.right(), area.top() + 18);
+        int r = motionButton(area).left() - 3;
+        return new Rect(r - 14, area.top(), r, area.top() + 17);
     }
 
     private Rect chapterLabelRect(Rect area) {
-        return new Rect(area.left() + 74, area.top(), area.right() - 18, area.top() + 18);
+        return new Rect(prevChapterButton(area).right() + 2, area.top(), nextChapterButton(area).left() - 2, area.top() + 17);
     }
 
+    // Row 2 (List filters): Search + State + Tier + Shiny
     private Rect shinyToggle(Rect area) {
-        int w = Math.min(68, Math.max(48, area.width() / 5));
-        int activeW = activeToggleWidth(area);
-        int right = area.right() - activeW - 3;
-        return new Rect(right - w, area.top() + 21, right, area.top() + 38);
+        int w = Math.min(58, Math.max(40, area.width() / 6));
+        return new Rect(area.right() - w, area.top() + 20, area.right(), area.top() + 36);
     }
 
-    private int activeToggleWidth(Rect area) {
-        return Math.min(54, Math.max(38, area.width() / 6));
+    private Rect tierToggle(Rect area) {
+        int w = Math.min(54, Math.max(38, area.width() / 7));
+        int right = shinyToggle(area).left() - 2;
+        return new Rect(right - w, area.top() + 20, right, area.top() + 36);
     }
 
-    private Rect activeToggle(Rect area) {
-        int w = activeToggleWidth(area);
-        return new Rect(area.right() - w, area.top() + 21, area.right(), area.top() + 38);
+    private Rect stateToggle(Rect area) {
+        int w = Math.min(54, Math.max(38, area.width() / 7));
+        int right = tierToggle(area).left() - 2;
+        return new Rect(right - w, area.top() + 20, right, area.top() + 36);
     }
 
     private Rect searchBox(Rect area) {
-        int right = shinyToggle(area).left() - 3;
-        return new Rect(area.left(), area.top() + 21, Math.max(area.left() + 40, right), area.top() + 38);
+        int right = stateToggle(area).left() - 3;
+        return new Rect(area.left(), area.top() + 20, Math.max(area.left() + 40, right), area.top() + 36);
+    }
+
+    private Rect statsStrip(Rect area) {
+        int top = mapMode ? area.top() + 20 : area.top() + 39;
+        return new Rect(area.left(), top, area.right(), top + 13);
     }
 
     private boolean showCharterBanner(Host host) {
@@ -158,25 +248,38 @@ final class LegendsCodexView {
     }
 
     private Rect charterBanner(Rect area) {
-        return new Rect(area.left(), area.top() + 41, area.right(), area.top() + 61);
+        int top = statsStrip(area).bottom() + 2;
+        return new Rect(area.left(), top, area.right(), top + 18);
     }
 
     private Rect charterButton(Rect area) {
         Rect b = charterBanner(area);
-        int w = Math.min(82, Math.max(56, b.width() / 4));
+        int w = Math.min(80, Math.max(54, b.width() / 4));
         return new Rect(b.right() - w - 3, b.top() + 2, b.right() - 3, b.bottom() - 2);
+    }
+
+    private Rect mapGatesBar(Rect area, Host host) {
+        int top = showCharterBanner(host) ? charterBanner(area).bottom() + 2 : statsStrip(area).bottom() + 2;
+        return new Rect(area.left(), top, area.right(), top + 17);
     }
 
     Rect listViewport(Rect area, Host host) {
         if (inDetail()) {
-            return new Rect(area.left(), area.top() + 21, area.right(), area.bottom() - 23);
+            return new Rect(area.left(), area.top() + 20, area.right(), area.bottom() - 22);
         }
-        int top = area.top() + (showCharterBanner(host) ? 64 : 42);
+        int top;
+        if (mapMode) {
+            top = mapGates.isEmpty()
+                ? (showCharterBanner(host) ? charterBanner(area).bottom() + 2 : statsStrip(area).bottom() + 2)
+                : mapGatesBar(area, host).bottom() + 2;
+        } else {
+            top = showCharterBanner(host) ? charterBanner(area).bottom() + 3 : statsStrip(area).bottom() + 3;
+        }
         return new Rect(area.left(), top, area.right(), area.bottom());
     }
 
     private Rect detailActionButton(Rect area) {
-        return new Rect(area.left(), area.bottom() - 20, area.right(), area.bottom());
+        return new Rect(area.left(), area.bottom() - 19, area.right(), area.bottom());
     }
 
     private Rect cardClaimButton(Rect viewport, int y) {
@@ -191,18 +294,36 @@ final class LegendsCodexView {
             ensureDetail(host, vp.width());
             return Math.max(0, detailContentHeight - vp.height());
         }
+        if (mapMode) {
+            return Math.max(0, mapContentH - vp.height());
+        }
         int total = filteredRows.isEmpty() ? 0 : filteredRows.size() * ROW_HEIGHT - (ROW_HEIGHT - CARD_HEIGHT);
         return Math.max(0, total - vp.height());
     }
 
+    private int maxMapScrollX(Rect area, Host host) {
+        Rect vp = listViewport(area, host);
+        return Math.max(0, mapContentW - vp.width());
+    }
+
     int scroll() {
-        return inDetail() ? detailScroll : listScroll;
+        if (inDetail()) return detailScroll;
+        return mapMode ? mapScrollY : listScroll;
     }
 
     void setScroll(int value, Rect area, Host host) {
         int clamped = Math.min(maxScroll(area, host), Math.max(0, value));
         if (inDetail()) detailScroll = clamped;
+        else if (mapMode) mapScrollY = clamped;
         else listScroll = clamped;
+    }
+
+    void setMapScrollX(int value, Rect area, Host host) {
+        mapScrollX = Math.min(maxMapScrollX(area, host), Math.max(0, value));
+    }
+
+    void scrollMapX(int delta, Rect area, Host host) {
+        setMapScrollX(mapScrollX + delta, area, host);
     }
 
     // -------------------------------------------------------------------------
@@ -214,50 +335,86 @@ final class LegendsCodexView {
             renderDetail(ctx, area, scrollbarTrack, mouseX, mouseY, delta, host);
             return;
         }
-        renderBrowser(ctx, area, scrollbarTrack, mouseX, mouseY, host);
+        renderChrome(ctx, area, mouseX, mouseY, host);
+        if (mapMode) {
+            renderMap(ctx, area, scrollbarTrack, mouseX, mouseY, host);
+        } else {
+            renderList(ctx, area, scrollbarTrack, mouseX, mouseY, host);
+        }
     }
 
-    private void renderBrowser(DrawContext ctx, Rect area, Rect scrollbarTrack, int mouseX, int mouseY, Host host) {
+    private void renderChrome(DrawContext ctx, Rect area, int mouseX, int mouseY, Host host) {
         TextRenderer font = host.font();
-        ClientAtlasState atlas = host.atlas();
         AtlasCatalog catalog = ClientAtlasState.catalog();
+        ClientAtlasState atlas = host.atlas();
         boolean es = host.isSpanish();
 
-        // Row 1: Back + Chapter selector
+        // Row 1: Back + [List/Map] toggle + Region selector + Reduced Motion toggle
         drawButton(ctx, font, backButton(area), "‹ " + translate("back"), true, false, mouseX, mouseY);
+        drawButton(ctx, font, viewModeButton(area),
+            translate(mapMode ? "codex_view_list" : "codex_view_map"), true, mapMode, mouseX, mouseY);
         drawButton(ctx, font, prevChapterButton(area), "‹", true, false, mouseX, mouseY);
         drawButton(ctx, font, nextChapterButton(area), "›", true, false, mouseX, mouseY);
+        drawButton(ctx, font, motionButton(area),
+            translate(reducedMotion ? "codex_motion_off" : "codex_motion_on"), true, reducedMotion, mouseX, mouseY);
 
         Rect chRect = chapterLabelRect(area);
         plate(ctx, chRect.left(), chRect.top(), chRect.right(), chRect.bottom(), OUTLINE, HEADER);
+        int activeRegionIdx = mapMode && chapterFilter < 0 ? 0 : chapterFilter;
         String chTitle = translate("legends_all_chapters");
-        if (catalog != null && chapterFilter >= 0 && chapterFilter < catalog.chapters().size()) {
-            chTitle = ClientAtlasState.localizedChapter(catalog.chapters().get(chapterFilter), es);
+        String statsRegion = "";
+        if (catalog != null && activeRegionIdx >= 0 && activeRegionIdx < catalog.chapters().size()) {
+            Chapter ch = catalog.chapters().get(activeRegionIdx);
+            chTitle = ClientAtlasState.localizedChapter(ch, es);
+            statsRegion = ch.id();
         }
-        String chDisplay = trim(font, chTitle, chRect.width() - 8);
+        String chDisplay = trim(font, chTitle, chRect.width() - 6);
         ctx.drawText(font, chDisplay, chRect.left() + (chRect.width() - font.getWidth(chDisplay)) / 2, chRect.top() + 5, AQUA, false);
 
-        // Row 2: Search input + Shiny toggle + Active toggle
-        Rect sb = searchBox(area);
-        plate(ctx, sb.left(), sb.top(), sb.right(), sb.bottom(), searchFocused ? AQUA : OUTLINE, OUTLINE);
-        ctx.fill(sb.left() + 1, sb.top() + 1, sb.right() - 1, sb.bottom() - 1, HEADER);
-        boolean emptySearch = searchQuery.isEmpty();
-        String shownSearch = emptySearch ? translate("legends_search_hint") : searchQuery + (searchFocused && (System.currentTimeMillis() / 500) % 2 == 0 ? "_" : "");
-        ctx.drawText(font, trim(font, shownSearch, sb.width() - (emptySearch ? 8 : 18)), sb.left() + 5, sb.top() + 5,
-            emptySearch ? DISPLAY_MUTED : WHITE, false);
-        if (!emptySearch) {
-            ctx.drawText(font, "×", sb.right() - 10, sb.top() + 5, AQUA, false);
+        // Row 2 (List mode only): Search + State + Visual Tier + Shiny
+        if (!mapMode) {
+            Rect sb = searchBox(area);
+            plate(ctx, sb.left(), sb.top(), sb.right(), sb.bottom(), searchFocused ? AQUA : OUTLINE, OUTLINE);
+            ctx.fill(sb.left() + 1, sb.top() + 1, sb.right() - 1, sb.bottom() - 1, HEADER);
+            boolean emptySearch = searchQuery.isEmpty();
+            String shownSearch = emptySearch ? translate("legends_search_hint")
+                : searchQuery + (searchFocused && (System.currentTimeMillis() / 500) % 2 == 0 ? "_" : "");
+            ctx.drawText(font, trim(font, shownSearch, sb.width() - (emptySearch ? 8 : 16)), sb.left() + 5, sb.top() + 4,
+                emptySearch ? DISPLAY_MUTED : WHITE, false);
+            if (!emptySearch) ctx.drawText(font, "×", sb.right() - 9, sb.top() + 4, AQUA, false);
+
+            State st = STATE_CYCLE[stateFilterIdx];
+            String stKey = st == null ? "codex_state_all" : switch (st) {
+                case ACTIVE -> "codex_state_active";
+                case DONE -> "codex_state_done";
+                case LOCKED -> "codex_state_locked";
+                case UNAVAILABLE -> "codex_state_unavailable";
+            };
+            drawButton(ctx, font, stateToggle(area), translate(stKey), true, st != null, mouseX, mouseY);
+
+            String tierVal = TIER_CYCLE[tierFilterIdx];
+            String tierLabel = tierVal.isEmpty() ? translate("codex_tier_all")
+                : Text.translatableWithFallback(QuestText.UI + "difficulty." + tierVal, tierVal).getString();
+            drawButton(ctx, font, tierToggle(area), tierLabel, true, !tierVal.isEmpty(), mouseX, mouseY);
+
+            Rect shBtn = shinyToggle(area);
+            int shFill = shinyOnly ? MILESTONE_GOLD_BACKGROUND : shBtn.contains(mouseX, mouseY) ? CLAIM_HOVER : HEADER;
+            plate(ctx, shBtn.left(), shBtn.top(), shBtn.right(), shBtn.bottom(), shinyOnly ? MILESTONE_GOLD : OUTLINE, shFill);
+            String shLabel = trim(font, translate("legends_shiny_only"), shBtn.width() - 6);
+            ctx.drawText(font, shLabel, shBtn.left() + (shBtn.width() - font.getWidth(shLabel)) / 2, shBtn.top() + 4,
+                shinyOnly ? GOLD_INK : WHITE, false);
         }
 
-        Rect shBtn = shinyToggle(area);
-        int shFill = shinyOnly ? MILESTONE_GOLD_BACKGROUND : shBtn.contains(mouseX, mouseY) ? CLAIM_HOVER : HEADER;
-        plate(ctx, shBtn.left(), shBtn.top(), shBtn.right(), shBtn.bottom(), shinyOnly ? MILESTONE_GOLD : OUTLINE, shFill);
-        String shLabel = trim(font, translate("legends_shiny_only"), shBtn.width() - 6);
-        ctx.drawText(font, shLabel, shBtn.left() + (shBtn.width() - font.getWidth(shLabel)) / 2, shBtn.top() + 5,
-            shinyOnly ? GOLD_INK : WHITE, false);
-
-        Rect actBtn = activeToggle(area);
-        drawButton(ctx, font, actBtn, translate("legends_available_only"), true, activeOnly, mouseX, mouseY);
+        // Stats Strip (Totals from CodexGuide: completed/294, accessible vs active, shiny/35)
+        Rect stats = statsStrip(area);
+        stepFill(ctx, stats.left(), stats.top(), stats.right(), stats.bottom(), HEADER);
+        Totals global = atlas.totals("");
+        Totals scoped = statsRegion.isEmpty() ? global : atlas.totals(statsRegion);
+        String summaryLine = statsRegion.isEmpty()
+            ? translate("codex_stats_bar", global.completed(), global.percent(), global.accessible(), global.active(), global.shinyCompleted())
+            : scoped.completed() + "/" + scoped.all() + " (" + scoped.percent() + "%) · "
+                + translate("codex_stats_bar", global.completed(), global.percent(), scoped.accessible(), scoped.active(), global.shinyCompleted());
+        ctx.drawText(font, trim(font, summaryLine, stats.width() - 8), stats.left() + 4, stats.top() + 3, DISPLAY_MUTED, false);
 
         // Optional Charter Acceptance Banner
         if (showCharterBanner(host)) {
@@ -265,14 +422,16 @@ final class LegendsCodexView {
             plate(ctx, banner.left(), banner.top(), banner.right(), banner.bottom(), MILESTONE_GOLD, MILESTONE_GOLD_BACKGROUND);
             Rect btn = charterButton(area);
             String prompt = trim(font, translate("legends_accept_prompt"), btn.left() - banner.left() - 8);
-            ctx.drawText(font, prompt, banner.left() + 5, banner.top() + 6, GOLD_INK, false);
+            ctx.drawText(font, prompt, banner.left() + 5, banner.top() + 5, GOLD_INK, false);
             int btnFill = btn.contains(mouseX, mouseY) ? CLAIM_HOVER : CLAIM_BUTTON;
             plate(ctx, btn.left(), btn.top(), btn.right(), btn.bottom(), OUTLINE, btnFill);
             String acceptText = trim(font, translate("legends_accept_button"), btn.width() - 6);
-            ctx.drawText(font, acceptText, btn.left() + (btn.width() - font.getWidth(acceptText)) / 2, btn.top() + 4, WHITE, false);
+            ctx.drawText(font, acceptText, btn.left() + (btn.width() - font.getWidth(acceptText)) / 2, btn.top() + 3, WHITE, false);
         }
+    }
 
-        // Scrollable list of Legendary Codex cards
+    private void renderList(DrawContext ctx, Rect area, Rect scrollbarTrack, int mouseX, int mouseY, Host host) {
+        TextRenderer font = host.font();
         Rect vp = listViewport(area, host);
         if (vp.width() <= 0 || vp.height() <= 0) return;
 
@@ -303,20 +462,22 @@ final class LegendsCodexView {
                                boolean hovered, int mouseX, int mouseY) {
         ClientAtlasState atlas = host.atlas();
         boolean es = host.isSpanish();
-        boolean enabled = atlas.isEnabled(row.id());
-        boolean completed = atlas.isCompleted(row.id());
+        State st = atlas.state(row.id());
+        boolean field = atlas.isFieldRoute(row.id());
+        boolean unverified = atlas.isUnverified(row.id());
         boolean claimed = atlas.isClaimed(row.id());
         boolean pending = atlas.isPending(row.id());
-        boolean unlocked = atlas.isUnlocked(row);
         boolean ready = atlas.isReady(row);
         boolean linked = !row.node().separatePayout();
 
-        int bg = !enabled ? NEUTRAL
+        int bg = st == State.UNAVAILABLE ? NEUTRAL
             : ready ? MILESTONE_GOLD_BACKGROUND
-            : claimed ? COMPLETE_BACKGROUND
-            : !unlocked ? NEUTRAL : CARD;
-        int accent = !enabled ? CARD_EDGE : row.shiny() ? Tier.ELITE.accent : Tier.HARD.accent;
-        plate(ctx, vp.left(), y, vp.right(), y + CARD_HEIGHT, row.shiny() && enabled ? MILESTONE_GOLD : OUTLINE,
+            : (claimed || st == State.DONE) ? COMPLETE_BACKGROUND
+            : st == State.LOCKED ? NEUTRAL : CARD;
+        Tier visual = visualTier(atlas.visualTier(row));
+        int accent = st == State.UNAVAILABLE ? CARD_EDGE : visual.accent;
+        plate(ctx, vp.left(), y, vp.right(), y + CARD_HEIGHT,
+            row.shiny() && st != State.UNAVAILABLE ? MILESTONE_GOLD : OUTLINE,
             hovered ? CARD_HOVER : bg);
         ctx.fill(vp.left() + 4, y + 1, vp.right() - 3, y + 2, HIGHLIGHT);
         ctx.fill(vp.left() + 1, y + 4, vp.left() + 3, y + CARD_HEIGHT - 4, accent);
@@ -333,65 +494,206 @@ final class LegendsCodexView {
 
         String title = (row.shiny() ? "★ " : "") + ClientAtlasState.localizedTitle(row, es);
         ctx.drawText(font, trim(font, title, textWidth), textLeft, y + 6,
-            row.shiny() && enabled ? GOLD_INK : CARD_TEXT, false);
+            row.shiny() && st != State.UNAVAILABLE ? GOLD_INK : CARD_TEXT, false);
 
-        String subtitle = !enabled ? atlas.localizedReason(row.id())
-            : ClientAtlasState.localizedObjective(row, es);
+        String subtitle;
+        if (st == State.UNAVAILABLE) {
+            subtitle = atlas.localizedReason(row.id());
+        } else if (field) {
+            Entry entry = atlas.routeEntry(row.id());
+            int cur = atlas.partialAmount(row.id());
+            String prefix = (entry != null && entry.count() > 1 && st != State.DONE) ? "(" + cur + "/" + entry.count() + ") " : "";
+            subtitle = prefix + atlas.localizedRouteObjective(row, es);
+        } else {
+            subtitle = ClientAtlasState.localizedObjective(row, es);
+        }
         ctx.drawText(font, trim(font, subtitle, textWidth), textLeft, y + 18, CARD_MUTED, false);
 
-        // Reward / campaign hint line
+        // Bottom metadata line: reward summary or campaign link
         String meta = "";
         if (linked) {
             meta = translate("legends_linked_campaign");
         } else if (row.reward() != null) {
             List<String> parts = new ArrayList<>();
+            if (field) parts.add(translate("codex_alt_badge"));
             if (row.reward().cobbleDollars() > 0) {
                 parts.add(translate("reward_currency", host.money().format(row.reward().cobbleDollars())));
             }
-            if (!row.reward().items().isEmpty()) {
-                parts.add(row.reward().items().size() + " item" + (row.reward().items().size() > 1 ? "s" : ""));
-            }
-            if (!row.reward().draws().isEmpty()) {
-                parts.add("+" + row.reward().draws().size() + " roll" + (row.reward().draws().size() > 1 ? "s" : ""));
-            }
+            if (!row.reward().items().isEmpty()) parts.add(row.reward().items().size() + " item" + (row.reward().items().size() > 1 ? "s" : ""));
+            if (!row.reward().draws().isEmpty()) parts.add("+" + row.reward().draws().size() + " roll" + (row.reward().draws().size() > 1 ? "s" : ""));
             meta = String.join(" · ", parts);
         }
-        ctx.drawText(font, trim(font, meta, textWidth), textLeft, y + 29, linked ? TAB_SELECTED : CARD_MUTED, false);
+        ctx.drawText(font, trim(font, meta, textWidth), textLeft, y + 29, linked || field ? TAB_SELECTED : CARD_MUTED, false);
 
-        // Top-right badge (Shiny / Campaign / Generation)
-        String badgeText = row.shiny() ? "SHINY" : linked ? "ATLAS" : "";
+        // Top-right badge (ALT / SHINY / visual tier)
+        String badgeText = row.shiny() ? "SHINY" : field ? translate("codex_alt_short") : linked ? "ATLAS" : "";
         if (!badgeText.isEmpty()) {
             int bw = font.getWidth(badgeText) + 6;
             int bx = vp.right() - 6 - bw;
-            stepFill(ctx, bx, y + 5, vp.right() - 6, y + 16, row.shiny() ? Tier.ELITE.badge : Tier.NORMAL.badge);
-            ctx.drawText(font, badgeText, bx + 3, y + 7, row.shiny() ? Tier.ELITE.ink : Tier.NORMAL.ink, false);
+            int badgeBg = row.shiny() ? Tier.ELITE.badge : field ? Tier.EASY.badge : Tier.NORMAL.badge;
+            int badgeInk = row.shiny() ? Tier.ELITE.ink : field ? Tier.EASY.ink : Tier.NORMAL.ink;
+            stepFill(ctx, bx, y + 5, vp.right() - 6, y + 16, badgeBg);
+            ctx.drawText(font, badgeText, bx + 3, y + 7, badgeInk, false);
         }
 
         // Action / status pill
-        String statusKey = !enabled ? "legends_unavailable"
-            : pending ? "payout_pending"
+        String statusKey = pending ? "payout_pending"
             : linked ? "legends_go_campaign"
             : claimed ? "claimed"
             : ready ? "claim"
-            : !unlocked ? "mission_locked"
-            : completed ? "claimed" : "in_progress";
+            : st == State.DONE ? "claimed"
+            : st == State.UNAVAILABLE ? (unverified ? "codex_unverified" : "legends_unavailable")
+            : st == State.LOCKED ? "mission_locked" : "in_progress";
         String statusLabel = trim(font, translate(statusKey), btn.width() - 6);
-        boolean actionActive = ready || (linked && enabled);
+        boolean actionActive = ready || (linked && st != State.UNAVAILABLE);
         int fill = pending ? MILESTONE_GOLD_BACKGROUND
             : ready ? (hovered && btn.contains(mouseX, mouseY) ? CLAIM_HOVER : CLAIM_BUTTON)
-            : (linked && enabled) ? (hovered && btn.contains(mouseX, mouseY) ? TAB_HOVER : TAB_SELECTED)
-            : claimed ? COMPLETE_BACKGROUND : INACTIVE;
-        int ink = pending ? GOLD_INK : actionActive ? WHITE : claimed ? COMPLETE : CARD_MUTED;
-        if (actionActive) {
-            plate(ctx, btn.left(), btn.top(), btn.right(), btn.bottom(), OUTLINE, fill);
-        } else {
-            stepFill(ctx, btn.left(), btn.top(), btn.right(), btn.bottom(), fill);
-        }
+            : (linked && st != State.UNAVAILABLE) ? (hovered && btn.contains(mouseX, mouseY) ? TAB_HOVER : TAB_SELECTED)
+            : (claimed || st == State.DONE) ? COMPLETE_BACKGROUND : INACTIVE;
+        int ink = pending ? GOLD_INK : actionActive ? WHITE : (claimed || st == State.DONE) ? COMPLETE : CARD_MUTED;
+        if (actionActive) plate(ctx, btn.left(), btn.top(), btn.right(), btn.bottom(), OUTLINE, fill);
+        else stepFill(ctx, btn.left(), btn.top(), btn.right(), btn.bottom(), fill);
         ctx.drawText(font, statusLabel, btn.left() + (btn.width() - font.getWidth(statusLabel)) / 2, btn.top() + 3, ink, false);
     }
 
     // -------------------------------------------------------------------------
-    // Detail View (with portrait, clickable prerequisites, server hints & claim)
+    // Interactive Region Progression Map (CodexGuide.layout(region))
+    // -------------------------------------------------------------------------
+
+    private void renderMap(DrawContext ctx, Rect area, Rect scrollbarTrack, int mouseX, int mouseY, Host host) {
+        TextRenderer font = host.font();
+        AtlasCatalog catalog = ClientAtlasState.catalog();
+        ClientAtlasState atlas = host.atlas();
+        boolean es = host.isSpanish();
+
+        // Clickable non-mission prerequisite gates bar (lets player inspect all 67 gates without inflating /294)
+        if (!mapGates.isEmpty() && catalog != null) {
+            Rect gbar = mapGatesBar(area, host);
+            stepFill(ctx, gbar.left(), gbar.top(), gbar.right(), gbar.bottom(), HEADER);
+            int x = gbar.left() + 4;
+            String hdr = translate("codex_map_gates", mapGates.size()) + ":";
+            ctx.drawText(font, hdr, x, gbar.top() + 4, DISPLAY_MUTED, false);
+            x += font.getWidth(hdr) + 4;
+            for (String gateId : mapGates) {
+                Row gate = catalog.row(gateId);
+                if (gate == null) continue;
+                State gs = atlas.state(gateId);
+                String label = (gs == State.DONE ? "✓ " : "• ") + trim(font, ClientAtlasState.localizedTitle(gate, es), 78);
+                int w = font.getWidth(label) + 8;
+                if (x + w > gbar.right() - 2) break;
+                Rect chip = new Rect(x, gbar.top() + 2, x + w, gbar.bottom() - 2);
+                boolean hover = chip.contains(mouseX, mouseY);
+                int bg = gs == State.DONE ? COMPLETE_BACKGROUND : atlas.isFieldRoute(gateId) ? Tier.EASY.badge : TAB_IDLE;
+                int ink = gs == State.DONE ? COMPLETE : atlas.isFieldRoute(gateId) ? Tier.EASY.ink : WHITE;
+                stepFill(ctx, chip.left(), chip.top(), chip.right(), chip.bottom(), hover ? CARD_HOVER : bg);
+                ctx.drawText(font, label, chip.left() + 4, chip.top() + 3, hover ? CARD_TEXT : ink, false);
+                x += w + 3;
+            }
+        }
+
+        Rect vp = listViewport(area, host);
+        if (vp.width() <= 0 || vp.height() <= 0 || catalog == null) return;
+        plate(ctx, vp.left(), vp.top(), vp.right(), vp.bottom(), OUTLINE, HEADER);
+
+        if (mapSlots.isEmpty()) {
+            String msg = trim(font, translate("codex_map_select_region"), vp.width() - 16);
+            ctx.drawText(font, msg, vp.left() + (vp.width() - font.getWidth(msg)) / 2, vp.top() + 14, DISPLAY_MUTED, false);
+            return;
+        }
+
+        int sx = Math.min(maxMapScrollX(area, host), Math.max(0, mapScrollX));
+        int sy = Math.min(maxScroll(area, host), Math.max(0, mapScrollY));
+        mapScrollX = sx;
+        mapScrollY = sy;
+
+        ctx.enableScissor(vp.left() + 1, vp.top() + 1, vp.right() - 1, vp.bottom() - 1);
+
+        // 1. Draw parent -> child edges first (behind cards)
+        for (Slot slot : mapSlots) {
+            int cx = vp.left() + MAP_PAD + slot.column() * (MAP_NODE_W + MAP_COL_GAP) - sx;
+            int cy = vp.top() + MAP_PAD + slot.row() * (MAP_NODE_H + MAP_ROW_GAP) - sy;
+            int targetY = cy + MAP_NODE_H / 2;
+
+            boolean hasCrossRegion = false;
+            for (String parentId : slot.incoming()) {
+                Slot parent = mapSlotById.get(parentId);
+                boolean parentDone = atlas.isCompleted(parentId);
+                int lineColor = slot.anyOf() ? MILESTONE_GOLD : parentDone ? COMPLETE : HEADER_LINE;
+                if (parent == null) {
+                    hasCrossRegion = true;
+                    continue;
+                }
+                int px = vp.left() + MAP_PAD + parent.column() * (MAP_NODE_W + MAP_COL_GAP) - sx + MAP_NODE_W;
+                int py = vp.top() + MAP_PAD + parent.row() * (MAP_NODE_H + MAP_ROW_GAP) - sy + MAP_NODE_H / 2;
+                int midX = (px + cx) / 2;
+                // Horizontal out -> vertical connector -> horizontal into child
+                drawHLine(ctx, px, midX, py, lineColor);
+                drawVLine(ctx, midX, py, targetY, lineColor);
+                drawHLine(ctx, midX, cx, targetY, lineColor);
+            }
+            if (hasCrossRegion) {
+                // Visual stub indicating incoming cross-region or gate prerequisite
+                drawHLine(ctx, cx - 7, cx, targetY, MILESTONE_GOLD);
+                ctx.fill(cx - 9, targetY - 2, cx - 6, targetY + 2, MILESTONE_GOLD_BACKGROUND);
+            }
+        }
+
+        // 2. Draw region node cards
+        boolean inVp = vp.contains(mouseX, mouseY);
+        for (Slot slot : mapSlots) {
+            int x = vp.left() + MAP_PAD + slot.column() * (MAP_NODE_W + MAP_COL_GAP) - sx;
+            int y = vp.top() + MAP_PAD + slot.row() * (MAP_NODE_H + MAP_ROW_GAP) - sy;
+            if (x + MAP_NODE_W < vp.left() || x > vp.right() || y + MAP_NODE_H < vp.top() || y > vp.bottom()) continue;
+
+            Row row = catalog.row(slot.id());
+            if (row == null) continue;
+            State st = atlas.state(row.id());
+            boolean ready = atlas.isReady(row);
+            boolean field = atlas.isFieldRoute(row.id());
+            boolean hover = inVp && mouseX >= x && mouseX < x + MAP_NODE_W && mouseY >= y && mouseY < y + MAP_NODE_H;
+
+            int bg = st == State.UNAVAILABLE ? NEUTRAL
+                : ready ? MILESTONE_GOLD_BACKGROUND
+                : st == State.DONE ? COMPLETE_BACKGROUND
+                : st == State.LOCKED ? NEUTRAL : CARD;
+            int border = row.shiny() && st != State.UNAVAILABLE ? MILESTONE_GOLD
+                : slot.anyOf() ? AQUA : OUTLINE;
+            plate(ctx, x, y, x + MAP_NODE_W, y + MAP_NODE_H, border, hover ? CARD_HOVER : bg);
+
+            // Icon
+            plate(ctx, x + 4, y + 7, x + 22, y + 25, CARD_EDGE, HEADER);
+            if (!host.icons().draw(ctx, row.id(), x + 5, y + 8)) {
+                ctx.drawText(font, row.shiny() ? "★" : "◆", x + 9, y + 12, AQUA, false);
+            }
+
+            int tx = x + 25;
+            int tw = MAP_NODE_W - 29;
+            String title = (row.shiny() ? "★ " : "") + ClientAtlasState.localizedTitle(row, es);
+            ctx.drawText(font, trim(font, title, tw), tx, y + 5,
+                row.shiny() && st != State.UNAVAILABLE ? GOLD_INK : CARD_TEXT, false);
+
+            String sub = ready ? translate("claim")
+                : st == State.DONE ? translate("claimed")
+                : field ? translate("codex_alt_short") + " · " + atlas.partialAmount(row.id()) + "/" + (atlas.routeEntry(row.id()) == null ? 1 : atlas.routeEntry(row.id()).count())
+                : st == State.ACTIVE ? translate("in_progress")
+                : st == State.LOCKED ? translate("mission_locked")
+                : translate("legends_unavailable");
+            if (slot.anyOf()) sub = "OR · " + sub;
+            ctx.drawText(font, trim(font, sub, tw), tx, y + 18,
+                ready ? GOLD_INK : st == State.DONE ? COMPLETE : field ? TAB_SELECTED : CARD_MUTED, false);
+        }
+
+        // Subtle bottom hint bar inside map
+        String hint = trim(font, translate("codex_map_drag_hint"), vp.width() - 10);
+        ctx.fill(vp.left() + 1, vp.bottom() - 12, vp.right() - 1, vp.bottom() - 1, OUTLINE);
+        ctx.drawText(font, hint, vp.left() + 5, vp.bottom() - 10, DISPLAY_MUTED, false);
+
+        ctx.disableScissor();
+        drawScrollbar(ctx, new Rect(scrollbarTrack.left(), vp.top(), scrollbarTrack.right(), vp.bottom()), area, host);
+    }
+
+    // -------------------------------------------------------------------------
+    // Detail View (animated portrait, ALT badge, clickable prerequisites & claim)
     // -------------------------------------------------------------------------
 
     private void renderDetail(DrawContext ctx, Rect area, Rect scrollbarTrack, int mouseX, int mouseY, float delta, Host host) {
@@ -407,8 +709,11 @@ final class LegendsCodexView {
 
         Rect back = backButton(area);
         drawButton(ctx, font, back, "‹ " + translate("back"), true, false, mouseX, mouseY);
+        drawButton(ctx, font, motionButton(area),
+            translate(reducedMotion ? "codex_motion_off" : "codex_motion_on"), true, reducedMotion, mouseX, mouseY);
         String headerTitle = (row.shiny() ? "★ " : "") + ClientAtlasState.localizedTitle(row, es);
-        ctx.drawText(font, trim(font, headerTitle, area.right() - back.right() - 8), back.right() + 6, back.top() + 5,
+        int titleMax = Math.max(20, motionButton(area).left() - back.right() - 10);
+        ctx.drawText(font, trim(font, headerTitle, titleMax), back.right() + 6, back.top() + 5,
             row.shiny() ? MILESTONE_GOLD_BACKGROUND : WHITE, false);
 
         Rect vp = listViewport(area, host);
@@ -416,12 +721,12 @@ final class LegendsCodexView {
         ensureDetail(host, vp.width());
 
         int scroll = scroll();
+        long elapsed = Math.max(0L, System.currentTimeMillis() - detailOpenedAtMs);
         ctx.enableScissor(vp.left() + 1, vp.top() + 1, vp.right() - 1, vp.bottom() - 1);
 
-        // Specimen portrait at top-left of detail content (scrolls naturally with content)
         int portraitY = vp.top() + 7 - scroll;
         if (portraitY + 46 > vp.top() && portraitY < vp.bottom()) {
-            host.icons().drawPortrait(ctx, row.id(), vp.left() + 8, portraitY, 44, delta);
+            host.icons().drawPortrait(ctx, row.id(), vp.left() + 8, portraitY, 44, delta, elapsed, reducedMotion);
         }
 
         for (DetailLine line : detailLines) {
@@ -438,26 +743,25 @@ final class LegendsCodexView {
         ctx.disableScissor();
         drawScrollbar(ctx, new Rect(scrollbarTrack.left(), vp.top(), scrollbarTrack.right(), vp.bottom()), area, host);
 
-        // Footer button (Claim / Open in Campaign / Status)
         Rect actionRect = detailActionButton(area);
-        boolean enabled = atlas.isEnabled(row.id());
+        State st = atlas.state(row.id());
         boolean ready = atlas.isReady(row);
         boolean claimed = atlas.isClaimed(row.id());
         boolean pending = atlas.isPending(row.id());
         boolean linked = row.reward() != null && !row.node().separatePayout();
         if (row.reward() == null) {
-            // Gate detail view
-            boolean gateDone = atlas.isCompleted(row.id());
-            drawButton(ctx, font, actionRect, translate(gateDone ? "claimed" : enabled ? "in_progress" : "legends_unavailable"),
+            boolean gateDone = st == State.DONE;
+            drawButton(ctx, font, actionRect, translate(gateDone ? "claimed" : st == State.UNAVAILABLE ? "legends_unavailable" : "in_progress"),
                 false, gateDone, mouseX, mouseY);
         } else if (linked) {
             drawButton(ctx, font, actionRect, translate("legends_go_campaign"), true, true, mouseX, mouseY);
         } else {
-            String key = !enabled ? "legends_unavailable"
-                : pending ? "payout_pending"
+            String key = pending ? "payout_pending"
                 : claimed ? "claimed"
                 : ready ? "claim"
-                : !atlas.isUnlocked(row) ? "mission_locked" : "in_progress";
+                : st == State.DONE ? "claimed"
+                : st == State.UNAVAILABLE ? (atlas.isUnverified(row.id()) ? "codex_unverified" : "legends_unavailable")
+                : st == State.LOCKED ? "mission_locked" : "in_progress";
             drawButton(ctx, font, actionRect, translate(key), ready, ready, mouseX, mouseY);
         }
     }
@@ -475,7 +779,6 @@ final class LegendsCodexView {
         boolean es = host.isSpanish();
         List<DetailLine> lines = new ArrayList<>();
 
-        // Top metadata beside the 44x44 portrait (x = 58)
         int sideX = 58;
         int sideWidth = Math.max(40, width - sideX - 10);
         int sideY = 8;
@@ -493,6 +796,10 @@ final class LegendsCodexView {
             sideY = addWrapped(lines, font, Text.literal("★ " + translate("legends_shiny_badge")).formatted(Formatting.BOLD),
                 sideX, sideY, sideWidth, GOLD_INK, null);
         }
+        if (atlas.isFieldRoute(row.id())) {
+            sideY = addWrapped(lines, font, Text.literal("◆ " + translate("codex_alt_badge")).formatted(Formatting.BOLD),
+                sideX, sideY, sideWidth, TAB_SELECTED, null);
+        }
 
         int fullX = 9;
         int fullWidth = Math.max(40, width - 18);
@@ -503,7 +810,8 @@ final class LegendsCodexView {
                 fullX, y, fullWidth, GOLD_INK, null);
             y += 3;
         }
-        if (!atlas.isEnabled(row.id())) {
+        State st = atlas.state(row.id());
+        if (st == State.UNAVAILABLE) {
             y = addWrapped(lines, font, Text.literal(translate("legends_unavailable_heading")).formatted(Formatting.BOLD),
                 fullX, y, fullWidth, GOLD_INK, null);
             y = addWrapped(lines, font, Text.literal(translate("legends_unavailable_detail", atlas.localizedReason(row.id()))),
@@ -511,14 +819,28 @@ final class LegendsCodexView {
             y += 3;
         }
 
-        // Objectives section
+        // Alternative Expedition objective (when Route.FIELD is active)
+        if (atlas.isFieldRoute(row.id())) {
+            Entry entry = atlas.routeEntry(row.id());
+            y = addWrapped(lines, font, Text.literal(translate("codex_alt_heading")).formatted(Formatting.BOLD),
+                fullX, y, fullWidth, TAB_SELECTED, null);
+            if (entry != null) {
+                y = addWrapped(lines, font, Text.literal(es ? entry.es() : entry.en()), fullX, y, fullWidth, CARD_TEXT, null);
+                int cur = st == State.DONE ? entry.count() : atlas.partialAmount(row.id());
+                y = addWrapped(lines, font, Text.literal(translate("codex_alt_progress", cur, entry.count())),
+                    fullX, y, fullWidth, st == State.DONE ? COMPLETE : TAB_SELECTED, null);
+            }
+            y += 3;
+        }
+
+        // Original Objectives
         y = addWrapped(lines, font, Text.literal(translate("goals")).formatted(Formatting.BOLD), fullX, y, fullWidth, TAB_SELECTED, null);
         y = addWrapped(lines, font, Text.literal(ClientAtlasState.localizedObjective(row, es)), fullX, y, fullWidth, CARD_TEXT, null);
         for (Task task : row.tasks()) {
-            boolean done = atlas.isTaskDone(task.sourceTask());
+            boolean done = atlas.isTaskDone(task.sourceTask()) || st == State.DONE;
             String target = atlas.effectiveTarget(row, task);
-            String desc = formatTaskLine(task, target, done);
-            y = addWrapped(lines, font, Text.literal(desc), fullX, y, fullWidth, done ? COMPLETE : CARD_MUTED, null);
+            y = addWrapped(lines, font, Text.literal(formatTaskLine(task, target, done)), fullX, y, fullWidth,
+                done ? COMPLETE : CARD_MUTED, null);
         }
 
         // Field notes / hint
@@ -530,7 +852,7 @@ final class LegendsCodexView {
             y = addWrapped(lines, font, Text.literal(hint), fullX, y, fullWidth, CARD_MUTED, null);
         }
 
-        // Navigable prerequisites
+        // Navigable prerequisites (including cross-region and all 67 gates)
         if (!row.requires().isEmpty()) {
             y += 3;
             String reqHeading = "any".equals(row.mode()) ? translate("legends_any_requirement") : translate("requirements");
@@ -540,13 +862,16 @@ final class LegendsCodexView {
                 Row parent = catalog.row(reqId);
                 boolean done = atlas.isCompleted(reqId);
                 String label = parent == null ? reqId : ClientAtlasState.localizedTitle(parent, es);
+                if (parent != null && parent.chapter() != null && !parent.chapter().equals(row.chapter()) && parent.id().startsWith("cv52_")) {
+                    label = label + " [" + translate("codex_map_cross_region") + "]";
+                }
                 String prefix = (done ? "✓ " : "• ") + "› ";
                 y = addWrapped(lines, font, Text.literal(prefix + label), fullX, y, fullWidth, done ? COMPLETE : GOLD_INK,
                     parent == null ? null : reqId);
             }
         }
 
-        // Rewards section
+        // Rewards section (never altered by visual tier or alternative mode)
         if (row.reward() != null) {
             y += 3;
             y = addWrapped(lines, font, Text.literal(translate("prizes")).formatted(Formatting.BOLD), fullX, y, fullWidth, GOLD_INK, null);
@@ -557,10 +882,10 @@ final class LegendsCodexView {
                 if (row.reward().cobbleDollars() > 0) {
                     prizes.add(translate("reward_currency", host.money().format(row.reward().cobbleDollars())));
                 }
-                for (var st : row.reward().items()) {
-                    Identifier itemId = Identifier.tryParse(st.item());
+                for (var stItem : row.reward().items()) {
+                    Identifier itemId = Identifier.tryParse(stItem.item());
                     Item item = itemId == null ? null : Registries.ITEM.getOrEmpty(itemId).orElse(null);
-                    prizes.add(st.count() + " × " + (item == null ? st.item() : item.getName().getString()));
+                    prizes.add(stItem.count() + " × " + (item == null ? stItem.item() : item.getName().getString()));
                 }
                 for (var draw : row.reward().draws()) {
                     var table = catalog.table(draw.table());
@@ -600,19 +925,22 @@ final class LegendsCodexView {
     }
 
     // -------------------------------------------------------------------------
-    // Input handling
+    // Input Handling (List, Interactive Region Map drag/click, Detail navigation)
     // -------------------------------------------------------------------------
 
     boolean mouseClicked(double mx, double my, int button, Rect area, Host host) {
         if (button == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
-            if (inDetail()) {
-                popDetail(host);
-            } else {
-                host.closeCodex();
-            }
+            if (inDetail()) popDetail(host);
+            else host.closeCodex();
             return true;
         }
         if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT) return false;
+
+        if (motionButton(area).contains(mx, my)) {
+            reducedMotion = !reducedMotion;
+            host.playClick();
+            return true;
+        }
 
         if (inDetail()) {
             if (backButton(area).contains(mx, my)) {
@@ -646,7 +974,92 @@ final class LegendsCodexView {
             return true;
         }
 
-        // Browser mode clicks
+        // Top controls
+        if (backButton(area).contains(mx, my)) {
+            host.closeCodex();
+            return true;
+        }
+        if (viewModeButton(area).contains(mx, my)) {
+            mapMode = !mapMode;
+            searchFocused = false;
+            draggingMap = false;
+            if (mapMode && chapterFilter < 0) chapterFilter = 0;
+            mapScrollX = 0;
+            mapScrollY = 0;
+            refresh(host);
+            host.playClick();
+            return true;
+        }
+        AtlasCatalog catalog = ClientAtlasState.catalog();
+        int chapterCount = catalog == null ? 0 : catalog.chapters().size();
+        if (prevChapterButton(area).contains(mx, my) && chapterCount > 0) {
+            if (mapMode) {
+                chapterFilter = chapterFilter <= 0 ? chapterCount - 1 : chapterFilter - 1;
+                mapScrollX = 0;
+                mapScrollY = 0;
+            } else {
+                chapterFilter = chapterFilter <= -1 ? chapterCount - 1 : chapterFilter - 1;
+                listScroll = 0;
+            }
+            refresh(host);
+            host.playClick();
+            return true;
+        }
+        if (nextChapterButton(area).contains(mx, my) && chapterCount > 0) {
+            if (mapMode) {
+                chapterFilter = chapterFilter >= chapterCount - 1 ? 0 : chapterFilter + 1;
+                mapScrollX = 0;
+                mapScrollY = 0;
+            } else {
+                chapterFilter = chapterFilter >= chapterCount - 1 ? -1 : chapterFilter + 1;
+                listScroll = 0;
+            }
+            refresh(host);
+            host.playClick();
+            return true;
+        }
+        if (showCharterBanner(host) && charterButton(area).contains(mx, my)) {
+            ClientChallengeState.requestAtlasAccept();
+            host.playClick();
+            return true;
+        }
+
+        if (mapMode) {
+            // Check Region Gates bar clicks
+            if (!mapGates.isEmpty() && catalog != null && mapGatesBar(area, host).contains(mx, my)) {
+                Rect gbar = mapGatesBar(area, host);
+                TextRenderer font = host.font();
+                boolean es = host.isSpanish();
+                int x = gbar.left() + 4 + font.getWidth(translate("codex_map_gates", mapGates.size()) + ":") + 4;
+                for (String gateId : mapGates) {
+                    Row gate = catalog.row(gateId);
+                    if (gate == null) continue;
+                    State gs = host.atlas().state(gateId);
+                    String label = (gs == State.DONE ? "✓ " : "• ") + trim(font, ClientAtlasState.localizedTitle(gate, es), 78);
+                    int w = font.getWidth(label) + 8;
+                    if (x + w > gbar.right() - 2) break;
+                    if (mx >= x && mx < x + w) {
+                        openDetail(gateId, host);
+                        return true;
+                    }
+                    x += w + 3;
+                }
+                return true;
+            }
+            Rect vp = listViewport(area, host);
+            if (vp.contains(mx, my)) {
+                draggingMap = true;
+                mapDraggedMoved = false;
+                dragStartX = mx;
+                dragStartY = my;
+                dragOriginScrollX = mapScrollX;
+                dragOriginScrollY = mapScrollY;
+                return true;
+            }
+            return false;
+        }
+
+        // List mode filter controls
         searchFocused = searchBox(area).contains(mx, my);
         if (searchFocused && !searchQuery.isEmpty() && mx >= searchBox(area).right() - 14) {
             searchQuery = "";
@@ -655,21 +1068,15 @@ final class LegendsCodexView {
             host.playClick();
             return true;
         }
-        if (backButton(area).contains(mx, my)) {
-            host.closeCodex();
-            return true;
-        }
-        AtlasCatalog catalog = ClientAtlasState.catalog();
-        int chapterCount = catalog == null ? 0 : catalog.chapters().size();
-        if (prevChapterButton(area).contains(mx, my) && chapterCount > 0) {
-            chapterFilter = chapterFilter <= -1 ? chapterCount - 1 : chapterFilter - 1;
+        if (stateToggle(area).contains(mx, my)) {
+            stateFilterIdx = (stateFilterIdx + 1) % STATE_CYCLE.length;
             listScroll = 0;
             refresh(host);
             host.playClick();
             return true;
         }
-        if (nextChapterButton(area).contains(mx, my) && chapterCount > 0) {
-            chapterFilter = chapterFilter >= chapterCount - 1 ? -1 : chapterFilter + 1;
+        if (tierToggle(area).contains(mx, my)) {
+            tierFilterIdx = (tierFilterIdx + 1) % TIER_CYCLE.length;
             listScroll = 0;
             refresh(host);
             host.playClick();
@@ -679,18 +1086,6 @@ final class LegendsCodexView {
             shinyOnly = !shinyOnly;
             listScroll = 0;
             refresh(host);
-            host.playClick();
-            return true;
-        }
-        if (activeToggle(area).contains(mx, my)) {
-            activeOnly = !activeOnly;
-            listScroll = 0;
-            refresh(host);
-            host.playClick();
-            return true;
-        }
-        if (showCharterBanner(host) && charterButton(area).contains(mx, my)) {
-            ClientChallengeState.requestAtlasAccept();
             host.playClick();
             return true;
         }
@@ -709,7 +1104,7 @@ final class LegendsCodexView {
                             host.playClick();
                             return true;
                         }
-                        if (!row.node().separatePayout() && host.atlas().isEnabled(row.id())) {
+                        if (!row.node().separatePayout() && host.atlas().state(row.id()) != State.UNAVAILABLE) {
                             host.openCampaignMission(row.relatedCampaign());
                             host.playClick();
                             return true;
@@ -723,12 +1118,38 @@ final class LegendsCodexView {
         return false;
     }
 
-    boolean keyPressed(int keyCode, Rect area, Host host) {
-        if (searchFocused && !inDetail()) {
-            if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
-                searchFocused = false;
-                return true;
+    boolean mouseDragged(double mx, double my, int button, Rect area, Host host) {
+        if (!mapMode || inDetail() || !draggingMap || button != GLFW.GLFW_MOUSE_BUTTON_LEFT) return false;
+        double dx = mx - dragStartX;
+        double dy = my - dragStartY;
+        if (dx * dx + dy * dy > 16.0) mapDraggedMoved = true;
+        setMapScrollX(dragOriginScrollX - (int) Math.round(dx), area, host);
+        setScroll(dragOriginScrollY - (int) Math.round(dy), area, host);
+        return true;
+    }
+
+    boolean mouseReleased(double mx, double my, int button, Rect area, Host host) {
+        if (!draggingMap || button != GLFW.GLFW_MOUSE_BUTTON_LEFT) return false;
+        draggingMap = false;
+        if (mapMode && !inDetail() && !mapDraggedMoved) {
+            Rect vp = listViewport(area, host);
+            if (vp.contains(mx, my)) {
+                for (Slot slot : mapSlots) {
+                    int x = vp.left() + MAP_PAD + slot.column() * (MAP_NODE_W + MAP_COL_GAP) - mapScrollX;
+                    int y = vp.top() + MAP_PAD + slot.row() * (MAP_NODE_H + MAP_ROW_GAP) - mapScrollY;
+                    if (mx >= x && mx < x + MAP_NODE_W && my >= y && my < y + MAP_NODE_H) {
+                        openDetail(slot.id(), host);
+                        return true;
+                    }
+                }
             }
+        }
+        return true;
+    }
+
+    boolean keyPressed(int keyCode, Rect area, Host host) {
+        if (searchFocused && !inDetail() && !mapMode) {
+            if (keyCode == GLFW.GLFW_KEY_ESCAPE) { searchFocused = false; return true; }
             if (keyCode == GLFW.GLFW_KEY_BACKSPACE) {
                 if (!searchQuery.isEmpty()) {
                     searchQuery = searchQuery.substring(0, searchQuery.length() - 1);
@@ -737,10 +1158,7 @@ final class LegendsCodexView {
                 }
                 return true;
             }
-            if (keyCode == GLFW.GLFW_KEY_ENTER) {
-                searchFocused = false;
-                return true;
-            }
+            if (keyCode == GLFW.GLFW_KEY_ENTER) { searchFocused = false; return true; }
             return true;
         }
         if (keyCode == GLFW.GLFW_KEY_ESCAPE || keyCode == GLFW.GLFW_KEY_BACKSPACE) {
@@ -748,11 +1166,15 @@ final class LegendsCodexView {
             else host.closeCodex();
             return true;
         }
+        if (mapMode && !inDetail()) {
+            if (keyCode == GLFW.GLFW_KEY_LEFT) { setMapScrollX(mapScrollX - 48, area, host); return true; }
+            if (keyCode == GLFW.GLFW_KEY_RIGHT) { setMapScrollX(mapScrollX + 48, area, host); return true; }
+        }
         return false;
     }
 
     boolean charTyped(char chr, Host host) {
-        if (!searchFocused || inDetail()) return false;
+        if (!searchFocused || inDetail() || mapMode) return false;
         if (Character.isISOControl(chr) || searchQuery.length() >= 48) return true;
         searchQuery += chr;
         listScroll = 0;
@@ -765,6 +1187,8 @@ final class LegendsCodexView {
         detailScroll = 0;
         builtDetailId = null;
         searchFocused = false;
+        draggingMap = false;
+        detailOpenedAtMs = System.currentTimeMillis();
         host.playClick();
     }
 
@@ -772,12 +1196,31 @@ final class LegendsCodexView {
         if (!detailStack.isEmpty()) detailStack.pop();
         detailScroll = 0;
         builtDetailId = null;
+        detailOpenedAtMs = System.currentTimeMillis();
         host.playClick();
     }
 
     // -------------------------------------------------------------------------
-    // Shared Daily Quest 1.2.0 drawing primitives
+    // Shared Daily Quest 1.2.0 Drawing Primitives
     // -------------------------------------------------------------------------
+
+    private static Tier visualTier(String name) {
+        return switch (name) {
+            case "easy" -> Tier.EASY;
+            case "normal" -> Tier.NORMAL;
+            case "hard" -> Tier.HARD;
+            case "elite" -> Tier.ELITE;
+            default -> Tier.UNKNOWN;
+        };
+    }
+
+    private static void drawHLine(DrawContext ctx, int x1, int x2, int y, int color) {
+        ctx.fill(Math.min(x1, x2), y, Math.max(x1, x2) + 1, y + 1, color);
+    }
+
+    private static void drawVLine(DrawContext ctx, int x, int y1, int y2, int color) {
+        ctx.fill(x, Math.min(y1, y2), x + 1, Math.max(y1, y2) + 1, color);
+    }
 
     private void drawScrollbar(DrawContext ctx, Rect track, Rect area, Host host) {
         int max = maxScroll(area, host);

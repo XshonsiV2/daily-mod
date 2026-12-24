@@ -1078,6 +1078,9 @@ public final class ChallengeScreen extends Screen {
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
+        if (tab == Tab.MAIN && inLegends && legendsView.mouseDragged(mouseX, mouseY, button, layout.list, legendsHost)) {
+            return true;
+        }
         if (thumbDragOffset >= 0 && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
             dragScrollbar(mouseY);
             return true;
@@ -1087,6 +1090,9 @@ public final class ChallengeScreen extends Screen {
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        if (tab == Tab.MAIN && inLegends && legendsView.mouseReleased(mouseX, mouseY, button, layout.list, legendsHost)) {
+            return true;
+        }
         if (thumbDragOffset >= 0 && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
             thumbDragOffset = -1;
             return true;
@@ -1096,9 +1102,13 @@ public final class ChallengeScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
-        if (tab == Tab.MAIN && inLegends && verticalAmount != 0
+        if (tab == Tab.MAIN && inLegends && (verticalAmount != 0 || horizontalAmount != 0)
             && (layout.list.contains(mouseX, mouseY) || layout.scrollbar.contains(mouseX, mouseY))) {
-            legendsView.setScroll(legendsView.scroll() - (int) Math.round(verticalAmount * 29), layout.list, legendsHost);
+            if (hasShiftDown() && verticalAmount != 0) {
+                legendsView.scrollMapX(-(int) Math.round(verticalAmount * 36), layout.list, legendsHost);
+            } else if (verticalAmount != 0) {
+                legendsView.setScroll(legendsView.scroll() - (int) Math.round(verticalAmount * 29), layout.list, legendsHost);
+            }
             return true;
         }
         if (verticalAmount != 0 && (layout.list.contains(mouseX, mouseY) || scrollbar().contains(mouseX, mouseY))) {

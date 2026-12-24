@@ -9,6 +9,7 @@ import com.cobblemon.mod.common.client.render.models.blockbench.FloatingState;
 import com.cobblemon.mod.common.entity.PoseType;
 import com.cobblemon.mod.common.pokemon.RenderablePokemon;
 import com.cobblemon.mod.common.pokemon.Species;
+import com.cobbleverse.challenges.atlas133.CodexGuide;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
@@ -25,12 +26,11 @@ import org.joml.Quaternionf;
 
 /**
  * Client-only icon & specimen renderer. Loaded once on screen init or resource reload;
- * never parses JSON or resolves resources per frame.
+ * never parses JSON or resolves resources per frame. Uses CodexGuide.portrait() for eased
+ * entrance and subtle motion with reduced-motion support, without mutating any live entity.
  */
 final class AtlasIcons {
     private static final Identifier INDEX = Identifier.of("cobbleverse_challenges", "atlas/icons.json");
-    private static final Quaternionf PORTRAIT_ROTATION = new Quaternionf().rotationXYZ(
-        (float) Math.toRadians(13.0), (float) Math.toRadians(35.0), 0.0F);
 
     private final Map<String, Entry> byQuest = new HashMap<>();
     private final FloatingState poseState = new FloatingState();
@@ -74,7 +74,6 @@ final class AtlasIcons {
                 }
             }
         } catch (IOException | RuntimeException badPack) {
-            // Broken external resource packs must never prevent opening the journal.
             byQuest.clear();
         }
     }
@@ -109,7 +108,7 @@ final class AtlasIcons {
         return byQuest.containsKey(questId);
     }
 
-    /** Draws a 16x16 icon for list rows and history cards. */
+    /** Draws a 16x16 icon for list rows, map nodes, and history cards. */
     boolean draw(DrawContext ctx, String quest, int x, int y) {
         Entry e = byQuest.get(quest);
         if (e == null) return false;
@@ -126,20 +125,25 @@ final class AtlasIcons {
         return true;
     }
 
-    /**
-     * Draws a framed Pokédex specimen showcase in detail views, preserving aspect ratio.
-     * Prefers external sprite if installed, otherwise live Cobblemon 3D species portrait
-     * (including shiny palette and regional forms), registered ItemStack, or custom PNG fallback.
-     */
     boolean drawPortrait(DrawContext ctx, String quest, int x, int y, int size, float delta) {
+        return drawPortrait(ctx, quest, x, y, size, delta, 300L, true);
+    }
+
+    /**
+     * Draws a framed Pokédex specimen showcase with smooth reveal and subtle bob via CodexGuide.portrait().
+     * Respects reducedMotion, shiny palettes and regional forms; falls back to PNG or ItemStack if models are absent.
+     */
+    boolean drawPortrait(DrawContext ctx, String quest, int x, int y, int size, float delta,
+                         long elapsedMs, boolean reducedMotion) {
         Entry e = byQuest.get(quest);
         if (e == null || size < 16) return false;
+        CodexGuide.Pose pose = CodexGuide.portrait(elapsedMs, reducedMotion);
+
         int edge = e.shiny ? MILESTONE_GOLD : CARD_EDGE;
-        int bg = e.shiny ? HEADER : HEADER;
         ctx.fill(x + 1, y, x + size - 1, y + size, edge);
         ctx.fill(x, y + 1, x + 1, y + size - 1, edge);
         ctx.fill(x + size - 1, y + 1, x + size, y + size - 1, edge);
-        ctx.fill(x + 1, y + 1, x + size - 1, y + size - 1, bg);
+        ctx.fill(x + 1, y + 1, x + size - 1, y + size - 1, HEADER);
         if (e.shiny) {
             ctx.fill(x + 2, y + 2, x + size - 2, y + 3, MILESTONE_GOLD_BACKGROUND);
         }
@@ -148,17 +152,27 @@ final class AtlasIcons {
         int inner = size - pad * 2;
         boolean drawn = false;
         if (e.sprite != null) {
-            ctx.drawTexture(e.sprite, x + pad, y + pad, inner, inner, 0f, 0f, 16, 16, 16, 16);
+            var matrices = ctx.getMatrices();
+            matrices.push();
+            matrices.translate(x + size / 2.0, y + size / 2.0 + pose.offsetY(), 0.0);
+            matrices.scale(pose.scale(), pose.scale(), 1.0F);
+            ctx.drawTexture(e.sprite, -inner / 2, -inner / 2, inner, inner, 0f, 0f, 16, 16, 16, 16);
+            matrices.pop();
             drawn = true;
         } else if (e.pokemon != null && !liveRenderDisabled) {
             try {
                 ctx.enableScissor(x + 1, y + 1, x + size - 1, y + size - 1);
                 var matrices = ctx.getMatrices();
                 matrices.push();
-                matrices.translate(x + size / 2.0, y + size - 6.0, 50.0);
-                float scale = Math.max(10.0F, inner * 0.42F);
+                matrices.translate(x + size / 2.0, y + size - 6.0 + pose.offsetY(), 50.0);
+                float scale = Math.max(10.0F, inner * 0.42F * pose.scale());
+                Quaternionf rotation = new Quaternionf().rotationXYZ(
+                    (float) Math.toRadians(13.0),
+                    (float) Math.toRadians(35.0 + pose.yawDegrees()),
+                    0.0F
+                );
                 PokemonGuiUtilsKt.drawProfilePokemon(
-                    e.pokemon, matrices, PORTRAIT_ROTATION, PoseType.PROFILE, poseState,
+                    e.pokemon, matrices, rotation, PoseType.PROFILE, poseState,
                     delta, scale, ProfileTransformType.PROFILE, true,
                     1.0F, 1.0F, 1.0F, 1.0F, 0.0F, 0.0F, 15728880);
                 matrices.pop();
@@ -170,19 +184,20 @@ final class AtlasIcons {
             }
         }
         if (!drawn) {
+            var matrices = ctx.getMatrices();
+            matrices.push();
+            matrices.translate(x + size / 2.0, y + size / 2.0 + pose.offsetY(), 0.0);
+            matrices.scale(pose.scale(), pose.scale(), 1.0F);
             if (!e.stack.isEmpty()) {
-                var matrices = ctx.getMatrices();
-                matrices.push();
                 float scale = inner / 16.0F;
-                matrices.translate(x + pad, y + pad, 0);
                 matrices.scale(scale, scale, 1.0F);
-                ctx.drawItemWithoutEntity(e.stack, 0, 0);
-                matrices.pop();
+                ctx.drawItemWithoutEntity(e.stack, -8, -8);
                 drawn = true;
             } else if (e.fallback != null) {
-                ctx.drawTexture(e.fallback, x + pad, y + pad, inner, inner, 0f, 0f, 64, 64, 64, 64);
+                ctx.drawTexture(e.fallback, -inner / 2, -inner / 2, inner, inner, 0f, 0f, 64, 64, 64, 64);
                 drawn = true;
             }
+            matrices.pop();
         }
         if (drawn && e.shiny) {
             drawShinyEmblem(ctx, x + size - 8, y + 3);

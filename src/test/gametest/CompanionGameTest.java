@@ -151,26 +151,39 @@ public final class CompanionGameTest implements FabricGameTest {
         var wallet = (fr.harmex.cobbledollars.common.utils.CobbleDollarsPlayer) player;
         var initialBalance = wallet.cobbleDollars$getCobbleDollars();
 
-        // 1. Accept Codex Charter on server
+        // 1. Capture daily & weekly boards BEFORE interacting with Codex
+        var beforeBoards = snapshot(player);
+        String dailyBefore = beforeBoards.getAsJsonArray("daily").toString();
+        String weeklyBefore = beforeBoards.getAsJsonArray("weekly").toString();
+
+        // 2. Accept Codex Charter on server -> must NOT alter daily or weekly boards!
         context.assertTrue(manager.acceptAtlasCharter(player), "Charter accepted once");
         context.assertFalse(manager.acceptAtlasCharter(player), "Charter acceptance is idempotent");
+        var afterCharter = snapshot(player);
+        context.assertEquals(dailyBefore, afterCharter.getAsJsonArray("daily").toString(), "Signing Codex never alters daily board");
+        context.assertEquals(weeklyBefore, afterCharter.getAsJsonArray("weekly").toString(), "Signing Codex never alters weekly board");
 
-        // 2. Capture a Paradox Pokémon (Great Tusk -> cv52_6c255966a359a97c) via real Cobblemon event
+        // 3. Capture a Paradox Pokémon (Great Tusk) via real Cobblemon event
         var paradox = PokemonSpecies.getByIdentifier(Identifier.of("cobblemon", "greattusk")).create(60);
         var ball = new EmptyPokeBallEntity(player.getWorld());
         CobblemonEvents.POKEMON_CAPTURED.post(new PokemonCapturedEvent(paradox, player, ball));
 
-        // Find the Great Tusk quest ID from the loaded catalog
         String greatTuskId = manager.atlas().catalog().quests().stream()
             .filter(q -> q.tasks().stream().anyMatch(t -> t.target().equals("cobblemon:greattusk")))
             .findFirst().orElseThrow().id();
+        var beforeClaim = snapshot(player);
+        String dailyBeforeClaim = beforeClaim.getAsJsonArray("daily").toString();
+        String weeklyBeforeClaim = beforeClaim.getAsJsonArray("weekly").toString();
         context.assertTrue(manager.claimAtlas(player, greatTuskId), "Great Tusk Codex reward claimed");
         context.assertFalse(manager.claimAtlas(player, greatTuskId), "Duplicate Codex claim rejected");
         context.assertTrue(wallet.cobbleDollars$getCobbleDollars().compareTo(initialBalance) >= 0, "Wallet preserved or increased");
+        var afterClaim = snapshot(player);
+        context.assertEquals(dailyBeforeClaim, afterClaim.getAsJsonArray("daily").toString(), "Claiming Codex never alters daily board");
+        context.assertEquals(weeklyBeforeClaim, afterClaim.getAsJsonArray("weekly").toString(), "Claiming Codex never alters weekly board");
 
-        // 3. Verify snapshot length remains well below 262,144 char networking limit
+        // 4. Verify snapshot length remains well below 262,144 char networking limit
         String payload = manager.snapshot(player);
-        context.assertTrue(payload.length() < 160000, "Snapshot with 128 main + 10/5 + compact atlas fits comfortably: " + payload.length());
+        context.assertTrue(payload.length() < 160000, "Snapshot with 128 main + 10/5 + compact 1.3.3 atlas fits comfortably: " + payload.length());
         context.complete();
     }
 
