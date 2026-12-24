@@ -12,13 +12,20 @@ import java.util.Set;
 final class ChallengeCatalogUpgrade {
     private static final String VERSION_KEY = "catalog_version";
     private static final int LEGACY_TARGET = 5;
-    private static final int VERSION = 6;
+    private static final int SIX = 6;
+    private static final int VERSION = 7;
+
+    record UpgradeOutcome(JsonObject catalog, java.util.List<String> conflicts) {}
 
     private ChallengeCatalogUpgrade() {
     }
 
     static boolean needsUpgrade(JsonObject catalog) throws IOException {
         return version(catalog) < VERSION;
+    }
+
+    static boolean needsSixUpgrade(JsonObject catalog) throws IOException {
+        return version(catalog) < SIX;
     }
 
     static boolean needsLegacyMigration(JsonObject catalog) throws IOException {
@@ -102,8 +109,8 @@ final class ChallengeCatalogUpgrade {
     static JsonObject upgradeToSix(JsonObject configured, JsonObject defaults, JsonObject v5) throws IOException {
         if (needsLegacyMigration(configured)) throw new IOException("Migrate to catalog v5 before v6");
         JsonObject merged = configured.deepCopy();
-        if (!needsUpgrade(configured)) return merged;
-        merged.addProperty(VERSION_KEY, VERSION);
+        if (!needsSixUpgrade(configured)) return merged;
+        merged.addProperty(VERSION_KEY, SIX);
         JsonArray rows = merged.getAsJsonArray("challenges");
         Map<String, JsonObject> current = byId(rows);
         Map<String, JsonObject> previous = byId(v5.getAsJsonArray("challenges"));
@@ -124,6 +131,43 @@ final class ChallengeCatalogUpgrade {
             if (!current.containsKey(id)) rows.add(entry.deepCopy());
         }
         return merged;
+    }
+
+    static UpgradeOutcome upgradeToSeven(JsonObject configured, JsonObject defaults, JsonObject v6) throws IOException {
+        if (needsSixUpgrade(configured)) throw new IOException("Migrate to catalog v6 before v7");
+        JsonObject merged = configured.deepCopy();
+        if (!needsUpgrade(configured)) return new UpgradeOutcome(merged, java.util.List.of());
+        merged.addProperty(VERSION_KEY, VERSION);
+        JsonArray rows = merged.getAsJsonArray("challenges");
+        Map<String, JsonObject> current = byId(rows);
+        Map<String, JsonObject> previous = byId(v6.getAsJsonArray("challenges"));
+        java.util.List<String> conflicts = new java.util.ArrayList<>();
+        // Preserve curated custom subsets without forcing removed stock quests back in.
+        if (!current.keySet().containsAll(previous.keySet())) {
+            return new UpgradeOutcome(merged, java.util.List.copyOf(conflicts));
+        }
+
+        JsonArray bundled = defaults.getAsJsonArray("challenges");
+        Map<String, JsonObject> updated = byId(bundled);
+        for (int index = 0; index < rows.size(); index++) {
+            JsonObject row = rows.get(index).getAsJsonObject();
+            String id = row.get("id").getAsString();
+            if (row.equals(previous.get(id)) && updated.containsKey(id)) {
+                rows.set(index, updated.get(id).deepCopy());
+            }
+        }
+        for (JsonElement entry : bundled) {
+            JsonObject candidate = entry.getAsJsonObject();
+            String id = candidate.get("id").getAsString();
+            if (previous.containsKey(id)) continue;
+            JsonObject existing = current.get(id);
+            if (existing == null) {
+                rows.add(candidate.deepCopy());
+            } else if (!existing.equals(candidate)) {
+                conflicts.add(id);
+            }
+        }
+        return new UpgradeOutcome(merged, java.util.List.copyOf(conflicts));
     }
 
     private static Map<String, JsonObject> byId(JsonArray rows) throws IOException {

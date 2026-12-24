@@ -1,6 +1,9 @@
 package com.cobbleverse.challenges;
 
 import com.cobbleverse.challenges.ChallengeManager.Challenge;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -11,8 +14,110 @@ import java.util.Set;
 
 /** Campaign prerequisites are ordered, independent of the UTC boards and their claims. */
 final class Campaign {
+    static final String VERSION_KEY = "campaign_version";
+    static final int VERSION = 3;
+
     record Chapter(String id, String title, boolean optional, List<Challenge> missions) {}
     record Catalog(List<Chapter> chapters) {}
+    record UpgradeResult(JsonObject campaign, boolean changed, List<String> conflicts) {}
+
+    static int version(JsonObject root) throws IOException {
+        JsonElement value = root.get(VERSION_KEY);
+        if (value == null) return 1;
+        if (!value.isJsonPrimitive() || !value.getAsJsonPrimitive().isNumber()) {
+            throw new IOException("Invalid " + VERSION_KEY);
+        }
+        try {
+            return value.getAsBigDecimal().intValueExact();
+        } catch (ArithmeticException exception) {
+            throw new IOException("Invalid " + VERSION_KEY, exception);
+        }
+    }
+
+    static UpgradeResult upgrade(JsonObject configured, JsonObject defaults, JsonObject v1, JsonObject v2) throws IOException {
+        if (version(configured) >= VERSION) {
+            return new UpgradeResult(configured.deepCopy(), false, List.of());
+        }
+        if (configured.equals(v1) || configured.equals(v2)) {
+            return new UpgradeResult(defaults.deepCopy(), true, List.of());
+        }
+        JsonObject merged = configured.deepCopy();
+        merged.addProperty(VERSION_KEY, VERSION);
+        JsonArray targetChapters = merged.getAsJsonArray("chapters");
+        if (targetChapters == null) throw new IOException("Campaign needs a chapters array");
+
+        Set<String> stockIds = new HashSet<>();
+        for (JsonObject baseline : List.of(v1, v2)) {
+            if (baseline == null || !baseline.has("chapters")) continue;
+            for (JsonElement ch : baseline.getAsJsonArray("chapters")) {
+                for (JsonElement m : ch.getAsJsonObject().getAsJsonArray("missions")) {
+                    stockIds.add(m.getAsJsonObject().get("id").getAsString());
+                }
+            }
+        }
+
+        Map<String, JsonObject> existingChapters = new HashMap<>();
+        Map<String, JsonObject> existingMissions = new HashMap<>();
+        for (JsonElement chElem : targetChapters) {
+            JsonObject ch = chElem.getAsJsonObject();
+            existingChapters.put(ch.get("id").getAsString(), ch);
+            for (JsonElement mElem : ch.getAsJsonArray("missions")) {
+                JsonObject m = mElem.getAsJsonObject();
+                existingMissions.put(m.get("id").getAsString(), m);
+            }
+        }
+
+        List<String> conflicts = new ArrayList<>();
+        for (JsonElement defChElem : defaults.getAsJsonArray("chapters")) {
+            JsonObject defCh = defChElem.getAsJsonObject();
+            String chId = defCh.get("id").getAsString();
+            JsonArray defMissions = defCh.getAsJsonArray("missions");
+            boolean allNew = true;
+            for (JsonElement mElem : defMissions) {
+                if (stockIds.contains(mElem.getAsJsonObject().get("id").getAsString())) {
+                    allNew = false;
+                    break;
+                }
+            }
+            if (!allNew) continue;
+
+            JsonObject existingCh = existingChapters.get(chId);
+            if (existingCh != null) {
+                JsonArray destMissions = existingCh.getAsJsonArray("missions");
+                for (JsonElement mElem : defMissions) {
+                    JsonObject candidate = mElem.getAsJsonObject();
+                    String mId = candidate.get("id").getAsString();
+                    JsonObject existing = existingMissions.get(mId);
+                    if (existing == null) {
+                        destMissions.add(candidate.deepCopy());
+                        existingMissions.put(mId, candidate);
+                    } else if (!existing.equals(candidate)) {
+                        conflicts.add(mId);
+                    }
+                }
+            } else {
+                JsonObject addedCh = defCh.deepCopy();
+                JsonArray filtered = new JsonArray();
+                for (JsonElement mElem : defMissions) {
+                    JsonObject candidate = mElem.getAsJsonObject();
+                    String mId = candidate.get("id").getAsString();
+                    JsonObject existing = existingMissions.get(mId);
+                    if (existing == null) {
+                        filtered.add(candidate.deepCopy());
+                        existingMissions.put(mId, candidate);
+                    } else if (!existing.equals(candidate)) {
+                        conflicts.add(mId);
+                    }
+                }
+                if (!filtered.isEmpty()) {
+                    addedCh.add("missions", filtered);
+                    targetChapters.add(addedCh);
+                    existingChapters.put(chId, addedCh);
+                }
+            }
+        }
+        return new UpgradeResult(merged, true, List.copyOf(conflicts));
+    }
 
     static List<Challenge> flatten(Catalog catalog, List<Challenge> rotating) throws IOException {
         if (catalog == null || catalog.chapters == null || catalog.chapters.isEmpty()) {

@@ -1,0 +1,2523 @@
+{
+  "chapters": [
+    {
+      "id": "companion",
+      "title": "My First Partner",
+      "optional": false,
+      "missions": [
+        {
+          "id": "main_companion_1",
+          "title": "Two signatures",
+          "description": "Have a Pokémon in your party or PC.",
+          "story": "Lía finds eight torn stubs in the atlas. A paw print stains the first one. Sign beside it with your partner to see where the trail begins.",
+          "ending": "Your partner leaves a print beside your name. Lía turns the page.",
+          "difficulty": "easy",
+          "weight": 1,
+          "requires": [],
+          "rewards": {
+            "cobble_dollars": 750,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:poke_ball": 1
+            }
+          },
+          "action": "own",
+          "amount": 1
+        },
+        {
+          "id": "main_companion_2",
+          "title": "Room for one more",
+          "description": "Catch a wild Pokémon.",
+          "story": "Nilo has saved a seat on the expedition cart. Who will ride beside you?",
+          "ending": "The cart rocks as your new friend settles in.",
+          "difficulty": "easy",
+          "weight": 1,
+          "requires": [
+            "main_companion_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 750,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:potion": 1
+            }
+          },
+          "action": "catch",
+          "amount": 1
+        },
+        {
+          "id": "main_companion_3",
+          "title": "A voice in the grass",
+          "description": "Win a wild battle without catching the opponent.",
+          "story": "Coach Ada asks you to give your first commands where the wind rustles through the grass.",
+          "ending": "Even through the wind, your partner heard you.",
+          "difficulty": "easy",
+          "weight": 1,
+          "requires": [
+            "main_companion_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 750,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:exp_candy_xs": 1
+            }
+          },
+          "action": "wild_battle",
+          "amount": 1
+        },
+        {
+          "id": "main_companion_4",
+          "title": "Under the canvas",
+          "description": "Harvest 3 berries.",
+          "story": "Tilo found an empty berry basket under the cart. Supper is up to you.",
+          "ending": "One berry rolls away. A tiny paw nudges it back.",
+          "difficulty": "easy",
+          "weight": 1,
+          "requires": [
+            "main_companion_2",
+            "main_companion_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 750,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:oran_berry": 2
+            }
+          },
+          "action": "berry_yield",
+          "amount": 3
+        },
+        {
+          "id": "main_companion_5",
+          "title": "The rematch",
+          "description": "Gain a Pokémon level in battle.",
+          "story": "Nilo is already rehearsing his victory speech. Ada suggests putting in some practice of your own.",
+          "ending": "A new page in your training log makes Nilo put away his speech.",
+          "difficulty": "easy",
+          "weight": 1,
+          "requires": [
+            "main_companion_2",
+            "main_companion_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 750,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:exp_candy_xs": 1
+            }
+          },
+          "action": "train",
+          "amount": 1
+        },
+        {
+          "id": "main_companion_6",
+          "title": "Borrowed pencil",
+          "description": "Scan 2 different wild species.",
+          "story": "Mara sketches two shapes in the grass. She needs your Pokédex to identify them.",
+          "ending": "Both sketches now have names. Mara lets you keep the pencil.",
+          "difficulty": "easy",
+          "weight": 1,
+          "requires": [
+            "main_companion_2",
+            "main_companion_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 750,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:poke_ball": 1
+            }
+          },
+          "action": "scan",
+          "amount": 2
+        },
+        {
+          "id": "main_companion_7",
+          "title": "The first page",
+          "description": "Defeat 2 wild Pokémon.",
+          "story": "Lía has room for a small battle scene between the sketches. Give Mara something to draw.",
+          "ending": "The ink dries around two prints. In the corner, a wisp of smoke curls from a tiny workshop.",
+          "difficulty": "easy",
+          "weight": 1,
+          "requires": [
+            "main_companion_4",
+            "main_companion_5",
+            "main_companion_6"
+          ],
+          "rewards": {
+            "cobble_dollars": 750,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:cheri_berry": 2
+            }
+          },
+          "action": "defeat",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "First Steps",
+      "optional": false,
+      "missions": [
+        {
+          "id": "main_steps_1",
+          "title": "The shuttered workshop",
+          "description": "Harvest 4 ripe apricorns.",
+          "story": "The tiny workshop on page one has Tilo’s crooked chimney. He still has the original tools, but the fruit basket is empty.",
+          "ending": "Tilo cracks the first apricorn. The scent fills the workshop.",
+          "difficulty": "easy",
+          "weight": 1,
+          "requires": [
+            "main_companion_7"
+          ],
+          "rewards": {
+            "cobble_dollars": 750,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:poke_ball": 1
+            }
+          },
+          "action": "apricorn",
+          "amount": 4
+        },
+        {
+          "id": "main_steps_2",
+          "title": "A click in the hinge",
+          "description": "Craft 4 Poké Balls of any kind.",
+          "story": "Mara needs a row of finished Poké Balls to draw the clasps in motion.",
+          "ending": "Four little clicks. The clasps line up with four dots on the atlas.",
+          "difficulty": "easy",
+          "weight": 1,
+          "requires": [
+            "main_steps_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 750,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:potion": 1
+            }
+          },
+          "action": "craft_ball",
+          "amount": 4
+        },
+        {
+          "id": "main_steps_3",
+          "title": "Ink for the atlas",
+          "description": "Harvest 5 berries.",
+          "story": "The points have faded. Tilo knows a way to mix fresh ink from berry juice.",
+          "ending": "The ink reveals a trail leading away from the workshop.",
+          "difficulty": "easy",
+          "weight": 1,
+          "requires": [
+            "main_steps_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 750,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:oran_berry": 2
+            }
+          },
+          "action": "berry_yield",
+          "amount": 5
+        },
+        {
+          "id": "main_steps_4",
+          "title": "A splash of color",
+          "description": "Harvest apricorns of 2 different colors.",
+          "story": "Mara needs two colors for the fork in the trail. Check the apricorn trees.",
+          "ending": "Both paths are easy to follow now.",
+          "difficulty": "easy",
+          "weight": 1,
+          "requires": [
+            "main_steps_2",
+            "main_steps_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 750,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:cheri_berry": 2
+            }
+          },
+          "action": "apricorn",
+          "amount": 2,
+          "distinct": "apricorn"
+        },
+        {
+          "id": "main_steps_5",
+          "title": "Quiet at the fork",
+          "description": "Scan wild Pokémon of 2 different types.",
+          "story": "Lía hears rustling from both paths. Compare the types hiding nearby.",
+          "ending": "Two different types left tracks along the same trail.",
+          "difficulty": "easy",
+          "weight": 1,
+          "requires": [
+            "main_steps_2",
+            "main_steps_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 750,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:exp_candy_xs": 1
+            }
+          },
+          "action": "scan_entity",
+          "amount": 2,
+          "distinct": "pokemon_type"
+        },
+        {
+          "id": "main_steps_6",
+          "title": "The trail test",
+          "description": "Craft 4 Poké Balls of any kind. Catch 2 wild Pokémon.",
+          "story": "Nilo wants proof that your workshop skills hold up in the field.",
+          "ending": "Nilo grins and asks for a lesson at the workbench.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_steps_2",
+            "main_steps_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:great_ball": 1
+            }
+          },
+          "action": "craft_ball",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "craft_ball",
+              "amount": 4
+            },
+            {
+              "action": "catch",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "main_steps_7",
+          "title": "Field edition",
+          "description": "Catch 3 different wild species. Scan 3 different wild species.",
+          "story": "Lía needs three fresh records to illustrate the workshop manual.",
+          "ending": "Tilo stamps the workshop guide onto page two. On the back, six empty frames wait for a team.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_steps_4",
+            "main_steps_5",
+            "main_steps_6"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:super_potion": 1
+            }
+          },
+          "action": "catch_unique",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "catch_unique",
+              "amount": 3
+            },
+            {
+              "action": "scan",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "title": "A True Team",
+      "optional": false,
+      "missions": [
+        {
+          "id": "main_team_1",
+          "title": "The first warm-up",
+          "description": "Gain 2 Pokémon levels in battle across your team.",
+          "story": "Ada lays the six blank portraits on the grass. After a warm-up battle, she will sketch the first face.",
+          "ending": "The circles now carry the names of six positions.",
+          "difficulty": "easy",
+          "weight": 1,
+          "requires": [
+            "main_steps_7"
+          ],
+          "rewards": {
+            "cobble_dollars": 750,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:exp_candy_xs": 1
+            }
+          },
+          "action": "train",
+          "amount": 2
+        },
+        {
+          "id": "main_team_2",
+          "title": "Six seats",
+          "description": "Catch 6 different wild species.",
+          "story": "Mara wants a different face in every portrait. Find six species for her sketches.",
+          "ending": "Mara has to turn the paper sideways to fit the last pair of ears.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_team_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:great_ball": 1
+            }
+          },
+          "action": "catch_unique",
+          "amount": 6
+        },
+        {
+          "id": "main_team_3",
+          "title": "On the sidelines",
+          "description": "Level up 2 different Pokémon in battle.",
+          "story": "Nilo is keeping score. Let a couple of teammates get some practice.",
+          "ending": "Two chalk marks appear beside your name.",
+          "difficulty": "easy",
+          "weight": 1,
+          "requires": [
+            "main_team_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 750,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:potion": 1
+            }
+          },
+          "action": "train",
+          "amount": 2,
+          "distinct": "pokemon_uuid"
+        },
+        {
+          "id": "main_team_4",
+          "title": "Passing the baton",
+          "description": "Level up 3 different Pokémon in battle. Defeat 6 wild Pokémon.",
+          "story": "Ada sets up a relay. Give three partners a chance to shine.",
+          "ending": "The last runner crosses the line to thunderous applause.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_team_2",
+            "main_team_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:exp_candy_s": 1
+            }
+          },
+          "action": "train",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "train",
+              "amount": 3,
+              "distinct": "pokemon_uuid"
+            },
+            {
+              "action": "defeat",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "main_team_5",
+          "title": "Picnic for six",
+          "description": "Harvest 8 berries. Harvest 2 different kinds of berries.",
+          "story": "Tilo packed the plates and forgot the food. Learn what your new friends like.",
+          "ending": "The last plate is licked clean.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_team_2",
+            "main_team_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:sitrus_berry": 2
+            }
+          },
+          "action": "berry_yield",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "berry_yield",
+              "amount": 8
+            },
+            {
+              "action": "berry",
+              "amount": 2,
+              "distinct": "berry"
+            }
+          ]
+        },
+        {
+          "id": "main_team_6",
+          "title": "Rival on the radio",
+          "description": "Win 3 wild battles without catching the opponents. Earn 300 battle XP with your Pokémon.",
+          "story": "Zuri is broadcasting the practice matches. Can you keep up with Nilo’s three wins?",
+          "ending": "Zuri calls it a draw. Nilo asks for a rematch.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_team_2",
+            "main_team_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:revive": 1
+            }
+          },
+          "action": "wild_battle",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "wild_battle",
+              "amount": 3
+            },
+            {
+              "action": "train_xp",
+              "amount": 300
+            }
+          ]
+        },
+        {
+          "id": "main_team_7",
+          "title": "A portrait out of date",
+          "description": "Evolve a Pokémon. Scan 4 different wild species.",
+          "story": "Mara suspects one of the portraits is about to change. Help her document an evolution.",
+          "ending": "Ada finishes the sixth portrait. A compass rose appears where the edges of the sketches meet.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_team_4",
+            "main_team_5",
+            "main_team_6"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:exp_candy_s": 1
+            }
+          },
+          "action": "evolve",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "evolve",
+              "amount": 1
+            },
+            {
+              "action": "scan",
+              "amount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "routes",
+      "title": "Beyond the Trail",
+      "optional": false,
+      "missions": [
+        {
+          "id": "main_routes_1",
+          "title": "The wandering needle",
+          "description": "Catch wild Pokémon in 2 different biomes.",
+          "story": "The compass between the portraits spins in place. Lía needs two landmarks in different habitats to set it straight.",
+          "ending": "The needle points toward the next blank page.",
+          "difficulty": "easy",
+          "weight": 1,
+          "requires": [
+            "main_team_7"
+          ],
+          "rewards": {
+            "cobble_dollars": 750,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:poke_ball": 1
+            }
+          },
+          "action": "habitat_catch",
+          "amount": 2
+        },
+        {
+          "id": "main_routes_2",
+          "title": "Trail markers",
+          "description": "Harvest apricorns of 3 different colors. Harvest 8 ripe apricorns.",
+          "story": "Tilo marks each route with a color. Bring him a palette for three paths.",
+          "ending": "The new arrows still stand out in the rain.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_routes_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:great_ball": 1
+            }
+          },
+          "action": "apricorn",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "apricorn",
+              "amount": 3,
+              "distinct": "apricorn"
+            },
+            {
+              "action": "apricorn",
+              "amount": 8
+            }
+          ]
+        },
+        {
+          "id": "main_routes_3",
+          "title": "Field notes",
+          "description": "Scan 6 different wild species. Catch wild Pokémon of 2 different types.",
+          "story": "Lía wants to check whether the tracks on her map belong to different types.",
+          "ending": "Two overlapping trails finally make sense.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_routes_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:revive": 1
+            }
+          },
+          "action": "scan",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "scan",
+              "amount": 6
+            },
+            {
+              "action": "catch",
+              "amount": 2,
+              "distinct": "pokemon_type"
+            }
+          ]
+        },
+        {
+          "id": "main_routes_4",
+          "title": "Three patrols",
+          "description": "Catch wild Pokémon in 3 different biomes. Defeat 3 different wild species.",
+          "story": "Ada needs a report on wild encounters across three biomes to plan the next patrol.",
+          "ending": "Ada pencils three rest stops onto the map.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_routes_2",
+            "main_routes_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:super_potion": 1
+            }
+          },
+          "action": "habitat_catch",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "habitat_catch",
+              "amount": 3
+            },
+            {
+              "action": "defeat_unique",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "main_routes_5",
+          "title": "Trail mix",
+          "description": "Harvest 3 different kinds of berries. Craft 6 Poké Balls of any kind.",
+          "story": "Tilo has a recipe for long trips. Help him gather a range of flavors and fresh shells.",
+          "ending": "Each pack now has its own trail mix.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_routes_2",
+            "main_routes_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:sitrus_berry": 2
+            }
+          },
+          "action": "berry",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "berry",
+              "amount": 3,
+              "distinct": "berry"
+            },
+            {
+              "action": "craft_ball",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "main_routes_6",
+          "title": "An echo in the hills",
+          "description": "Defeat wild Pokémon of 4 different types. Earn 400 battle XP with your Pokémon.",
+          "story": "Zuri heard what sounded like four teams training. Help her compare the sounds.",
+          "ending": "Zuri plays back a recording of your calls, one echo at a time.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_routes_2",
+            "main_routes_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:exp_candy_s": 1
+            }
+          },
+          "action": "defeat",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "defeat",
+              "amount": 4,
+              "distinct": "pokemon_type"
+            },
+            {
+              "action": "train_xp",
+              "amount": 400
+            }
+          ]
+        },
+        {
+          "id": "main_routes_7",
+          "title": "The five crossings",
+          "description": "Catch wild Pokémon in 5 different biomes. Scan 10 different wild species. Craft 8 Poké Balls of any kind.",
+          "story": "Lía has joined the trails. Check all five crossings before she inks the map.",
+          "ending": "Lía joins the last two landmarks. A trail in the shape of a spiral leads off the edge of page four.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_routes_4",
+            "main_routes_5",
+            "main_routes_6"
+          ],
+          "rewards": {
+            "cobble_dollars": 3500,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:ultra_ball": 1
+            }
+          },
+          "action": "habitat_catch",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "habitat_catch",
+              "amount": 5
+            },
+            {
+              "action": "scan",
+              "amount": 10
+            },
+            {
+              "action": "craft_ball",
+              "amount": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evolution",
+      "title": "The Power of Evolution",
+      "optional": false,
+      "missions": [
+        {
+          "id": "main_evolution_1",
+          "title": "A ring in the rock",
+          "description": "Catch a new Pokémon and raise it 4 levels in battle.",
+          "story": "Mara traces the spiral at the end of your route. Follow one new partner through four levels and mark each turn together.",
+          "ending": "Four fresh rings fill the margin of her sketch.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_routes_7"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:exp_candy_s": 1
+            }
+          },
+          "action": "catch_train",
+          "amount": 4
+        },
+        {
+          "id": "main_evolution_2",
+          "title": "Slow and steady",
+          "description": "Level up 2 different Pokémon in battle. Earn 600 battle XP with your Pokémon.",
+          "story": "Ada asks the team to train at its own pace. She wants to know when each partner is ready.",
+          "ending": "Ada marks two growth spurts on the chart.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_evolution_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:super_potion": 1
+            }
+          },
+          "action": "train",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "train",
+              "amount": 2,
+              "distinct": "pokemon_uuid"
+            },
+            {
+              "action": "train_xp",
+              "amount": 600
+            }
+          ]
+        },
+        {
+          "id": "main_evolution_3",
+          "title": "The spiral garden",
+          "description": "Harvest 3 different kinds of berries. Harvest apricorns of 3 different colors.",
+          "story": "Tilo has been growing berries in concentric rows. Compare their colors with the rings in the stone.",
+          "ending": "A ring of ripe berries matches the curve of the carving.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_evolution_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:sitrus_berry": 2
+            }
+          },
+          "action": "berry",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "berry",
+              "amount": 3,
+              "distinct": "berry"
+            },
+            {
+              "action": "apricorn",
+              "amount": 3,
+              "distinct": "apricorn"
+            }
+          ]
+        },
+        {
+          "id": "main_evolution_4",
+          "title": "At the turning point",
+          "description": "Earn 800 battle XP with your Pokémon. Evolve 2 different Pokémon.",
+          "story": "Lía saw two flashes on the trail. Repeat the observation with your own team.",
+          "ending": "Two new outlines appear in Lía’s notebook.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_evolution_2",
+            "main_evolution_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:exp_candy_s": 1
+            }
+          },
+          "action": "train_xp",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "train_xp",
+              "amount": 800
+            },
+            {
+              "action": "evolve",
+              "amount": 2,
+              "distinct": "pokemon_uuid"
+            }
+          ]
+        },
+        {
+          "id": "main_evolution_5",
+          "title": "The missing link",
+          "description": "Level up 4 different Pokémon in battle. Scan 5 different wild species.",
+          "story": "Mara left gaps between her sketches for your training notes and field sightings.",
+          "ending": "The sketches read like frames in a film.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_evolution_2",
+            "main_evolution_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:great_ball": 1
+            }
+          },
+          "action": "train",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "train",
+              "amount": 4,
+              "distinct": "pokemon_uuid"
+            },
+            {
+              "action": "scan",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "main_evolution_6",
+          "title": "Practice under pressure",
+          "description": "Defeat wild Pokémon of 6 different types. Win 8 wild battles without catching the opponents. Gain 6 Pokémon levels in battle across your team.",
+          "story": "Nilo has drawn up a practice bracket. Help him compare different kinds of opponents.",
+          "ending": "Nilo circles a surprising result and challenges you to explain it.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_evolution_2",
+            "main_evolution_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 3500,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:hyper_potion": 1
+            }
+          },
+          "action": "defeat",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "defeat",
+              "amount": 6,
+              "distinct": "pokemon_type"
+            },
+            {
+              "action": "wild_battle",
+              "amount": 8
+            },
+            {
+              "action": "train",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "main_evolution_7",
+          "title": "The moving picture",
+          "description": "Evolve 3 different Pokémon. Catch 5 different wild species. Defeat 8 different wild species.",
+          "story": "Mara needs three transformations and a cast of wild rivals to animate the spiral.",
+          "ending": "Flip page five and the sketches of your partner seem to move. A ribbon of colors slips out of the binding.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_evolution_4",
+            "main_evolution_5",
+            "main_evolution_6"
+          ],
+          "rewards": {
+            "cobble_dollars": 3500,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:ultra_ball": 1
+            }
+          },
+          "action": "evolve",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "evolve",
+              "amount": 3,
+              "distinct": "pokemon_uuid"
+            },
+            {
+              "action": "catch_unique",
+              "amount": 5
+            },
+            {
+              "action": "defeat_unique",
+              "amount": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "specialist",
+      "title": "Pokémon Specialist",
+      "optional": false,
+      "missions": [
+        {
+          "id": "main_specialist_1",
+          "title": "The color bracket",
+          "description": "Catch wild Pokémon of 4 different types. Defeat 8 wild Pokémon.",
+          "story": "The ribbon on page five is a ticket to Ada’s Spectrum Cup. The judges want to see how you adapt to different types.",
+          "ending": "Four stripes appear on your tournament sash.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_evolution_7"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:super_potion": 1
+            }
+          },
+          "action": "catch",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "catch",
+              "amount": 4,
+              "distinct": "pokemon_type"
+            },
+            {
+              "action": "defeat",
+              "amount": 8
+            }
+          ]
+        },
+        {
+          "id": "main_specialist_2",
+          "title": "Read the field",
+          "description": "Scan wild Pokémon of 5 different types. Win 6 wild battles without catching the opponents.",
+          "story": "Lía will commentate on the next round. Give her a few examples of different types in action.",
+          "ending": "Lía practices her lines while the crowd gathers.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_specialist_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:sitrus_berry": 2
+            }
+          },
+          "action": "scan_entity",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "scan_entity",
+              "amount": 5,
+              "distinct": "pokemon_type"
+            },
+            {
+              "action": "wild_battle",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "main_specialist_3",
+          "title": "A corner for every type",
+          "description": "Catch wild Pokémon in 3 different biomes. Harvest 10 ripe apricorns. Harvest 8 berries.",
+          "story": "Tilo is setting up practice areas. Help him pick locations and set aside supplies.",
+          "ending": "Colored flags now mark the practice areas.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_specialist_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:great_ball": 1
+            }
+          },
+          "action": "habitat_catch",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "habitat_catch",
+              "amount": 3
+            },
+            {
+              "action": "apricorn",
+              "amount": 10
+            },
+            {
+              "action": "berry_yield",
+              "amount": 8
+            }
+          ]
+        },
+        {
+          "id": "main_specialist_4",
+          "title": "The substitute",
+          "description": "Level up 4 different Pokémon in battle. Defeat 6 different wild species.",
+          "story": "One of Nilo’s starters needs a break. Show him how you share the workload.",
+          "ending": "Nilo writes a new lineup on the back of his ticket.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_specialist_2",
+            "main_specialist_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:revive": 1
+            }
+          },
+          "action": "train",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "train",
+              "amount": 4,
+              "distinct": "pokemon_uuid"
+            },
+            {
+              "action": "defeat_unique",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "main_specialist_5",
+          "title": "The challenger’s colors",
+          "description": "Defeat wild Pokémon of 7 different types. Earn 1500 battle XP with your Pokémon. Catch a new Pokémon and raise it 5 levels in battle.",
+          "story": "Ada invites a newcomer onto the field. Find a fresh partner for the semifinal.",
+          "ending": "The newcomer earns a standing ovation.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_specialist_2",
+            "main_specialist_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 3500,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:ultra_ball": 1
+            }
+          },
+          "action": "defeat",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "defeat",
+              "amount": 7,
+              "distinct": "pokemon_type"
+            },
+            {
+              "action": "train_xp",
+              "amount": 1500
+            },
+            {
+              "action": "catch_train",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "main_specialist_6",
+          "title": "A call from the stands",
+          "description": "Scan wild Pokémon of 9 different types. Catch 6 different wild species. Win 10 wild battles without catching the opponents.",
+          "story": "Zuri has a listener challenge for you. Can you spot more types than you bring to battle?",
+          "ending": "Listeners send in their own field guides for the next broadcast.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_specialist_2",
+            "main_specialist_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 3500,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:hyper_potion": 1
+            }
+          },
+          "action": "scan_entity",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "scan_entity",
+              "amount": 9,
+              "distinct": "pokemon_type"
+            },
+            {
+              "action": "catch_unique",
+              "amount": 6
+            },
+            {
+              "action": "wild_battle",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "main_specialist_7",
+          "title": "The Spectrum Cup",
+          "description": "Catch wild Pokémon of 8 different types. Level up 6 different Pokémon in battle. Scan 12 different wild species.",
+          "story": "Ada sets the final test. Read the field, recruit across types and train a full team.",
+          "ending": "Ada seals page six with the cup emblem. An invitation to the expedition is tucked beneath the seal.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_specialist_4",
+            "main_specialist_5",
+            "main_specialist_6"
+          ],
+          "rewards": {
+            "cobble_dollars": 3500,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:ultra_ball": 1
+            }
+          },
+          "action": "catch",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "catch",
+              "amount": 8,
+              "distinct": "pokemon_type"
+            },
+            {
+              "action": "train",
+              "amount": 6,
+              "distinct": "pokemon_uuid"
+            },
+            {
+              "action": "scan",
+              "amount": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expedition",
+      "title": "Advanced Expedition",
+      "optional": false,
+      "missions": [
+        {
+          "id": "main_expedition_1",
+          "title": "The last supply stop",
+          "description": "Craft 12 Poké Balls of any kind. Harvest 15 berries. Harvest apricorns of 3 different colors.",
+          "story": "Inside the invitation, Tilo finds the coordinates of a supply cache. Pack enough for the walk to the first camp.",
+          "ending": "The team sets out before first light.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_specialist_7"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:great_ball": 1
+            }
+          },
+          "action": "craft_ball",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "craft_ball",
+              "amount": 12
+            },
+            {
+              "action": "berry_yield",
+              "amount": 15
+            },
+            {
+              "action": "apricorn",
+              "amount": 3,
+              "distinct": "apricorn"
+            }
+          ]
+        },
+        {
+          "id": "main_expedition_2",
+          "title": "Signal check",
+          "description": "Catch wild Pokémon in 3 different biomes. Scan wild Pokémon of 6 different types.",
+          "story": "Zuri wants your field reports to reach every camp along the route.",
+          "ending": "Three camps answer through the static.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_expedition_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:revive": 1
+            }
+          },
+          "action": "habitat_catch",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "habitat_catch",
+              "amount": 3
+            },
+            {
+              "action": "scan_entity",
+              "amount": 6,
+              "distinct": "pokemon_type"
+            }
+          ]
+        },
+        {
+          "id": "main_expedition_3",
+          "title": "The valley census",
+          "description": "Scan 15 different wild species. Catch 8 different wild species. Catch wild Pokémon in 4 different biomes.",
+          "story": "Lía found an empty census book at the station. Survey the valley for the next expedition.",
+          "ending": "The old ledger has its first new entries in years.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_expedition_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 3500,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:ultra_ball": 1
+            }
+          },
+          "action": "scan",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "scan",
+              "amount": 15
+            },
+            {
+              "action": "catch_unique",
+              "amount": 8
+            },
+            {
+              "action": "habitat_catch",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "main_expedition_4",
+          "title": "Night watch",
+          "description": "Win 14 wild battles without catching the opponents. Defeat 12 different wild species. Gain 9 Pokémon levels in battle across your team.",
+          "story": "Ada is assigning night watches. She wants everyone prepared before the next shift.",
+          "ending": "The watch changes hands without a hitch.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_expedition_2",
+            "main_expedition_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 3500,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:hyper_potion": 1
+            }
+          },
+          "action": "wild_battle",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "wild_battle",
+              "amount": 14
+            },
+            {
+              "action": "defeat_unique",
+              "amount": 12
+            },
+            {
+              "action": "train",
+              "amount": 9
+            }
+          ]
+        },
+        {
+          "id": "main_expedition_5",
+          "title": "Supplies by balloon",
+          "description": "Craft 3 kinds of Poké Balls. Harvest apricorns of 5 different colors. Harvest 4 different kinds of berries.",
+          "story": "Tilo is sending two supply crates to the ridge. Pack a selection for the team above.",
+          "ending": "A green flare confirms the balloon has arrived.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_expedition_2",
+            "main_expedition_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 3500,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:ultra_ball": 1
+            }
+          },
+          "action": "craft_ball",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "craft_ball",
+              "amount": 3,
+              "distinct": "item"
+            },
+            {
+              "action": "apricorn",
+              "amount": 5,
+              "distinct": "apricorn"
+            },
+            {
+              "action": "berry",
+              "amount": 4,
+              "distinct": "berry"
+            }
+          ]
+        },
+        {
+          "id": "main_expedition_6",
+          "title": "New trail leaders",
+          "description": "Catch a new Pokémon and raise it 7 levels in battle. Level up 5 different Pokémon in battle. Defeat wild Pokémon of 8 different types.",
+          "story": "Nilo asks you to prepare two squads for the final crossing. Let a new recruit set the pace.",
+          "ending": "The lead squad signals that the path is clear.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_expedition_2",
+            "main_expedition_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 3500,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:hyper_potion": 1
+            }
+          },
+          "action": "catch_train",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "catch_train",
+              "amount": 7
+            },
+            {
+              "action": "train",
+              "amount": 5,
+              "distinct": "pokemon_uuid"
+            },
+            {
+              "action": "defeat",
+              "amount": 8,
+              "distinct": "pokemon_type"
+            }
+          ]
+        },
+        {
+          "id": "main_expedition_7",
+          "title": "The eight camps",
+          "description": "Catch wild Pokémon in 8 different biomes. Catch 12 different wild species. Scan 16 different wild species. Evolve 4 different Pokémon.",
+          "story": "Lía spreads out the map. Connect the camps and record how the team changes on the way.",
+          "ending": "Eight lights shine on page seven. From the last camp you can finally see the shape they draw together.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_expedition_4",
+            "main_expedition_5",
+            "main_expedition_6"
+          ],
+          "rewards": {
+            "cobble_dollars": 14000,
+            "rare_candy": 4,
+            "items": {
+              "cobblemon:ultra_ball": 2,
+              "cobblemon:exp_candy_l": 1
+            }
+          },
+          "action": "habitat_catch",
+          "amount": 4,
+          "objectives": [
+            {
+              "action": "habitat_catch",
+              "amount": 8
+            },
+            {
+              "action": "catch_unique",
+              "amount": 12
+            },
+            {
+              "action": "scan",
+              "amount": 16
+            },
+            {
+              "action": "evolve",
+              "amount": 4,
+              "distinct": "pokemon_uuid"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "master",
+      "title": "Field Master",
+      "optional": false,
+      "missions": [
+        {
+          "id": "main_master_1",
+          "title": "A blank byline",
+          "description": "Catch 3 wild Pokémon. Level up 3 different Pokémon in battle. Win 5 wild battles without catching the opponents.",
+          "story": "Mara folds the map along the lines between the eight camps. It becomes a book small enough for a new trainer. Show them how to begin.",
+          "ending": "Mara gives you her pencil again. This time you write the lesson.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_expedition_7"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:exp_candy_s": 1
+            }
+          },
+          "action": "catch",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "catch",
+              "amount": 3
+            },
+            {
+              "action": "train",
+              "amount": 3,
+              "distinct": "pokemon_uuid"
+            },
+            {
+              "action": "wild_battle",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "main_master_2",
+          "title": "The next generation",
+          "description": "Catch a new Pokémon and raise it 8 levels in battle. Level up 6 different Pokémon in battle. Defeat 10 different wild species.",
+          "story": "Ada hands you the whistle. Build a practice session around your newest recruit.",
+          "ending": "The old coach joins the students for one last lap.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_master_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 3500,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:ultra_ball": 1
+            }
+          },
+          "action": "catch_train",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "catch_train",
+              "amount": 8
+            },
+            {
+              "action": "train",
+              "amount": 6,
+              "distinct": "pokemon_uuid"
+            },
+            {
+              "action": "defeat_unique",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "main_master_3",
+          "title": "All the colors of home",
+          "description": "Catch wild Pokémon of 10 different types. Scan wild Pokémon of 12 different types. Catch wild Pokémon in 5 different biomes.",
+          "story": "Lía wants a color key that works wherever the atlas travels.",
+          "ending": "The map glows with familiar colors.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_master_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 3500,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:hyper_potion": 1
+            }
+          },
+          "action": "catch",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "catch",
+              "amount": 10,
+              "distinct": "pokemon_type"
+            },
+            {
+              "action": "scan_entity",
+              "amount": 12,
+              "distinct": "pokemon_type"
+            },
+            {
+              "action": "habitat_catch",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "main_master_4",
+          "title": "A promise to the ridge",
+          "description": "Evolve 5 different Pokémon. Defeat wild Pokémon of 10 different types. Earn 2500 battle XP with your Pokémon.",
+          "story": "Nilo wants one last field challenge before you both head home.",
+          "ending": "Nilo offers a handshake and promises another season.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_master_2",
+            "main_master_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 3500,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:ultra_ball": 1
+            }
+          },
+          "action": "evolve",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "evolve",
+              "amount": 5,
+              "distinct": "pokemon_uuid"
+            },
+            {
+              "action": "defeat",
+              "amount": 10,
+              "distinct": "pokemon_type"
+            },
+            {
+              "action": "train_xp",
+              "amount": 2500
+            }
+          ]
+        },
+        {
+          "id": "main_master_5",
+          "title": "Return to the workshop",
+          "description": "Craft 20 Poké Balls of any kind. Harvest apricorns of 5 different colors. Harvest 22 berries.",
+          "story": "Tilo is reopening the workshop for the next class. Leave enough supplies for a full course.",
+          "ending": "The shutters swing open. Two students are already waiting.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_master_2",
+            "main_master_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 3500,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:hyper_potion": 1
+            }
+          },
+          "action": "craft_ball",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "craft_ball",
+              "amount": 20
+            },
+            {
+              "action": "apricorn",
+              "amount": 5,
+              "distinct": "apricorn"
+            },
+            {
+              "action": "berry_yield",
+              "amount": 22
+            }
+          ]
+        },
+        {
+          "id": "main_master_6",
+          "title": "A live finale",
+          "description": "Win 16 wild battles without catching the opponents. Scan 18 different wild species. Gain 12 Pokémon levels in battle across your team.",
+          "story": "Zuri has invited the whole route to listen. Recreate the excitement of your first field report.",
+          "ending": "For a moment, every camp on the route is cheering together.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_master_2",
+            "main_master_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 3500,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:hyper_potion": 1
+            }
+          },
+          "action": "wild_battle",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "wild_battle",
+              "amount": 16
+            },
+            {
+              "action": "scan",
+              "amount": 18
+            },
+            {
+              "action": "train",
+              "amount": 12
+            }
+          ]
+        },
+        {
+          "id": "main_master_7",
+          "title": "The lost atlas",
+          "description": "Catch 24 different wild species. Scan 28 different wild species. Defeat 18 different wild species. Earn 5000 battle XP with your Pokémon.",
+          "story": "Lía leaves the last page to you. Bring together your discoveries, your battles and the work of your team.",
+          "ending": "The two prints from the first page reappear on the cover. Lía hands the finished atlas to your apprentice, who opens it beside a new partner.",
+          "difficulty": "elite",
+          "weight": 1,
+          "requires": [
+            "main_master_4",
+            "main_master_5",
+            "main_master_6"
+          ],
+          "rewards": {
+            "cobble_dollars": 26000,
+            "rare_candy": 8,
+            "items": {
+              "cobblemon:exp_candy_xl": 3
+            }
+          },
+          "action": "catch_unique",
+          "amount": 4,
+          "objectives": [
+            {
+              "action": "catch_unique",
+              "amount": 24
+            },
+            {
+              "action": "scan",
+              "amount": 28
+            },
+            {
+              "action": "defeat_unique",
+              "amount": 18
+            },
+            {
+              "action": "train_xp",
+              "amount": 5000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orchard",
+      "title": "The Shelter Orchard",
+      "optional": true,
+      "missions": [
+        {
+          "id": "main_orchard_1",
+          "title": "A basket of colors",
+          "description": "Harvest 3 different kinds of berries.",
+          "story": "Alba wants the youngest patients to pick their own breakfast.",
+          "ending": "A tiny paw picks the ripest fruit.",
+          "difficulty": "easy",
+          "weight": 1,
+          "requires": [
+            "main_steps_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 750,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:oran_berry": 2
+            }
+          },
+          "action": "berry",
+          "amount": 3,
+          "distinct": "berry"
+        },
+        {
+          "id": "main_orchard_2",
+          "title": "The traveling kitchen",
+          "description": "Harvest 15 berries. Harvest 8 ripe apricorns.",
+          "story": "The rescue crew missed dinner. Alba has a plan for the road.",
+          "ending": "Everyone gets a warm meal.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_orchard_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:sitrus_berry": 2
+            }
+          },
+          "action": "berry_yield",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "berry_yield",
+              "amount": 15
+            },
+            {
+              "action": "apricorn",
+              "amount": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school",
+      "title": "Training School",
+      "optional": true,
+      "missions": [
+        {
+          "id": "main_school_1",
+          "title": "The whistle",
+          "description": "Catch a wild Pokémon. Win a wild battle without catching the opponent.",
+          "story": "Ada needs a volunteer for the first practice round.",
+          "ending": "The class repeats your signal.",
+          "difficulty": "easy",
+          "weight": 1,
+          "requires": [
+            "main_companion_7"
+          ],
+          "rewards": {
+            "cobble_dollars": 750,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:exp_candy_xs": 1
+            }
+          },
+          "action": "catch",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "catch",
+              "amount": 1
+            },
+            {
+              "action": "wild_battle",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "main_school_2",
+          "title": "Trust exercise",
+          "description": "Catch a new Pokémon and raise it 7 levels in battle. Win 5 wild battles without catching the opponents.",
+          "story": "Ada challenges you to take one newcomer through the whole course.",
+          "ending": "Your partner runs the course by heart.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_school_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 3500,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:ultra_ball": 1
+            }
+          },
+          "action": "catch_train",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "catch_train",
+              "amount": 7
+            },
+            {
+              "action": "wild_battle",
+              "amount": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "champions",
+      "title": "The Ultimate Team",
+      "optional": true,
+      "missions": [
+        {
+          "id": "main_champions_1",
+          "title": "Open tryouts",
+          "description": "Level up 6 different Pokémon in battle.",
+          "story": "Zuri is covering the regional cup. Give each partner a turn.",
+          "ending": "Six names appear on the scoreboard.",
+          "difficulty": "normal",
+          "weight": 1,
+          "requires": [
+            "main_team_7"
+          ],
+          "rewards": {
+            "cobble_dollars": 1750,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:exp_candy_s": 1
+            }
+          },
+          "action": "train",
+          "amount": 6,
+          "distinct": "pokemon_uuid"
+        },
+        {
+          "id": "main_champions_2",
+          "title": "The stadium roars",
+          "description": "Win 25 wild battles without catching the opponents. Level up 6 different Pokémon in battle. Defeat wild Pokémon of 10 different types. Evolve 3 different Pokémon.",
+          "story": "The underdogs have one last training camp before the final. Ada calls you to lead it.",
+          "ending": "The stands rise for the team nobody expected to win.",
+          "difficulty": "elite",
+          "weight": 1,
+          "requires": [
+            "main_champions_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 26000,
+            "rare_candy": 8,
+            "items": {
+              "cobblemon:ultra_ball": 3,
+              "cobblemon:exp_candy_xl": 1
+            }
+          },
+          "action": "wild_battle",
+          "amount": 4,
+          "objectives": [
+            {
+              "action": "wild_battle",
+              "amount": 25
+            },
+            {
+              "action": "train",
+              "amount": 6,
+              "distinct": "pokemon_uuid"
+            },
+            {
+              "action": "defeat",
+              "amount": 10,
+              "distinct": "pokemon_type"
+            },
+            {
+              "action": "evolve",
+              "amount": 3,
+              "distinct": "pokemon_uuid"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legends",
+      "title": "Following Legends",
+      "optional": true,
+      "missions": [
+        {
+          "id": "main_legends_1",
+          "title": "Beyond the campfire",
+          "description": "Catch a Legendary Pokémon.",
+          "story": "Lía wonders if the oldest tales in the atlas are true. Seek a legend in your world.",
+          "ending": "A tale becomes a field record.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_companion_7"
+          ],
+          "rewards": {
+            "cobble_dollars": 14000,
+            "rare_candy": 4,
+            "items": {
+              "cobblemon:max_potion": 1,
+              "cobblemon:exp_candy_xl": 2
+            }
+          },
+          "action": "catch_unique",
+          "amount": 1,
+          "filters": {
+            "category": "legendary"
+          }
+        },
+        {
+          "id": "main_legends_2",
+          "title": "The living archive",
+          "description": "Catch 3 different Legendary species.",
+          "story": "Lía has three empty frames in the hall of discoveries.",
+          "ending": "Three distinct legends now share a wall.",
+          "difficulty": "elite",
+          "weight": 1,
+          "requires": [
+            "main_legends_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 26000,
+            "rare_candy": 8,
+            "items": {
+              "cobblemon:max_potion": 2
+            }
+          },
+          "action": "catch_unique",
+          "amount": 3,
+          "filters": {
+            "category": "legendary"
+          }
+        }
+      ]
+    },
+    {
+      "id": "storm",
+      "title": "Three Storms",
+      "optional": true,
+      "missions": [
+        {
+          "id": "main_storm_1",
+          "title": "Field notes · Three Storms",
+          "description": "Scan 4 different wild Flying-type species. Catch wild Pokémon in 3 different biomes.",
+          "story": "Luz — Three winds meet above the ridge. Chart their paths.",
+          "ending": "Three tracks lead away from camp.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_routes_7"
+          ],
+          "rewards": {
+            "cobble_dollars": 3500,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:hyper_potion": 1
+            }
+          },
+          "action": "scan",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "scan",
+              "amount": 4,
+              "filters": {
+                "pokemon_type": "flying"
+              }
+            },
+            {
+              "action": "habitat_catch",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "main_storm_2",
+          "title": "Frost on the mast",
+          "description": "Catch Articuno.",
+          "story": "Luz — A blue feather froze the compass.",
+          "ending": "Articuno joins the expedition.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_storm_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 14000,
+            "rare_candy": 4,
+            "items": {
+              "cobblemon:ultra_ball": 2,
+              "cobblemon:exp_candy_l": 1
+            }
+          },
+          "action": "catch_unique",
+          "amount": 1,
+          "filters": {
+            "category": "legendary",
+            "species": "cobblemon:articuno"
+          }
+        },
+        {
+          "id": "main_storm_3",
+          "title": "Static in the clouds",
+          "description": "Catch Zapdos.",
+          "story": "Luz — A golden flash interrupted the radio show.",
+          "ending": "Zapdos joins the expedition.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_storm_2"
+          ],
+          "rewards": {
+            "cobble_dollars": 14000,
+            "rare_candy": 4,
+            "items": {
+              "cobblemon:ultra_ball": 3,
+              "cobblemon:hyper_potion": 1
+            }
+          },
+          "action": "catch_unique",
+          "amount": 1,
+          "filters": {
+            "category": "legendary",
+            "species": "cobblemon:zapdos"
+          }
+        },
+        {
+          "id": "main_storm_4",
+          "title": "The last ember",
+          "description": "Catch Moltres.",
+          "story": "Luz — One fiery trail remains above the summit.",
+          "ending": "The three winds carry the gliders home.",
+          "difficulty": "elite",
+          "weight": 1,
+          "requires": [
+            "main_storm_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 26000,
+            "rare_candy": 8,
+            "items": {
+              "cobblemon:ultra_ball": 3,
+              "cobblemon:exp_candy_xl": 1
+            }
+          },
+          "action": "catch_unique",
+          "amount": 1,
+          "filters": {
+            "category": "legendary",
+            "species": "cobblemon:moltres"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tower",
+      "title": "The Bell Tower",
+      "optional": true,
+      "missions": [
+        {
+          "id": "main_tower_1",
+          "title": "Field notes · The Bell Tower",
+          "description": "Win 9 wild battles without catching the opponents. Harvest 4 different kinds of berries.",
+          "story": "Nilo — The bells fell silent. Take an offering and guard the road.",
+          "ending": "Three tracks lead away from camp.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_evolution_7"
+          ],
+          "rewards": {
+            "cobble_dollars": 3500,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:hyper_potion": 1
+            }
+          },
+          "action": "wild_battle",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "wild_battle",
+              "amount": 9
+            },
+            {
+              "action": "berry",
+              "amount": 4,
+              "distinct": "berry"
+            }
+          ]
+        },
+        {
+          "id": "main_tower_2",
+          "title": "Thunder at the gate",
+          "description": "Catch Raikou.",
+          "story": "Nilo — Thunder answers the first bell.",
+          "ending": "Raikou joins the expedition.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_tower_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 14000,
+            "rare_candy": 4,
+            "items": {
+              "cobblemon:ultra_ball": 2,
+              "cobblemon:exp_candy_l": 1
+            }
+          },
+          "action": "catch_unique",
+          "amount": 1,
+          "filters": {
+            "category": "legendary",
+            "species": "cobblemon:raikou"
+          }
+        },
+        {
+          "id": "main_tower_3",
+          "title": "Cinders on the stairs",
+          "description": "Catch Entei.",
+          "story": "Nilo — Warm footprints lead up the tower.",
+          "ending": "Entei joins the expedition.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_tower_2"
+          ],
+          "rewards": {
+            "cobble_dollars": 14000,
+            "rare_candy": 4,
+            "items": {
+              "cobblemon:ultra_ball": 3,
+              "cobblemon:hyper_potion": 1
+            }
+          },
+          "action": "catch_unique",
+          "amount": 1,
+          "filters": {
+            "category": "legendary",
+            "species": "cobblemon:entei"
+          }
+        },
+        {
+          "id": "main_tower_4",
+          "title": "A crystal note",
+          "description": "Catch Suicune.",
+          "story": "Nilo — A ribbon glides over the water below.",
+          "ending": "The three bells ring out over the valley.",
+          "difficulty": "elite",
+          "weight": 1,
+          "requires": [
+            "main_tower_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 26000,
+            "rare_candy": 8,
+            "items": {
+              "cobblemon:ultra_ball": 3,
+              "cobblemon:exp_candy_xl": 1
+            }
+          },
+          "action": "catch_unique",
+          "amount": 1,
+          "filters": {
+            "category": "legendary",
+            "species": "cobblemon:suicune"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tides",
+      "title": "The Pulse of the Tides",
+      "optional": true,
+      "missions": [
+        {
+          "id": "main_tides_1",
+          "title": "Field notes · The Pulse of the Tides",
+          "description": "Scan 5 different wild Water-type species. Scan 3 different wild Ground-type species.",
+          "story": "Ivo — Survey the coast before the next high tide.",
+          "ending": "Three tracks lead away from camp.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_specialist_7"
+          ],
+          "rewards": {
+            "cobble_dollars": 3500,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:hyper_potion": 1
+            }
+          },
+          "action": "scan",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "scan",
+              "amount": 5,
+              "filters": {
+                "pokemon_type": "water"
+              }
+            },
+            {
+              "action": "scan",
+              "amount": 3,
+              "filters": {
+                "pokemon_type": "ground"
+              }
+            }
+          ]
+        },
+        {
+          "id": "main_tides_2",
+          "title": "Rising waters",
+          "description": "Catch Kyogre.",
+          "story": "Ivo — The surf is climbing the lighthouse steps.",
+          "ending": "Kyogre joins the expedition.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_tides_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 14000,
+            "rare_candy": 4,
+            "items": {
+              "cobblemon:ultra_ball": 2,
+              "cobblemon:exp_candy_l": 1
+            }
+          },
+          "action": "catch_unique",
+          "amount": 1,
+          "filters": {
+            "category": "legendary",
+            "species": "cobblemon:kyogre"
+          }
+        },
+        {
+          "id": "main_tides_3",
+          "title": "A moving coastline",
+          "description": "Catch Groudon.",
+          "story": "Ivo — The seabed has risen from the waves.",
+          "ending": "Groudon joins the expedition.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_tides_2"
+          ],
+          "rewards": {
+            "cobble_dollars": 14000,
+            "rare_candy": 4,
+            "items": {
+              "cobblemon:ultra_ball": 3,
+              "cobblemon:hyper_potion": 1
+            }
+          },
+          "action": "catch_unique",
+          "amount": 1,
+          "filters": {
+            "category": "legendary",
+            "species": "cobblemon:groudon"
+          }
+        },
+        {
+          "id": "main_tides_4",
+          "title": "Eye of the storm",
+          "description": "Catch Rayquaza.",
+          "story": "Ivo — An emerald streak cuts through the clouds.",
+          "ending": "The ocean returns to its old boundaries.",
+          "difficulty": "elite",
+          "weight": 1,
+          "requires": [
+            "main_tides_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 26000,
+            "rare_candy": 8,
+            "items": {
+              "cobblemon:ultra_ball": 3,
+              "cobblemon:exp_candy_xl": 1
+            }
+          },
+          "action": "catch_unique",
+          "amount": 1,
+          "filters": {
+            "category": "legendary",
+            "species": "cobblemon:rayquaza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cosmos",
+      "title": "Clock of the Stars",
+      "optional": true,
+      "missions": [
+        {
+          "id": "main_cosmos_1",
+          "title": "Field notes · Clock of the Stars",
+          "description": "Scan wild Pokémon of 10 different types. Earn 1500 battle XP with your Pokémon.",
+          "story": "Lía — Compare the atlas to the sky. A star is missing.",
+          "ending": "Three tracks lead away from camp.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_expedition_7"
+          ],
+          "rewards": {
+            "cobble_dollars": 3500,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:hyper_potion": 1
+            }
+          },
+          "action": "scan_entity",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "scan_entity",
+              "amount": 10,
+              "distinct": "pokemon_type"
+            },
+            {
+              "action": "train_xp",
+              "amount": 1500
+            }
+          ]
+        },
+        {
+          "id": "main_cosmos_2",
+          "title": "The missing second",
+          "description": "Catch Dialga.",
+          "story": "Lía — Every clock skipped a beat at dawn.",
+          "ending": "Dialga joins the expedition.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_cosmos_1"
+          ],
+          "rewards": {
+            "cobble_dollars": 14000,
+            "rare_candy": 4,
+            "items": {
+              "cobblemon:ultra_ball": 2,
+              "cobblemon:exp_candy_l": 1
+            }
+          },
+          "action": "catch_unique",
+          "amount": 1,
+          "filters": {
+            "category": "legendary",
+            "species": "cobblemon:dialga"
+          }
+        },
+        {
+          "id": "main_cosmos_3",
+          "title": "A folded road",
+          "description": "Catch Palkia.",
+          "story": "Lía — Two distant camps cast the same shadow.",
+          "ending": "Palkia joins the expedition.",
+          "difficulty": "hard",
+          "weight": 1,
+          "requires": [
+            "main_cosmos_2"
+          ],
+          "rewards": {
+            "cobble_dollars": 14000,
+            "rare_candy": 4,
+            "items": {
+              "cobblemon:ultra_ball": 3,
+              "cobblemon:hyper_potion": 1
+            }
+          },
+          "action": "catch_unique",
+          "amount": 1,
+          "filters": {
+            "category": "legendary",
+            "species": "cobblemon:palkia"
+          }
+        },
+        {
+          "id": "main_cosmos_4",
+          "title": "The other horizon",
+          "description": "Catch Giratina.",
+          "story": "Lía — The lost star shines in the reflection of the lake.",
+          "ending": "The sky and the atlas match once more.",
+          "difficulty": "elite",
+          "weight": 1,
+          "requires": [
+            "main_cosmos_3"
+          ],
+          "rewards": {
+            "cobble_dollars": 26000,
+            "rare_candy": 8,
+            "items": {
+              "cobblemon:ultra_ball": 3,
+              "cobblemon:exp_candy_xl": 1
+            }
+          },
+          "action": "catch_unique",
+          "amount": 1,
+          "filters": {
+            "category": "legendary",
+            "species": "cobblemon:giratina"
+          }
+        }
+      ]
+    }
+  ]
+}

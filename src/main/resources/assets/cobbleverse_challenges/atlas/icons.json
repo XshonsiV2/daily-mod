@@ -1,0 +1,5196 @@
+{
+  "field_arena_01": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "field_arena_02": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_arena_03": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/bolt.png"
+  },
+  "field_arena_04": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "field_arena_05": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "field_arena_06": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "field_badge": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/berry.png"
+  },
+  "field_banner_black": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:black_apricorn"
+  },
+  "field_banner_blue": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:blue_apricorn"
+  },
+  "field_banner_green": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:green_apricorn"
+  },
+  "field_banner_pink": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:pink_apricorn"
+  },
+  "field_banner_red": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:red_apricorn"
+  },
+  "field_banner_white": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:white_apricorn"
+  },
+  "field_banner_yellow": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:yellow_apricorn"
+  },
+  "field_bell": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_bento": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png"
+  },
+  "field_bloom": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "field_boots": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/compass.png"
+  },
+  "field_botany_aspear": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:aspear_berry"
+  },
+  "field_botany_cheri": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:cheri_berry"
+  },
+  "field_botany_chesto": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:chesto_berry"
+  },
+  "field_botany_oran": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:oran_berry"
+  },
+  "field_botany_pecha": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:pecha_berry"
+  },
+  "field_botany_persim": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:persim_berry"
+  },
+  "field_botany_rawst": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:rawst_berry"
+  },
+  "field_botany_sitrus": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:sitrus_berry"
+  },
+  "field_breeze": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_camp": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/berry.png"
+  },
+  "field_camp_beach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_camp_birch_forest": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_camp_desert": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_camp_forest": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_camp_meadow": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_camp_plains": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_camp_river": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_camp_savanna": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_camp_swamp": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_camp_taiga": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_caps_01": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_caps_02": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "field_caps_03": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "field_caps_04": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "field_caps_05": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "field_census_01": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_census_02": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png"
+  },
+  "field_census_03": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/feather.png"
+  },
+  "field_census_04": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_census_05": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/book.png"
+  },
+  "field_champion": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_cliff": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/compass.png"
+  },
+  "field_cloak": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_clock": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "field_crown": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "field_crystal": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "field_cup": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_cup_bug": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_cup_dark": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_cup_dragon": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_cup_electric": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_cup_fairy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_cup_fighting": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_cup_fire": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_cup_flying": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_cup_ghost": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_cup_grass": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_cup_ground": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_cup_ice": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_cup_normal": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_cup_poison": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_cup_psychic": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_cup_rock": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_cup_steel": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_cup_water": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_cycle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "field_d_01": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/berry.png"
+  },
+  "field_d_02": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_d_03": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "field_d_04": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png"
+  },
+  "field_d_05": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_d_06": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/feather.png"
+  },
+  "field_d_07": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/rod.png"
+  },
+  "field_d_08": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "field_d_09": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/compass.png"
+  },
+  "field_d_10": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "field_d_11": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "field_d_12": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/book.png"
+  },
+  "field_d_13": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "field_d_14": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png"
+  },
+  "field_d_15": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/bell.png"
+  },
+  "field_d_16": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_d_17": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "field_d_18": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png"
+  },
+  "field_d_19": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "field_d_20": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "field_d_21": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png"
+  },
+  "field_d_22": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/bolt.png"
+  },
+  "field_d_23": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "field_d_24": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_dance": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "field_dawn": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png"
+  },
+  "field_deck": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_dock_01": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/rod.png"
+  },
+  "field_dock_02": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_dock_03": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "field_dock_04": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/compass.png"
+  },
+  "field_dock_05": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/bell.png"
+  },
+  "field_echo": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_eggshell": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "field_farm": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/berry.png"
+  },
+  "field_fieldnotes": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_final": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_final_bell": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_firstaid": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/berry.png"
+  },
+  "field_flame": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_forage": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png"
+  },
+  "field_forest_guardians": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_forge": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png"
+  },
+  "field_forgotten_orchard": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/berry.png"
+  },
+  "field_garden": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/berry.png"
+  },
+  "field_gate": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "field_graduate": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "field_guard": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_harbor": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "field_herd": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_ink": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_ink_01": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/berry.png"
+  },
+  "field_ink_02": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png"
+  },
+  "field_ink_03": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png"
+  },
+  "field_ink_04": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "field_ink_05": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/book.png"
+  },
+  "field_laboratory": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "field_lead": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_league": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_letter": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_lights": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_lineup": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "field_masterclass_bug": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "field_masterclass_dark": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "field_masterclass_dragon": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "field_masterclass_electric": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_masterclass_fairy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_masterclass_fighting": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "field_masterclass_fire": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "field_masterclass_flying": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "field_masterclass_ghost": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_masterclass_grass": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "field_masterclass_ground": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "field_masterclass_ice": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "field_masterclass_normal": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "field_masterclass_poison": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "field_masterclass_psychic": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_masterclass_rock": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "field_masterclass_steel": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_masterclass_water": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "field_medic": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png"
+  },
+  "field_medley": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "field_mentor": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "field_mountain": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_newcomer": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_openwater": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_palette": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png"
+  },
+  "field_pantry": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png"
+  },
+  "field_paper": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png"
+  },
+  "field_partners": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "field_pass": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/compass.png"
+  },
+  "field_patch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/berry.png"
+  },
+  "field_patrol": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/compass.png"
+  },
+  "field_patrol_beach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_patrol_birch_forest": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_patrol_desert": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_patrol_forest": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_patrol_meadow": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_patrol_plains": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_patrol_river": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_patrol_savanna": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_patrol_swamp": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_patrol_taiga": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_picnic": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/berry.png"
+  },
+  "field_potluck": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png"
+  },
+  "field_prism": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_prism_01": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_prism_02": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/flame.png"
+  },
+  "field_prism_03": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "field_prism_04": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/bolt.png"
+  },
+  "field_prism_05": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png"
+  },
+  "field_prism_06": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/bell.png"
+  },
+  "field_prism_07": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png"
+  },
+  "field_prism_08": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/feather.png"
+  },
+  "field_prism_09": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/heal.png"
+  },
+  "field_prism_10": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "field_radio": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_rally": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_ranger": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "field_redcap": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png"
+  },
+  "field_relay": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "field_relay_01": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_relay_02": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "field_relay_03": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_relay_04": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/bolt.png"
+  },
+  "field_relay_05": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_relay_06": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/book.png"
+  },
+  "field_relay_heat": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_rescue": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/compass.png"
+  },
+  "field_reserves": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "field_ribbon": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "field_ridge": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_risk": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "field_rookie": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_roster": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "field_sand": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_scout": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_scrimmage": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_semis": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_shelter": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/berry.png"
+  },
+  "field_shuffle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_sidekick": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "field_silk": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "field_sky": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_snack_aspear": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:aspear_berry"
+  },
+  "field_snack_cheri": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:cheri_berry"
+  },
+  "field_snack_chesto": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:chesto_berry"
+  },
+  "field_snack_oran": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:oran_berry"
+  },
+  "field_snack_pecha": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:pecha_berry"
+  },
+  "field_snack_persim": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:persim_berry"
+  },
+  "field_snack_rawst": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:rawst_berry"
+  },
+  "field_snack_sitrus": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:sitrus_berry"
+  },
+  "field_spar": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "field_sparring": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "field_spotlight": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_squad": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "field_stack": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "field_stakes": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_summit_01": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/compass.png"
+  },
+  "field_summit_02": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png"
+  },
+  "field_summit_03": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/fossil.png"
+  },
+  "field_summit_04": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "field_summit_05": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png"
+  },
+  "field_summit_06": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "field_sunday": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/berry.png"
+  },
+  "field_sunrise": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "field_supplies": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png"
+  },
+  "field_switch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "field_switchbacks": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "field_tandem": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "field_tent": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_traces_beach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_traces_birch_forest": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_traces_desert": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_traces_forest": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_traces_meadow": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_traces_plains": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_traces_river": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_traces_savanna": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_traces_swamp": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_traces_taiga": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_track": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/compass.png"
+  },
+  "field_trail": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_trails": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "field_twins": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_twofold": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "field_unexpected_partner": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "field_w_01": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png"
+  },
+  "field_w_02": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/berry.png"
+  },
+  "field_w_03": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/rod.png"
+  },
+  "field_w_04": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "field_w_05": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "field_w_06": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "field_w_07": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "field_w_08": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "field_w_09": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png"
+  },
+  "field_w_10": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "field_w_11": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/book.png"
+  },
+  "field_w_12": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/bell.png"
+  },
+  "field_warmup": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "field_whistle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "field_workshop": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "field_workshop_black": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:black_apricorn"
+  },
+  "field_workshop_blue": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:blue_apricorn"
+  },
+  "field_workshop_green": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:green_apricorn"
+  },
+  "field_workshop_pink": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:pink_apricorn"
+  },
+  "field_workshop_red": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:red_apricorn"
+  },
+  "field_workshop_white": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:white_apricorn"
+  },
+  "field_workshop_yellow": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:yellow_apricorn"
+  },
+  "journey_apricorn_picking": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png"
+  },
+  "journey_ball_workshop": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:poke_ball"
+  },
+  "journey_berries": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/berry.png"
+  },
+  "journey_berry_garden": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/berry.png"
+  },
+  "journey_capture_patrol": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "journey_egg_nursery": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/egg.png"
+  },
+  "journey_endurance": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "journey_field_medic": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/heal.png"
+  },
+  "journey_field_trip": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/compass.png"
+  },
+  "journey_first_throw": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "journey_grass_specialist": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "journey_great_workshop": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:great_ball"
+  },
+  "journey_healing_station": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:healing_machine"
+  },
+  "journey_lure_workshop": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:lure_ball"
+  },
+  "journey_new_faces": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "journey_next_stage": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "journey_opponents": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "journey_orchard_round": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png"
+  },
+  "journey_pokedex_fieldwork": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "journey_premier_workshop": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:premier_ball"
+  },
+  "journey_regional_survey": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/compass.png"
+  },
+  "journey_sparring": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "journey_species_survey": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "journey_team_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "journey_trainer_duel": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "journey_training_drills": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "journey_water_specialist": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "journey_wild_circuit": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "main_champions_1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "main_champions_2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "main_companion_1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/book.png"
+  },
+  "main_companion_2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "main_companion_3": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "main_companion_4": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png"
+  },
+  "main_companion_5": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "main_companion_6": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "main_companion_7": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "main_cosmos_1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png"
+  },
+  "main_cosmos_2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/dialga.png"
+  },
+  "main_cosmos_3": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/palkia.png"
+  },
+  "main_cosmos_4": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/giratina-altered.png"
+  },
+  "main_evolution_1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "main_evolution_2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "main_evolution_3": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/berry.png"
+  },
+  "main_evolution_4": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "main_evolution_5": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "main_evolution_6": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "main_evolution_7": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "main_expedition_1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "main_expedition_2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/compass.png"
+  },
+  "main_expedition_3": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "main_expedition_4": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "main_expedition_5": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "main_expedition_6": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "main_expedition_7": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/compass.png"
+  },
+  "main_legends_1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png"
+  },
+  "main_legends_2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png"
+  },
+  "main_master_1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "main_master_2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "main_master_3": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "main_master_4": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "main_master_5": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "main_master_6": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "main_master_7": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/book.png"
+  },
+  "main_orchard_1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/berry.png"
+  },
+  "main_orchard_2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png"
+  },
+  "main_routes_1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/compass.png"
+  },
+  "main_routes_2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png"
+  },
+  "main_routes_3": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "main_routes_4": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/compass.png"
+  },
+  "main_routes_5": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/berry.png"
+  },
+  "main_routes_6": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "main_routes_7": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/compass.png"
+  },
+  "main_school_1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "main_school_2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "main_specialist_1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "main_specialist_2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "main_specialist_3": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/compass.png"
+  },
+  "main_specialist_4": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "main_specialist_5": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "main_specialist_6": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "main_specialist_7": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "main_steps_1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png"
+  },
+  "main_steps_2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "main_steps_3": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png"
+  },
+  "main_steps_4": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png"
+  },
+  "main_steps_5": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "main_steps_6": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "main_steps_7": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "main_storm_1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/feather.png"
+  },
+  "main_storm_2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/feather.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/articuno.png"
+  },
+  "main_storm_3": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/bolt.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/zapdos.png"
+  },
+  "main_storm_4": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/flame.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/moltres.png"
+  },
+  "main_team_1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "main_team_2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "main_team_3": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "main_team_4": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "main_team_5": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png"
+  },
+  "main_team_6": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "main_team_7": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "main_tides_1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png"
+  },
+  "main_tides_2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/kyogre.png"
+  },
+  "main_tides_3": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/groudon.png"
+  },
+  "main_tides_4": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/rayquaza.png"
+  },
+  "main_tower_1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/bell.png"
+  },
+  "main_tower_2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/raikou.png"
+  },
+  "main_tower_3": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/entei.png"
+  },
+  "main_tower_4": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/suicune.png"
+  },
+  "tj12_apricorn_black": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:black_apricorn"
+  },
+  "tj12_apricorn_blue": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:blue_apricorn"
+  },
+  "tj12_apricorn_craft": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png"
+  },
+  "tj12_apricorn_green": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:green_apricorn"
+  },
+  "tj12_apricorn_pink": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:pink_apricorn"
+  },
+  "tj12_apricorn_red": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:red_apricorn"
+  },
+  "tj12_apricorn_supply_black": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:black_apricorn"
+  },
+  "tj12_apricorn_supply_blue": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:blue_apricorn"
+  },
+  "tj12_apricorn_supply_green": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:green_apricorn"
+  },
+  "tj12_apricorn_supply_pink": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:pink_apricorn"
+  },
+  "tj12_apricorn_supply_red": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:red_apricorn"
+  },
+  "tj12_apricorn_supply_white": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:white_apricorn"
+  },
+  "tj12_apricorn_supply_yellow": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:yellow_apricorn"
+  },
+  "tj12_apricorn_white": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:white_apricorn"
+  },
+  "tj12_apricorn_yellow": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png",
+    "item": "cobblemon:yellow_apricorn"
+  },
+  "tj12_battle_field": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "tj12_berry_aguav": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:aguav_berry"
+  },
+  "tj12_berry_aspear": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:aspear_berry"
+  },
+  "tj12_berry_cheri": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:cheri_berry"
+  },
+  "tj12_berry_chesto": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:chesto_berry"
+  },
+  "tj12_berry_figy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:figy_berry"
+  },
+  "tj12_berry_grepa": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:grepa_berry"
+  },
+  "tj12_berry_hondew": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:hondew_berry"
+  },
+  "tj12_berry_iapapa": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:iapapa_berry"
+  },
+  "tj12_berry_kelpsy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:kelpsy_berry"
+  },
+  "tj12_berry_leppa": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:leppa_berry"
+  },
+  "tj12_berry_lum": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:lum_berry"
+  },
+  "tj12_berry_mago": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:mago_berry"
+  },
+  "tj12_berry_oran": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:oran_berry"
+  },
+  "tj12_berry_pecha": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:pecha_berry"
+  },
+  "tj12_berry_persim": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:persim_berry"
+  },
+  "tj12_berry_pomeg": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:pomeg_berry"
+  },
+  "tj12_berry_qualot": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:qualot_berry"
+  },
+  "tj12_berry_rawst": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:rawst_berry"
+  },
+  "tj12_berry_route_aguav": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:aguav_berry"
+  },
+  "tj12_berry_route_aspear": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:aspear_berry"
+  },
+  "tj12_berry_route_cheri": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:cheri_berry"
+  },
+  "tj12_berry_route_chesto": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:chesto_berry"
+  },
+  "tj12_berry_route_figy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:figy_berry"
+  },
+  "tj12_berry_route_grepa": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:grepa_berry"
+  },
+  "tj12_berry_route_hondew": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:hondew_berry"
+  },
+  "tj12_berry_route_iapapa": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:iapapa_berry"
+  },
+  "tj12_berry_route_kelpsy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:kelpsy_berry"
+  },
+  "tj12_berry_route_leppa": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:leppa_berry"
+  },
+  "tj12_berry_route_lum": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:lum_berry"
+  },
+  "tj12_berry_route_mago": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:mago_berry"
+  },
+  "tj12_berry_route_oran": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:oran_berry"
+  },
+  "tj12_berry_route_pecha": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:pecha_berry"
+  },
+  "tj12_berry_route_persim": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:persim_berry"
+  },
+  "tj12_berry_route_pomeg": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:pomeg_berry"
+  },
+  "tj12_berry_route_qualot": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:qualot_berry"
+  },
+  "tj12_berry_route_rawst": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:rawst_berry"
+  },
+  "tj12_berry_route_sitrus": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:sitrus_berry"
+  },
+  "tj12_berry_route_wiki": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:wiki_berry"
+  },
+  "tj12_berry_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/berry.png"
+  },
+  "tj12_berry_sitrus": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:sitrus_berry"
+  },
+  "tj12_berry_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png"
+  },
+  "tj12_berry_wiki": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/basket.png",
+    "item": "cobblemon:wiki_berry"
+  },
+  "tj12_capture_ball_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "tj12_capture_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_absol": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_aipom": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_aron": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_baltoy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_barboach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_bellsprout": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_bergmite": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_bidoof": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_boldore": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_bunnelby": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_burmy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_cacnea": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_carbink": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_caterpie": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_cetoddle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_chinchou": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_combee": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_corphish": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_cubchoo": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_cubone": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_darumaka": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_delibird": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_diglett": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_doduo": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_drilbur": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_dwebble": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_eiscue": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_ekans": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_finneon": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_foongus": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_geodude": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_glimmet": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_goldeen": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_growlithe": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_helioptile": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_hoothoot": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_hoppip": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_horsea": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_houndour": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_krabby": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_kricketot": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_ledyba": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_lillipup": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_lotad": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_machop": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_magikarp": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_makuhita": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_maractus": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_mareep": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_marill": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_meditite": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_meowth": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_murkrow": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_nacli": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_nincada": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_nosepass": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_numel": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_oddish": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_onix": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_paras": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_patrat": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_phanpy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_pidgey": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_pidove": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_pineco": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_poliwag": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_ponyta": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_poochyena": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_psyduck": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_rattata": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_remoraid": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_rhyhorn": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_roggenrola": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_rolycoly": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_rufflet": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_sandile": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_sandshrew": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_scraggy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_seedot": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_sentret": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_sewaddle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_shellder": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_shinx": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_shroomish": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_silicobra": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_skwovet": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_slakoth": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_slowpoke": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_sneasel": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_snom": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_snorunt": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_snover": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_spheal": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_spinarak": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_stantler": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_starly": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_staryu": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_sunkern": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_surskit": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_swablu": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_swinub": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_taillow": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_teddiursa": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_tentacool": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_timburr": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_trapinch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_tympole": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_vanillite": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_venipede": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_venonat": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_vullaby": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_vulpix": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_weedle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_whismur": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_wingull": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_woobat": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_wooper": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_wurmple": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_zigzagoon": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_catch_zubat": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_complete_round": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_craft_azure_ball": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:azure_ball"
+  },
+  "tj12_craft_citrine_ball": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:citrine_ball"
+  },
+  "tj12_craft_great_ball": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:great_ball"
+  },
+  "tj12_craft_luxury_ball": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:luxury_ball"
+  },
+  "tj12_craft_roseate_ball": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:roseate_ball"
+  },
+  "tj12_craft_slate_ball": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:slate_ball"
+  },
+  "tj12_craft_ultra_ball": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:ultra_ball"
+  },
+  "tj12_craft_verdant_ball": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:verdant_ball"
+  },
+  "tj12_diverse_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_field_spar": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_field_start": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_collection_aron_makuhita": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_barboach_corphish": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_bergmite_snom": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_bidoof_starly": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_bunnelby_skwovet": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_cacnea_baltoy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_carbink_rolycoly": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_caterpie_weedle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_cetoddle_eiscue": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_chinchou_wooper": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_combee_sewaddle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_cubchoo_vanillite": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_delibird_snorunt": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_diglett_machop": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_doduo_cubone": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_drilbur_timburr": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_dwebble_boldore": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_finneon_tympole": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_geodude_zubat": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_helioptile_silicobra": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_horsea_staryu": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_houndour_phanpy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_kricketot_burmy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_lotad_wingull": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_magikarp_goldeen": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_maractus_scraggy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_mareep_hoppip": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_marill_remoraid": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_meowth_ponyta": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_nacli_glimmet": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_nosepass_meditite": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_numel_trapinch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_oddish_paras": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_onix_rhyhorn": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_patrat_pidove": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_pidgey_rattata": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_pineco_aipom": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_poliwag_psyduck": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_poochyena_absol": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_roggenrola_woobat": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_sandile_darumaka": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_sandshrew_ekans": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_sentret_hoothoot": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_shellder_krabby": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_shinx_lillipup": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_slakoth_whismur": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_slowpoke_tentacool": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_spheal_snover": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_spinarak_ledyba": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_stantler_rufflet": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_sunkern_zigzagoon": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_surskit_seedot": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_swablu_teddiursa": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_swinub_sneasel": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_taillow_shroomish": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_venipede_foongus": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_venonat_bellsprout": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_vullaby_murkrow": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_vulpix_growlithe": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_collection_wurmple_nincada": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_pair_dex_aron_makuhita": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_barboach_corphish": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_bergmite_snom": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_bidoof_starly": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_bunnelby_skwovet": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_cacnea_baltoy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_carbink_rolycoly": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_caterpie_weedle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_cetoddle_eiscue": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_chinchou_wooper": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_combee_sewaddle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_cubchoo_vanillite": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_delibird_snorunt": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_diglett_machop": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_doduo_cubone": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_drilbur_timburr": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_dwebble_boldore": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_finneon_tympole": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_geodude_zubat": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_helioptile_silicobra": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_horsea_staryu": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_houndour_phanpy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_kricketot_burmy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_lotad_wingull": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_magikarp_goldeen": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_maractus_scraggy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_mareep_hoppip": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_marill_remoraid": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_meowth_ponyta": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_nacli_glimmet": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_nosepass_meditite": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_numel_trapinch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_oddish_paras": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_onix_rhyhorn": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_patrat_pidove": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_pidgey_rattata": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_pineco_aipom": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_poliwag_psyduck": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_poochyena_absol": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_roggenrola_woobat": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_sandile_darumaka": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_sandshrew_ekans": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_sentret_hoothoot": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_shellder_krabby": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_shinx_lillipup": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_slakoth_whismur": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_slowpoke_tentacool": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_spheal_snover": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_spinarak_ledyba": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_stantler_rufflet": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_sunkern_zigzagoon": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_surskit_seedot": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_swablu_teddiursa": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_swinub_sneasel": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_taillow_shroomish": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_venipede_foongus": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_venonat_bellsprout": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_vullaby_murkrow": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_vulpix_growlithe": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_pair_dex_wurmple_nincada": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_drilbur": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_dwebble": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_eiscue": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_ekans": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_finneon": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_foongus": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_geodude": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_glimmet": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_goldeen": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_growlithe": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_helioptile": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_hoothoot": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_hoppip": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_horsea": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_houndour": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_krabby": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_kricketot": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_ledyba": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_lillipup": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_lotad": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_machop": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_magikarp": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_makuhita": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_maractus": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_mareep": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_marill": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_meditite": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_meowth": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_murkrow": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_nacli": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_nincada": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_nosepass": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_numel": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_oddish": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_onix": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_paras": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_patrat": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_phanpy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_pidgey": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_pidove": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_pineco": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_poliwag": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_ponyta": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_poochyena": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_psyduck": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_rattata": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_remoraid": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_rhyhorn": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_roggenrola": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_rolycoly": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_rufflet": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_sandile": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_sandshrew": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_scraggy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_seedot": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_sentret": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_sewaddle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_shellder": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_shinx": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_shroomish": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_silicobra": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_skwovet": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_slakoth": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_slowpoke": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_sneasel": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_snom": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_snorunt": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_snover": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_spheal": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_spinarak": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_stantler": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_starly": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_staryu": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_sunkern": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_surskit": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_swablu": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_swinub": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_taillow": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_teddiursa": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_tentacool": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_timburr": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_trapinch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_tympole": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_vanillite": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_venipede": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_venonat": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_vullaby": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_vulpix": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_weedle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_whismur": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_wingull": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_woobat": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_wooper": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_wurmple": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_zigzagoon": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_scan_zubat": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_absol": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_aipom": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_aron": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_baltoy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_barboach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_bellsprout": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_bergmite": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_bidoof": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_boldore": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_bunnelby": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_burmy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_cacnea": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_carbink": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_caterpie": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_cetoddle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_chinchou": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_combee": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_corphish": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_cubchoo": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_cubone": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_darumaka": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_delibird": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_diglett": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_doduo": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_drilbur": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_dwebble": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_eiscue": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_ekans": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_finneon": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_foongus": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_geodude": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_glimmet": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_goldeen": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_growlithe": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_helioptile": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_hoothoot": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_hoppip": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_horsea": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_houndour": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_krabby": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_kricketot": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_ledyba": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_lillipup": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_lotad": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_machop": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_magikarp": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_makuhita": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_maractus": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_mareep": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_marill": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_meditite": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_meowth": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_murkrow": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_nacli": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_nincada": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_nosepass": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_numel": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_oddish": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_onix": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_paras": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_patrat": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_phanpy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_pidgey": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_pidove": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_pineco": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_poliwag": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_ponyta": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_poochyena": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_psyduck": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_rattata": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_remoraid": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_rhyhorn": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_roggenrola": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_rolycoly": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_rufflet": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_sandile": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_sandshrew": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_scraggy": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_seedot": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_sentret": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_sewaddle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_shellder": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_shinx": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_shroomish": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_silicobra": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_skwovet": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_slakoth": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_slowpoke": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_sneasel": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_snom": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_snorunt": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_snover": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_spheal": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_spinarak": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_stantler": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_starly": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_staryu": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_sunkern": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_surskit": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_swablu": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_swinub": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_taillow": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_teddiursa": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_tentacool": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_timburr": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_trapinch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_tympole": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_vanillite": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_venipede": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_venonat": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_vullaby": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_vulpix": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_weedle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_whismur": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_wingull": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_woobat": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_wooper": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_wurmple": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_zigzagoon": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_study_zubat": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_supply_catch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "tj12_supply_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "tj12_training_team": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_bug_battle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_type_bug_catch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_type_bug_coach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_bug_combat_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "tj12_type_bug_dex": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_bug_evolution": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "tj12_type_bug_expedition": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_bug_field": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_bug_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "tj12_type_bug_study": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_bug_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_bug_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "tj12_type_dark_battle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_type_dark_catch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_type_dark_coach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_dark_combat_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "tj12_type_dark_dex": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_dark_evolution": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "tj12_type_dark_expedition": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_dark_field": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_dark_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "tj12_type_dark_study": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_dark_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_dark_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "tj12_type_dragon_battle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_type_dragon_catch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_type_dragon_coach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_dragon_combat_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "tj12_type_dragon_dex": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_dragon_evolution": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "tj12_type_dragon_expedition": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_dragon_field": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_dragon_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "tj12_type_dragon_study": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_dragon_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_dragon_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "tj12_type_electric_battle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_type_electric_catch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_type_electric_coach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_electric_combat_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "tj12_type_electric_dex": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_electric_evolution": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "tj12_type_electric_expedition": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_electric_field": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_electric_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "tj12_type_electric_study": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_electric_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_electric_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "tj12_type_fairy_battle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_type_fairy_catch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_type_fairy_coach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_fairy_combat_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "tj12_type_fairy_dex": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_fairy_evolution": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "tj12_type_fairy_expedition": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_fairy_field": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_fairy_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "tj12_type_fairy_study": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_fairy_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_fairy_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "tj12_type_fighting_battle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_type_fighting_catch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_type_fighting_coach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_fighting_combat_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "tj12_type_fighting_dex": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_fighting_evolution": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "tj12_type_fighting_expedition": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_fighting_field": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_fighting_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "tj12_type_fighting_study": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_fighting_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_fighting_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "tj12_type_fire_battle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_type_fire_catch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_type_fire_coach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_fire_combat_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "tj12_type_fire_dex": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_fire_evolution": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "tj12_type_fire_expedition": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_fire_field": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_fire_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "tj12_type_fire_study": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_fire_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_fire_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "tj12_type_flying_battle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_type_flying_catch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_type_flying_coach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_flying_combat_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "tj12_type_flying_dex": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_flying_evolution": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "tj12_type_flying_expedition": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_flying_field": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_flying_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "tj12_type_flying_study": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_flying_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_flying_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "tj12_type_ghost_battle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_type_ghost_catch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_type_ghost_coach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_ghost_combat_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "tj12_type_ghost_dex": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_ghost_evolution": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "tj12_type_ghost_expedition": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_ghost_field": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_ghost_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "tj12_type_ghost_study": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_ghost_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_ghost_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "tj12_type_grass_battle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_type_grass_catch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_type_grass_coach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_grass_combat_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "tj12_type_grass_dex": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_grass_evolution": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "tj12_type_grass_expedition": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_grass_field": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_grass_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "tj12_type_grass_study": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_grass_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_grass_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "tj12_type_ground_battle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_type_ground_catch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_type_ground_coach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_ground_combat_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "tj12_type_ground_dex": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_ground_evolution": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "tj12_type_ground_expedition": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_ground_field": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_ground_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "tj12_type_ground_study": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_ground_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_ground_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "tj12_type_ice_battle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_type_ice_catch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_type_ice_coach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_ice_combat_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "tj12_type_ice_dex": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_ice_evolution": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "tj12_type_ice_expedition": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_ice_field": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_ice_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "tj12_type_ice_study": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_ice_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_ice_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "tj12_type_normal_battle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_type_normal_catch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_type_normal_coach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_normal_combat_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "tj12_type_normal_dex": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_normal_evolution": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "tj12_type_normal_expedition": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_normal_field": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_normal_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "tj12_type_normal_study": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_normal_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_normal_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "tj12_type_poison_battle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_type_poison_catch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_type_poison_coach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_poison_combat_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "tj12_type_poison_dex": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_poison_evolution": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "tj12_type_poison_expedition": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_poison_field": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_poison_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "tj12_type_poison_study": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_poison_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_poison_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "tj12_type_psychic_battle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_type_psychic_catch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_type_psychic_coach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_psychic_combat_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "tj12_type_psychic_dex": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_psychic_evolution": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "tj12_type_psychic_expedition": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_psychic_field": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_psychic_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "tj12_type_psychic_study": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_psychic_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_psychic_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "tj12_type_rock_battle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_type_rock_catch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_type_rock_coach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_rock_combat_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "tj12_type_rock_dex": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_rock_evolution": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "tj12_type_rock_expedition": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_rock_field": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_rock_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "tj12_type_rock_study": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_rock_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_rock_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "tj12_type_steel_battle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_type_steel_catch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_type_steel_coach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_steel_combat_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "tj12_type_steel_dex": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_steel_evolution": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "tj12_type_steel_expedition": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_steel_field": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_steel_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "tj12_type_steel_study": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_steel_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_steel_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "tj12_type_water_battle": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_type_water_catch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "tj12_type_water_coach": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_water_combat_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/trophy.png"
+  },
+  "tj12_type_water_dex": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_water_evolution": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "tj12_type_water_expedition": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_water_field": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_water_scan": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "tj12_type_water_study": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_type_water_training": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/medal.png"
+  },
+  "tj12_type_water_variety": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "tj12_use_azure_ball": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:azure_ball"
+  },
+  "tj12_use_citrine_ball": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:citrine_ball"
+  },
+  "tj12_use_great_ball": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:great_ball"
+  },
+  "tj12_use_luxury_ball": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:luxury_ball"
+  },
+  "tj12_use_poke_ball": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:poke_ball"
+  },
+  "tj12_use_premier_ball": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:premier_ball"
+  },
+  "tj12_use_roseate_ball": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:roseate_ball"
+  },
+  "tj12_use_slate_ball": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:slate_ball"
+  },
+  "tj12_use_ultra_ball": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:ultra_ball"
+  },
+  "tj12_use_verdant_ball": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png",
+    "item": "cobblemon:verdant_ball"
+  },
+  "tj12_week_atlas": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_week_ball_field": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/craft.png"
+  },
+  "tj12_week_battle_types": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_week_dex_train": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/scan.png"
+  },
+  "tj12_week_evolve": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png"
+  },
+  "tj12_week_farm": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/berry.png"
+  },
+  "tj12_week_growing": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "tj12_week_hatch": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/egg.png"
+  },
+  "tj12_week_npc": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_week_orchard": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/apricorn.png"
+  },
+  "tj12_week_recovery": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/duel.png"
+  },
+  "tj12_week_scan_types": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png"
+  },
+  "tj12_week_team": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/glove.png"
+  },
+  "tj12_week_trainer": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png"
+  },
+  "tj12_week_types": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png"
+  },
+  "cv52_57644f9d5d425090": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/articuno.png",
+    "shinyBadge": false,
+    "species": "cobblemon:articuno"
+  },
+  "cv52_3ad8315e4a9e02da": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/shiny-articuno.png",
+    "shinyBadge": true,
+    "species": "cobblemon:articuno"
+  },
+  "cv52_226eb6102a8b1bec": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/zapdos.png",
+    "shinyBadge": false,
+    "species": "cobblemon:zapdos"
+  },
+  "cv52_0e06e3498f158291": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/zapdos-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:zapdos"
+  },
+  "cv52_6843029e8684e923": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/moltres.png",
+    "shinyBadge": false,
+    "species": "cobblemon:moltres"
+  },
+  "cv52_6263cf17a44dd5a5": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/moltres-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:moltres"
+  },
+  "cv52_56765a55e1776820": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:ancient_dna",
+    "shinyBadge": false
+  },
+  "cv52_102fa36986394529": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/mew.png",
+    "shinyBadge": false,
+    "species": "cobblemon:mew"
+  },
+  "cv52_62dd247e716e73b1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/mew-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:mew"
+  },
+  "cv52_1073536fdb271b25": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_319866cde3c64773": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/mewtwo.png",
+    "shinyBadge": false,
+    "species": "cobblemon:mewtwo"
+  },
+  "cv52_35861957e0db31e6": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/mewtwo-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:mewtwo"
+  },
+  "cv52_2fecce4b4398f959": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:cloning_catalyst",
+    "shinyBadge": false
+  },
+  "cv52_38ea125092ba648a": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:synthetic_matrix",
+    "shinyBadge": false
+  },
+  "cv52_2682c0514501d6f3": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:rocket_armor",
+    "shinyBadge": false
+  },
+  "cv52_1cc53f5e30bc1aed": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/armored-mewtwo.png",
+    "shinyBadge": false
+  },
+  "cv52_458240afb97a8a45": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "tmcraft:move_upgrade_smithing_template",
+    "shinyBadge": false
+  },
+  "cv52_464edb98c6b02b41": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_57401dde6a08a5cb": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/feather.png",
+    "shinyBadge": false
+  },
+  "cv52_3e919ddd395ecad3": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/bolt.png",
+    "shinyBadge": false
+  },
+  "cv52_2d3bf583b8b93eda": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/flame.png",
+    "shinyBadge": false
+  },
+  "cv52_626448d57a0d02c5": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/fossil.png",
+    "item": "lumymon:origin_fossil",
+    "shinyBadge": false
+  },
+  "cv52_59a907d75c51f503": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/great.png",
+    "item": "cobblemon:ancient_origin_ball",
+    "shinyBadge": false
+  },
+  "cv52_47f40a14bf09bd12": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/lugia.png",
+    "shinyBadge": false,
+    "species": "cobblemon:lugia"
+  },
+  "cv52_20fc08360393822f": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/lugia-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:lugia"
+  },
+  "cv52_133b933693414cb0": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/ho-oh.png",
+    "shinyBadge": false,
+    "species": "cobblemon:hooh"
+  },
+  "cv52_0a89ac156a3989e7": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/ho-oh-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:hooh"
+  },
+  "cv52_121c07e7fe81e2e1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_17ac515a82a97fcc": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/capture.png",
+    "item": "lumymon:gs_ball",
+    "shinyBadge": false
+  },
+  "cv52_5d105b8b1b613103": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/celebi.png",
+    "shinyBadge": false,
+    "species": "cobblemon:celebi"
+  },
+  "cv52_74c4dab9d2b0bbfc": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/celebi-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:celebi"
+  },
+  "cv52_681b265cbf6e37a9": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/feather.png",
+    "item": "lumymon:silver_wing",
+    "shinyBadge": false
+  },
+  "cv52_60e2711b769dba32": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_0d97117805ad175e": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_664f8e36ae0e335e": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_4aa3df8563e733d1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/feather.png",
+    "item": "lumymon:rainbow_wing",
+    "shinyBadge": false
+  },
+  "cv52_5551b93a4d34567e": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/bell.png",
+    "shinyBadge": false
+  },
+  "cv52_03c9eb5a54efe4b8": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/raikou.png",
+    "shinyBadge": false,
+    "species": "cobblemon:raikou"
+  },
+  "cv52_334459244f006053": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/raikou-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:raikou"
+  },
+  "cv52_2db5ad09c2f41a96": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/suicune.png",
+    "shinyBadge": false,
+    "species": "cobblemon:suicune"
+  },
+  "cv52_2dad8d2916082eb6": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/suicune-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:suicune"
+  },
+  "cv52_74621726b38004dd": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/entei-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:entei"
+  },
+  "cv52_55003c6458ade099": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/entei.png",
+    "shinyBadge": false,
+    "species": "cobblemon:entei"
+  },
+  "cv52_078ad18833e69135": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:corrupted_shard",
+    "shinyBadge": false
+  },
+  "cv52_7beb926070b840ef": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:shadow_heart",
+    "shinyBadge": false
+  },
+  "cv52_3137ebd2241e3768": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:shadow_soul_stone",
+    "shinyBadge": false
+  },
+  "cv52_2d547f08db303f02": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/regirock.png",
+    "shinyBadge": false,
+    "species": "cobblemon:regirock"
+  },
+  "cv52_6585ae70f0d36234": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/regice.png",
+    "shinyBadge": false,
+    "species": "cobblemon:regice"
+  },
+  "cv52_74a93472d684fa8f": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/registeel.png",
+    "shinyBadge": false,
+    "species": "cobblemon:registeel"
+  },
+  "cv52_70f4748fdc3b9c61": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/regirock-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:regirock"
+  },
+  "cv52_05cd90796ad241a0": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/regice-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:regice"
+  },
+  "cv52_19b1f4543974f94d": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/registeel-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:registeel"
+  },
+  "cv52_04835fca0f96efaf": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/kyogre.png",
+    "shinyBadge": false,
+    "species": "cobblemon:kyogre"
+  },
+  "cv52_31acb00aa6935b90": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/groudon.png",
+    "shinyBadge": false,
+    "species": "cobblemon:groudon"
+  },
+  "cv52_0de4dbab33452111": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/kyogre-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:kyogre"
+  },
+  "cv52_4a545c169a6ac333": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/groudon-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:groudon"
+  },
+  "cv52_00d105bb8339c3b9": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/rayquaza.png",
+    "shinyBadge": false,
+    "species": "cobblemon:rayquaza"
+  },
+  "cv52_5c5d6d9f056ac58c": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/deoxys-normal.png",
+    "shinyBadge": false,
+    "species": "cobblemon:deoxys"
+  },
+  "cv52_145986c6f62725ef": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/deoxys-normal-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:deoxys"
+  },
+  "cv52_6cff41376ab37c01": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/latias.png",
+    "shinyBadge": false,
+    "species": "cobblemon:latias"
+  },
+  "cv52_48b2dfd9162c3f5c": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/latias-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:latias"
+  },
+  "cv52_5d25cbbf0fc05003": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/book.png",
+    "item": "lumymon:melodic_tape_vol_1",
+    "shinyBadge": false
+  },
+  "cv52_32fb5cc9a6106bf0": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_5acbf606dd9f152f": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/jirachi-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:jirachi"
+  },
+  "cv52_3d7a81d94bf8f839": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/jirachi.png",
+    "shinyBadge": false,
+    "species": "cobblemon:jirachi"
+  },
+  "cv52_0faf5c154e4cc224": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/latios.png",
+    "shinyBadge": false,
+    "species": "cobblemon:latios"
+  },
+  "cv52_560ac5f538588be3": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/latios-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:latios"
+  },
+  "cv52_133805e6a31d3e4d": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_3fc42a252443b85b": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/rayquaza-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:rayquaza"
+  },
+  "cv52_1aed63d262b3d056": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:cryo_relic",
+    "shinyBadge": false
+  },
+  "cv52_521b1ffe6e6b38f2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_470121eb4578767a": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:pebble_relic",
+    "shinyBadge": false
+  },
+  "cv52_7824482e9adf775b": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_5ef398edd82d0094": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_6165fbae1db401ce": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:metal_relic",
+    "shinyBadge": false
+  },
+  "cv52_3d18c1ae2b0b18df": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_4d7d49b848bc8a1d": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:ocean_core",
+    "shinyBadge": false
+  },
+  "cv52_6252d1c2144154e0": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:blue_orb",
+    "shinyBadge": false
+  },
+  "cv52_0398de49a8c41b14": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_372fb6769b427c4f": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:red_orb",
+    "shinyBadge": false
+  },
+  "cv52_42f08207fc9ba20f": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:earth_core",
+    "shinyBadge": false
+  },
+  "cv52_65939782bbd8d866": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_36a0df7e5e26bf36": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:primordial_gem",
+    "shinyBadge": false
+  },
+  "cv52_370185762ecc6693": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:desolate_gem",
+    "shinyBadge": false
+  },
+  "cv52_277ea1cf5bc5c012": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:aether_gem",
+    "shinyBadge": false
+  },
+  "cv52_079c0eab9972cc43": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:emerald_emblem",
+    "shinyBadge": false
+  },
+  "cv52_1be056394bc0a556": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:sky_core",
+    "shinyBadge": false
+  },
+  "cv52_3ed45e727496b99e": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "shinyBadge": false
+  },
+  "cv52_5b706a3d5f4078a9": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:meteorite_crystal",
+    "shinyBadge": false
+  },
+  "cv52_657a8c119e2cf089": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:deoxys_meteorite",
+    "shinyBadge": false
+  },
+  "cv52_7d287680d90d613c": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:sapphire_dew",
+    "shinyBadge": false
+  },
+  "cv52_5b959c31fb5d0983": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:ruby_dew",
+    "shinyBadge": false
+  },
+  "cv52_0eeab8742dfc89a7": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_6c1e3ef5d7b66cde": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/giratina-altered.png",
+    "shinyBadge": false,
+    "species": "cobblemon:giratina"
+  },
+  "cv52_0a479909202b2559": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/uxie.png",
+    "shinyBadge": false,
+    "species": "cobblemon:uxie"
+  },
+  "cv52_023ba60fd6212391": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/mesprit.png",
+    "shinyBadge": false,
+    "species": "cobblemon:mesprit"
+  },
+  "cv52_19eea6c0a2e4b241": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/azelf.png",
+    "shinyBadge": false,
+    "species": "cobblemon:azelf"
+  },
+  "cv52_01eac47694e9247a": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/dialga.png",
+    "shinyBadge": false,
+    "species": "cobblemon:dialga"
+  },
+  "cv52_35693050c289bdbb": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/palkia.png",
+    "shinyBadge": false,
+    "species": "cobblemon:palkia"
+  },
+  "cv52_16f3e452e7c64018": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/cresselia.png",
+    "shinyBadge": false,
+    "species": "cobblemon:cresselia"
+  },
+  "cv52_1fefabc2f67c9f9b": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/heatran.png",
+    "shinyBadge": false,
+    "species": "cobblemon:heatran"
+  },
+  "cv52_1ec387ab9779ccc0": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/regigigas.png",
+    "shinyBadge": false,
+    "species": "cobblemon:regigigas"
+  },
+  "cv52_31fda9ea436cb998": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/arceus-normal.png",
+    "shinyBadge": false,
+    "species": "cobblemon:arceus"
+  },
+  "cv52_42dbf92696d438ae": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:zap_plate",
+    "shinyBadge": false
+  },
+  "cv52_512024848e5ef49b": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:flame_plate",
+    "shinyBadge": false
+  },
+  "cv52_1f850df8e2377ebb": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:toxic_plate",
+    "shinyBadge": false
+  },
+  "cv52_60218bb20c603fd5": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:insect_plate",
+    "shinyBadge": false
+  },
+  "cv52_63a04956089298ec": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:dread_plate",
+    "shinyBadge": false
+  },
+  "cv52_40a113596f2af8a9": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:fist_plate",
+    "shinyBadge": false
+  },
+  "cv52_3f8751801e83c84f": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:mind_plate",
+    "shinyBadge": false
+  },
+  "cv52_5d0d6a06e3527d59": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:splash_plate",
+    "shinyBadge": false
+  },
+  "cv52_51ab823889b9cdaf": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:draco_plate",
+    "shinyBadge": false
+  },
+  "cv52_5de3626b0d30fcff": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:meadow_plate",
+    "shinyBadge": false
+  },
+  "cv52_1bcc799ebca45304": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:earth_plate",
+    "shinyBadge": false
+  },
+  "cv52_5837bfba39a2912a": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:stone_plate",
+    "shinyBadge": false
+  },
+  "cv52_3cbc785359409b0b": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:iron_plate",
+    "shinyBadge": false
+  },
+  "cv52_265bf838c3d8e351": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:icicle_plate",
+    "shinyBadge": false
+  },
+  "cv52_527d8db71e449c50": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:sky_plate",
+    "shinyBadge": false
+  },
+  "cv52_6993b716d1daf9fb": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:spooky_plate",
+    "shinyBadge": false
+  },
+  "cv52_56feb210f7b8086e": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:pixie_plate",
+    "shinyBadge": false
+  },
+  "cv52_681d892c724d7a8e": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:griseous_core",
+    "shinyBadge": false
+  },
+  "cv52_5f7f2eeb375c0c11": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:adamant_crystal",
+    "shinyBadge": false
+  },
+  "cv52_44af0215fb0c67b4": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:lustrous_globe",
+    "shinyBadge": false
+  },
+  "cv52_429743d39b484a9d": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/manaphy.png",
+    "shinyBadge": false,
+    "species": "cobblemon:manaphy"
+  },
+  "cv52_4559c392bbf4616b": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/phione.png",
+    "shinyBadge": false,
+    "species": "cobblemon:phione"
+  },
+  "cv52_0bcd6868379707c9": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/darkrai.png",
+    "shinyBadge": false,
+    "species": "cobblemon:darkrai"
+  },
+  "cv52_202f96dd38f1493b": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/shaymin-land.png",
+    "shinyBadge": false,
+    "species": "cobblemon:shaymin"
+  },
+  "cv52_6a6a4a884513e9a4": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/giratina-altered-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:giratina"
+  },
+  "cv52_460d439b9f4b56d2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/uxie-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:uxie"
+  },
+  "cv52_09fb50f3b1243c1b": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/mesprit-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:mesprit"
+  },
+  "cv52_6b1bec79005075e8": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/azelf-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:azelf"
+  },
+  "cv52_6f7825bbaa8323f6": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/dialga-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:dialga"
+  },
+  "cv52_66c6a6249635f071": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/palkia-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:palkia"
+  },
+  "cv52_54b701858be16eab": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/cresselia-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:cresselia"
+  },
+  "cv52_0165a0662b05600a": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/heatran-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:heatran"
+  },
+  "cv52_67ddd04a2d90fe01": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/regigigas-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:regigigas"
+  },
+  "cv52_28f67872ee4defae": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/arceus-normal.png",
+    "shinyBadge": true,
+    "species": "cobblemon:arceus"
+  },
+  "cv52_4a8275a9d57fa697": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "shinyBadge": false
+  },
+  "cv52_69c28be0445f9d7f": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/egg.png",
+    "shinyBadge": false
+  },
+  "cv52_0ff9cee462b95685": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/darkrai.png",
+    "shinyBadge": true,
+    "species": "cobblemon:darkrai"
+  },
+  "cv52_4b73c72157d99977": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/shaymin-land.png",
+    "shinyBadge": true,
+    "species": "cobblemon:shaymin"
+  },
+  "cv52_4d71af808a9fe779": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "shinyBadge": false
+  },
+  "cv52_6c6e665fce438d72": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_72718779e526a450": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_30bde9efb02c7158": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_049831ed7d129aa0": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/compass.png",
+    "shinyBadge": false
+  },
+  "cv52_52b90c9f88054057": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_3ba3b812a48c75b6": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_2fbe24db312d2605": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_61af810ac38d8d8e": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:dream_catcher",
+    "shinyBadge": false
+  },
+  "cv52_1dd9ead8949f34b6": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_7de77a5a3710301a": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:moonlight_amulet",
+    "shinyBadge": false
+  },
+  "cv52_0f070348923332f5": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:nightmare_weaver",
+    "shinyBadge": false
+  },
+  "cv52_39b7c9dbeb285a25": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:magma_stone",
+    "shinyBadge": false
+  },
+  "cv52_5df917e6671d32e7": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_38ba8c894aa234c4": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:magmatic_cluster",
+    "shinyBadge": false
+  },
+  "cv52_1613bcf960b9cec9": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_312668b9ef710e97": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:titan_relic",
+    "shinyBadge": false
+  },
+  "cv52_27a08743fa9fc83c": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/cobalion.png",
+    "shinyBadge": false,
+    "species": "cobblemon:cobalion"
+  },
+  "cv52_4b85674247ecbd95": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/terrakion.png",
+    "shinyBadge": false,
+    "species": "cobblemon:terrakion"
+  },
+  "cv52_1aa585d72ef932dd": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/virizion.png",
+    "shinyBadge": false,
+    "species": "cobblemon:virizion"
+  },
+  "cv52_67159d699ff628fe": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/tornadus-incarnate.png",
+    "shinyBadge": false,
+    "species": "cobblemon:tornadus"
+  },
+  "cv52_34830ef8ca75a8b8": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/thundurus-incarnate.png",
+    "shinyBadge": false,
+    "species": "cobblemon:thundurus"
+  },
+  "cv52_2ae6e5549700ec75": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/landorus-incarnate.png",
+    "shinyBadge": false,
+    "species": "cobblemon:landorus"
+  },
+  "cv52_524ce7e6765f6fd5": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/reshiram.png",
+    "shinyBadge": false,
+    "species": "cobblemon:reshiram"
+  },
+  "cv52_60a0e7b3ee51147b": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/zekrom.png",
+    "shinyBadge": false,
+    "species": "cobblemon:zekrom"
+  },
+  "cv52_0c0b95617b4a289a": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/kyurem.png",
+    "shinyBadge": false,
+    "species": "cobblemon:kyurem"
+  },
+  "cv52_28db92a970fe1faf": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:reveal_glass",
+    "shinyBadge": false
+  },
+  "cv52_2d8e89e7c2432f4d": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/victini.png",
+    "shinyBadge": false,
+    "species": "cobblemon:victini"
+  },
+  "cv52_5054736c2e99076c": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/keldeo-ordinary.png",
+    "shinyBadge": false,
+    "species": "cobblemon:keldeo"
+  },
+  "cv52_7a5a532df0f25d75": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/meloetta-aria.png",
+    "shinyBadge": false,
+    "species": "cobblemon:meloetta"
+  },
+  "cv52_0b502ab5a7358516": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/genesect.png",
+    "shinyBadge": false,
+    "species": "cobblemon:genesect"
+  },
+  "cv52_3bddd63911c262ab": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:burn_drive",
+    "shinyBadge": false
+  },
+  "cv52_39541aef900e4e67": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:chill_drive",
+    "shinyBadge": false
+  },
+  "cv52_2af4d27b114e23c8": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:douse_drive",
+    "shinyBadge": false
+  },
+  "cv52_5c38e663af730969": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:shock_drive",
+    "shinyBadge": false
+  },
+  "cv52_658d290bf45d2bac": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/xerneas-active.png",
+    "shinyBadge": false,
+    "species": "cobblemon:xerneas"
+  },
+  "cv52_01b459e62d92659d": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/yveltal.png",
+    "shinyBadge": false,
+    "species": "cobblemon:yveltal"
+  },
+  "cv52_30f6a0bb697e49fd": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/zygarde.png",
+    "shinyBadge": false,
+    "species": "cobblemon:zygarde"
+  },
+  "cv52_03ff0e36d82b9ed1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:reassembly_unit",
+    "shinyBadge": false
+  },
+  "cv52_2d52e8ccbb38730c": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:zygarde_cube",
+    "shinyBadge": false
+  },
+  "cv52_4415a9d186d4fdeb": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:zygarde_cell",
+    "shinyBadge": false
+  },
+  "cv52_491447d80de3f5a7": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:zygarde_core",
+    "shinyBadge": false
+  },
+  "cv52_372621cc96f62bc8": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:prison_bottle",
+    "shinyBadge": false
+  },
+  "cv52_214cb99d28fdd8e9": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/hoopa-confined.png",
+    "shinyBadge": false,
+    "species": "cobblemon:hoopa"
+  },
+  "cv52_5888ae797f4529b7": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/diancie.png",
+    "shinyBadge": false,
+    "species": "cobblemon:diancie"
+  },
+  "cv52_005f4760efcb952e": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/volcanion.png",
+    "shinyBadge": false,
+    "species": "cobblemon:volcanion"
+  },
+  "cv52_0a0eb70368a61dcc": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/type-null.png",
+    "shinyBadge": false,
+    "species": "cobblemon:typenull"
+  },
+  "cv52_611f696a263435b6": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/silvally.png",
+    "shinyBadge": false,
+    "species": "cobblemon:silvally"
+  },
+  "cv52_2ed47cb2de44934c": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/tapu-koko.png",
+    "shinyBadge": false,
+    "species": "cobblemon:tapukoko"
+  },
+  "cv52_51f1ec954c60d8ad": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/tapu-lele.png",
+    "shinyBadge": false,
+    "species": "cobblemon:tapulele"
+  },
+  "cv52_4ad1f4687afb7236": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/tapu-bulu.png",
+    "shinyBadge": false,
+    "species": "cobblemon:tapubulu"
+  },
+  "cv52_5cbe1ab363fd8f6f": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/tapu-fini.png",
+    "shinyBadge": false,
+    "species": "cobblemon:tapufini"
+  },
+  "cv52_3ecccdf9b5d6e550": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/cosmog.png",
+    "shinyBadge": false,
+    "species": "cobblemon:cosmog"
+  },
+  "cv52_044cebe36abd4c6e": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/cosmoem.png",
+    "shinyBadge": false,
+    "species": "cobblemon:cosmoem"
+  },
+  "cv52_36b24de8aa40dc42": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/solgaleo.png",
+    "shinyBadge": false,
+    "species": "cobblemon:solgaleo"
+  },
+  "cv52_33edf5c423e850da": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/lunala.png",
+    "shinyBadge": false,
+    "species": "cobblemon:lunala"
+  },
+  "cv52_05dd48ccc386ec3f": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/necrozma.png",
+    "shinyBadge": false,
+    "species": "cobblemon:necrozma"
+  },
+  "cv52_2620fdf70d9dddb1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:ghost_memory",
+    "shinyBadge": false
+  },
+  "cv52_040853a6cb2bb70a": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:flying_memory",
+    "shinyBadge": false
+  },
+  "cv52_752b11eb6ea415b7": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:fire_memory",
+    "shinyBadge": false
+  },
+  "cv52_2ab22fbccbe616cf": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:fighting_memory",
+    "shinyBadge": false
+  },
+  "cv52_271867977d0d18b1": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:dark_memory",
+    "shinyBadge": false
+  },
+  "cv52_5f4e6b8138053b92": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:dragon_memory",
+    "shinyBadge": false
+  },
+  "cv52_5994f82e4460ac72": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:electric_memory",
+    "shinyBadge": false
+  },
+  "cv52_0c208229f620cd40": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:fairy_memory",
+    "shinyBadge": false
+  },
+  "cv52_76dafad122916ccc": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:bug_memory",
+    "shinyBadge": false
+  },
+  "cv52_7b5263f8392be6f0": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:ground_memory",
+    "shinyBadge": false
+  },
+  "cv52_1c63b6bc11b4f97e": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:ice_memory",
+    "shinyBadge": false
+  },
+  "cv52_1f8e91037afb1968": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:rock_memory",
+    "shinyBadge": false
+  },
+  "cv52_65d6eac610f007b2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:steel_memory",
+    "shinyBadge": false
+  },
+  "cv52_433bb294aa1ff468": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:poison_memory",
+    "shinyBadge": false
+  },
+  "cv52_43505b1caebcdc82": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:grass_memory",
+    "shinyBadge": false
+  },
+  "cv52_61578682d958d89b": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:water_memory",
+    "shinyBadge": false
+  },
+  "cv52_5c2b765d6061de9b": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:psychic_memory",
+    "shinyBadge": false
+  },
+  "cv52_399fe206d33ff43c": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/magearna.png",
+    "shinyBadge": false,
+    "species": "cobblemon:magearna"
+  },
+  "cv52_0a22300beb394efa": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/marshadow.png",
+    "shinyBadge": false,
+    "species": "cobblemon:marshadow"
+  },
+  "cv52_3393a14a85a1e4a0": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/zeraora.png",
+    "shinyBadge": false,
+    "species": "cobblemon:zeraora"
+  },
+  "cv52_27872ba4ab3614a9": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/meltan.png",
+    "shinyBadge": false,
+    "species": "cobblemon:meltan"
+  },
+  "cv52_7cb77bfbcf7c93a8": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/melmetal.png",
+    "shinyBadge": false,
+    "species": "cobblemon:melmetal"
+  },
+  "cv52_4858f655261ce9c9": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/zacian-hero.png",
+    "shinyBadge": false,
+    "species": "cobblemon:zacian"
+  },
+  "cv52_3990c767657cbbb2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/zamazenta-hero.png",
+    "shinyBadge": false,
+    "species": "cobblemon:zamazenta"
+  },
+  "cv52_7225563fde10a7a4": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/eternatus.png",
+    "shinyBadge": false,
+    "species": "cobblemon:eternatus"
+  },
+  "cv52_2c65bdd42ad0c2b6": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/kubfu.png",
+    "shinyBadge": false,
+    "species": "cobblemon:kubfu"
+  },
+  "cv52_06a54b8a3eef0632": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/regieleki.png",
+    "shinyBadge": false,
+    "species": "cobblemon:regieleki"
+  },
+  "cv52_1c6a069fa07598e4": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/regidrago.png",
+    "shinyBadge": false,
+    "species": "cobblemon:regidrago"
+  },
+  "cv52_20927ca7a8a07db8": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/glastrier.png",
+    "shinyBadge": false,
+    "species": "cobblemon:glastrier"
+  },
+  "cv52_75f978b1e39c1091": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/spectrier.png",
+    "shinyBadge": false,
+    "species": "cobblemon:spectrier"
+  },
+  "cv52_08ad363504827e24": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/calyrex.png",
+    "shinyBadge": false,
+    "species": "cobblemon:calyrex"
+  },
+  "cv52_4f906d5b0c3695b4": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/enamorus-incarnate.png",
+    "shinyBadge": false,
+    "species": "cobblemon:enamorus"
+  },
+  "cv52_183e9b3aa9615cf4": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:rusted_shield",
+    "shinyBadge": false
+  },
+  "cv52_538a9b0bc6caea6d": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:rusted_sword",
+    "shinyBadge": false
+  },
+  "cv52_44736382f275cd3c": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_3686738afea5c4d8": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_074628b32f22a35f": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "cobblemon:scroll_of_darkness",
+    "shinyBadge": false
+  },
+  "cv52_24ec4f676dec3112": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "cobblemon:scroll_of_waters",
+    "shinyBadge": false
+  },
+  "cv52_263fa2dc0869870c": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/urshifu-single-strike.png",
+    "shinyBadge": false,
+    "species": "cobblemon:urshifu"
+  },
+  "cv52_0bd1133509008a8d": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/urshifu-rapid-strike.png",
+    "shinyBadge": false,
+    "species": "cobblemon:urshifu"
+  },
+  "cv52_5f6b6659db90ddff": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:calyrex_crown",
+    "shinyBadge": false
+  },
+  "cv52_4160ee7c1d79584b": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_2424867704d491ec": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_0b595c77e6ea2e84": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:iceroot_carrot",
+    "shinyBadge": false
+  },
+  "cv52_66398f545180979f": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:shaderoot_carrot",
+    "shinyBadge": false
+  },
+  "cv52_65f5c22f94686446": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/zarude.png",
+    "shinyBadge": false,
+    "species": "cobblemon:zarude"
+  },
+  "cv52_4b84de7b507cfc4c": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/articuno-galarian.png",
+    "shinyBadge": false,
+    "species": "cobblemon:articuno",
+    "form": "galarian"
+  },
+  "cv52_5174fddf82ed5c9a": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/zapdos-galarian.png",
+    "shinyBadge": false,
+    "species": "cobblemon:zapdos",
+    "form": "galarian"
+  },
+  "cv52_6184ea6319a35d71": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/moltres-galarian.png",
+    "shinyBadge": false,
+    "species": "cobblemon:moltres",
+    "form": "galarian"
+  },
+  "cv52_59c8b62d9f7bcb48": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_7330d810495a31c9": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/regieleki-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:regieleki"
+  },
+  "cv52_5a117fdf4994ea6a": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/regidrago-shiny.png",
+    "shinyBadge": true,
+    "species": "cobblemon:regidrago"
+  },
+  "cv52_294db9ec3204d927": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/egg.png",
+    "shinyBadge": false
+  },
+  "cv52_478b850c0a17e6c8": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "legendarymonuments:galar_particle",
+    "shinyBadge": false
+  },
+  "cv52_282cf0e02f86cfd0": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "item": "mega_showdown:star_core",
+    "shinyBadge": false
+  },
+  "cv52_4b0b3a6d2c49cfd5": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/radar.png",
+    "shinyBadge": false
+  },
+  "cv52_2e37c10b408bf334": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:spark_relic",
+    "shinyBadge": false
+  },
+  "cv52_7f4e6117525fddfa": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "lumymon:draco_relic",
+    "shinyBadge": false
+  },
+  "cv52_0d97c5344ee8ce8f": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/wo-chien.png",
+    "shinyBadge": false,
+    "species": "cobblemon:wochien"
+  },
+  "cv52_2f839a37ae569cb0": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/chien-pao.png",
+    "shinyBadge": false,
+    "species": "cobblemon:chienpao"
+  },
+  "cv52_33414da21aa2e0c6": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/ting-lu.png",
+    "shinyBadge": false,
+    "species": "cobblemon:tinglu"
+  },
+  "cv52_4846731695c684d6": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/chi-yu.png",
+    "shinyBadge": false,
+    "species": "cobblemon:chiyu"
+  },
+  "cv52_4b065ce217d80fa3": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/koraidon.png",
+    "shinyBadge": false,
+    "species": "cobblemon:koraidon"
+  },
+  "cv52_700f5892ec342a3d": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/miraidon.png",
+    "shinyBadge": false,
+    "species": "cobblemon:miraidon"
+  },
+  "cv52_251bfe853f54c109": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/okidogi.png",
+    "shinyBadge": false,
+    "species": "cobblemon:okidogi"
+  },
+  "cv52_612efc3cf52f6da2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/munkidori.png",
+    "shinyBadge": false,
+    "species": "cobblemon:munkidori"
+  },
+  "cv52_1a22c0265f596665": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/fezandipiti.png",
+    "shinyBadge": false,
+    "species": "cobblemon:fezandipiti"
+  },
+  "cv52_1ec66a1a525a2700": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/ogerpon-teal.png",
+    "shinyBadge": false,
+    "species": "cobblemon:ogerpon"
+  },
+  "cv52_264f1fef03e9acbc": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/terapagos-normal.png",
+    "shinyBadge": false,
+    "species": "cobblemon:terapagos"
+  },
+  "cv52_56bc185856a00906": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:cornerstone_mask",
+    "shinyBadge": false
+  },
+  "cv52_488f1229085cd951": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:wellspring_mask",
+    "shinyBadge": false
+  },
+  "cv52_1940451320e830c2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/evolve.png",
+    "item": "mega_showdown:hearthflame_mask",
+    "shinyBadge": false
+  },
+  "cv52_5211e76ea3b1d523": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_57eb44ea217d009f": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_6efdbb6dbe212809": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/map.png",
+    "shinyBadge": false
+  },
+  "cv52_53fadec9e1c2ed2d": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/pecharunt.png",
+    "shinyBadge": false,
+    "species": "cobblemon:pecharunt"
+  },
+  "cv52_3e2361944ae27cd8": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/great-tusk.png",
+    "shinyBadge": false,
+    "species": "cobblemon:greattusk"
+  },
+  "cv52_61a49f4b74018f38": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/scream-tail.png",
+    "shinyBadge": false,
+    "species": "cobblemon:screamtail"
+  },
+  "cv52_6f006887b5dd8e0b": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/brute-bonnet.png",
+    "shinyBadge": false,
+    "species": "cobblemon:brutebonnet"
+  },
+  "cv52_093699c4947c82d2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/flutter-mane.png",
+    "shinyBadge": false,
+    "species": "cobblemon:fluttermane"
+  },
+  "cv52_52f69985ddf53cb2": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/slither-wing.png",
+    "shinyBadge": false,
+    "species": "cobblemon:slitherwing"
+  },
+  "cv52_30701fa179e7a9b8": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/sandy-shocks.png",
+    "shinyBadge": false,
+    "species": "cobblemon:sandyshocks"
+  },
+  "cv52_0c40fe0242f0a093": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/roaring-moon.png",
+    "shinyBadge": false,
+    "species": "cobblemon:roaringmoon"
+  },
+  "cv52_302ee1407782da2d": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/walking-wake.png",
+    "shinyBadge": false,
+    "species": "cobblemon:walkingwake"
+  },
+  "cv52_15e60d47860894e0": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/gouging-fire.png",
+    "shinyBadge": false,
+    "species": "cobblemon:gougingfire"
+  },
+  "cv52_5d41b6dca0f110e0": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/raging-bolt.png",
+    "shinyBadge": false,
+    "species": "cobblemon:ragingbolt"
+  },
+  "cv52_2dcb40c7a6dd0273": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/iron-treads.png",
+    "shinyBadge": false,
+    "species": "cobblemon:irontreads"
+  },
+  "cv52_339a8cc6d311e474": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/iron-bundle.png",
+    "shinyBadge": false,
+    "species": "cobblemon:ironbundle"
+  },
+  "cv52_39ca3e8fe27d5eb3": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/iron-hands.png",
+    "shinyBadge": false,
+    "species": "cobblemon:ironhands"
+  },
+  "cv52_45b2ceabbb6f843c": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/iron-jugulis.png",
+    "shinyBadge": false,
+    "species": "cobblemon:ironjugulis"
+  },
+  "cv52_1684675033c55992": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/iron-moth.png",
+    "shinyBadge": false,
+    "species": "cobblemon:ironmoth"
+  },
+  "cv52_178fcf0f712e434b": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/iron-thorns.png",
+    "shinyBadge": false,
+    "species": "cobblemon:ironthorns"
+  },
+  "cv52_53bc6608f831bd71": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/iron-valiant.png",
+    "shinyBadge": false,
+    "species": "cobblemon:ironvaliant"
+  },
+  "cv52_57f6dbf0ab777133": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/iron-leaves.png",
+    "shinyBadge": false,
+    "species": "cobblemon:ironleaves"
+  },
+  "cv52_412ec842ab9beb38": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/iron-boulder.png",
+    "shinyBadge": false,
+    "species": "cobblemon:ironboulder"
+  },
+  "cv52_16d73ef092fc97b7": {
+    "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/iron-crown.png",
+    "shinyBadge": false,
+    "species": "cobblemon:ironcrown"
+  }
+}

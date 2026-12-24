@@ -1,4 +1,5 @@
 {
+  "campaign_version": 3,
   "chapters": [
     {
       "id": "companion",
@@ -2516,6 +2517,1600 @@
             "category": "legendary",
             "species": "cobblemon:giratina"
           }
+        }
+      ]
+    },
+    {
+      "id": "field_ink",
+      "optional": true,
+      "title": "Orchard Ink",
+      "missions": [
+        {
+          "id": "field_ink_01",
+          "difficulty": "easy",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 650,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:oran_berry": 1
+            }
+          },
+          "requires": [],
+          "action": "berry_yield",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "berry_yield",
+              "amount": 4,
+              "filters": {
+                "berry": "cobblemon:oran_berry"
+              }
+            },
+            {
+              "action": "berry_yield",
+              "amount": 4,
+              "filters": {
+                "berry": "cobblemon:pecha_berry"
+              }
+            }
+          ],
+          "title": "The Blue Stain",
+          "description": "Harvest 4 Oran Berries. Harvest 4 Pecha Berries.",
+          "story": "Lía spilled her last ink. A blue stain marks the berry card.",
+          "ending": "Pecha softens the Oran blue. The riverbank is legible again."
+        },
+        {
+          "id": "field_ink_02",
+          "difficulty": "easy",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 650,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:cheri_berry": 1
+            }
+          },
+          "requires": [
+            "field_ink_01"
+          ],
+          "action": "apricorn",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "apricorn",
+              "amount": 4,
+              "filters": {
+                "apricorn": "cobblemon:red_apricorn"
+              }
+            },
+            {
+              "action": "apricorn",
+              "amount": 4,
+              "filters": {
+                "apricorn": "cobblemon:blue_apricorn"
+              }
+            }
+          ],
+          "title": "Two Stoppers",
+          "description": "Harvest 4 red Apricorns. Harvest 4 blue Apricorns.",
+          "story": "Nilo needs a separate jar for each mixture.",
+          "ending": "Red seals the ink. Blue seals the solvent."
+        },
+        {
+          "id": "field_ink_03",
+          "difficulty": "normal",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 1400,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:sitrus_berry": 1
+            }
+          },
+          "requires": [
+            "field_ink_02"
+          ],
+          "action": "berry",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "berry",
+              "amount": 4,
+              "distinct": "berry"
+            },
+            {
+              "action": "berry_yield",
+              "amount": 6,
+              "filters": {
+                "berry": "cobblemon:cheri_berry"
+              }
+            }
+          ],
+          "title": "Market Samples",
+          "description": "Harvest 4 different berry varieties. Harvest 6 Cheri Berries.",
+          "story": "A vendor recognizes the atlas owner's handwriting on the labels.",
+          "ending": "In order, the labels form a color chart."
+        },
+        {
+          "id": "field_ink_04",
+          "difficulty": "normal",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 1400,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:exp_candy_s": 1
+            }
+          },
+          "requires": [
+            "field_ink_03"
+          ],
+          "action": "apricorn",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "apricorn",
+              "amount": 5,
+              "distinct": "apricorn"
+            },
+            {
+              "action": "craft_ball",
+              "amount": 3,
+              "distinct": "item"
+            }
+          ],
+          "title": "Nilo’s Swatch Book",
+          "description": "Harvest 5 colors of Apricorn. Craft 3 different kinds of Ball.",
+          "story": "Nilo wants to test whether the colors survive the workshop heat.",
+          "ending": "Three clasps hold their color. One bears a coordinate."
+        },
+        {
+          "id": "field_ink_05",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:great_ball": 2
+            }
+          },
+          "requires": [
+            "field_ink_04"
+          ],
+          "action": "berry",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "berry",
+              "amount": 6,
+              "distinct": "berry"
+            },
+            {
+              "action": "apricorn",
+              "amount": 6,
+              "distinct": "apricorn"
+            },
+            {
+              "action": "berry_yield",
+              "amount": 12,
+              "filters": {
+                "berry": "cobblemon:sitrus_berry"
+              }
+            }
+          ],
+          "title": "Waterproof Ink",
+          "description": "Harvest 6 different berry varieties. Harvest 6 colors of Apricorn. Harvest 12 Sitrus Berries.",
+          "story": "The next page travels by boat. Lía needs a waterproof recipe.",
+          "ending": "A droplet rolls off without a trace. The nautical chart is ready."
+        }
+      ]
+    },
+    {
+      "id": "field_dock",
+      "optional": true,
+      "title": "Signal at the Pier",
+      "missions": [
+        {
+          "id": "field_dock_01",
+          "difficulty": "easy",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 650,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:great_ball": 2
+            }
+          },
+          "requires": [],
+          "action": "fish",
+          "amount": 3,
+          "title": "Tight Line",
+          "description": "Catch 3 fish with a Minecraft fishing rod.",
+          "story": "Nilo’s float dips in time with a distant bell.",
+          "ending": "The third tug comes from the old channel."
+        },
+        {
+          "id": "field_dock_02",
+          "difficulty": "normal",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 1400,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:exp_candy_s": 1
+            }
+          },
+          "requires": [
+            "field_dock_01"
+          ],
+          "action": "scan_entity",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "scan_entity",
+              "amount": 3,
+              "filters": {
+                "pokemon_type": "water"
+              }
+            },
+            {
+              "action": "catch",
+              "amount": 1,
+              "filters": {
+                "biome": "minecraft:river"
+              }
+            }
+          ],
+          "title": "River Echo",
+          "description": "Scan 3 different wild Water-type Pokémon. Catch 1 wild Pokémon in the river biome.",
+          "story": "Something across the river answers the bell.",
+          "ending": "Lía separates the echo from the current."
+        },
+        {
+          "id": "field_dock_03",
+          "difficulty": "normal",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 1400,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:great_ball": 2
+            }
+          },
+          "requires": [
+            "field_dock_02"
+          ],
+          "action": "craft_ball",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "craft_ball",
+              "amount": 4,
+              "filters": {
+                "item": "cobblemon:lure_ball"
+              }
+            },
+            {
+              "action": "fish",
+              "amount": 6
+            }
+          ],
+          "title": "Copper Lure",
+          "description": "Craft 4 Lure Balls. Catch 6 fish with a Minecraft fishing rod.",
+          "story": "The angler keeps a Ball blueprint beside his hooks.",
+          "ending": "A glint off the Ball reveals a submerged cable."
+        },
+        {
+          "id": "field_dock_04",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:great_ball": 2
+            }
+          },
+          "requires": [
+            "field_dock_03"
+          ],
+          "action": "scan",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "scan",
+              "amount": 4,
+              "filters": {
+                "pokemon_type": "water"
+              }
+            },
+            {
+              "action": "catch",
+              "amount": 2,
+              "filters": {
+                "biome": "minecraft:beach"
+              }
+            },
+            {
+              "action": "fish",
+              "amount": 10
+            }
+          ],
+          "title": "Landfall",
+          "description": "Scan 4 different wild Water-type Pokémon species. Catch 2 wild Pokémon in the beach biome. Catch 10 fish with a Minecraft fishing rod.",
+          "story": "The cable disappears at the edge of the sand.",
+          "ending": "An old buoy bears the seal from Lía’s journal."
+        },
+        {
+          "id": "field_dock_05",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:great_ball": 2
+            }
+          },
+          "requires": [
+            "field_dock_04"
+          ],
+          "action": "catch_unique",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "catch_unique",
+              "amount": 5,
+              "filters": {
+                "pokemon_type": "water"
+              }
+            },
+            {
+              "action": "fish",
+              "amount": 15
+            },
+            {
+              "action": "train_xp",
+              "amount": 350,
+              "filters": {
+                "pokemon_type": "water"
+              }
+            }
+          ],
+          "title": "The Last Buoy",
+          "description": "Catch 5 different wild Water-type Pokémon species. Catch 15 fish with a Minecraft fishing rod. Earn 350 battle XP with your Water-type Pokémon.",
+          "story": "We need to separate the signal from the surf before weighing anchor.",
+          "ending": "The cable hums. Someone has relit the lighthouse."
+        }
+      ]
+    },
+    {
+      "id": "field_caps",
+      "optional": true,
+      "title": "The Clasp Workshop",
+      "missions": [
+        {
+          "id": "field_caps_01",
+          "difficulty": "easy",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 650,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:poke_ball": 2
+            }
+          },
+          "requires": [],
+          "action": "craft_ball",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "craft_ball",
+              "amount": 5,
+              "filters": {
+                "item": "cobblemon:poke_ball"
+              }
+            },
+            {
+              "action": "catch",
+              "amount": 2,
+              "filters": {
+                "ball": "cobblemon:poke_ball"
+              }
+            }
+          ],
+          "title": "One More Turn",
+          "description": "Craft 5 Poké Balls. Catch 2 wild Pokémon using Poké Balls.",
+          "story": "The keeper has fixed hinges since long before he met Nilo.",
+          "ending": "The first batch snaps shut cleanly."
+        },
+        {
+          "id": "field_caps_02",
+          "difficulty": "normal",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 1400,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:great_ball": 2
+            }
+          },
+          "requires": [
+            "field_caps_01"
+          ],
+          "action": "craft_ball",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "craft_ball",
+              "amount": 4,
+              "filters": {
+                "item": "cobblemon:great_ball"
+              }
+            },
+            {
+              "action": "catch",
+              "amount": 2,
+              "filters": {
+                "ball": "cobblemon:great_ball"
+              }
+            }
+          ],
+          "title": "The Blue Band",
+          "description": "Craft 4 Great Balls. Catch 2 wild Pokémon using Great Balls.",
+          "story": "A blue band marks the clasps made for long journeys.",
+          "ending": "Two clasps pass their field test."
+        },
+        {
+          "id": "field_caps_03",
+          "difficulty": "normal",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 1400,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:exp_candy_s": 1
+            }
+          },
+          "requires": [
+            "field_caps_02"
+          ],
+          "action": "craft_ball",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "craft_ball",
+              "amount": 4,
+              "filters": {
+                "item": "cobblemon:premier_ball"
+              }
+            },
+            {
+              "action": "catch",
+              "amount": 2,
+              "filters": {
+                "ball": "cobblemon:premier_ball"
+              }
+            }
+          ],
+          "title": "Pocket Porcelain",
+          "description": "Craft 4 Premier Balls. Catch 2 wild Pokémon using Premier Balls.",
+          "story": "Lía finds a white mold the workshop had written off.",
+          "ending": "Every tiny scratch shows up on the white surface."
+        },
+        {
+          "id": "field_caps_04",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:great_ball": 2
+            }
+          },
+          "requires": [
+            "field_caps_03"
+          ],
+          "action": "craft_ball",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "craft_ball",
+              "amount": 6,
+              "filters": {
+                "item": "cobblemon:ultra_ball"
+              }
+            },
+            {
+              "action": "catch",
+              "amount": 3,
+              "filters": {
+                "ball": "cobblemon:ultra_ball"
+              }
+            }
+          ],
+          "title": "Night Shift",
+          "description": "Craft 6 Ultra Balls. Catch 3 wild Pokémon using Ultra Balls.",
+          "story": "The lighthouse beam picks out dark veins in the metal.",
+          "ending": "Nilo records the hinge setting inside the lid."
+        },
+        {
+          "id": "field_caps_05",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:great_ball": 2
+            }
+          },
+          "requires": [
+            "field_caps_04"
+          ],
+          "action": "craft_ball",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "craft_ball",
+              "amount": 5,
+              "distinct": "item"
+            },
+            {
+              "action": "catch",
+              "amount": 5,
+              "distinct": "ball"
+            },
+            {
+              "action": "catch",
+              "amount": 1,
+              "filters": {
+                "ball": "cobblemon:luxury_ball"
+              }
+            }
+          ],
+          "title": "Empty Display Case",
+          "description": "Craft 5 different kinds of Ball. Catch wild Pokémon with 5 different kinds of Ball. Catch 1 wild Pokémon using a Luxury Ball.",
+          "story": "Only field-tested models belong in the display case.",
+          "ending": "The keeper adds your name beneath the collection."
+        }
+      ]
+    },
+    {
+      "id": "field_census",
+      "optional": true,
+      "title": "Lía’s Census",
+      "missions": [
+        {
+          "id": "field_census_01",
+          "difficulty": "easy",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 650,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:poke_ball": 2
+            }
+          },
+          "requires": [],
+          "action": "scan",
+          "amount": 5,
+          "title": "One Line per Species",
+          "description": "Scan 5 different wild Pokémon species.",
+          "story": "One page shows three sketches of the very same Pidgey.",
+          "ending": "Lía adopts your filing system."
+        },
+        {
+          "id": "field_census_02",
+          "difficulty": "normal",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 1400,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:ultra_ball": 2
+            }
+          },
+          "requires": [
+            "field_census_01"
+          ],
+          "action": "habitat_catch",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "habitat_catch",
+              "amount": 3
+            },
+            {
+              "action": "scan",
+              "amount": 2,
+              "filters": {
+                "biome": "minecraft:plains"
+              }
+            }
+          ],
+          "title": "Grass Borders",
+          "description": "Catch wild Pokémon in 3 different biomes. Scan 2 different wild Pokémon species in the plains biome.",
+          "story": "The ink changes color where habitats meet.",
+          "ending": "The plains get a grid of their own."
+        },
+        {
+          "id": "field_census_03",
+          "difficulty": "normal",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 1400,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:exp_candy_s": 1
+            }
+          },
+          "requires": [
+            "field_census_02"
+          ],
+          "action": "scan",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "scan",
+              "amount": 3,
+              "filters": {
+                "pokemon_type": "flying"
+              }
+            },
+            {
+              "action": "scan_entity",
+              "amount": 4,
+              "filters": {
+                "biome": "minecraft:forest"
+              }
+            }
+          ],
+          "title": "Under the Canopy",
+          "description": "Scan 3 different wild Flying-type Pokémon species. Scan 4 different wild Pokémon in the forest biome.",
+          "story": "Nilo hears wings but cannot see through the branches.",
+          "ending": "The first bird plate is ready to print."
+        },
+        {
+          "id": "field_census_04",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:great_ball": 2
+            }
+          },
+          "requires": [
+            "field_census_03"
+          ],
+          "action": "catch",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "catch",
+              "amount": 6,
+              "distinct": "pokemon_type"
+            },
+            {
+              "action": "scan_entity",
+              "amount": 8,
+              "distinct": "pokemon_type"
+            }
+          ],
+          "title": "Two Voices",
+          "description": "Catch wild Pokémon of 6 different types. Scan wild Pokémon of 8 different types.",
+          "story": "Lía calls out types and Nilo marks each discovery.",
+          "ending": "The two lists line up against the sun."
+        },
+        {
+          "id": "field_census_05",
+          "difficulty": "elite",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 6200,
+            "rare_candy": 2,
+            "items": {
+              "cobblemon:exp_candy_l": 1
+            }
+          },
+          "requires": [
+            "field_census_04"
+          ],
+          "action": "catch_unique",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "catch_unique",
+              "amount": 25
+            },
+            {
+              "action": "habitat_catch",
+              "amount": 6
+            }
+          ],
+          "title": "Twenty-Five Tracks",
+          "description": "Catch 25 different wild Pokémon species. Catch wild Pokémon in 6 different biomes.",
+          "story": "The village printer saved a full page for your census.",
+          "ending": "The apprentices take copies of the first local census into the field."
+        }
+      ]
+    },
+    {
+      "id": "field_prism",
+      "optional": true,
+      "title": "Eevee’s Eight Paths",
+      "missions": [
+        {
+          "id": "field_prism_01",
+          "difficulty": "normal",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 1400,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:poke_ball": 2
+            }
+          },
+          "requires": [],
+          "action": "catch",
+          "amount": 1,
+          "filters": {
+            "species": "cobblemon:eevee"
+          },
+          "title": "A Tail in the Margin",
+          "description": "Catch a wild Eevee.",
+          "story": "An Eevee print crosses the fold between eight sketches.",
+          "ending": "Eight paths open. Each evolution can be studied independently."
+        },
+        {
+          "id": "field_prism_02",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:great_ball": 2
+            }
+          },
+          "requires": [
+            "field_prism_01"
+          ],
+          "action": "evolve",
+          "amount": 1,
+          "filters": {
+            "species": "cobblemon:flareon",
+            "source_species": "cobblemon:eevee"
+          },
+          "title": "Flareon’s Warmth",
+          "description": "Evolve Eevee into Flareon.",
+          "story": "The first sketch has a scorched edge.",
+          "ending": "The mane explains the scorch mark."
+        },
+        {
+          "id": "field_prism_03",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:great_ball": 2
+            }
+          },
+          "requires": [
+            "field_prism_01"
+          ],
+          "action": "evolve",
+          "amount": 1,
+          "filters": {
+            "species": "cobblemon:vaporeon",
+            "source_species": "cobblemon:eevee"
+          },
+          "title": "Vaporeon in Silhouette",
+          "description": "Evolve Eevee into Vaporeon.",
+          "story": "The second plate looks empty until it gets wet.",
+          "ending": "Lía draws a fin where there was only water."
+        },
+        {
+          "id": "field_prism_04",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:exp_candy_s": 1
+            }
+          },
+          "requires": [
+            "field_prism_01"
+          ],
+          "action": "evolve",
+          "amount": 1,
+          "filters": {
+            "species": "cobblemon:jolteon",
+            "source_species": "cobblemon:eevee"
+          },
+          "title": "Jolteon’s Pulse",
+          "description": "Evolve Eevee into Jolteon.",
+          "story": "The third sheet sticks to your fingers.",
+          "ending": "A spark releases the pages."
+        },
+        {
+          "id": "field_prism_05",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:great_ball": 2
+            }
+          },
+          "requires": [
+            "field_prism_01"
+          ],
+          "action": "evolve",
+          "amount": 1,
+          "filters": {
+            "species": "cobblemon:espeon",
+            "source_species": "cobblemon:eevee"
+          },
+          "title": "Espeon at Noon",
+          "description": "Evolve Eevee into Espeon.",
+          "story": "A red jewel marks the center of the sundial.",
+          "ending": "The shadow matches the tip of the tail."
+        },
+        {
+          "id": "field_prism_06",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:great_ball": 2
+            }
+          },
+          "requires": [
+            "field_prism_01"
+          ],
+          "action": "evolve",
+          "amount": 1,
+          "filters": {
+            "species": "cobblemon:umbreon",
+            "source_species": "cobblemon:eevee"
+          },
+          "title": "Umbreon’s Rings",
+          "description": "Evolve Eevee into Umbreon.",
+          "story": "Nilo waits in the dark to count the rings.",
+          "ending": "The rings illuminate the back of the sheet."
+        },
+        {
+          "id": "field_prism_07",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:cheri_berry": 1
+            }
+          },
+          "requires": [
+            "field_prism_01"
+          ],
+          "action": "evolve",
+          "amount": 1,
+          "filters": {
+            "species": "cobblemon:leafeon",
+            "source_species": "cobblemon:eevee"
+          },
+          "title": "Leafeon’s Herbarium",
+          "description": "Evolve Eevee into Leafeon.",
+          "story": "An ear-shaped leaf is pressed between two pages.",
+          "ending": "Lía moves the card into the bestiary."
+        },
+        {
+          "id": "field_prism_08",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:great_ball": 2
+            }
+          },
+          "requires": [
+            "field_prism_01"
+          ],
+          "action": "evolve",
+          "amount": 1,
+          "filters": {
+            "species": "cobblemon:glaceon",
+            "source_species": "cobblemon:eevee"
+          },
+          "title": "Glaceon’s Frost",
+          "description": "Evolve Eevee into Glaceon.",
+          "story": "The finest lines are missing from the seventh sketch.",
+          "ending": "Ice crystals finish the lines."
+        },
+        {
+          "id": "field_prism_09",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:revive": 1
+            }
+          },
+          "requires": [
+            "field_prism_01"
+          ],
+          "action": "evolve",
+          "amount": 1,
+          "filters": {
+            "species": "cobblemon:sylveon",
+            "source_species": "cobblemon:eevee"
+          },
+          "title": "Sylveon’s Ribbon",
+          "description": "Evolve Eevee into Sylveon.",
+          "story": "A pink ribbon holds the last plate shut.",
+          "ending": "Sylveon’s ribbons connect all eight drawings."
+        },
+        {
+          "id": "field_prism_10",
+          "difficulty": "elite",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 6200,
+            "rare_candy": 2,
+            "items": {
+              "cobblemon:ultra_ball": 2
+            }
+          },
+          "requires": [
+            "field_prism_02",
+            "field_prism_03",
+            "field_prism_04",
+            "field_prism_05",
+            "field_prism_06",
+            "field_prism_07",
+            "field_prism_08",
+            "field_prism_09"
+          ],
+          "action": "train",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "train",
+              "amount": 4,
+              "distinct": "pokemon_uuid"
+            },
+            {
+              "action": "wild_battle",
+              "amount": 6
+            }
+          ],
+          "title": "One Portrait",
+          "description": "Level up 4 different Pokémon through battle. Win 6 wild battles.",
+          "story": "With all eight forms recorded, Nilo proposes one last team trial.",
+          "ending": "The portrait unfolds in eight directions from one print."
+        }
+      ]
+    },
+    {
+      "id": "field_arena",
+      "optional": true,
+      "title": "Pier League",
+      "missions": [
+        {
+          "id": "field_arena_01",
+          "difficulty": "easy",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 650,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:super_potion": 1
+            }
+          },
+          "requires": [],
+          "action": "wild_battle",
+          "amount": 3,
+          "title": "No Grandstand",
+          "description": "Win 3 wild battles.",
+          "story": "Nilo chalks a court onto the planks of the pier.",
+          "ending": "The anglers pull up their chairs."
+        },
+        {
+          "id": "field_arena_02",
+          "difficulty": "normal",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 1400,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:super_potion": 1
+            }
+          },
+          "requires": [
+            "field_arena_01"
+          ],
+          "action": "defeat_unique",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "defeat_unique",
+              "amount": 4
+            },
+            {
+              "action": "train_xp",
+              "amount": 150
+            }
+          ],
+          "title": "Four Styles",
+          "description": "Defeat 4 different wild Pokémon species. Earn 150 battle XP with your Pokémon.",
+          "story": "Lía keeps a separate card for every wild opponent.",
+          "ending": "Four cards go up on the club board."
+        },
+        {
+          "id": "field_arena_03",
+          "difficulty": "normal",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 1400,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:exp_candy_s": 1
+            }
+          },
+          "requires": [
+            "field_arena_02"
+          ],
+          "action": "defeat",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "defeat",
+              "amount": 3,
+              "filters": {
+                "pokemon_type": "water"
+              }
+            },
+            {
+              "action": "train_xp",
+              "amount": 150,
+              "filters": {
+                "pokemon_type": "electric"
+              }
+            }
+          ],
+          "title": "Dry Feet",
+          "description": "Defeat 3 wild Water-type Pokémon. Earn 150 battle XP with your Electric-type Pokémon.",
+          "story": "The coastal trainers propose an elemental trial.",
+          "ending": "The referee pockets his whistle as the mist clears."
+        },
+        {
+          "id": "field_arena_04",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:great_ball": 2
+            }
+          },
+          "requires": [
+            "field_arena_03"
+          ],
+          "action": "train",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "train",
+              "amount": 4,
+              "distinct": "pokemon_uuid"
+            },
+            {
+              "action": "defeat",
+              "amount": 5,
+              "distinct": "pokemon_type"
+            }
+          ],
+          "title": "The Relay",
+          "description": "Level up 4 different Pokémon through battle. Defeat wild Pokémon of 5 different types.",
+          "story": "Every teammate wants a turn.",
+          "ending": "The chalk marks reach the last plank."
+        },
+        {
+          "id": "field_arena_05",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:super_potion": 1
+            }
+          },
+          "requires": [
+            "field_arena_04"
+          ],
+          "action": "catch_train",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "catch_train",
+              "amount": 4
+            },
+            {
+              "action": "wild_battle",
+              "amount": 8
+            }
+          ],
+          "title": "The Substitute",
+          "description": "Catch a wild Pokémon and gain 4 battle levels with it. Win 8 wild battles.",
+          "story": "Nilo is one name short on his team sheet.",
+          "ending": "A newcomer earns the final spot."
+        },
+        {
+          "id": "field_arena_06",
+          "difficulty": "elite",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 6200,
+            "rare_candy": 2,
+            "items": {
+              "cobblemon:ultra_ball": 2
+            }
+          },
+          "requires": [
+            "field_arena_05"
+          ],
+          "action": "defeat_unique",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "defeat_unique",
+              "amount": 12
+            },
+            {
+              "action": "defeat",
+              "amount": 8,
+              "distinct": "pokemon_type"
+            },
+            {
+              "action": "wild_battle",
+              "amount": 15
+            }
+          ],
+          "title": "Harbor Cup",
+          "description": "Defeat 12 different wild Pokémon species. Defeat wild Pokémon of 8 different types. Win 15 wild battles.",
+          "story": "The keeper has turned an old bell into a trophy.",
+          "ending": "The bell rings again as you lift the cup."
+        }
+      ]
+    },
+    {
+      "id": "field_relay",
+      "optional": true,
+      "title": "Ghost Station",
+      "missions": [
+        {
+          "id": "field_relay_01",
+          "difficulty": "easy",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 650,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:poke_ball": 2
+            }
+          },
+          "requires": [],
+          "action": "scan_entity",
+          "amount": 2,
+          "filters": {
+            "pokemon_type": "electric"
+          },
+          "title": "White Noise",
+          "description": "Scan 2 different wild Electric-type Pokémon.",
+          "story": "The radio sends two pulses even without batteries.",
+          "ending": "Nilo times the gap with the station clock."
+        },
+        {
+          "id": "field_relay_02",
+          "difficulty": "normal",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 1400,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:exp_candy_s": 1
+            }
+          },
+          "requires": [
+            "field_relay_01"
+          ],
+          "action": "craft",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "craft",
+              "amount": 1,
+              "filters": {
+                "item": "cobblemon:healing_machine"
+              }
+            },
+            {
+              "action": "apricorn",
+              "amount": 6,
+              "filters": {
+                "apricorn": "cobblemon:white_apricorn"
+              }
+            }
+          ],
+          "title": "Ground Wire",
+          "description": "Craft a healing machine. Harvest 6 white Apricorns.",
+          "story": "The nurse needs a spare machine while she checks the wiring.",
+          "ending": "A blue current runs along the workbench."
+        },
+        {
+          "id": "field_relay_03",
+          "difficulty": "normal",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 1400,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:exp_candy_s": 1
+            }
+          },
+          "requires": [
+            "field_relay_02"
+          ],
+          "action": "scan",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "scan",
+              "amount": 2,
+              "filters": {
+                "pokemon_type": "ghost"
+              }
+            },
+            {
+              "action": "train_xp",
+              "amount": 180,
+              "filters": {
+                "pokemon_type": "electric"
+              }
+            }
+          ],
+          "title": "The Other Frequency",
+          "description": "Scan 2 different wild Ghost-type Pokémon species. Earn 180 battle XP with your Electric-type Pokémon.",
+          "story": "Lía suspects a second signal underneath the first.",
+          "ending": "A laugh crackles through the speaker."
+        },
+        {
+          "id": "field_relay_04",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:exp_candy_s": 1
+            }
+          },
+          "requires": [
+            "field_relay_03"
+          ],
+          "action": "scan",
+          "amount": 1,
+          "filters": {
+            "species": "cobblemon:rotom"
+          },
+          "title": "Inside the Radio",
+          "description": "Scan a wild Rotom.",
+          "story": "At last a silhouette appears inside the device.",
+          "ending": "The scan confirms Lía’s hunch. It is Rotom."
+        },
+        {
+          "id": "field_relay_05",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:poke_ball": 2
+            }
+          },
+          "requires": [
+            "field_relay_04"
+          ],
+          "action": "catch",
+          "amount": 1,
+          "filters": {
+            "species": "cobblemon:rotom"
+          },
+          "title": "Electric Guest",
+          "description": "Catch a wild Rotom.",
+          "story": "Nilo offers a Ball in exchange for his radio.",
+          "ending": "For the first time in months the lights stay steady."
+        },
+        {
+          "id": "field_relay_06",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:great_ball": 2
+            }
+          },
+          "requires": [
+            "field_relay_05"
+          ],
+          "action": "train_xp",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "train_xp",
+              "amount": 400,
+              "filters": {
+                "pokemon_type": "electric"
+              }
+            },
+            {
+              "action": "wild_battle",
+              "amount": 7
+            }
+          ],
+          "title": "Atlas Radio",
+          "description": "Earn 400 battle XP with your Electric-type Pokémon. Win 7 wild battles.",
+          "story": "The neighbors await the first field report on air.",
+          "ending": "Your voice goes live. Three bells answer from the lighthouse."
+        }
+      ]
+    },
+    {
+      "id": "field_summit",
+      "optional": true,
+      "title": "The Last Outpost",
+      "missions": [
+        {
+          "id": "field_summit_01",
+          "difficulty": "normal",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 1400,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:great_ball": 2
+            }
+          },
+          "requires": [],
+          "action": "scan",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "scan",
+              "amount": 3,
+              "filters": {
+                "biome": "minecraft:taiga"
+              }
+            },
+            {
+              "action": "catch",
+              "amount": 2,
+              "filters": {
+                "pokemon_type": "ice"
+              }
+            }
+          ],
+          "title": "A Folded Map",
+          "description": "Scan 3 different wild Pokémon species in the taiga biome. Catch 2 wild Ice-type Pokémon.",
+          "story": "The lighthouse message points north of the taiga.",
+          "ending": "A trail appears as the frozen corner unfolds."
+        },
+        {
+          "id": "field_summit_02",
+          "difficulty": "normal",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 1400,
+            "rare_candy": 0,
+            "items": {
+              "cobblemon:sitrus_berry": 1
+            }
+          },
+          "requires": [
+            "field_summit_01"
+          ],
+          "action": "berry_yield",
+          "amount": 3,
+          "objectives": [
+            {
+              "action": "berry_yield",
+              "amount": 8,
+              "filters": {
+                "berry": "cobblemon:leppa_berry"
+              }
+            },
+            {
+              "action": "berry_yield",
+              "amount": 8,
+              "filters": {
+                "berry": "cobblemon:oran_berry"
+              }
+            },
+            {
+              "action": "craft_ball",
+              "amount": 4,
+              "filters": {
+                "item": "cobblemon:great_ball"
+              }
+            }
+          ],
+          "title": "Mountain Rations",
+          "description": "Harvest 8 Leppa Berries. Harvest 8 Oran Berries. Craft 4 Great Balls.",
+          "story": "The porters count the bags before the ascent.",
+          "ending": "Every pack weighs the same."
+        },
+        {
+          "id": "field_summit_03",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:great_ball": 2
+            }
+          },
+          "requires": [
+            "field_summit_02"
+          ],
+          "action": "scan",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "scan",
+              "amount": 3,
+              "filters": {
+                "pokemon_type": "rock"
+              }
+            },
+            {
+              "action": "defeat_unique",
+              "amount": 5,
+              "filters": {
+                "pokemon_type": "rock"
+              }
+            }
+          ],
+          "title": "Stone Witnesses",
+          "description": "Scan 3 different wild Rock-type Pokémon species. Defeat 5 different wild Rock-type Pokémon species.",
+          "story": "Nilo compares veins in the rock with Pokémon armor.",
+          "ending": "A seam marks a safe path through the scree."
+        },
+        {
+          "id": "field_summit_04",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:exp_candy_m": 1
+            }
+          },
+          "requires": [
+            "field_summit_03"
+          ],
+          "action": "evolve",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "evolve",
+              "amount": 3,
+              "distinct": "pokemon_uuid"
+            },
+            {
+              "action": "train",
+              "amount": 3,
+              "distinct": "pokemon_uuid"
+            }
+          ],
+          "title": "Highland Changes",
+          "description": "Evolve 3 different Pokémon. Level up 3 different Pokémon through battle.",
+          "story": "At this altitude the team portraits are out of date.",
+          "ending": "Lía stitches the new portraits onto the tent."
+        },
+        {
+          "id": "field_summit_05",
+          "difficulty": "hard",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 2900,
+            "rare_candy": 1,
+            "items": {
+              "cobblemon:ultra_ball": 2
+            }
+          },
+          "requires": [
+            "field_summit_04"
+          ],
+          "action": "habitat_catch",
+          "amount": 2,
+          "objectives": [
+            {
+              "action": "habitat_catch",
+              "amount": 7
+            },
+            {
+              "action": "scan",
+              "amount": 10
+            }
+          ],
+          "title": "Plot the Return",
+          "description": "Catch wild Pokémon in 7 different biomes. Scan 10 different wild Pokémon species.",
+          "story": "A one-way trail would strand the next team.",
+          "ending": "Seven ink marks lead back into the valley."
+        },
+        {
+          "id": "field_summit_06",
+          "difficulty": "elite",
+          "weight": 1,
+          "rewards": {
+            "cobble_dollars": 6200,
+            "rare_candy": 2,
+            "items": {
+              "cobblemon:ultra_ball": 2
+            }
+          },
+          "requires": [
+            "field_summit_05"
+          ],
+          "action": "scan",
+          "amount": 4,
+          "objectives": [
+            {
+              "action": "scan",
+              "amount": 18
+            },
+            {
+              "action": "catch_unique",
+              "amount": 12
+            },
+            {
+              "action": "wild_battle",
+              "amount": 15
+            },
+            {
+              "action": "train",
+              "amount": 5,
+              "distinct": "pokemon_uuid"
+            }
+          ],
+          "title": "The Cartographer’s Signature",
+          "description": "Scan 18 different wild Pokémon species. Catch 12 different wild Pokémon species. Win 15 wild battles. Level up 5 different Pokémon through battle.",
+          "story": "The outpost is empty. An open book waits on the desk.",
+          "ending": "Lía hands you the pen. You sign the map as expedition cartographer."
         }
       ]
     }

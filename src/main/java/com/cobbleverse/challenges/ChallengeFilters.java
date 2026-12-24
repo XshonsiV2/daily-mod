@@ -55,6 +55,7 @@ final class ChallengeFilters {
                 if (!target.equals("legendary")) throw new IOException("Unsupported capture category " + target);
             } else if (key.equals("pokemon_type")) {
                 target = target.toLowerCase(Locale.ROOT);
+                if (target.startsWith("cobblemon:")) target = target.substring("cobblemon:".length());
                 if (!POKEMON_TYPES.contains(target)) throw new IOException("Unknown Pokémon type " + target);
             } else {
                 Identifier id = Identifier.tryParse(target);

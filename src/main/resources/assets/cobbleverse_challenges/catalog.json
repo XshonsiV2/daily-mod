@@ -1,5 +1,5 @@
 {
-  "catalog_version": 6,
+  "catalog_version": 7,
   "rotation_mode": "difficulty",
   "challenges": [
     {
@@ -27346,6 +27346,1175 @@
       ],
       "story": "Ivo — Prepare a new partner for the longest patrol.",
       "ending": "You greet dawn side by side."
+    },
+    {
+      "id": "field_d_01",
+      "difficulty": "easy",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:oran_berry": 1
+        }
+      },
+      "period": "DAILY",
+      "action": "berry_yield",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "berry_yield",
+          "amount": 3,
+          "filters": {
+            "berry": "cobblemon:oran_berry"
+          }
+        },
+        {
+          "action": "apricorn",
+          "amount": 3,
+          "filters": {
+            "apricorn": "cobblemon:blue_apricorn"
+          }
+        }
+      ],
+      "title": "Map Pigment",
+      "description": "Harvest 3 Oran Berries. Harvest 3 blue Apricorns."
+    },
+    {
+      "id": "field_d_02",
+      "difficulty": "easy",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:poke_ball": 2
+        }
+      },
+      "period": "DAILY",
+      "action": "craft_ball",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "craft_ball",
+          "amount": 3,
+          "filters": {
+            "item": "cobblemon:poke_ball"
+          }
+        },
+        {
+          "action": "catch",
+          "amount": 1,
+          "filters": {
+            "pokemon_type": "normal"
+          }
+        }
+      ],
+      "title": "First Patrol",
+      "description": "Craft 3 Poké Balls. Catch 1 wild Normal-type Pokémon."
+    },
+    {
+      "id": "field_d_03",
+      "difficulty": "easy",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:super_potion": 1
+        }
+      },
+      "period": "DAILY",
+      "action": "wild_battle",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "wild_battle",
+          "amount": 2
+        },
+        {
+          "action": "scan_entity",
+          "amount": 2
+        }
+      ],
+      "title": "Around Camp",
+      "description": "Win 2 wild battles. Scan 2 different wild Pokémon."
+    },
+    {
+      "id": "field_d_04",
+      "difficulty": "easy",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:sitrus_berry": 1
+        }
+      },
+      "period": "DAILY",
+      "action": "berry_yield",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "berry_yield",
+          "amount": 3,
+          "filters": {
+            "berry": "cobblemon:pecha_berry"
+          }
+        },
+        {
+          "action": "berry_yield",
+          "amount": 3,
+          "filters": {
+            "berry": "cobblemon:cheri_berry"
+          }
+        }
+      ],
+      "title": "Berry First Aid",
+      "description": "Harvest 3 Pecha Berries. Harvest 3 Cheri Berries."
+    },
+    {
+      "id": "field_d_05",
+      "difficulty": "easy",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:poke_ball": 2
+        }
+      },
+      "period": "DAILY",
+      "action": "scan",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "scan",
+          "amount": 2,
+          "filters": {
+            "biome": "minecraft:plains"
+          }
+        },
+        {
+          "action": "catch",
+          "amount": 1
+        }
+      ],
+      "title": "The Shortcut",
+      "description": "Scan 2 different wild Pokémon species in the plains biome. Catch 1 wild Pokémon."
+    },
+    {
+      "id": "field_d_06",
+      "difficulty": "easy",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:poke_ball": 2
+        }
+      },
+      "period": "DAILY",
+      "action": "scan_entity",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "scan_entity",
+          "amount": 2,
+          "filters": {
+            "pokemon_type": "flying"
+          }
+        },
+        {
+          "action": "apricorn",
+          "amount": 3,
+          "filters": {
+            "apricorn": "cobblemon:white_apricorn"
+          }
+        }
+      ],
+      "title": "Feathers in the Orchard",
+      "description": "Scan 2 different wild Flying-type Pokémon. Harvest 3 white Apricorns."
+    },
+    {
+      "id": "field_d_07",
+      "difficulty": "easy",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:great_ball": 2
+        }
+      },
+      "period": "DAILY",
+      "action": "fish",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "fish",
+          "amount": 2
+        },
+        {
+          "action": "berry_yield",
+          "amount": 3,
+          "filters": {
+            "berry": "cobblemon:oran_berry"
+          }
+        }
+      ],
+      "title": "Lunch at the Pier",
+      "description": "Catch 2 fish with a Minecraft fishing rod. Harvest 3 Oran Berries."
+    },
+    {
+      "id": "field_d_08",
+      "difficulty": "easy",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:poke_ball": 2
+        }
+      },
+      "period": "DAILY",
+      "action": "apricorn",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "apricorn",
+          "amount": 3,
+          "filters": {
+            "apricorn": "cobblemon:red_apricorn"
+          }
+        },
+        {
+          "action": "apricorn",
+          "amount": 3,
+          "filters": {
+            "apricorn": "cobblemon:yellow_apricorn"
+          }
+        }
+      ],
+      "title": "Lighthouse Colors",
+      "description": "Harvest 3 red Apricorns. Harvest 3 yellow Apricorns."
+    },
+    {
+      "id": "field_d_09",
+      "difficulty": "normal",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:great_ball": 2
+        }
+      },
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "catch",
+          "amount": 2,
+          "filters": {
+            "biome": "minecraft:river"
+          }
+        },
+        {
+          "action": "scan",
+          "amount": 2,
+          "filters": {
+            "pokemon_type": "water"
+          }
+        }
+      ],
+      "title": "Upstream",
+      "description": "Catch 2 wild Pokémon in the river biome. Scan 2 different wild Water-type Pokémon species."
+    },
+    {
+      "id": "field_d_10",
+      "difficulty": "normal",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:exp_candy_s": 1
+        }
+      },
+      "period": "DAILY",
+      "action": "apricorn",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "apricorn",
+          "amount": 3,
+          "distinct": "apricorn"
+        },
+        {
+          "action": "craft_ball",
+          "amount": 4,
+          "filters": {
+            "item": "cobblemon:great_ball"
+          }
+        }
+      ],
+      "title": "Custom Clasps",
+      "description": "Harvest 3 colors of Apricorn. Craft 4 Great Balls."
+    },
+    {
+      "id": "field_d_11",
+      "difficulty": "normal",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:super_potion": 1
+        }
+      },
+      "period": "DAILY",
+      "action": "defeat",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "defeat",
+          "amount": 3,
+          "filters": {
+            "pokemon_type": "grass"
+          }
+        },
+        {
+          "action": "train_xp",
+          "amount": 120,
+          "filters": {
+            "pokemon_type": "fire"
+          }
+        }
+      ],
+      "title": "Forest Clearing",
+      "description": "Defeat 3 wild Grass-type Pokémon. Earn 120 battle XP with your Fire-type Pokémon."
+    },
+    {
+      "id": "field_d_12",
+      "difficulty": "normal",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:exp_candy_s": 1
+        }
+      },
+      "period": "DAILY",
+      "action": "scan",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "scan",
+          "amount": 4
+        },
+        {
+          "action": "catch",
+          "amount": 2,
+          "filters": {
+            "biome": "minecraft:forest"
+          }
+        }
+      ],
+      "title": "Understory Sketches",
+      "description": "Scan 4 different wild Pokémon species. Catch 2 wild Pokémon in the forest biome."
+    },
+    {
+      "id": "field_d_13",
+      "difficulty": "normal",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:great_ball": 2
+        }
+      },
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "catch",
+          "amount": 2,
+          "filters": {
+            "ball": "cobblemon:great_ball"
+          }
+        },
+        {
+          "action": "scan_entity",
+          "amount": 2,
+          "filters": {
+            "pokemon_type": "flying"
+          }
+        }
+      ],
+      "title": "Above the Canopy",
+      "description": "Catch 2 wild Pokémon using Great Balls. Scan 2 different wild Flying-type Pokémon."
+    },
+    {
+      "id": "field_d_14",
+      "difficulty": "normal",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:cheri_berry": 1
+        }
+      },
+      "period": "DAILY",
+      "action": "apricorn",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "apricorn",
+          "amount": 5,
+          "filters": {
+            "apricorn": "cobblemon:green_apricorn"
+          }
+        },
+        {
+          "action": "berry_yield",
+          "amount": 4,
+          "filters": {
+            "berry": "cobblemon:sitrus_berry"
+          }
+        }
+      ],
+      "title": "Green Market Stall",
+      "description": "Harvest 5 green Apricorns. Harvest 4 Sitrus Berries."
+    },
+    {
+      "id": "field_d_15",
+      "difficulty": "normal",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:exp_candy_s": 1
+        }
+      },
+      "period": "DAILY",
+      "action": "wild_battle",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "wild_battle",
+          "amount": 3
+        },
+        {
+          "action": "fish",
+          "amount": 4
+        }
+      ],
+      "title": "Angler’s Contest",
+      "description": "Win 3 wild battles. Catch 4 fish with a Minecraft fishing rod."
+    },
+    {
+      "id": "field_d_16",
+      "difficulty": "normal",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 1750,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:exp_candy_s": 1
+        }
+      },
+      "period": "DAILY",
+      "action": "scan",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "scan",
+          "amount": 2,
+          "filters": {
+            "pokemon_type": "bug"
+          }
+        },
+        {
+          "action": "scan_entity",
+          "amount": 3,
+          "filters": {
+            "pokemon_type": "grass"
+          }
+        }
+      ],
+      "title": "Between Two Leaves",
+      "description": "Scan 2 different wild Bug-type Pokémon species. Scan 3 different wild Grass-type Pokémon."
+    },
+    {
+      "id": "field_d_17",
+      "difficulty": "hard",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:great_ball": 2
+        }
+      },
+      "period": "DAILY",
+      "action": "defeat_unique",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "defeat_unique",
+          "amount": 5
+        },
+        {
+          "action": "train",
+          "amount": 3,
+          "distinct": "pokemon_uuid"
+        }
+      ],
+      "title": "Three Starters",
+      "description": "Defeat 5 different wild Pokémon species. Level up 3 different Pokémon through battle."
+    },
+    {
+      "id": "field_d_18",
+      "difficulty": "hard",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:ultra_ball": 2
+        }
+      },
+      "period": "DAILY",
+      "action": "habitat_catch",
+      "amount": 3,
+      "objectives": [
+        {
+          "action": "habitat_catch",
+          "amount": 4
+        },
+        {
+          "action": "scan",
+          "amount": 5
+        },
+        {
+          "action": "wild_battle",
+          "amount": 3
+        }
+      ],
+      "title": "Signal to the Valley",
+      "description": "Catch wild Pokémon in 4 different biomes. Scan 5 different wild Pokémon species. Win 3 wild battles."
+    },
+    {
+      "id": "field_d_19",
+      "difficulty": "hard",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:great_ball": 2
+        }
+      },
+      "period": "DAILY",
+      "action": "craft_ball",
+      "amount": 3,
+      "objectives": [
+        {
+          "action": "craft_ball",
+          "amount": 4,
+          "filters": {
+            "item": "cobblemon:ultra_ball"
+          }
+        },
+        {
+          "action": "catch",
+          "amount": 2,
+          "filters": {
+            "ball": "cobblemon:ultra_ball"
+          }
+        },
+        {
+          "action": "wild_battle",
+          "amount": 3
+        }
+      ],
+      "title": "Batch Inspection",
+      "description": "Craft 4 Ultra Balls. Catch 2 wild Pokémon using Ultra Balls. Win 3 wild battles."
+    },
+    {
+      "id": "field_d_20",
+      "difficulty": "hard",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:exp_candy_m": 1
+        }
+      },
+      "period": "DAILY",
+      "action": "evolve",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "evolve",
+          "amount": 1
+        },
+        {
+          "action": "train_xp",
+          "amount": 250
+        }
+      ],
+      "title": "Graduation Portrait",
+      "description": "Evolve a Pokémon. Earn 250 battle XP with your Pokémon."
+    },
+    {
+      "id": "field_d_21",
+      "difficulty": "hard",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:sitrus_berry": 1
+        }
+      },
+      "period": "DAILY",
+      "action": "berry",
+      "amount": 3,
+      "objectives": [
+        {
+          "action": "berry",
+          "amount": 4,
+          "distinct": "berry"
+        },
+        {
+          "action": "apricorn",
+          "amount": 4,
+          "distinct": "apricorn"
+        },
+        {
+          "action": "berry_yield",
+          "amount": 5,
+          "filters": {
+            "berry": "cobblemon:leppa_berry"
+          }
+        }
+      ],
+      "title": "Traveling Stall",
+      "description": "Harvest 4 different berry varieties. Harvest 4 colors of Apricorn. Harvest 5 Leppa Berries."
+    },
+    {
+      "id": "field_d_22",
+      "difficulty": "hard",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:exp_candy_s": 1
+        }
+      },
+      "period": "DAILY",
+      "action": "train_xp",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "train_xp",
+          "amount": 250,
+          "filters": {
+            "pokemon_type": "electric"
+          }
+        },
+        {
+          "action": "defeat",
+          "amount": 4,
+          "filters": {
+            "pokemon_type": "water"
+          }
+        }
+      ],
+      "title": "Wet Wires",
+      "description": "Earn 250 battle XP with your Electric-type Pokémon. Defeat 4 wild Water-type Pokémon."
+    },
+    {
+      "id": "field_d_23",
+      "difficulty": "hard",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:ultra_ball": 2
+        }
+      },
+      "period": "DAILY",
+      "action": "catch",
+      "amount": 3,
+      "objectives": [
+        {
+          "action": "catch",
+          "amount": 4,
+          "distinct": "pokemon_type"
+        },
+        {
+          "action": "defeat",
+          "amount": 5,
+          "distinct": "pokemon_type"
+        },
+        {
+          "action": "scan_entity",
+          "amount": 5,
+          "distinct": "pokemon_type"
+        }
+      ],
+      "title": "Club Colors",
+      "description": "Catch wild Pokémon of 4 different types. Defeat wild Pokémon of 5 different types. Scan wild Pokémon of 5 different types."
+    },
+    {
+      "id": "field_d_24",
+      "difficulty": "hard",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 3500,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:great_ball": 2
+        }
+      },
+      "period": "DAILY",
+      "action": "scan_entity",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "scan_entity",
+          "amount": 5,
+          "distinct": "pokemon_type"
+        },
+        {
+          "action": "catch_unique",
+          "amount": 4
+        }
+      ],
+      "title": "Pocket Cards",
+      "description": "Scan wild Pokémon of 5 different types. Catch 4 different wild Pokémon species."
+    },
+    {
+      "id": "field_w_01",
+      "difficulty": "easy",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 3000,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:ultra_ball": 2
+        }
+      },
+      "period": "WEEKLY",
+      "action": "habitat_catch",
+      "amount": 3,
+      "objectives": [
+        {
+          "action": "habitat_catch",
+          "amount": 3
+        },
+        {
+          "action": "scan",
+          "amount": 6
+        },
+        {
+          "action": "berry",
+          "amount": 3,
+          "distinct": "berry"
+        }
+      ],
+      "title": "First Map Line",
+      "description": "Catch wild Pokémon in 3 different biomes. Scan 6 different wild Pokémon species. Harvest 3 different berry varieties."
+    },
+    {
+      "id": "field_w_02",
+      "difficulty": "easy",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 3000,
+        "rare_candy": 0,
+        "items": {
+          "cobblemon:oran_berry": 2
+        }
+      },
+      "period": "WEEKLY",
+      "action": "berry",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "berry",
+          "amount": 4,
+          "distinct": "berry"
+        },
+        {
+          "action": "berry_yield",
+          "amount": 12,
+          "filters": {
+            "berry": "cobblemon:oran_berry"
+          }
+        }
+      ],
+      "title": "Community Harvest",
+      "description": "Harvest 4 different berry varieties. Harvest 12 Oran Berries."
+    },
+    {
+      "id": "field_w_03",
+      "difficulty": "normal",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 7000,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:great_ball": 2
+        }
+      },
+      "period": "WEEKLY",
+      "action": "fish",
+      "amount": 3,
+      "objectives": [
+        {
+          "action": "fish",
+          "amount": 12
+        },
+        {
+          "action": "scan",
+          "amount": 3,
+          "filters": {
+            "pokemon_type": "water"
+          }
+        },
+        {
+          "action": "craft_ball",
+          "amount": 4,
+          "filters": {
+            "item": "cobblemon:lure_ball"
+          }
+        }
+      ],
+      "title": "Angling School",
+      "description": "Catch 12 fish with a Minecraft fishing rod. Scan 3 different wild Water-type Pokémon species. Craft 4 Lure Balls."
+    },
+    {
+      "id": "field_w_04",
+      "difficulty": "normal",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 7000,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:exp_candy_s": 2
+        }
+      },
+      "period": "WEEKLY",
+      "action": "craft_ball",
+      "amount": 4,
+      "objectives": [
+        {
+          "action": "craft_ball",
+          "amount": 4,
+          "distinct": "item"
+        },
+        {
+          "action": "apricorn",
+          "amount": 4,
+          "distinct": "apricorn"
+        },
+        {
+          "action": "catch",
+          "amount": 3,
+          "distinct": "ball"
+        },
+        {
+          "action": "craft_ball",
+          "amount": 4,
+          "filters": {
+            "item": "cobblemon:great_ball"
+          }
+        }
+      ],
+      "title": "Workshop Trials",
+      "description": "Craft 4 different kinds of Ball. Harvest 4 colors of Apricorn. Catch wild Pokémon with 3 different kinds of Ball. Craft 4 Great Balls."
+    },
+    {
+      "id": "field_w_05",
+      "difficulty": "normal",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 7000,
+        "rare_candy": 1,
+        "items": {
+          "cobblemon:exp_candy_s": 2
+        }
+      },
+      "period": "WEEKLY",
+      "action": "train",
+      "amount": 3,
+      "objectives": [
+        {
+          "action": "train",
+          "amount": 4,
+          "distinct": "pokemon_uuid"
+        },
+        {
+          "action": "wild_battle",
+          "amount": 8
+        },
+        {
+          "action": "defeat_unique",
+          "amount": 6
+        }
+      ],
+      "title": "Off the Bench",
+      "description": "Level up 4 different Pokémon through battle. Win 8 wild battles. Defeat 6 different wild species."
+    },
+    {
+      "id": "field_w_06",
+      "difficulty": "hard",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 14000,
+        "rare_candy": 2,
+        "items": {
+          "cobblemon:great_ball": 2
+        }
+      },
+      "period": "WEEKLY",
+      "action": "scan",
+      "amount": 3,
+      "objectives": [
+        {
+          "action": "scan",
+          "amount": 12
+        },
+        {
+          "action": "defeat_unique",
+          "amount": 8
+        },
+        {
+          "action": "catch",
+          "amount": 3,
+          "filters": {
+            "biome": "minecraft:plains"
+          }
+        }
+      ],
+      "title": "Plains Watch",
+      "description": "Scan 12 different wild Pokémon species. Defeat 8 different wild Pokémon species. Catch 3 wild Pokémon in the plains biome."
+    },
+    {
+      "id": "field_w_07",
+      "difficulty": "hard",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 14000,
+        "rare_candy": 2,
+        "items": {
+          "cobblemon:exp_candy_m": 2
+        }
+      },
+      "period": "WEEKLY",
+      "action": "evolve",
+      "amount": 2,
+      "objectives": [
+        {
+          "action": "evolve",
+          "amount": 3,
+          "distinct": "pokemon_uuid"
+        },
+        {
+          "action": "catch_unique",
+          "amount": 6
+        }
+      ],
+      "title": "Before and After",
+      "description": "Evolve 3 different Pokémon. Catch 6 different wild Pokémon species."
+    },
+    {
+      "id": "field_w_08",
+      "difficulty": "hard",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 14000,
+        "rare_candy": 2,
+        "items": {
+          "cobblemon:great_ball": 2
+        }
+      },
+      "period": "WEEKLY",
+      "action": "craft_ball",
+      "amount": 3,
+      "objectives": [
+        {
+          "action": "craft_ball",
+          "amount": 8,
+          "filters": {
+            "item": "cobblemon:ultra_ball"
+          }
+        },
+        {
+          "action": "craft_ball",
+          "amount": 8,
+          "filters": {
+            "item": "cobblemon:great_ball"
+          }
+        },
+        {
+          "action": "catch",
+          "amount": 4,
+          "distinct": "ball"
+        }
+      ],
+      "title": "League Order",
+      "description": "Craft 8 Ultra Balls. Craft 8 Great Balls. Catch wild Pokémon with 4 different kinds of Ball."
+    },
+    {
+      "id": "field_w_09",
+      "difficulty": "hard",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 14000,
+        "rare_candy": 2,
+        "items": {
+          "cobblemon:sitrus_berry": 2
+        }
+      },
+      "period": "WEEKLY",
+      "action": "berry",
+      "amount": 3,
+      "objectives": [
+        {
+          "action": "berry",
+          "amount": 6,
+          "distinct": "berry"
+        },
+        {
+          "action": "apricorn",
+          "amount": 6,
+          "distinct": "apricorn"
+        },
+        {
+          "action": "berry_yield",
+          "amount": 16,
+          "filters": {
+            "berry": "cobblemon:sitrus_berry"
+          }
+        }
+      ],
+      "title": "Seasonal Market",
+      "description": "Harvest 6 different berry varieties. Harvest 6 colors of Apricorn. Harvest 16 Sitrus Berries."
+    },
+    {
+      "id": "field_w_10",
+      "difficulty": "elite",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 26000,
+        "rare_candy": 3,
+        "items": {
+          "cobblemon:ultra_ball": 2
+        }
+      },
+      "period": "WEEKLY",
+      "action": "catch",
+      "amount": 3,
+      "objectives": [
+        {
+          "action": "catch",
+          "amount": 9,
+          "distinct": "pokemon_type"
+        },
+        {
+          "action": "defeat",
+          "amount": 9,
+          "distinct": "pokemon_type"
+        },
+        {
+          "action": "train",
+          "amount": 5,
+          "distinct": "pokemon_uuid"
+        }
+      ],
+      "title": "Nine-Type Challenge",
+      "description": "Catch wild Pokémon of 9 different types. Defeat wild Pokémon of 9 different types. Level up 5 different Pokémon through battle."
+    },
+    {
+      "id": "field_w_11",
+      "difficulty": "elite",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 26000,
+        "rare_candy": 3,
+        "items": {
+          "cobblemon:exp_candy_l": 2
+        }
+      },
+      "period": "WEEKLY",
+      "action": "catch_unique",
+      "amount": 3,
+      "objectives": [
+        {
+          "action": "catch_unique",
+          "amount": 20
+        },
+        {
+          "action": "scan",
+          "amount": 20
+        },
+        {
+          "action": "habitat_catch",
+          "amount": 6
+        }
+      ],
+      "title": "Traveler’s Pages",
+      "description": "Catch 20 different wild Pokémon species. Scan 20 different wild Pokémon species. Catch wild Pokémon in 6 different biomes."
+    },
+    {
+      "id": "field_w_12",
+      "difficulty": "elite",
+      "weight": 1,
+      "rewards": {
+        "cobble_dollars": 26000,
+        "rare_candy": 3,
+        "items": {
+          "cobblemon:exp_candy_l": 2
+        }
+      },
+      "period": "WEEKLY",
+      "action": "wild_battle",
+      "amount": 4,
+      "objectives": [
+        {
+          "action": "wild_battle",
+          "amount": 18
+        },
+        {
+          "action": "defeat_unique",
+          "amount": 12
+        },
+        {
+          "action": "train_xp",
+          "amount": 900
+        },
+        {
+          "action": "evolve",
+          "amount": 3,
+          "distinct": "pokemon_uuid"
+        }
+      ],
+      "title": "Harbor Mastery",
+      "description": "Win 18 wild battles. Defeat 12 different wild Pokémon species. Earn 900 battle XP with your Pokémon. Evolve 3 different Pokémon."
     }
   ]
 }
