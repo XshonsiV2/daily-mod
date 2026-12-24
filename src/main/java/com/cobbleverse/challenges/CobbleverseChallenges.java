@@ -37,6 +37,8 @@ implements ModInitializer {
         CobblemonBridge.register();
         ServerLifecycleEvents.SERVER_STARTED.register(manager::start);
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> manager.stop());
+        net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
+            server.execute(() -> manager.onDisconnect(handler.player.getUuid())));
         ServerTickEvents.END_SERVER_TICK.register(this::tick);
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> dispatcher.register((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)CommandManager.literal((String)"challenges").then(CommandManager.literal((String)"status").executes(context -> {
             ((ServerCommandSource)context.getSource()).sendFeedback(() -> Text.literal((String)manager.status()), false);

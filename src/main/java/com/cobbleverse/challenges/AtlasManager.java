@@ -22,6 +22,11 @@ import com.cobbleverse.challenges.atlas133.CodexRoutes.Route;
 import com.cobbleverse.challenges.atlas134.ChronicleCatalog;
 import com.cobbleverse.challenges.atlas134.ChronicleManager;
 import com.cobbleverse.challenges.atlas134.ChronicleManager.ChronicleState;
+import com.cobbleverse.challenges.echoes140.EchoesCatalog;
+import com.cobbleverse.challenges.echoes140.EchoesManager;
+import com.cobbleverse.challenges.echoes140.EchoesManager.EchoesState;
+import com.cobbleverse.challenges.echoes140.EchoesManager.FieldEvent;
+import com.cobbleverse.challenges.echoes140.EchoesManager.PartySlotView;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
@@ -74,6 +79,8 @@ public final class AtlasManager {
     private Map<String, Entry> routeEntries = Map.of();
     private CodexGuide guide;
     private ChronicleManager chronicleManager;
+    private EchoesManager echoesManager;
+    private EchoesManager.Config echoesConfig = new EchoesManager.Config();
     private Set<String> verifiedStructures = Set.of();
     private AtlasRules.Index index;
     private Config config = new Config();
@@ -97,7 +104,13 @@ public final class AtlasManager {
     AtlasCatalog catalog() { return catalog; }
     CodexGuide guide() { return guide; }
     ChronicleManager chronicles() { return chronicleManager; }
+    EchoesManager echoes() { return echoesManager; }
+    EchoesManager.Config echoesConfig() { return echoesConfig; }
     AtlasRules.Index index() { return index; }
+
+    void onPlayerDisconnect(UUID playerId) {
+        if (echoesManager != null && playerId != null) echoesManager.leaveCoopSession(playerId);
+    }
     Config config() { return config; }
     Map<String, Entry> routeEntries() { return routeEntries; }
     Map<String, Route> routesByNode() { return routesByNode; }
@@ -115,7 +128,9 @@ public final class AtlasManager {
             AtlasCatalog loaded = loadBundledCatalog();
             Map<String, Entry> loadedRoutes = loadBundledRoutes();
             ChronicleCatalog loadedChronicles = ChronicleCatalog.loadBundled();
+            EchoesCatalog loadedEchoes = EchoesCatalog.loadBundled();
             Config nextConfig = loadConfig(server);
+            EchoesManager.Config nextEchoesCfg = loadEchoesConfig(server);
             boolean ftbPresent = isFtbQuestsLoaded();
             CapabilityCheck check = evaluateCapabilities(loaded, loadedRoutes, nextConfig, server, ftbPresent);
             Set<String> placed = collectPlacedStructures(server);
@@ -123,6 +138,8 @@ public final class AtlasManager {
             this.routeEntries = loadedRoutes;
             this.guide = buildGuide(loaded);
             this.chronicleManager = new ChronicleManager(loadedChronicles);
+            this.echoesManager = new EchoesManager(loadedEchoes);
+            this.echoesConfig = nextEchoesCfg;
             this.verifiedStructures = placed;
             this.config = nextConfig;
             this.activeOverrides = check.appliedOverrides;
@@ -150,15 +167,35 @@ public final class AtlasManager {
         return Set.copyOf(out);
     }
 
+    private static EchoesManager.Config loadEchoesConfig(MinecraftServer server) {
+        if (server == null) return new EchoesManager.Config();
+        Path path = server.getSavePath(WorldSavePath.ROOT).resolve("config/cobbleverse_challenges/echoes.json");
+        try {
+            if (!Files.exists(path)) {
+                EchoesManager.Config def = new EchoesManager.Config();
+                AtomicStateFile.write(path, GSON, def, MAX_CONFIG_BYTES);
+                return def;
+            }
+            if (Files.size(path) > MAX_CONFIG_BYTES) return new EchoesManager.Config();
+            EchoesManager.Config loaded = GSON.fromJson(Files.readString(path, StandardCharsets.UTF_8), EchoesManager.Config.class);
+            return loaded == null ? new EchoesManager.Config() : loaded;
+        } catch (Exception ignored) {
+            return new EchoesManager.Config();
+        }
+    }
+
     /** Package-private loader for unit tests without a running MinecraftServer. */
     void loadForTest(AtlasCatalog loaded, Config testConfig, CapabilityResolver resolver, boolean ftbPresent) throws IOException {
         Map<String, Entry> loadedRoutes = loadBundledRoutes();
         ChronicleCatalog loadedChronicles = ChronicleCatalog.loadBundled();
+        EchoesCatalog loadedEchoes = EchoesCatalog.loadBundled();
         CapabilityCheck check = evaluateCapabilities(loaded, loadedRoutes, testConfig, resolver, ftbPresent);
         this.catalog = loaded;
         this.routeEntries = loadedRoutes;
         this.guide = buildGuide(loaded);
         this.chronicleManager = new ChronicleManager(loadedChronicles);
+        this.echoesManager = new EchoesManager(loadedEchoes);
+        this.echoesConfig = new EchoesManager.Config();
         this.verifiedStructures = Set.of();
         this.config = testConfig;
         this.activeOverrides = check.appliedOverrides;
@@ -552,7 +589,7 @@ public final class AtlasManager {
             perChapter.append(chapter.id()).append('=').append(orig).append("orig/").append(field).append("alt/").append(unv + unav).append("pend");
         }
         CobbleverseChallenges.LOGGER.info(
-            "Legendary Codex 1.3.5 loaded (+ 160 Chronicles, alternatives={}): {}/294 accessible [original={}, field={}, unverified={}, unavailable={}]. Regions: [{}]",
+            "Legendary Codex 1.4.0 — Echoes of the Atlas loaded (+ 160 Chronicles, 20 Echoes, 15 Expeditions, 10 Mysteries, alternatives={}): {}/294 accessible [original={}, field={}, unverified={}, unavailable={}]. Regions: [{}]",
             altEnabled, origTotal + fieldTotal, origTotal, fieldTotal, unverifiedTotal, unavailTotal, perChapter);
     }
 
@@ -587,11 +624,57 @@ public final class AtlasManager {
                 species, types, worldWeather(player), worldTimeOfDay(player), Set.of(), System.currentTimeMillis()));
             changed |= !completedNow.isEmpty();
         }
+        // 4. 1.4.0 Echoes of the Atlas
+        changed |= applyEchoesEvent(player, state, FieldEvent.ofCapture(
+            species, types, shiny, worldDim(player), worldBiomePath(player), worldWeather(player), worldTimeOfDay(player), System.currentTimeMillis()));
 
         if (changed && player != null) {
             changed |= checkDurable(player, state, false);
         }
         return changed;
+    }
+
+    boolean onScan(ServerPlayerEntity player, AtlasState state, String species, Set<String> types, String biome) {
+        if (!isLoaded() || state == null || species == null) return false;
+        String biomePath = biome != null && biome.contains(":") ? biome.substring(biome.indexOf(':') + 1) : (biome == null ? "" : biome);
+        return applyEchoesEvent(player, state, FieldEvent.ofScan(
+            species, types, biomePath, worldWeather(player), worldTimeOfDay(player), System.currentTimeMillis()));
+    }
+
+    boolean onTrainerVictory(ServerPlayerEntity player, AtlasState state) {
+        if (!isLoaded() || state == null) return false;
+        return applyEchoesEvent(player, state, FieldEvent.ofVictory(
+            "", Set.of(), true, worldWeather(player), worldTimeOfDay(player), System.currentTimeMillis()));
+    }
+
+    private boolean applyEchoesEvent(ServerPlayerEntity player, AtlasState state, FieldEvent ev) {
+        if (echoesManager == null || player == null || state == null || ev == null) return false;
+        state.normalize();
+        var outcome = echoesManager.applyEvent(player.getUuid(), state.echoes, ev, echoesConfig);
+        if (player != null) {
+            if (!outcome.newlyDiscoveredEchoes().isEmpty()) {
+                var def = echoesManager.catalog().echo(outcome.newlyDiscoveredEchoes().getFirst());
+                if (def != null) {
+                    player.sendMessage(net.minecraft.text.Text.translatable(
+                        "message.cobbleverse_challenges.echo_detected", def.title().es()), true);
+                }
+            } else if (outcome.rankedUp()) {
+                var rk = echoesManager.catalog().rankForXp(state.echoes.researchXp);
+                player.sendMessage(net.minecraft.text.Text.translatable(
+                    "message.cobbleverse_challenges.rank_up", rk.rank(), rk.name().es()), true);
+            }
+        }
+        return outcome.changed();
+    }
+
+    private static String worldDim(ServerPlayerEntity player) {
+        return player == null ? "minecraft:overworld" : player.getServerWorld().getRegistryKey().getValue().toString();
+    }
+
+    private static String worldBiomePath(ServerPlayerEntity player) {
+        if (player == null) return "";
+        String b = player.getServerWorld().getBiome(player.getBlockPos()).getKey().map(k -> k.getValue().toString()).orElse("");
+        return b.contains(":") ? b.substring(b.indexOf(':') + 1) : b;
     }
 
     boolean onReviveFossil(ServerPlayerEntity player, AtlasState state, String species, boolean shiny, String form, Set<String> types) {
@@ -604,6 +687,7 @@ public final class AtlasManager {
             changed |= !chronicleManager.applyEvent(state.chronicles,
                 ChronicleManager.Event.ofFossil(species, types, System.currentTimeMillis())).isEmpty();
         }
+        changed |= applyEchoesEvent(player, state, FieldEvent.ofSimple("fossil", species, types, shiny, System.currentTimeMillis()));
         if (changed && player != null) {
             changed |= checkDurable(player, state, false);
         }
@@ -622,6 +706,7 @@ public final class AtlasManager {
             changed |= !chronicleManager.applyEvent(state.chronicles,
                 ChronicleManager.Event.ofEvolve(species, types, System.currentTimeMillis())).isEmpty();
         }
+        changed |= applyEchoesEvent(player, state, FieldEvent.ofSimple("evolve", species, types, shiny, System.currentTimeMillis()));
         if (changed && player != null) {
             changed |= checkDurable(player, state, false);
         }
@@ -639,6 +724,7 @@ public final class AtlasManager {
             changed |= !chronicleManager.applyEvent(state.chronicles,
                 ChronicleManager.Event.ofHatch(species, types, System.currentTimeMillis())).isEmpty();
         }
+        changed |= applyEchoesEvent(player, state, FieldEvent.ofSimple("hatch", species, types, shiny, System.currentTimeMillis()));
         if (changed && player != null) {
             changed |= checkDurable(player, state, false);
         }
@@ -658,6 +744,8 @@ public final class AtlasManager {
             changed |= !chronicleManager.applyEvent(state.chronicles, ChronicleManager.Event.ofVictory(
                 defeatedSpecies, types, worldWeather(player), worldTimeOfDay(player), System.currentTimeMillis())).isEmpty();
         }
+        changed |= applyEchoesEvent(player, state, FieldEvent.ofVictory(
+            defeatedSpecies, types, false, worldWeather(player), worldTimeOfDay(player), System.currentTimeMillis()));
         if (changed && player != null) {
             changed |= checkDurable(player, state, false);
         }
@@ -716,6 +804,8 @@ public final class AtlasManager {
                     changed |= !chronicleManager.applyEvent(state.chronicles, ChronicleManager.Event.ofSurvey(
                         biomePath, worldWeather(player), worldTimeOfDay(player), dist, verifiedStructures,
                         System.currentTimeMillis())).isEmpty();
+                    changed |= applyEchoesEvent(player, state, FieldEvent.ofSurvey(
+                        dim, biomePath, worldWeather(player), worldTimeOfDay(player), pos.getY(), dist, System.currentTimeMillis()));
                 }
             }
         }
@@ -962,6 +1052,10 @@ public final class AtlasManager {
     // -------------------------------------------------------------------------
 
     JsonObject compactView(AtlasState state) {
+        return compactView(null, state, List.of());
+    }
+
+    JsonObject compactView(UUID playerId, AtlasState state, List<PartySlotView> liveParty) {
         JsonObject root = new JsonObject();
         root.addProperty("protocol", PROTOCOL_VERSION);
         if (!isLoaded()) {
@@ -1052,6 +1146,11 @@ public final class AtlasManager {
             if (cs == null) cs = new ChronicleState();
             root.add("chronicles", GSON.toJsonTree(chronicleManager.compactSnapshot(cs)));
         }
+        if (echoesManager != null) {
+            EchoesState es = state == null ? new EchoesState() : state.echoes;
+            if (es == null) es = new EchoesState();
+            root.add("echoes", GSON.toJsonTree(echoesManager.compactSnapshot(playerId, es, liveParty)));
+        }
 
         return root;
     }
@@ -1108,6 +1207,7 @@ public final class AtlasManager {
         Map<String, PendingPayout> pendingRewards = new HashMap<>();
         Map<String, PartialRecord> fieldProgress = new HashMap<>();
         ChronicleState chronicles = new ChronicleState();
+        EchoesState echoes = new EchoesState();
 
         void normalize() {
             if (completed == null) completed = new HashSet<>();
@@ -1117,6 +1217,8 @@ public final class AtlasManager {
             if (fieldProgress == null) fieldProgress = new HashMap<>();
             if (chronicles == null) chronicles = new ChronicleState();
             chronicles.normalize();
+            if (echoes == null) echoes = new EchoesState();
+            echoes.normalize();
         }
 
         Partial partialFor(String key, Entry entry) {

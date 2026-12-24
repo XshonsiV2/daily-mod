@@ -190,6 +190,10 @@ public final class ChallengeManager {
         }
     }
 
+    public void onDisconnect(UUID playerId) {
+        this.atlas.onPlayerDisconnect(playerId);
+    }
+
     public void onJoin(ServerPlayerEntity player) {
         boolean changed = this.reconcile(player);
         PlayerState state = this.players.get(player.getUuid());
@@ -1119,6 +1123,14 @@ public final class ChallengeManager {
         runAtlasEvent(player, state -> this.atlas.onWildVictory(player, state.atlas, defeatedSpecies, types));
     }
 
+    void recordAtlasScan(ServerPlayerEntity player, String species, Set<String> types, String biome) {
+        runAtlasEvent(player, state -> this.atlas.onScan(player, state.atlas, species, types, biome));
+    }
+
+    void recordAtlasTrainerVictory(ServerPlayerEntity player) {
+        runAtlasEvent(player, state -> this.atlas.onTrainerVictory(player, state.atlas));
+    }
+
     public boolean claimChronicle(ServerPlayerEntity player, String chronicleId) {
         if (player == null || chronicleId == null || this.server == null || !this.server.isOnThread()
                 || !this.atlas.isLoaded() || this.atlas.chronicles() == null) {
@@ -1431,7 +1443,157 @@ public final class ChallengeManager {
         } else if (request.startsWith("chronicle:title:")) {
             String tid = request.substring("chronicle:title:".length());
             if (TITLE_ID.matcher(tid).matches()) this.selectChronicleTitle(player, tid);
+        } else if (request.startsWith("echoes:")) {
+            this.handleEchoesRequest(player, request.substring("echoes:".length()));
         }
+    }
+
+    private void handleEchoesRequest(ServerPlayerEntity player, String cmd) {
+        if (player == null || cmd == null || this.server == null || !this.server.isOnThread()
+                || !this.atlas.isLoaded() || this.atlas.echoes() == null) return;
+        if (this.reconcile(player)) this.saveProgress();
+        PlayerState state = this.players.get(player.getUuid());
+        if (state == null) return;
+        state.atlas.normalize();
+        var em = this.atlas.echoes();
+        var es = state.atlas.echoes;
+        long now = System.currentTimeMillis();
+        String[] parts = cmd.split(":", -1);
+        if (parts.length == 0) return;
+
+        com.cobbleverse.challenges.echoes140.EchoesManager.ActionResult res = null;
+        boolean changed = false;
+        String payoutTag = "";
+
+        switch (parts[0]) {
+            case "exp" -> {
+                if (parts.length >= 2 && "pause".equals(parts[1])) {
+                    res = em.pauseOrAbandonExpedition(es);
+                    changed = res.ok();
+                } else if (parts.length == 4 && "start".equals(parts[1])) {
+                    res = em.startOrResumeExpedition(es, parts[2], parts[3]);
+                    changed = res.ok();
+                } else if (parts.length == 3 && "claim".equals(parts[1])) {
+                    res = em.claimExpedition(player.getUuid(), es, parts[2], now);
+                    changed = res.ok();
+                    payoutTag = "exp_" + parts[2];
+                }
+            }
+            case "echo" -> {
+                if (parts.length == 3 && "claim".equals(parts[1])) {
+                    res = em.claimEcho(es, parts[2], now);
+                    changed = res.ok();
+                    payoutTag = "echo_" + parts[2];
+                }
+            }
+            case "mys" -> {
+                if (parts.length == 3 && "claim".equals(parts[1])) {
+                    res = em.claimMystery(es, parts[2], now);
+                    changed = res.ok();
+                    payoutTag = "mys_" + parts[2];
+                }
+            }
+            case "puz" -> {
+                if (parts.length == 3 && "hint".equals(parts[1])) {
+                    res = em.requestPuzzleHint(es, parts[2]);
+                    changed = res.ok();
+                } else if (parts.length == 4 && "solve".equals(parts[1])) {
+                    List<String> seq = java.util.Arrays.stream(parts[3].split(",")).filter(s -> !s.isBlank()).toList();
+                    res = em.submitPuzzleSolution(es, parts[2], seq, now);
+                    changed = res.ok();
+                }
+            }
+            case "rank" -> {
+                if (parts.length == 3 && "claim".equals(parts[1]) && parts[2].matches("[1-9][0-9]?")) {
+                    int rk = Integer.parseInt(parts[2]);
+                    res = em.claimRankReward(es, rk, now);
+                    changed = res.ok();
+                    payoutTag = "rank_" + rk;
+                }
+            }
+            case "set" -> {
+                if (parts.length == 3 && "claim".equals(parts[1])) {
+                    res = em.claimRelicSet(es, parts[2]);
+                    changed = res.ok();
+                    payoutTag = "set_" + parts[2];
+                }
+            }
+            case "comp" -> {
+                if (parts.length == 2 && parts[1].matches("[0-5]")) {
+                    int slotIdx = Integer.parseInt(parts[1]);
+                    var party = CobblemonBridge.readPartySlots(player);
+                    if (slotIdx < party.size()) {
+                        changed = em.selectCompanion(es, party.get(slotIdx), now);
+                    }
+                }
+            }
+            case "fav" -> {
+                if (parts.length == 2 && parts[1].length() <= 64) {
+                    changed = em.toggleJournalFavorite(es, parts[1]);
+                }
+            }
+            case "cos" -> {
+                if (parts.length == 2 && parts[1].matches("cos_[a-z0-9_]{3,40}")) {
+                    changed = em.equipCustomization(es, parts[1]);
+                }
+            }
+            case "track" -> {
+                if (parts.length == 2 && parts[1].length() <= 64) {
+                    es.trackedId = parts[1].equals(es.trackedId) ? "" : parts[1];
+                    changed = true;
+                }
+            }
+            case "intro" -> {
+                if (parts.length == 2 && "dismiss".equals(parts[1])) {
+                    es.introDismissed = true;
+                    changed = true;
+                }
+            }
+            case "coop" -> {
+                if (!this.atlas.echoesConfig().enableCoopExpeditions) return;
+                if (parts.length == 3 && "create".equals(parts[1])) {
+                    String code = em.createCoopSession(player.getUuid(), parts[2]);
+                    if (!code.isEmpty()) {
+                        em.startOrResumeExpedition(es, parts[2], "field");
+                        changed = true;
+                    }
+                } else if (parts.length == 3 && "join".equals(parts[1])) {
+                    String expId = em.joinCoopSession(player.getUuid(), parts[2]);
+                    if (!expId.isEmpty()) {
+                        em.startOrResumeExpedition(es, expId, "field");
+                        changed = true;
+                    }
+                } else if (parts.length == 2 && "leave".equals(parts[1])) {
+                    em.leaveCoopSession(player.getUuid());
+                    changed = true;
+                }
+            }
+            default -> {}
+        }
+
+        if (!changed) {
+            this.sync(player);
+            return;
+        }
+
+        // Transactional server-verified payout for Echoes currency & item rewards
+        if (res != null && !payoutTag.isEmpty() && (res.cobbleDollars() > 0 || !res.items().isEmpty())) {
+            List<TrainerProgress.MilestoneItem> items = new ArrayList<>();
+            for (var it : res.items()) {
+                Identifier id = Identifier.tryParse(it.id());
+                if (id != null && Registries.ITEM.containsId(id)) {
+                    items.add(new TrainerProgress.MilestoneItem(it.id(), it.count()));
+                }
+            }
+            String worldKey = this.server.getSaveProperties() == null ? "world" : this.server.getSaveProperties().getLevelName();
+            String payoutKey = AtlasManager.payoutKey(worldKey, "echoes_" + payoutTag);
+            state.atlas.pendingRewards.put(payoutKey, new AtlasManager.PendingPayout(res.cobbleDollars(), items));
+        }
+
+        this.dirty = true;
+        this.saveProgress();
+        this.deliverAtlasRewards(player);
+        this.sync(player);
     }
 
     private void claimMilestone(ServerPlayerEntity player, int level) {
@@ -1512,7 +1674,7 @@ public final class ChallengeManager {
         }
         root.add("main", main);
         root.add("history", GSON.toJsonTree(state.history));
-        root.add("atlas", this.atlas.compactView(state.atlas));
+        root.add("atlas", this.atlas.compactView(player.getUuid(), state.atlas, CobblemonBridge.readPartySlots(player)));
         return root.toString();
     }
 

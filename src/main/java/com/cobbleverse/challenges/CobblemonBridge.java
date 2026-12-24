@@ -128,6 +128,34 @@ public final class CobblemonBridge {
         CobbleverseChallenges.manager().record(player, "own", 1);
     }
 
+    /** Strictly read-only party snapshot for Companion Bond selection. Never mutates any Pokémon. */
+    static java.util.List<com.cobbleverse.challenges.echoes140.EchoesManager.PartySlotView> readPartySlots(ServerPlayerEntity player) {
+        if (player == null) return java.util.List.of();
+        try {
+            var party = Cobblemon.INSTANCE.getStorage().getParty(player);
+            var out = new java.util.ArrayList<com.cobbleverse.challenges.echoes140.EchoesManager.PartySlotView>(6);
+            for (Pokemon p : party) {
+                if (p == null) continue;
+                String name = p.getDisplayName(false).getString();
+                String nature = p.getNature() == null || p.getNature().getName() == null ? "hardy" : p.getNature().getName().getPath();
+                out.add(new com.cobbleverse.challenges.echoes140.EchoesManager.PartySlotView(
+                    p.getUuid().toString(),
+                    species(p),
+                    name == null || name.isBlank() ? species(p) : name,
+                    java.util.List.copyOf(pokemonTypes(p.getTypes())),
+                    nature,
+                    p.getLevel(),
+                    p.getFriendship(),
+                    p.getShiny()
+                ));
+                if (out.size() >= 6) break;
+            }
+            return java.util.List.copyOf(out);
+        } catch (Throwable ignored) {
+            return java.util.List.of();
+        }
+    }
+
     static Map<String, Set<String>> captureTargets(Pokemon pokemon, String biome, String ball) {
         var targets = pokemonTargets(pokemon);
         if (pokemon.isLegendary()) targets.put("category", Set.of("legendary"));
@@ -162,6 +190,8 @@ public final class CobblemonBridge {
         CobbleverseChallenges.manager().record(event.getPlayer(), "scan", 1, facts, species);
         CobbleverseChallenges.manager().record(event.getPlayer(), "scan_entity", 1, facts,
             scanned.getPokemon().getUuid().toString());
+        CobbleverseChallenges.manager().recordAtlasScan(event.getPlayer(), species,
+            pokemonTypes(scanned.getApparentForm().getTypes()), biome);
     }
 
     private static void onExperience(ExperienceGainedEvent.Post event) {
@@ -199,7 +229,10 @@ public final class CobblemonBridge {
         for (UUID winner : winners) {
             withPlayer(winner, player -> {
                 String battleId = event.getBattle().getBattleId().toString();
-                if (trainerBattle) CobbleverseChallenges.manager().recordUnique(player, "battle", battleId);
+                if (trainerBattle) {
+                    CobbleverseChallenges.manager().recordUnique(player, "battle", battleId);
+                    CobbleverseChallenges.manager().recordAtlasTrainerVictory(player);
+                }
                 if (wildBattle) CobbleverseChallenges.manager().recordUnique(player, "wild_battle", battleId);
             });
         }
