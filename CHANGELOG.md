@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.1 · The Lost Atlas
+
+- Restored the shared 1.2 journal palette, added keyboard navigation, session tab memory, chapter endings and pending mission reward indicators.
+- Revised the eight chapter openings and endings in both languages. Reduced nine targets and retained existing quest IDs and rewards. Back up the world before upgrading.
+- Updated stock campaigns only, with a backup before migration. Recounted progress towards reduced targets.
+- Cached active quests and reduced repeated work in rotation selection and journal synchronization.
+
 ## 1.3.0 · The Lost Atlas
 
 - Added 56 story quests, 24 optional quests, legendary expeditions and 20 pixel-art icons.

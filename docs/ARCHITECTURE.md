@@ -1,5 +1,11 @@
 # Arquitectura de Daily Quest
 
+## 1.3.1 · Estado y presentación
+
+`QuestTheme` centraliza el color del diario y del HUD. La textura de la carcasa procede de Cobblemon. La selección de pestaña dura una sesión. El cliente interpreta el indicador `pending` de la instantánea enviada por el servidor. La clave para una misión permanente incluye su ID y para una rotativa incluye también periodo y ciclo.
+
+`Campaign.Progress` reutiliza la lista de misiones activas hasta que cambia el conjunto de definiciones o el número de completadas. La recarga invalida la caché. El servidor recalcula etapas ya satisfechas al leer progreso anterior, agrupa sincronizaciones por jugador y programa la siguiente comprobación de rotación para las 17:00 UTC. El lunes cambia también la semana. Al parar se guarda el estado antes de liberar las referencias a los jugadores.
+
 ## Premios de nivel del entrenador
 
 En `config/cobbleverse_challenges/progression.json` dentro del mundo, cada entrada de `milestones` acepta un nivel, un importe y hasta cuatro objetos distintos.

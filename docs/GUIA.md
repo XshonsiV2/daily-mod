@@ -1,5 +1,11 @@
 # El atlas perdido · Guía de juego
 
+## Controles del diario en 1.3.1
+
+Pulsa **1–5** o las flechas izquierda y derecha para cambiar de pestaña. El diario recuerda la última durante la sesión. En el índice de Principales, **Espacio** alterna Historia y Especiales. Con **Tab** o **Mayús + Tab** seleccionas una ficha y con **Intro** la abres. Dentro de una misión disponible, **P** activa o quita el seguimiento. Vuelve con **Esc** o con el botón derecho.
+
+Cuando aparezca un premio pendiente, libera espacio en tu inventario. El servidor conserva los objetos que aún faltan por entregar.
+
 A Lía le faltan ocho páginas del atlas. En la primera solo se distingue un espacio para dos firmas. Abre el diario con **K**, entra en **Principales → Historia** y elige **Mi primer compañero → Dos firmas**. Si ya tienes un Pokémon en el equipo o en el PC, podrás empezar con él.
 
 ![Primer encargo de Lía](qa/lost-atlas/primer-companero.png)

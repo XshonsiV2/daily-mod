@@ -2,7 +2,7 @@
 
 [Guía de juego en español](docs/GUIA.md)
 
-Daily Quest 1.3.0 · The Lost Atlas includes 1,080 Cobblemon missions for Minecraft 1.21.1.
+Daily Quest 1.3.1 · The Lost Atlas includes 1,080 Cobblemon missions for Minecraft 1.21.1.
 The Spanish and English journals show each player's active missions, trainer
 rank, experience, daily streak, milestones and claim history.
 
@@ -22,6 +22,7 @@ Cobblemon and CobbleDollars are required on both sides by their own mod metadata
 ## Usage
 
 - Press **K** to open the journal. The key can be rebound in Controls.
+- Switch tabs with **1–5** or the arrow keys. Use **Tab** and **Enter** to open a card, **P** to track a mission and **Space** to switch story branches in the main index.
 - Open **Main → Story** for 56 permanent quests across eight chapters. Complete a
   mission to unlock its successors. Collect rewards at your own pace.
 - **Main → Special quests** adds 24 optional quests. Four extra expeditions
@@ -29,7 +30,7 @@ Cobblemon and CobbleDollars are required on both sides by their own mod metadata
   server must provide encounters for the corresponding species. This mod
   does not change spawn rules or introduce new dependencies.
 - On Cobbleverse 1.8.1, open an active legendary capture to see a field clue
-  and the matching LumyMon radar. Hints require the radar item on the client.
+  and the matching LumyMon radar. Without the radar, the journal shows a general clue.
   Encounter rules can differ on servers with custom datapacks.
 - Open a card for its story, goals and rewards. Track one active mission on
   the HUD. The pin clears when claimed, on rotation or upon disconnect.
@@ -119,7 +120,7 @@ description. See the bundled catalog for examples.
 ## Build and tests
 
 Run `gradle test build` with JDK 21. Gradle 8.14.3 was used for this release.
-The remapped artifact is `build/libs/daily-quest-1.3.0.jar`.
+The remapped artifact is `build/libs/daily-quest-1.3.1.jar`.
 
 ## License
 

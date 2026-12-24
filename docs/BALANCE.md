@@ -1,5 +1,9 @@
 # Daily Quest 1.3 · El atlas perdido
 
+## Cambios en 1.3.1
+
+Se acortaron nueve cantidades en cinco misiones de expedición y maestría. Se conservan sus identificadores, los requisitos y el pago. La rotación mantiene cuatro encargos fáciles, cuatro normales y dos difíciles al día (17.000 CD) y uno fácil, uno normal, dos difíciles y uno élite a la semana (64.000 CD). Los importes son máximos por completar esos encargos individuales. El efecto en los precios de un servidor depende de su actividad y de sus gastos.
+
 La rotación v6 tiene 750 diarias (270 fáciles, 320 normales y 160 difíciles) y 250 semanales (25 fáciles, 75 normales, 100 difíciles y 50 élite). Conserva las 800 misiones de la versión 1.2. El encargo de evolucionar dos Pokémon pasa al paquete semanal normal de 7.000 CD desde el siguiente ciclo.
 
 | Objetivos permanentes | Misiones | CobbleDollars | PX |

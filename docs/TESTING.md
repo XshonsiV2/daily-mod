@@ -1,5 +1,16 @@
 # Pruebas de Daily Quest
 
+## 1.3.1 · Diario y campaña
+
+La base `a51928f` pasó 51 pruebas. Con Java 21 y Gradle 8.14.3, `gradle --offline clean test build` pasó 58 de 58, sin omisiones. El JAR remapeado de `d635b88` tiene SHA-256 `9133e92c5551fffd0f198ff3870c1b02f2f7fe03dd8b5ef3a1256cbea91b75fc`. No contiene las clases de GameTest.
+
+- Se completaron las 80 misiones mediante eventos simulados. Se revisaron los objetivos rebajados, los prerrequisitos, la caché de activas y las recompensas. Para cada periodo se probaron 90 ciclos con el catálogo completo, sin repetir identificadores en los tres tableros anteriores. El cliente registró 989 misiones disponibles de 1.000 validadas según el entorno.
+- El servidor de pruebas con Minecraft 1.21.1, Loader 0.20.1, Fabric API 0.116.18, Cobblemon 1.8.4 y CobbleDollars Beta 6.1 pasó [cinco GameTests](qa/polish/gametest.xml). Se incluyeron los eventos de doce legendarios y dos jugadores simulados que reclamaron en el mismo tick.
+- En [otra ejecución local](qa/polish/reconexion.xml) un cliente de Modrinth reclamó una misión preparada con el inventario lleno. Se desconectó tras el abono y recibió el objeto una vez tras reconectar y liberar espacio. Para observar el [cierre de capítulo](qa/polish/cierre-1440.png), el servidor temporal se inició con una variante de prueba que marcaba siete misiones como completas. El [aviso de entrega pendiente](qa/polish/pendiente-1440.png) llegó desde el servidor.
+- En un mundo de QA se mantuvieron 10 PX, una entrada de historial, 750 CD y el progreso permanente tras actualizar y reiniciar. Se observó un cambio diario con las cinco semanales intactas. El límite del lunes se probó por código.
+- Se revisaron [Principales](qa/polish/tab1.png), [Diarias](qa/polish/tab2.png), [Semanales](qa/polish/tab3.png), [Entrenador](qa/polish/tab4.png) e [Historial](qa/polish/tab5.png). La [paleta](qa/polish/paleta.md) coincide con los 42 valores de 1.2. Se probaron ventanas de 1280 × 720, 1920 × 1080, 2560 × 1440 y 3840 × 2160, y muestras de escalas 2, 3 y 4 en inglés y español. En pantalla estrecha se ocultan iconos de pestaña para conservar las etiquetas. El aviso de selección inicial de Cobblemon puede tapar un borde de la ficha en 1080p.
+- En `tools/QuestBench.java` se hicieron cinco rondas de calentamiento y nueve de medición por JVM, con tres pares de JVM de 512 MiB. La mediana de las medianas del evento de minería sin coincidencia bajó de 415 a 15 ns y de 328 a 32 B asignados. La selección diaria pasó de 370.834 a 197.279 ns y de 574.259 a 92.187 B. Estas medidas aisladas preceden al último ajuste visual. Faltan perfiles prolongados de memoria, FPS, TPS y concurrencia con dos clientes reales.
+
 ## 1.3.0 · El atlas perdido
 
 - Java 21 y Gradle 8.14.3 completaron `gradle test build` con 51 pruebas JUnit sin fallos. Se cubrieron el recorrido de las 80 misiones mediante eventos simulados, la independencia de los ciclos, el progreso de un solo compañero, los requisitos, las traducciones, las insignias, los cobros y la economía a 7, 30 y 90 días. Las pruebas de cliente cubren la selección de los radares, las pistas bilingües, la exclusión de objetivos personalizados, la lectura de datos, misiones bloqueadas, seguimiento y geometría de las cinco pestañas a 1920 × 1080 con escalas 2, 3 y 4.

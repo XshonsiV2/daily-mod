@@ -1,5 +1,12 @@
 # Decisiones de trabajo
 
+## 1.3.1 · Compatibilidad
+
+- La referencia cromática es el código de `0fa045b`. Para comparar colores, se usan capturas F2 del juego. Una lectura del escritorio con rojo y azul intercambiados alteraba la comparación.
+- Se conserva una copia de la campaña de fábrica en `campaign-v1.json`. La actualización solo sustituye el JSON que coincide estructuralmente con esa versión y guarda el anterior antes de escribir.
+- Las misiones legendarias siguen siendo opcionales. Una pista general sustituye a la del radar cuando este no existe. El mod no modifica las apariciones.
+- Los GameTests se empaquetan aparte para no incluir jugadores simulados ni servidores de prueba en producción.
+
 ## Base 368688e
 
 - Trainer’s Journey se desarrolla en `development/v1.2-trainers-journey` desde `583426a`. `downloads` contiene los artefactos de referencia.

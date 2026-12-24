@@ -1,5 +1,11 @@
 # Estado de Daily Quest 1.3
 
+## 1.3.1 · Diario y campaña
+
+La rama local `development/v1.3.1-polish` parte de `a51928f`. El artefacto remapeado es `build/libs/daily-quest-1.3.1.jar`. Se conservan 80 encargos permanentes y 1.000 rotativos. La interfaz comparte los 42 colores de 1.2. Consulta [pruebas y límites](TESTING.md) antes de distribuir la versión.
+
+## Base 1.3.0
+
 La rama `development/v1.3-lost-atlas` parte de `0fa045b`. El catálogo v6 contiene 1.000 misiones rotativas. El archivo de campaña independiente incorpora 80 misiones permanentes. El JAR para cliente y servidor se genera en `build/libs/daily-quest-1.3.0.jar`. Consulta [balance](BALANCE.md) y [pruebas](TESTING.md).
 
 ## Referencia de la versión anterior
