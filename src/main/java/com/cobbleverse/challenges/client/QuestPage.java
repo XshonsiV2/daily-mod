@@ -73,6 +73,9 @@ final class QuestPage {
             }
         }
         if (mission.finished() && !details.ending().isBlank()) {
+            boolean chapterEnd = !details.chapter().isEmpty() && snapshot.main().stream()
+                .filter(q -> q.details().chapter().equals(details.chapter())).allMatch(Mission::finished);
+            if (chapterEnd) add(Text.literal("★ " + translate("chapter_complete")).formatted(Formatting.BOLD), GOLD_INK);
             heading("outcome", COMPLETE);
             paragraph(localize(key + ".ending", details.ending()), COMPLETE);
         }

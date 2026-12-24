@@ -65,6 +65,8 @@ public final class ChallengeScreen extends Screen {
     private String atlasCount = "";
     private String atlasName = "";
     private int atlasCountWidth, atlasRuleWidth;
+    private String summary = "";
+    private int summaryWidth;
     private String storyLabel, specialsLabel, backLabel;
     private final boolean[] tabReady = new boolean[TABS.length];
     private boolean specials;
@@ -89,7 +91,7 @@ public final class ChallengeScreen extends Screen {
     private long displayedReset = Long.MIN_VALUE;
     private final String[] tabLabels = new String[TABS.length];
     private final int[] tabLabelWidths = new int[TABS.length];
-    private final boolean[] tabHasIcons = new boolean[TABS.length];
+    private boolean showTabIcons;
     private String emptyMessage;
     private int emptyMessageWidth;
     private record TrainerLabels(String rank, String level, String xp, String streak, String totals,
@@ -104,7 +106,6 @@ public final class ChallengeScreen extends Screen {
 
     @Override
     protected void init() {
-        layout = Layout.create(width, height);
         thumbDragOffset = -1;
         prepareLanguage();
     }
@@ -139,6 +140,7 @@ public final class ChallengeScreen extends Screen {
     }
 
     private void prepareLanguage() {
+        layout = Layout.create(width, height);
         language = Language.getInstance();
         textures = new QuestScreenTextures(client.getResourceManager());
         Locale locale = Locale.forLanguageTag(client.getLanguageManager().getLanguage().replace('_', '-'));
@@ -154,19 +156,28 @@ public final class ChallengeScreen extends Screen {
         journalTitle = firstLine(title, titleWidth / titleScale);
         displayedSecond = Long.MIN_VALUE;
         updateCountdown();
+        // Reserve the same padding on both sides of each translated label.
+        int textSpace = layout.header.width() - 4 * (TABS.length - 1);
+        int labels = 0;
         for (Tab view : TABS) {
             int index = view.ordinal();
-            int availableWidth = layout.tabs[index].width() - 6;
-            String label = translate(view.key);
-            tabHasIcons[index] = textRenderer.getWidth(label) + ICON_SIZE + ICON_TEXT_GAP <= availableWidth;
-            tabLabels[index] = trim(label, availableWidth);
+            tabLabels[index] = translate(view.key);
             tabLabelWidths[index] = textRenderer.getWidth(tabLabels[index]);
+            labels += tabLabelWidths[index];
         }
-        // Keep the strip uniform when only some translated labels fit beside an icon.
-        for (boolean fits : tabHasIcons) {
-            if (!fits) {
-                java.util.Arrays.fill(tabHasIcons, false);
-                break;
+        int free = textSpace - labels;
+        showTabIcons = free >= TABS.length * (ICON_SIZE + ICON_TEXT_GAP + 8);
+        int left = layout.header.left;
+        for (int i = 0; i < TABS.length; i++) {
+            Rect original = layout.tabs[i];
+            if (free >= TABS.length * 6) {
+                int padding = free * (i + 1) / TABS.length - free * i / TABS.length;
+                int right = left + tabLabelWidths[i] + padding;
+                layout.tabs[i] = new Rect(left, original.top, right, original.bottom);
+                left = right + 4;
+            } else {
+                tabLabels[i] = trim(tabLabels[i], original.width() - 6);
+                tabLabelWidths[i] = textRenderer.getWidth(tabLabels[i]);
             }
         }
         storyLabel = translate("story");
@@ -207,6 +218,12 @@ public final class ChallengeScreen extends Screen {
             case HISTORY -> snapshot.history();
             case TRAINER -> List.of();
         };
+        summary = switch (tab) {
+            case HISTORY -> translate("history") + " · " + missions.size();
+            case TRAINER -> snapshot.trainer() == null ? "" : translate("trainer_level", snapshot.trainer().level());
+            default -> "";
+        };
+        summaryWidth = textRenderer.getWidth(summary);
         TabRows cached = rowsByTab.get(tab);
         if (cached != null && cached.missions.equals(missions)) {
             rows = cached.cards;
@@ -434,6 +451,8 @@ public final class ChallengeScreen extends Screen {
             stepFill(context, right - timerWidth - 5, centerY - 11, right + 5, centerY + 11, OUTLINE);
             context.drawText(textRenderer, resetLabel, right - resetLabelWidth, centerY - 9, DISPLAY_MUTED, false);
             context.drawText(textRenderer, resetTime, right - resetTimeWidth, centerY + 1, AQUA, false);
+        } else if (!summary.isEmpty() && summaryWidth <= timerWidth + 6) {
+            context.drawText(textRenderer, summary, header.right - summaryWidth - 8, centerY - 4, AQUA, false);
         }
     }
 
@@ -453,10 +472,10 @@ public final class ChallengeScreen extends Screen {
                 context.fill(button.left + inset, button.bottom - 2, button.right - inset, button.bottom - 1, AQUA);
             }
             int labelWidth = tabLabelWidths[index];
-            int iconsWidth = tabHasIcons[index] ? ICON_SIZE + ICON_TEXT_GAP : 0;
+            int iconsWidth = showTabIcons ? ICON_SIZE + ICON_TEXT_GAP : 0;
             int left = button.left + (button.width() - labelWidth - iconsWidth) / 2;
             int centerY = (button.top + button.bottom) / 2;
-            if (tabHasIcons[index]) {
+            if (showTabIcons) {
                 if (view == Tab.MAIN) textures.drawBadge(context, "main", left, centerY - ICON_SIZE / 2);
                 else textures.drawIcon(context, view.icon, left, centerY - ICON_SIZE / 2, current);
             }
@@ -592,17 +611,21 @@ public final class ChallengeScreen extends Screen {
             return true;
         }
         if (section(false).contains(x,y) || section(true).contains(x,y)) {
-            focus = -1;
-            specials = section(true).contains(x,y);
-            refreshRows();
-            setScroll(0);
-            playClick();
+            selectSection(section(true).contains(x,y));
         } else if (viewport().contains(x,y)) {
             for (int i=0; i<chapters.size(); i++) {
                 if (tile(i).contains(x,y)) { setChapter(chapters.get(i).id); break; }
             }
         }
         return true;
+    }
+
+    private void selectSection(boolean extra) {
+        focus = -1;
+        specials = extra;
+        refreshRows();
+        setScroll(0);
+        playClick();
     }
 
     private void drawIndex(DrawContext c, int mx, int my) {
@@ -628,7 +651,6 @@ public final class ChallengeScreen extends Screen {
             c.drawText(textRenderer, label.title, start, r.top + 5, CARD_TEXT, false);
             if (r.height() >= 42) {
                 c.drawText(textRenderer, label.state, start, r.top + 17, label.color, false);
-
             }
             int barEnd = end - label.countWidth - 5;
             int y = r.bottom - 14;
@@ -996,6 +1018,10 @@ public final class ChallengeScreen extends Screen {
             return true;
         }
         boolean index = tab == Tab.MAIN && !inChapter();
+        if (index && keyCode == GLFW.GLFW_KEY_SPACE) {
+            selectSection(!specials);
+            return true;
+        }
         int size = index ? chapters.size() : rows.size();
         if (detail == null && keyCode == GLFW.GLFW_KEY_TAB && size > 0 && tab != Tab.HISTORY) {
             focus = focus < 0 ? (hasShiftDown() ? size - 1 : 0)
@@ -1171,7 +1197,7 @@ public final class ChallengeScreen extends Screen {
     record Layout(Rect shell, Rect header, Rect[] tabs, Rect list, Rect scrollbar, int buttonWidth) {
         static Layout create(int width, int height) {
             int margin = width < 220 || height < 200 ? 4 : 8;
-            int w = Math.max(0, Math.min(width - margin * 2, 440));
+            int w = Math.max(0, Math.min(width - margin * 2, 500));
             int h = Math.max(0, Math.min(height - margin * 2, 320));
             int x = (width - w) / 2;
             int y = (height - h) / 2;
