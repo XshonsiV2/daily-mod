@@ -382,20 +382,31 @@ final class ChroniclesView {
         if (!vis) {
             plate(ctx, artX - 2, y, artX + artSz + 2, y + artSz + 2, HEADER_LINE, OUTLINE);
             drawChronicleTex(ctx, "indicators/ind_secret", artX + 8, y + 8, artSz - 16);
-        } else if (!scenePath.isEmpty()) {
-            plate(ctx, artX - 2, y, artX + artSz + 2, y + artSz + 2, e.isFinale() ? MILESTONE_GOLD : HEADER_LINE, OUTLINE);
-            drawChronicleTex(ctx, scenePath, artX, y + 1, artSz);
-        } else if (e.linkedCodexId() != null && !e.linkedCodexId().isBlank() && host.icons().has(e.linkedCodexId())) {
-            boolean ok = host.icons().drawShowcase(ctx, e.linkedCodexId(), artX, y, artSz, delta, elapsed, reducedMotion, false);
-            if (!ok) drawChronicleTex(ctx, e.icon(), artX + 4, y + 4, artSz - 8);
         } else {
-            CodexGuide.Pose pose = CodexGuide.portrait(elapsed, reducedMotion);
-            var m = ctx.getMatrices();
-            m.push();
-            m.translate(artX + artSz / 2.0, y + artSz / 2.0 + pose.offsetY(), 0.0);
-            m.scale(pose.scale(), pose.scale(), 1.0F);
-            drawChronicleTex(ctx, e.icon(), -artSz / 2 + 4, -artSz / 2 + 4, artSz - 8);
-            m.pop();
+            plate(ctx, artX - 2, y, artX + artSz + 2, y + artSz + 2, e.isFinale() ? MILESTONE_GOLD : HEADER_LINE, OUTLINE);
+            boolean hasScene = !scenePath.isEmpty();
+            if (hasScene) {
+                drawChronicleTex(ctx, scenePath, artX, y + 1, artSz);
+            }
+            boolean rendered3D = e.linkedCodexId() != null && !e.linkedCodexId().isBlank() && host.icons().has(e.linkedCodexId())
+                && host.icons().drawLive3DOverlay(ctx, e.linkedCodexId(), artX, y + 1, artSz, delta, elapsed, reducedMotion);
+            if (!rendered3D) {
+                if (hasScene) {
+                    int badgeSz = Math.max(18, Math.min(24, artSz / 3));
+                    int bx = artX + artSz - badgeSz - 2;
+                    int by = y + artSz - badgeSz - 1;
+                    plate(ctx, bx - 1, by - 1, bx + badgeSz + 1, by + badgeSz + 1, OUTLINE, HEADER);
+                    drawChronicleTex(ctx, e.icon(), bx, by, badgeSz);
+                } else {
+                    CodexGuide.Pose pose = CodexGuide.portrait(elapsed, reducedMotion);
+                    var m = ctx.getMatrices();
+                    m.push();
+                    m.translate(artX + artSz / 2.0, y + artSz / 2.0 + pose.offsetY(), 0.0);
+                    m.scale(pose.scale(), pose.scale(), 1.0F);
+                    drawChronicleTex(ctx, e.icon(), -artSz / 2 + 4, -artSz / 2 + 4, artSz - 8);
+                    m.pop();
+                }
+            }
         }
         y += artSz + 5;
 
@@ -647,13 +658,24 @@ final class ChroniclesView {
         long elapsed = Math.max(0L, System.currentTimeMillis() - detailOpenedAtMs);
         if (!vis) {
             drawChronicleTex(ctx, "indicators/ind_secret", left + 10, y + 10, artSz - 16);
-        } else if (!scenePath.isEmpty()) {
-            drawChronicleTex(ctx, scenePath, left + 2, y + 2, artSz);
-        } else if (e.linkedCodexId() != null && !e.linkedCodexId().isBlank() && host.icons().has(e.linkedCodexId())) {
-            boolean ok = host.icons().drawShowcase(ctx, e.linkedCodexId(), left + 2, y + 2, artSz, delta, elapsed, reducedMotion, false);
-            if (!ok) drawChronicleTex(ctx, e.icon(), left + 8, y + 8, artSz - 12);
         } else {
-            drawChronicleTex(ctx, e.icon(), left + 8, y + 8, artSz - 12);
+            boolean hasScene = !scenePath.isEmpty();
+            if (hasScene) {
+                drawChronicleTex(ctx, scenePath, left + 2, y + 2, artSz);
+            }
+            boolean rendered3D = e.linkedCodexId() != null && !e.linkedCodexId().isBlank() && host.icons().has(e.linkedCodexId())
+                && host.icons().drawLive3DOverlay(ctx, e.linkedCodexId(), left + 2, y + 2, artSz, delta, elapsed, reducedMotion);
+            if (!rendered3D) {
+                if (hasScene) {
+                    int badgeSz = 22;
+                    int bx = left + 2 + artSz - badgeSz - 2;
+                    int by = y + 2 + artSz - badgeSz - 2;
+                    plate(ctx, bx - 1, by - 1, bx + badgeSz + 1, by + badgeSz + 1, OUTLINE, HEADER);
+                    drawChronicleTex(ctx, e.icon(), bx, by, badgeSz);
+                } else {
+                    drawChronicleTex(ctx, e.icon(), left + 8, y + 8, artSz - 12);
+                }
+            }
         }
 
         int infoX = left + artSz + 10;

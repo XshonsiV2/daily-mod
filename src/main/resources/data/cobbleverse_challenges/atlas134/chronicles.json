@@ -214,7 +214,7 @@
       ],
       "linkedCodexId": "cv52_57644f9d5d425090",
       "icon": "structures/struct_seafoam_spire",
-      "scene": "illustrations/scene_kanto_frost_2",
+      "scene": "illustrations/scene_kanto_glacier",
       "difficulty": 2,
       "stages": [
         {
@@ -232,6 +232,13 @@
           "filter": "clear",
           "labelEs": "Captura 1 Pokémon de Hielo con cielo despejado",
           "labelEn": "Catch 1 Ice-type under clear skies"
+        },
+        {
+          "kind": "party_synergy_victory",
+          "target": "water",
+          "count": 1,
+          "labelEs": "Gana 1 combate con 2 aliados de tipo Agua en tu equipo",
+          "labelEn": "Win 1 battle with 2 Water-type allies in your party"
         }
       ],
       "reward": {
@@ -246,16 +253,16 @@
       "es_es": {
         "title": "Corrientes de Espuma",
         "story": "Las mareas congeladas del norte transportan fragmentos de cristal azul.",
-        "clue": "Etapa 1: Escanea o captura 2 especies de Agua en costa u océano. Etapa 2: Captura 1 Pokémon de Hielo con cielo despejado.",
+        "clue": "Etapas: Escanea o captura 2 especies de Agua en costa u océano → Captura 1 Pokémon de Hielo con cielo despejado → Gana 1 combate con 2 aliados de tipo Agua en tu equipo.",
         "epilogue": "Las corrientes marinas del archipiélago obedecen a un foco helado constante.",
-        "nextAction": "Escanea o captura 2 especies de Agua en costa u océano"
+        "nextAction": "Escanea o captura 2 especies de Agua en costa u océano."
       },
       "en_us": {
         "title": "Seafoam Currents",
         "story": "Northern tides carry slivers of pale blue frost across the surf.",
-        "clue": "Stage 1: Scan or catch 2 Water species on coast or ocean. Stage 2: Catch 1 Ice-type under clear skies.",
+        "clue": "Stages: Scan or catch 2 Water species on coast or ocean -> Catch 1 Ice-type under clear skies -> Win 1 battle with 2 Water-type allies in your party.",
         "epilogue": "The archipelago's cold currents converge around a single frozen roost.",
-        "nextAction": "Scan or catch 2 Water species on coast or ocean"
+        "nextAction": "Scan or catch 2 Water species on coast or ocean."
       }
     },
     {
@@ -271,7 +278,7 @@
       ],
       "linkedCodexId": "cv52_2d3bf583b8b93eda",
       "icon": "items/item_thunder_feather",
-      "scene": "",
+      "scene": "illustrations/scene_kanto_glacier",
       "difficulty": 2,
       "stages": [
         {
@@ -287,6 +294,13 @@
           "count": 2,
           "labelEs": "Derrota 2 especies distintas con golpe supereficaz (ataque o rival Eléctrico)",
           "labelEn": "Defeat 2 distinct species with a super-effective hit (Electric move or foe)"
+        },
+        {
+          "kind": "distinct_move_finisher",
+          "target": "electric",
+          "count": 2,
+          "labelEs": "Cierra duelos con 2 movimientos de tipo Eléctrico distintos",
+          "labelEn": "Close duels with 2 distinct Electric-type moves"
         }
       ],
       "reward": {
@@ -301,16 +315,16 @@
       "es_es": {
         "title": "Chispas en la cima",
         "story": "Las agujas de la brújula giran sin control cuando se acercan nubes bajas.",
-        "clue": "Etapa 1: Explora 48 bloques en terreno montañoso. Etapa 2: Derrota 2 especies distintas con golpe supereficaz (ataque o rival Eléctrico).",
+        "clue": "Etapas: Explora 48 bloques en terreno montañoso → Derrota 2 especies distintas con golpe supereficaz (ataque o rival Eléctrico) → Cierra duelos con 2 movimientos de tipo Eléctrico distintos.",
         "epilogue": "La carga estática deja una firma inconfundible en cada cumbre expuesta.",
-        "nextAction": "Explora 48 bloques en terreno montañoso"
+        "nextAction": "Explora 48 bloques en terreno montañoso."
       },
       "en_us": {
         "title": "Sparks on the Ridge",
         "story": "Compass needles spin wildly beneath low thunderheads.",
-        "clue": "Stage 1: Survey 48 blocks in mountain terrain. Stage 2: Defeat 2 distinct species with a super-effective hit (Electric move or foe).",
+        "clue": "Stages: Survey 48 blocks in mountain terrain -> Defeat 2 distinct species with a super-effective hit (Electric move or foe) -> Close duels with 2 distinct Electric-type moves.",
         "epilogue": "The static charge leaves a clear trail across exposed ridges.",
-        "nextAction": "Survey 48 blocks in mountain terrain"
+        "nextAction": "Survey 48 blocks in mountain terrain."
       }
     },
     {
@@ -326,7 +340,7 @@
       ],
       "linkedCodexId": "cv52_2d3bf583b8b93eda",
       "icon": "items/item_thunder_feather",
-      "scene": "",
+      "scene": "illustrations/scene_kanto_glacier",
       "difficulty": 3,
       "stages": [
         {
@@ -344,6 +358,13 @@
           "fallback": "mountain",
           "labelEs": "Inspecciona la central o registra 48 bloques en montaña",
           "labelEn": "Inspect the power spire or survey 48 blocks in mountains"
+        },
+        {
+          "kind": "level_matched_duel",
+          "target": "electric",
+          "count": 1,
+          "labelEs": "Gana 1 duelo igualado con un aliado de tipo Eléctrico",
+          "labelEn": "Win 1 level-matched duel with a Electric-type ally"
         }
       ],
       "reward": {
@@ -358,16 +379,16 @@
       "es_es": {
         "title": "Relé de tormenta",
         "story": "Los pararrayos antiguos aún zumban cada vez que arrecia la lluvia.",
-        "clue": "Etapa 1: Vence 2 rivales Eléctricos bajo lluvia o tormenta. Etapa 2: Inspecciona la central o registra 48 bloques en montaña.",
+        "clue": "Etapas: Vence 2 rivales Eléctricos bajo lluvia o tormenta → Inspecciona la central o registra 48 bloques en montaña → Gana 1 duelo igualado con un aliado de tipo Eléctrico.",
         "epilogue": "La central olvidada amplifica el paso del ave del trueno.",
-        "nextAction": "Vence 2 rivales Eléctricos bajo lluvia o tormenta"
+        "nextAction": "Vence 2 rivales Eléctricos bajo lluvia o tormenta."
       },
       "en_us": {
         "title": "Storm Relay",
         "story": "Old lightning rods still hum whenever rain sweeps the valley.",
-        "clue": "Stage 1: Defeat 2 Electric foes in rain or thunder. Stage 2: Inspect the power spire or survey 48 blocks in mountains.",
+        "clue": "Stages: Defeat 2 Electric foes in rain or thunder -> Inspect the power spire or survey 48 blocks in mountains -> Win 1 level-matched duel with a Electric-type ally.",
         "epilogue": "The forgotten relay echoes the passage of the thunder bird.",
-        "nextAction": "Defeat 2 Electric foes in rain or thunder"
+        "nextAction": "Defeat 2 Electric foes in rain or thunder."
       }
     },
     {
@@ -383,7 +404,7 @@
       ],
       "linkedCodexId": "cv52_2d3bf583b8b93eda",
       "icon": "items/item_ember_feather",
-      "scene": "",
+      "scene": "illustrations/scene_kanto_glacier",
       "difficulty": 2,
       "stages": [
         {
@@ -440,7 +461,7 @@
       ],
       "linkedCodexId": "cv52_2d3bf583b8b93eda",
       "icon": "items/item_ember_feather",
-      "scene": "",
+      "scene": "illustrations/scene_kanto_glacier",
       "difficulty": 3,
       "stages": [
         {
@@ -457,6 +478,13 @@
           "fallback": "badlands",
           "labelEs": "Inspecciona la cumbre ígnea o explora 48 bloques áridos",
           "labelEn": "Inspect the cinder peak or survey 48 arid blocks"
+        },
+        {
+          "kind": "habitat_contrast",
+          "target": "cave|mountain",
+          "count": 2,
+          "labelEs": "Registra especies en 2 hábitats distintos (cueva y montaña)",
+          "labelEn": "Record species across 2 distinct habitats (cave and mountain)"
         }
       ],
       "reward": {
@@ -471,16 +499,16 @@
       "es_es": {
         "title": "Corriente ascendente",
         "story": "El calor seco del mediodía abre rutas que solo las aves ígneas toleran.",
-        "clue": "Etapa 1: Gana 2 duelos cerrando con tipos de movimiento distintos. Etapa 2: Inspecciona la cumbre ígnea o explora 48 bloques áridos.",
+        "clue": "Etapas: Gana 2 duelos cerrando con tipos de movimiento distintos → Inspecciona la cumbre ígnea o explora 48 bloques áridos → Registra especies en 2 hábitats distintos (cueva y montaña).",
         "epilogue": "El mapa térmico de Kanto une los tres nidos elementales en un triángulo.",
-        "nextAction": "Gana 2 duelos cerrando con tipos de movimiento distintos"
+        "nextAction": "Gana 2 duelos cerrando con tipos de movimiento distintos."
       },
       "en_us": {
         "title": "Magma Updraft",
         "story": "Midday heat carves updrafts only ember wings can ride.",
-        "clue": "Stage 1: Win 2 duels finishing with distinct move types. Stage 2: Inspect the cinder peak or survey 48 arid blocks.",
+        "clue": "Stages: Win 2 duels finishing with distinct move types -> Inspect the cinder peak or survey 48 arid blocks -> Record species across 2 distinct habitats (cave and mountain).",
         "epilogue": "Kanto's thermal chart links all three elemental roosts in a triad.",
-        "nextAction": "Win 2 duels finishing with distinct move types"
+        "nextAction": "Win 2 duels finishing with distinct move types."
       }
     },
     {
@@ -496,7 +524,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_frost_feather",
-      "scene": "",
+      "scene": "illustrations/scene_kanto_glacier",
       "difficulty": 3,
       "stages": [
         {
@@ -512,6 +540,13 @@
           "count": 3,
           "labelEs": "Registra 3 especies distintas de tipo doble Volador",
           "labelEn": "Log 3 distinct dual-type Flying species"
+        },
+        {
+          "kind": "evolve_species",
+          "target": "flying",
+          "count": 1,
+          "labelEs": "Evoluciona 1 Pokémon de tipo Volador",
+          "labelEn": "Evolve 1 Flying-type Pokémon"
         }
       ],
       "reward": {
@@ -526,16 +561,16 @@
       "es_es": {
         "title": "Convergencia de las tres plumas",
         "story": "Hielo, rayo y brasa comparten un mismo patrón barométrico sobre Kanto.",
-        "clue": "Etapa 1: Gana 2 duelos llevando Hielo y Eléctrico en tu equipo. Etapa 2: Registra 3 especies distintas de tipo doble Volador.",
+        "clue": "Etapas: Gana 2 duelos llevando Hielo y Eléctrico en tu equipo → Registra 3 especies distintas de tipo doble Volador → Evoluciona 1 Pokémon de tipo Volador.",
         "epilogue": "Las tres corrientes convergen en un archivo de investigación olvidado.",
-        "nextAction": "Gana 2 duelos llevando Hielo y Eléctrico en tu equipo"
+        "nextAction": "Gana 2 duelos llevando Hielo y Eléctrico en tu equipo."
       },
       "en_us": {
         "title": "Convergence of Three Plumes",
         "story": "Frost, thunder, and ember share a single barometric pattern over Kanto.",
-        "clue": "Stage 1: Win 2 duels carrying both Ice and Electric in your party. Stage 2: Log 3 distinct dual-type Flying species.",
+        "clue": "Stages: Win 2 duels carrying both Ice and Electric in your party -> Log 3 distinct dual-type Flying species -> Evolve 1 Flying-type Pokémon.",
         "epilogue": "All three currents point back toward a sealed research dossier.",
-        "nextAction": "Win 2 duels carrying both Ice and Electric in your party"
+        "nextAction": "Win 2 duels carrying both Ice and Electric in your party."
       }
     },
     {
@@ -551,7 +586,7 @@
       ],
       "linkedCodexId": "cv52_319866cde3c64773",
       "icon": "items/item_amber_fossil",
-      "scene": "illustrations/scene_kanto_mewtwo",
+      "scene": "illustrations/scene_kanto_lab",
       "difficulty": 3,
       "stages": [
         {
@@ -611,7 +646,7 @@
       ],
       "linkedCodexId": "cv52_319866cde3c64773",
       "icon": "items/item_dna_helix",
-      "scene": "illustrations/scene_kanto_mewtwo",
+      "scene": "illustrations/scene_kanto_glacier",
       "difficulty": 3,
       "stages": [
         {
@@ -666,24 +701,29 @@
       ],
       "linkedCodexId": "cv52_319866cde3c64773",
       "icon": "structures/struct_cerulean_lab",
-      "scene": "illustrations/scene_kanto_mewtwo",
+      "scene": "illustrations/scene_kanto_lab",
       "difficulty": 4,
       "stages": [
         {
-          "kind": "biome_survey",
-          "target": "cave",
-          "count": 1,
-          "filter": "night",
-          "labelEs": "Recorre 48 bloques en cueva durante la noche",
-          "labelEn": "Survey 48 blocks inside a cave at night"
+          "kind": "scan_habitat",
+          "target": "cave:psychic",
+          "count": 2,
+          "labelEs": "Observa 2 especies Psíquicas en cuevas",
+          "labelEn": "Observe 2 Psychic species in caves"
         },
         {
-          "kind": "capture_condition",
+          "kind": "level_matched_duel",
           "target": "psychic",
           "count": 1,
-          "filter": "night",
-          "labelEs": "Captura 1 especie Psíquica durante la noche",
-          "labelEn": "Catch 1 Psychic species at night"
+          "labelEs": "Gana 1 duelo igualado con equipo Psíquico",
+          "labelEn": "Win 1 level-matched duel with a Psychic ally"
+        },
+        {
+          "kind": "distinct_move_finisher",
+          "target": "psychic",
+          "count": 2,
+          "labelEs": "Cierra duelos con 2 movimientos Psíquicos distintos",
+          "labelEn": "Close duels with 2 distinct Psychic moves"
         }
       ],
       "reward": {
@@ -698,16 +738,16 @@
       "es_es": {
         "title": "Expediente Celeste",
         "story": "Las notas finales del laboratorio hablan de un espécimen que rompió su cápsula.",
-        "clue": "Etapa 1: Recorre 48 bloques en cueva durante la noche. Etapa 2: Captura 1 especie Psíquica durante la noche.",
+        "clue": "Etapas: Observa 2 especies Psíquicas en cuevas → Gana 1 duelo igualado con equipo Psíquico → Cierra duelos con 2 movimientos Psíquicos distintos.",
         "epilogue": "El expediente confirma que el clon escapó buscando un rival digno.",
-        "nextAction": "Recorre 48 bloques en cueva durante la noche"
+        "nextAction": "Observa 2 especies Psíquicas en cuevas."
       },
       "en_us": {
         "title": "Cerulean Dossier",
         "story": "Final lab logs describe a specimen that shattered its containment tank.",
-        "clue": "Stage 1: Survey 48 blocks inside a cave at night. Stage 2: Catch 1 Psychic species at night.",
+        "clue": "Stages: Observe 2 Psychic species in caves -> Win 1 level-matched duel with a Psychic ally -> Close duels with 2 distinct Psychic moves.",
         "epilogue": "The dossier confirms the clone vanished in search of a worthy rival.",
-        "nextAction": "Survey 48 blocks inside a cave at night"
+        "nextAction": "Observe 2 Psychic species in caves."
       }
     },
     {
@@ -723,7 +763,7 @@
       ],
       "linkedCodexId": "",
       "icon": "portraits/portrait_kanto_articuno",
-      "scene": "",
+      "scene": "illustrations/scene_kanto_glacier",
       "difficulty": 4,
       "stages": [
         {
@@ -785,7 +825,7 @@
       ],
       "linkedCodexId": "cv52_319866cde3c64773",
       "icon": "portraits/portrait_kanto_mewtwo",
-      "scene": "illustrations/scene_kanto_mewtwo",
+      "scene": "illustrations/scene_kanto_lab",
       "difficulty": 5,
       "stages": [
         {
@@ -848,7 +888,7 @@
       ],
       "linkedCodexId": "cv52_57644f9d5d425090",
       "icon": "badges/badge_kanto",
-      "scene": "illustrations/scene_kanto_frost_feather",
+      "scene": "illustrations/scene_kanto_mewtwo",
       "difficulty": 5,
       "stages": [
         {
@@ -929,7 +969,7 @@
       ],
       "linkedCodexId": "cv52_464edb98c6b02b41",
       "icon": "items/item_dna_helix",
-      "scene": "",
+      "scene": "illustrations/scene_kanto_lab",
       "difficulty": 4,
       "stages": [
         {
@@ -985,7 +1025,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_mewtwo_vial",
-      "scene": "",
+      "scene": "illustrations/scene_kanto_lab",
       "difficulty": 4,
       "stages": [
         {
@@ -1040,7 +1080,7 @@
       ],
       "linkedCodexId": "cv52_57644f9d5d425090",
       "icon": "relics/relic_frost_feather",
-      "scene": "illustrations/scene_kanto_frost_3",
+      "scene": "illustrations/scene_kanto_glacier",
       "difficulty": 4,
       "stages": [
         {
@@ -1097,7 +1137,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_clear_bell",
-      "scene": "",
+      "scene": "illustrations/scene_johto_bell_tower",
       "difficulty": 2,
       "stages": [
         {
@@ -1115,6 +1155,13 @@
           "filter": "forest|dusk",
           "labelEs": "Observa o captura 2 especies en bosque al ocaso",
           "labelEn": "Scan or catch 2 species in forest at dusk"
+        },
+        {
+          "kind": "dual_type_survey",
+          "target": "fire|ground",
+          "count": 2,
+          "labelEs": "Registra 2 especies de tipo Fuego o Tierra",
+          "labelEn": "Record 2 Fire or Ground species"
         }
       ],
       "reward": {
@@ -1129,16 +1176,16 @@
       "es_es": {
         "title": "Bosque de hojas doradas",
         "story": "Al caer la tarde, un tintineo suave recorre los senderos entre árboles rojizos.",
-        "clue": "Etapa 1: Recorre 48 bloques en un bosque al atardecer. Etapa 2: Observa o captura 2 especies en bosque al ocaso.",
+        "clue": "Etapas: Recorre 48 bloques en un bosque al atardecer → Observa o captura 2 especies en bosque al ocaso → Registra 2 especies de tipo Fuego o Tierra.",
         "epilogue": "El eco proviene de dos torres separadas por un antiguo sendero otoñal.",
-        "nextAction": "Recorre 48 bloques en un bosque al atardecer"
+        "nextAction": "Recorre 48 bloques en un bosque al atardecer."
       },
       "en_us": {
         "title": "Forest of Golden Leaves",
         "story": "At dusk, a soft chime drifts down the crimson forest trail.",
-        "clue": "Stage 1: Survey 48 blocks in a forest at dusk. Stage 2: Scan or catch 2 species in forest at dusk.",
+        "clue": "Stages: Survey 48 blocks in a forest at dusk -> Scan or catch 2 species in forest at dusk -> Record 2 Fire or Ground species.",
         "epilogue": "The chime links two towers joined by an ancient autumn path.",
-        "nextAction": "Survey 48 blocks in a forest at dusk"
+        "nextAction": "Survey 48 blocks in a forest at dusk."
       }
     },
     {
@@ -1154,7 +1201,7 @@
       ],
       "linkedCodexId": "",
       "icon": "structures/struct_bell_tower",
-      "scene": "",
+      "scene": "illustrations/scene_johto_bell_tower",
       "difficulty": 2,
       "stages": [
         {
@@ -1172,6 +1219,13 @@
           "fallback": "forest",
           "labelEs": "Inspecciona la Torre Campana o explora 48 bloques de bosque",
           "labelEn": "Inspect Bell Tower or survey 48 forest blocks"
+        },
+        {
+          "kind": "super_effective_hit",
+          "target": "fire",
+          "count": 2,
+          "labelEs": "Derrota 2 especies distintas con golpes supereficaces de tipo Fuego",
+          "labelEn": "Defeat 2 distinct species with super-effective Fire-type hits"
         }
       ],
       "reward": {
@@ -1186,16 +1240,16 @@
       "es_es": {
         "title": "Campana Clara al ocaso",
         "story": "Los escalones de madera guardan el pulso de un ave que devolvió la vida.",
-        "clue": "Etapa 1: Registra 1 especie de Fuego de día y 1 de noche. Etapa 2: Inspecciona la Torre Campana o explora 48 bloques de bosque.",
+        "clue": "Etapas: Registra 1 especie de Fuego de día y 1 de noche → Inspecciona la Torre Campana o explora 48 bloques de bosque → Derrota 2 especies distintas con golpes supereficaces de tipo Fuego.",
         "epilogue": "La campana vibra cuando el cielo se tiñe de cobre y oro.",
-        "nextAction": "Registra 1 especie de Fuego de día y 1 de noche"
+        "nextAction": "Registra 1 especie de Fuego de día y 1 de noche."
       },
       "en_us": {
         "title": "Clear Bell at Sundown",
         "story": "Timber steps still hold the cadence of a bird that restored life.",
-        "clue": "Stage 1: Log 1 Fire species by day and 1 at night. Stage 2: Inspect Bell Tower or survey 48 forest blocks.",
+        "clue": "Stages: Log 1 Fire species by day and 1 at night -> Inspect Bell Tower or survey 48 forest blocks -> Defeat 2 distinct species with super-effective Fire-type hits.",
         "epilogue": "The bell resonates whenever the horizon turns copper and gold.",
-        "nextAction": "Log 1 Fire species by day and 1 at night"
+        "nextAction": "Log 1 Fire species by day and 1 at night."
       }
     },
     {
@@ -1211,7 +1265,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_rainbow_wing",
-      "scene": "",
+      "scene": "illustrations/scene_johto_bell_tower",
       "difficulty": 2,
       "stages": [
         {
@@ -1228,6 +1282,13 @@
           "filter": "night",
           "labelEs": "Observa o captura 2 especies Fantasma de noche",
           "labelEn": "Scan or catch 2 Ghost species at night"
+        },
+        {
+          "kind": "weather_time_study",
+          "target": "day|clear:ghost",
+          "count": 1,
+          "labelEs": "Registra 1 especie de tipo Fantasma en día despejado",
+          "labelEn": "Record 1 Ghost-type species on a clear day"
         }
       ],
       "reward": {
@@ -1242,16 +1303,16 @@
       "es_es": {
         "title": "Cenizas de la torre quemada",
         "story": "Entre vigas ennegrecidas todavía se escuchan pasos veloces.",
-        "clue": "Etapa 1: Derrota 2 especies distintas con golpe supereficaz (ataque o rival Fantasma). Etapa 2: Observa o captura 2 especies Fantasma de noche.",
+        "clue": "Etapas: Derrota 2 especies distintas con golpe supereficaz (ataque o rival Fantasma) → Observa o captura 2 especies Fantasma de noche → Registra 1 especie de tipo Fantasma en día despejado.",
         "epilogue": "Tres sombras recorren las praderas desde aquella noche de tormenta.",
-        "nextAction": "Derrota 2 especies distintas con golpe supereficaz (ataque o rival Fantasma)"
+        "nextAction": "Derrota 2 especies distintas con golpe supereficaz (ataque o rival Fantasma)."
       },
       "en_us": {
         "title": "Ashes of the Burned Tower",
         "story": "Swift footsteps still echo across the blackened rafters.",
-        "clue": "Stage 1: Defeat 2 distinct species with a super-effective hit (Ghost move or foe). Stage 2: Scan or catch 2 Ghost species at night.",
+        "clue": "Stages: Defeat 2 distinct species with a super-effective hit (Ghost move or foe) -> Scan or catch 2 Ghost species at night -> Record 1 Ghost-type species on a clear day.",
         "epilogue": "Three silhouettes have roamed the meadows ever since that stormy night.",
-        "nextAction": "Defeat 2 distinct species with a super-effective hit (Ghost move or foe)"
+        "nextAction": "Defeat 2 distinct species with a super-effective hit (Ghost move or foe)."
       }
     },
     {
@@ -1267,24 +1328,29 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_thunder_feather",
-      "scene": "",
+      "scene": "illustrations/scene_johto_bell_tower",
       "difficulty": 3,
       "stages": [
         {
-          "kind": "biome_survey",
-          "target": "meadow",
+          "kind": "weather_time_study",
+          "target": "storm|rain:electric",
           "count": 1,
-          "filter": "rain",
-          "labelEs": "Recorre 48 bloques en pradera bajo lluvia",
-          "labelEn": "Survey 48 blocks in meadow during rain"
+          "labelEs": "Registra 1 especie Eléctrica bajo lluvia o tormenta",
+          "labelEn": "Record 1 Electric species in rain or storm"
         },
         {
           "kind": "capture_condition",
           "target": "electric",
           "count": 1,
-          "filter": "rain",
-          "labelEs": "Captura 1 Eléctrico bajo lluvia o tormenta",
-          "labelEn": "Catch 1 Electric-type in rain or thunder"
+          "labelEs": "Captura 1 especie Eléctrica",
+          "labelEn": "Capture 1 Electric species"
+        },
+        {
+          "kind": "distinct_move_finisher",
+          "target": "electric",
+          "count": 2,
+          "labelEs": "Cierra duelos con 2 movimientos Eléctricos distintos",
+          "labelEn": "Close duels with 2 distinct Electric moves"
         }
       ],
       "reward": {
@@ -1299,16 +1365,16 @@
       "es_es": {
         "title": "Paso del rayo errante",
         "story": "Un rugido eléctrico cruza las llanuras justo antes del aguacero.",
-        "clue": "Etapa 1: Recorre 48 bloques en pradera bajo lluvia. Etapa 2: Captura 1 Eléctrico bajo lluvia o tormenta.",
+        "clue": "Etapas: Registra 1 especie Eléctrica bajo lluvia o tormenta → Captura 1 especie Eléctrica → Cierra duelos con 2 movimientos Eléctricos distintos.",
         "epilogue": "Las huellas chamuscadas desaparecen tan rápido como el relámpago.",
-        "nextAction": "Recorre 48 bloques en pradera bajo lluvia"
+        "nextAction": "Registra 1 especie Eléctrica bajo lluvia o tormenta."
       },
       "en_us": {
         "title": "Stride of the Wandering Bolt",
         "story": "A thunderous roar sweeps the plains right before a downpour.",
-        "clue": "Stage 1: Survey 48 blocks in meadow during rain. Stage 2: Catch 1 Electric-type in rain or thunder.",
+        "clue": "Stages: Record 1 Electric species in rain or storm -> Capture 1 Electric species -> Close duels with 2 distinct Electric moves.",
         "epilogue": "The scorched tracks vanish as quickly as sheet lightning.",
-        "nextAction": "Survey 48 blocks in meadow during rain"
+        "nextAction": "Record 1 Electric species in rain or storm."
       }
     },
     {
@@ -1324,7 +1390,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_ember_feather",
-      "scene": "",
+      "scene": "illustrations/scene_johto_bell_tower",
       "difficulty": 3,
       "stages": [
         {
@@ -1341,6 +1407,13 @@
           "count": 1,
           "labelEs": "Evoluciona 1 Pokémon de tipo Fuego",
           "labelEn": "Evolve 1 Fire-type Pokémon"
+        },
+        {
+          "kind": "party_synergy_victory",
+          "target": "fire",
+          "count": 1,
+          "labelEs": "Gana 1 combate con 2 aliados de tipo Fuego en tu equipo",
+          "labelEn": "Win 1 battle with 2 Fire-type allies in your party"
         }
       ],
       "reward": {
@@ -1355,16 +1428,16 @@
       "es_es": {
         "title": "Rugido volcánico",
         "story": "El viento seco trae ceniza fina sobre las mesetas de sabana.",
-        "clue": "Etapa 1: Explora 48 bloques en sabana o meseta de día. Etapa 2: Evoluciona 1 Pokémon de tipo Fuego.",
+        "clue": "Etapas: Explora 48 bloques en sabana o meseta de día → Evoluciona 1 Pokémon de tipo Fuego → Gana 1 combate con 2 aliados de tipo Fuego en tu equipo.",
         "epilogue": "Cada rugido despierta un eco subterráneo bajo las colinas.",
-        "nextAction": "Explora 48 bloques en sabana o meseta de día"
+        "nextAction": "Explora 48 bloques en sabana o meseta de día."
       },
       "en_us": {
         "title": "Volcanic Roar",
         "story": "Dry winds carry fine ash across the sunlit savanna ridges.",
-        "clue": "Stage 1: Survey 48 blocks in savanna/badlands by day. Stage 2: Evolve 1 Fire-type Pokémon.",
+        "clue": "Stages: Survey 48 blocks in savanna/badlands by day -> Evolve 1 Fire-type Pokémon -> Win 1 battle with 2 Fire-type allies in your party.",
         "epilogue": "Every roar stirs a distant tremor beneath the hills.",
-        "nextAction": "Survey 48 blocks in savanna/badlands by day"
+        "nextAction": "Survey 48 blocks in savanna/badlands by day."
       }
     },
     {
@@ -1380,7 +1453,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_tidal_bell",
-      "scene": "",
+      "scene": "illustrations/scene_johto_whirl_sea",
       "difficulty": 3,
       "stages": [
         {
@@ -1398,6 +1471,13 @@
           "filter": "water",
           "labelEs": "Registra 1 especie de Agua al alba y 1 de día",
           "labelEn": "Log 1 Water species at dawn and 1 by day"
+        },
+        {
+          "kind": "distinct_move_finisher",
+          "target": "water",
+          "count": 2,
+          "labelEs": "Cierra duelos con 2 movimientos de tipo Agua distintos",
+          "labelEn": "Close duels with 2 distinct Water-type moves"
         }
       ],
       "reward": {
@@ -1412,16 +1492,16 @@
       "es_es": {
         "title": "Viento del norte sobre el río",
         "story": "El agua turbia se vuelve cristalina cuando sopla una brisa boreal.",
-        "clue": "Etapa 1: Observa o captura 3 especies de Agua en río o lago. Etapa 2: Registra 1 especie de Agua al alba y 1 de día.",
+        "clue": "Etapas: Observa o captura 3 especies de Agua en río o lago → Registra 1 especie de Agua al alba y 1 de día → Cierra duelos con 2 movimientos de tipo Agua distintos.",
         "epilogue": "La pureza del cauce anuncia el paso silencioso del guardián del viento norte.",
-        "nextAction": "Observa o captura 3 especies de Agua en río o lago"
+        "nextAction": "Observa o captura 3 especies de Agua en río o lago."
       },
       "en_us": {
         "title": "North Wind Over the River",
         "story": "Murky water turns crystal clear whenever a boreal breeze passes.",
-        "clue": "Stage 1: Scan or catch 3 Water species by a river or lake. Stage 2: Log 1 Water species at dawn and 1 by day.",
+        "clue": "Stages: Scan or catch 3 Water species by a river or lake -> Log 1 Water species at dawn and 1 by day -> Close duels with 2 distinct Water-type moves.",
         "epilogue": "The clarified stream marks the silent passage of the north wind.",
-        "nextAction": "Scan or catch 3 Water species by a river or lake"
+        "nextAction": "Scan or catch 3 Water species by a river or lake."
       }
     },
     {
@@ -1437,7 +1517,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_tidal_bell",
-      "scene": "",
+      "scene": "illustrations/scene_johto_whirl_sea",
       "difficulty": 3,
       "stages": [
         {
@@ -1493,7 +1573,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_johto_bell",
-      "scene": "",
+      "scene": "illustrations/scene_johto_whirl_sea",
       "difficulty": 3,
       "stages": [
         {
@@ -1549,7 +1629,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_rainbow_wing",
-      "scene": "",
+      "scene": "illustrations/scene_johto_bell_tower",
       "difficulty": 3,
       "stages": [
         {
@@ -1606,7 +1686,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_johto_bell",
-      "scene": "",
+      "scene": "illustrations/scene_johto_bell_tower",
       "difficulty": 4,
       "stages": [
         {
@@ -1662,7 +1742,7 @@
       ],
       "linkedCodexId": "",
       "icon": "portraits/portrait_johto_hooh",
-      "scene": "",
+      "scene": "illustrations/scene_johto_bell_tower",
       "difficulty": 4,
       "stages": [
         {
@@ -1725,7 +1805,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_johto_bell",
-      "scene": "",
+      "scene": "illustrations/scene_johto_bell_tower",
       "difficulty": 5,
       "stages": [
         {
@@ -1789,7 +1869,7 @@
       ],
       "linkedCodexId": "",
       "icon": "badges/badge_johto",
-      "scene": "",
+      "scene": "illustrations/scene_johto_bell_tower",
       "difficulty": 5,
       "stages": [
         {
@@ -1870,7 +1950,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_johto_bell",
-      "scene": "",
+      "scene": "illustrations/scene_johto_bell_tower",
       "difficulty": 4,
       "stages": [
         {
@@ -1927,7 +2007,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_rainbow_wing",
-      "scene": "",
+      "scene": "illustrations/scene_johto_bell_tower",
       "difficulty": 4,
       "stages": [
         {
@@ -1983,7 +2063,7 @@
       ],
       "linkedCodexId": "",
       "icon": "structures/struct_bell_tower",
-      "scene": "",
+      "scene": "illustrations/scene_johto_bell_tower",
       "difficulty": 4,
       "stages": [
         {
@@ -2038,23 +2118,29 @@
       ],
       "linkedCodexId": "cv52_3d18c1ae2b0b18df",
       "icon": "items/item_blue_orb",
-      "scene": "",
+      "scene": "illustrations/scene_hoenn_sky_pillar",
       "difficulty": 2,
       "stages": [
         {
-          "kind": "biome_survey",
-          "target": "beach",
+          "kind": "weather_time_study",
+          "target": "rain|storm:water",
           "count": 1,
-          "labelEs": "Recorre 48 bloques en costa o playa",
-          "labelEn": "Survey 48 blocks along coast or beach"
+          "labelEs": "Registra 1 especie de Agua bajo lluvia o tormenta",
+          "labelEn": "Record 1 Water species in rain or storm"
+        },
+        {
+          "kind": "habitat_contrast",
+          "target": "beach|ocean",
+          "count": 2,
+          "labelEs": "Contrasta especies en 2 hábitats marinos (costa y océano)",
+          "labelEn": "Contrast species across 2 marine habitats (coast and ocean)"
         },
         {
           "kind": "capture_condition",
           "target": "water",
           "count": 1,
-          "filter": "rain",
-          "labelEs": "Captura 1 especie de Agua bajo la lluvia",
-          "labelEn": "Catch 1 Water species during rain"
+          "labelEs": "Captura 1 especie de Agua",
+          "labelEn": "Capture 1 Water species"
         }
       ],
       "reward": {
@@ -2069,16 +2155,16 @@
       "es_es": {
         "title": "Marea del monzón",
         "story": "Las nubes oscuras se forman sobre la costa mucho antes de tocar tierra.",
-        "clue": "Etapa 1: Recorre 48 bloques en costa o playa. Etapa 2: Captura 1 especie de Agua bajo la lluvia.",
+        "clue": "Etapas: Registra 1 especie de Agua bajo lluvia o tormenta → Contrasta especies en 2 hábitats marinos (costa y océano) → Captura 1 especie de Agua.",
         "epilogue": "El oleaje obedece a una presión abisal que asciende desde la fosa.",
-        "nextAction": "Recorre 48 bloques en costa o playa"
+        "nextAction": "Registra 1 especie de Agua bajo lluvia o tormenta."
       },
       "en_us": {
         "title": "Monsoon Coastline",
         "story": "Dark squalls gather over the shoreline long before reaching land.",
-        "clue": "Stage 1: Survey 48 blocks along coast or beach. Stage 2: Catch 1 Water species during rain.",
+        "clue": "Stages: Record 1 Water species in rain or storm -> Contrast species across 2 marine habitats (coast and ocean) -> Capture 1 Water species.",
         "epilogue": "The surge answers an abyssal pressure rising from the trench.",
-        "nextAction": "Survey 48 blocks along coast or beach"
+        "nextAction": "Record 1 Water species in rain or storm."
       }
     },
     {
@@ -2094,7 +2180,7 @@
       ],
       "linkedCodexId": "cv52_3d18c1ae2b0b18df",
       "icon": "items/item_blue_orb",
-      "scene": "",
+      "scene": "illustrations/scene_hoenn_sky_pillar",
       "difficulty": 3,
       "stages": [
         {
@@ -2150,24 +2236,29 @@
       ],
       "linkedCodexId": "cv52_0398de49a8c41b14",
       "icon": "items/item_red_orb",
-      "scene": "",
+      "scene": "illustrations/scene_hoenn_caldera",
       "difficulty": 2,
       "stages": [
         {
-          "kind": "biome_survey",
-          "target": "badlands",
+          "kind": "scan_habitat",
+          "target": "badlands:ground",
+          "count": 2,
+          "labelEs": "Observa 2 especies de Tierra en páramos",
+          "labelEn": "Observe 2 Ground species in badlands"
+        },
+        {
+          "kind": "level_matched_duel",
+          "target": "ground",
           "count": 1,
-          "filter": "clear",
-          "labelEs": "Recorre 48 bloques en zona árida despejada",
-          "labelEn": "Survey 48 blocks in clear arid terrain"
+          "labelEs": "Gana 1 duelo igualado con equipo de Tierra",
+          "labelEn": "Win 1 level-matched duel with a Ground ally"
         },
         {
           "kind": "capture_condition",
           "target": "ground",
           "count": 1,
-          "filter": "clear",
-          "labelEs": "Captura 1 especie de Tierra con cielo despejado",
-          "labelEn": "Catch 1 Ground species in clear weather"
+          "labelEs": "Captura 1 especie de Tierra",
+          "labelEn": "Capture 1 Ground species"
         }
       ],
       "reward": {
@@ -2182,16 +2273,16 @@
       "es_es": {
         "title": "Caldera de sequía",
         "story": "El aire tiembla sobre las dunas mientras el sol borra toda nube.",
-        "clue": "Etapa 1: Recorre 48 bloques en zona árida despejada. Etapa 2: Captura 1 especie de Tierra con cielo despejado.",
+        "clue": "Etapas: Observa 2 especies de Tierra en páramos → Gana 1 duelo igualado con equipo de Tierra → Captura 1 especie de Tierra.",
         "epilogue": "Las fallas tectónicas responden al despertar del titán continental.",
-        "nextAction": "Recorre 48 bloques en zona árida despejada"
+        "nextAction": "Observa 2 especies de Tierra en páramos."
       },
       "en_us": {
         "title": "Caldera of Drought",
         "story": "Heat haze ripples across dunes as the sun burns off every cloud.",
-        "clue": "Stage 1: Survey 48 blocks in clear arid terrain. Stage 2: Catch 1 Ground species in clear weather.",
+        "clue": "Stages: Observe 2 Ground species in badlands -> Win 1 level-matched duel with a Ground ally -> Capture 1 Ground species.",
         "epilogue": "Tectonic faults answer the stirring of the continental titan.",
-        "nextAction": "Survey 48 blocks in clear arid terrain"
+        "nextAction": "Observe 2 Ground species in badlands."
       }
     },
     {
@@ -2207,7 +2298,7 @@
       ],
       "linkedCodexId": "cv52_0398de49a8c41b14",
       "icon": "items/item_red_orb",
-      "scene": "",
+      "scene": "illustrations/scene_hoenn_caldera",
       "difficulty": 3,
       "stages": [
         {
@@ -2224,6 +2315,13 @@
           "fallback": "badlands",
           "labelEs": "Inspecciona la caldera o explora 48 bloques áridos",
           "labelEn": "Inspect the caldera or survey 48 arid blocks"
+        },
+        {
+          "kind": "level_matched_duel",
+          "target": "ground",
+          "count": 1,
+          "labelEs": "Gana 1 duelo igualado con un aliado de tipo Tierra",
+          "labelEn": "Win 1 level-matched duel with a Ground-type ally"
         }
       ],
       "reward": {
@@ -2238,16 +2336,16 @@
       "es_es": {
         "title": "Eco del Orbe Rojo",
         "story": "La piedra basáltica cruje con calor seco a varios bloques bajo tierra.",
-        "clue": "Etapa 1: Derrota 3 especies distintas con golpe supereficaz (ataque o rival Tierra). Etapa 2: Inspecciona la caldera o explora 48 bloques áridos.",
+        "clue": "Etapas: Derrota 3 especies distintas con golpe supereficaz (ataque o rival Tierra) → Inspecciona la caldera o explora 48 bloques áridos → Gana 1 duelo igualado con un aliado de tipo Tierra.",
         "epilogue": "El mapa sísmico completa la mitad terrestre del conflicto climático.",
-        "nextAction": "Derrota 3 especies distintas con golpe supereficaz (ataque o rival Tierra)"
+        "nextAction": "Derrota 3 especies distintas con golpe supereficaz (ataque o rival Tierra)."
       },
       "en_us": {
         "title": "Echo of the Red Orb",
         "story": "Basalt stone crackles with dry heat blocks beneath the surface.",
-        "clue": "Stage 1: Defeat 3 distinct species with a super-effective hit (Ground move or foe). Stage 2: Inspect the caldera or survey 48 arid blocks.",
+        "clue": "Stages: Defeat 3 distinct species with a super-effective hit (Ground move or foe) -> Inspect the caldera or survey 48 arid blocks -> Win 1 level-matched duel with a Ground-type ally.",
         "epilogue": "The seismic map completes the continental half of Hoenn's clash.",
-        "nextAction": "Defeat 3 distinct species with a super-effective hit (Ground move or foe)"
+        "nextAction": "Defeat 3 distinct species with a super-effective hit (Ground move or foe)."
       }
     },
     {
@@ -2263,7 +2361,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_meteorite",
-      "scene": "illustrations/scene_hoenn_rayquaza",
+      "scene": "illustrations/scene_hoenn_sky_pillar",
       "difficulty": 2,
       "stages": [
         {
@@ -2280,6 +2378,13 @@
           "count": 2,
           "labelEs": "Registra 2 especies de Roca con tipo doble",
           "labelEn": "Log 2 dual-type Rock species"
+        },
+        {
+          "kind": "habitat_contrast",
+          "target": "beach|badlands",
+          "count": 2,
+          "labelEs": "Registra especies en 2 hábitats distintos (costa y páramo)",
+          "labelEn": "Record species across 2 distinct habitats (coast and badlands)"
         }
       ],
       "reward": {
@@ -2294,16 +2399,16 @@
       "es_es": {
         "title": "Cascada de meteoritos",
         "story": "Fragmentos metálicos verdes caen en las cumbres despejadas de Hoenn.",
-        "clue": "Etapa 1: Observa o captura 2 especies Dragón en montaña. Etapa 2: Registra 2 especies de Roca con tipo doble.",
+        "clue": "Etapas: Observa o captura 2 especies Dragón en montaña → Registra 2 especies de Roca con tipo doble → Registra especies en 2 hábitats distintos (costa y páramo).",
         "epilogue": "Los fragmentos guardan la misma energía que calma las tormentas extremas.",
-        "nextAction": "Observa o captura 2 especies Dragón en montaña"
+        "nextAction": "Observa o captura 2 especies Dragón en montaña."
       },
       "en_us": {
         "title": "Meteor Falls",
         "story": "Emerald-flecked meteorites scatter across Hoenn's high ridges.",
-        "clue": "Stage 1: Scan or catch 2 Dragon species in mountains. Stage 2: Log 2 dual-type Rock species.",
+        "clue": "Stages: Scan or catch 2 Dragon species in mountains -> Log 2 dual-type Rock species -> Record species across 2 distinct habitats (coast and badlands).",
         "epilogue": "The shards carry the very resonance that stills extreme weather.",
-        "nextAction": "Scan or catch 2 Dragon species in mountains"
+        "nextAction": "Scan or catch 2 Dragon species in mountains."
       }
     },
     {
@@ -2319,7 +2424,7 @@
       ],
       "linkedCodexId": "",
       "icon": "structures/struct_sky_pillar",
-      "scene": "illustrations/scene_hoenn_rayquaza",
+      "scene": "illustrations/scene_hoenn_sky_pillar",
       "difficulty": 3,
       "stages": [
         {
@@ -2336,6 +2441,13 @@
           "fallback": "mountain",
           "labelEs": "Inspecciona el Pilar Celeste o explora 48 bloques de cumbre",
           "labelEn": "Inspect Sky Pillar or survey 48 mountain blocks"
+        },
+        {
+          "kind": "evolve_species",
+          "target": "dragon",
+          "count": 1,
+          "labelEs": "Evoluciona 1 Pokémon de tipo Dragón",
+          "labelEn": "Evolve 1 Dragon-type Pokémon"
         }
       ],
       "reward": {
@@ -2350,16 +2462,16 @@
       "es_es": {
         "title": "Ascenso al Pilar Celeste",
         "story": "La columna verde se alza por encima de las nubes donde reinan los vientos alisios.",
-        "clue": "Etapa 1: Vence 1 Dragón de nivel igual o superior. Etapa 2: Inspecciona el Pilar Celeste o explora 48 bloques de cumbre.",
+        "clue": "Etapas: Vence 1 Dragón de nivel igual o superior → Inspecciona el Pilar Celeste o explora 48 bloques de cumbre → Evoluciona 1 Pokémon de tipo Dragón.",
         "epilogue": "Desde la cima se divisa tanto la costa tormentosa como la caldera árida.",
-        "nextAction": "Vence 1 Dragón de nivel igual o superior"
+        "nextAction": "Vence 1 Dragón de nivel igual o superior."
       },
       "en_us": {
         "title": "Ascent to Sky Pillar",
         "story": "The emerald spire rises above the cloud deck into the trade winds.",
-        "clue": "Stage 1: Defeat 1 equal/higher-level Dragon. Stage 2: Inspect Sky Pillar or survey 48 mountain blocks.",
+        "clue": "Stages: Defeat 1 equal/higher-level Dragon -> Inspect Sky Pillar or survey 48 mountain blocks -> Evolve 1 Dragon-type Pokémon.",
         "epilogue": "From the summit, both storm coast and parched caldera lie in plain sight.",
-        "nextAction": "Defeat 1 equal/higher-level Dragon"
+        "nextAction": "Defeat 1 equal/higher-level Dragon."
       }
     },
     {
@@ -2375,7 +2487,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_amber_fossil",
-      "scene": "",
+      "scene": "illustrations/scene_hoenn_sky_pillar",
       "difficulty": 3,
       "stages": [
         {
@@ -2392,6 +2504,13 @@
           "filter": "cave",
           "labelEs": "Escanea o captura 3 especies de Roca en cuevas",
           "labelEn": "Scan or catch 3 Rock species in caves"
+        },
+        {
+          "kind": "dual_type_survey",
+          "target": "rock|ground",
+          "count": 2,
+          "labelEs": "Registra 2 especies de tipo Roca o Tierra",
+          "labelEn": "Record 2 Rock or Ground species"
         }
       ],
       "reward": {
@@ -2406,16 +2525,16 @@
       "es_es": {
         "title": "Inscripciones de piedra",
         "story": "Seis puntos tallados en roca antigua marcan cámaras selladas por titanes.",
-        "clue": "Etapa 1: Recorre 48 bloques en cuevas subterráneas. Etapa 2: Escanea o captura 3 especies de Roca en cuevas.",
+        "clue": "Etapas: Recorre 48 bloques en cuevas subterráneas → Escanea o captura 3 especies de Roca en cuevas → Registra 2 especies de tipo Roca o Tierra.",
         "epilogue": "Las losas señalan tres cámaras hermanas de piedra, hielo y acero.",
-        "nextAction": "Recorre 48 bloques en cuevas subterráneas"
+        "nextAction": "Recorre 48 bloques en cuevas subterráneas."
       },
       "en_us": {
         "title": "Stone Inscriptions",
         "story": "Six-dot carvings mark ancient chambers sealed by titanic golems.",
-        "clue": "Stage 1: Survey 48 blocks in underground caves. Stage 2: Scan or catch 3 Rock species in caves.",
+        "clue": "Stages: Survey 48 blocks in underground caves -> Scan or catch 3 Rock species in caves -> Record 2 Rock or Ground species.",
         "epilogue": "The slabs point toward three sister vaults of rock, ice, and steel.",
-        "nextAction": "Survey 48 blocks in underground caves"
+        "nextAction": "Survey 48 blocks in underground caves."
       }
     },
     {
@@ -2431,7 +2550,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_jade_orb",
-      "scene": "",
+      "scene": "illustrations/scene_hoenn_sky_pillar",
       "difficulty": 3,
       "stages": [
         {
@@ -2447,6 +2566,13 @@
           "count": 2,
           "labelEs": "Gana 2 duelos llevando Roca y Acero en equipo",
           "labelEn": "Win 2 duels carrying Rock and Steel"
+        },
+        {
+          "kind": "super_effective_hit",
+          "target": "steel",
+          "count": 2,
+          "labelEs": "Derrota 2 especies distintas con golpes supereficaces de tipo Acero",
+          "labelEn": "Defeat 2 distinct species with super-effective Steel-type hits"
         }
       ],
       "reward": {
@@ -2461,16 +2587,16 @@
       "es_es": {
         "title": "Cámaras de acero y escarcha",
         "story": "Cada cámara resuena con un mineral distinto del subsuelo de Hoenn.",
-        "clue": "Etapa 1: Contrasta 2 especies de Acero con 2 de Hielo. Etapa 2: Gana 2 duelos llevando Roca y Acero en equipo.",
+        "clue": "Etapas: Contrasta 2 especies de Acero con 2 de Hielo → Gana 2 duelos llevando Roca y Acero en equipo → Derrota 2 especies distintas con golpes supereficaces de tipo Acero.",
         "epilogue": "Las tres llaves elementales coinciden en un plano antiguo.",
-        "nextAction": "Contrasta 2 especies de Acero con 2 de Hielo"
+        "nextAction": "Contrasta 2 especies de Acero con 2 de Hielo."
       },
       "en_us": {
         "title": "Vaults of Steel and Frost",
         "story": "Each sealed vault resonates with a different mineral beneath Hoenn.",
-        "clue": "Stage 1: Compare 2 Steel species with 2 Ice species. Stage 2: Win 2 duels carrying Rock and Steel.",
+        "clue": "Stages: Compare 2 Steel species with 2 Ice species -> Win 2 duels carrying Rock and Steel -> Defeat 2 distinct species with super-effective Steel-type hits.",
         "epilogue": "All three elemental keys align on the ancient blueprint.",
-        "nextAction": "Compare 2 Steel species with 2 Ice species"
+        "nextAction": "Compare 2 Steel species with 2 Ice species."
       }
     },
     {
@@ -2486,7 +2612,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_jade_orb",
-      "scene": "",
+      "scene": "illustrations/scene_hoenn_sky_pillar",
       "difficulty": 3,
       "stages": [
         {
@@ -2542,7 +2668,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_hoenn_meteor",
-      "scene": "illustrations/scene_hoenn_rayquaza",
+      "scene": "illustrations/scene_hoenn_sky_pillar",
       "difficulty": 4,
       "stages": [
         {
@@ -2598,7 +2724,7 @@
       ],
       "linkedCodexId": "",
       "icon": "portraits/portrait_hoenn_rayquaza",
-      "scene": "illustrations/scene_hoenn_rayquaza",
+      "scene": "illustrations/scene_hoenn_sky_pillar",
       "difficulty": 4,
       "stages": [
         {
@@ -2660,7 +2786,7 @@
       ],
       "linkedCodexId": "",
       "icon": "structures/struct_sky_pillar",
-      "scene": "",
+      "scene": "illustrations/scene_hoenn_sky_pillar",
       "difficulty": 5,
       "stages": [
         {
@@ -2803,7 +2929,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_hoenn_meteor",
-      "scene": "",
+      "scene": "illustrations/scene_hoenn_sky_pillar",
       "difficulty": 4,
       "stages": [
         {
@@ -2859,7 +2985,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_meteorite",
-      "scene": "",
+      "scene": "illustrations/scene_hoenn_sky_pillar",
       "difficulty": 4,
       "stages": [
         {
@@ -2915,7 +3041,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_amber_fossil",
-      "scene": "",
+      "scene": "illustrations/scene_hoenn_sky_pillar",
       "difficulty": 4,
       "stages": [
         {
@@ -2971,7 +3097,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_red_chain",
-      "scene": "",
+      "scene": "illustrations/scene_sinnoh_spear_pillar",
       "difficulty": 2,
       "stages": [
         {
@@ -2988,6 +3114,13 @@
           "filter": "river",
           "labelEs": "Observa o captura 2 Psíquicos junto al agua",
           "labelEn": "Scan or catch 2 Psychic species near water"
+        },
+        {
+          "kind": "weather_time_study",
+          "target": "day|clear:psychic",
+          "count": 1,
+          "labelEs": "Registra 1 especie de tipo Psíquico en día despejado",
+          "labelEn": "Record 1 Psychic-type species on a clear day"
         }
       ],
       "reward": {
@@ -3002,16 +3135,16 @@
       "es_es": {
         "title": "Espejo del Lago Veraz",
         "story": "Las ondas del lago reflejan emociones que no pertenecen a quien mira.",
-        "clue": "Etapa 1: Recorre 48 bloques junto a ríos o lagos. Etapa 2: Observa o captura 2 Psíquicos junto al agua.",
+        "clue": "Etapas: Recorre 48 bloques junto a ríos o lagos → Observa o captura 2 Psíquicos junto al agua → Registra 1 especie de tipo Psíquico en día despejado.",
         "epilogue": "La primera gema de la cadena despierta la memoria emocional de Sinnoh.",
-        "nextAction": "Recorre 48 bloques junto a ríos o lagos"
+        "nextAction": "Recorre 48 bloques junto a ríos o lagos."
       },
       "en_us": {
         "title": "Mirror of Lake Verity",
         "story": "Ripples on the lake reflect emotions not belonging to the onlooker.",
-        "clue": "Stage 1: Survey 48 blocks along rivers or lakes. Stage 2: Scan or catch 2 Psychic species near water.",
+        "clue": "Stages: Survey 48 blocks along rivers or lakes -> Scan or catch 2 Psychic species near water -> Record 1 Psychic-type species on a clear day.",
         "epilogue": "The first lake echo awakens Sinnoh's thread of emotion.",
-        "nextAction": "Survey 48 blocks along rivers or lakes"
+        "nextAction": "Survey 48 blocks along rivers or lakes."
       }
     },
     {
@@ -3027,7 +3160,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_red_chain",
-      "scene": "",
+      "scene": "illustrations/scene_sinnoh_spear_pillar",
       "difficulty": 3,
       "stages": [
         {
@@ -3043,6 +3176,13 @@
           "count": 2,
           "labelEs": "Vence 2 rivales de tipo Psíquico",
           "labelEn": "Defeat 2 Psychic foes"
+        },
+        {
+          "kind": "party_synergy_victory",
+          "target": "psychic",
+          "count": 1,
+          "labelEs": "Gana 1 combate con 2 aliados de tipo Psíquico en tu equipo",
+          "labelEn": "Win 1 battle with 2 Psychic-type allies in your party"
         }
       ],
       "reward": {
@@ -3057,16 +3197,16 @@
       "es_es": {
         "title": "Tríada de los lagos",
         "story": "Valor y agudeza rodean la gran cordillera central como tres faros.",
-        "clue": "Etapa 1: Registra 2 especies junto a lagos/ríos y 2 en bioma nevado. Etapa 2: Vence 2 rivales de tipo Psíquico.",
+        "clue": "Etapas: Registra 2 especies junto a lagos/ríos y 2 en bioma nevado → Vence 2 rivales de tipo Psíquico → Gana 1 combate con 2 aliados de tipo Psíquico en tu equipo.",
         "epilogue": "Los tres lagos apuntan en línea recta hacia la cumbre nevada.",
-        "nextAction": "Registra 2 especies junto a lagos/ríos y 2 en bioma nevado"
+        "nextAction": "Registra 2 especies junto a lagos/ríos y 2 en bioma nevado."
       },
       "en_us": {
         "title": "Triad of the Lakes",
         "story": "Valor and acuity ring the central range like three silent beacons.",
-        "clue": "Stage 1: Log 2 species by lakes/rivers and 2 in snowy biomes. Stage 2: Defeat 2 Psychic foes.",
+        "clue": "Stages: Log 2 species by lakes/rivers and 2 in snowy biomes -> Defeat 2 Psychic foes -> Win 1 battle with 2 Psychic-type allies in your party.",
         "epilogue": "All three lakes align directly toward the central mountain peak.",
-        "nextAction": "Log 2 species by lakes/rivers and 2 in snowy biomes"
+        "nextAction": "Log 2 species by lakes/rivers and 2 in snowy biomes."
       }
     },
     {
@@ -3082,7 +3222,7 @@
       ],
       "linkedCodexId": "cv52_01eac47694e9247a",
       "icon": "structures/struct_spear_pillar",
-      "scene": "illustrations/scene_sinnoh_arceus",
+      "scene": "illustrations/scene_sinnoh_spear_pillar",
       "difficulty": 3,
       "stages": [
         {
@@ -3100,6 +3240,13 @@
           "fallback": "mountain",
           "labelEs": "Inspecciona Cumbre Lanza o completa un informe alpino",
           "labelEn": "Inspect Spear Pillar or complete a mountain field report"
+        },
+        {
+          "kind": "distinct_move_finisher",
+          "target": "steel",
+          "count": 2,
+          "labelEs": "Cierra duelos con 2 movimientos de tipo Acero distintos",
+          "labelEn": "Close duels with 2 distinct Steel-type moves"
         }
       ],
       "reward": {
@@ -3114,16 +3261,16 @@
       "es_es": {
         "title": "Columnas de la Cumbre Lanza",
         "story": "Columnas rotas enmarcan el cielo donde el tiempo y el espacio se cruzan.",
-        "clue": "Etapa 1: Recorre 48 bloques en cumbre despejada. Etapa 2: Inspecciona Cumbre Lanza o completa un informe alpino.",
+        "clue": "Etapas: Recorre 48 bloques en cumbre despejada → Inspecciona Cumbre Lanza o completa un informe alpino → Cierra duelos con 2 movimientos de tipo Acero distintos.",
         "epilogue": "El aire en la cima vibra como si dos relojes marcharan a distinto ritmo.",
-        "nextAction": "Recorre 48 bloques en cumbre despejada"
+        "nextAction": "Recorre 48 bloques en cumbre despejada."
       },
       "en_us": {
         "title": "Columns of Spear Pillar",
         "story": "Broken pillars frame the summit where time and space intersect.",
-        "clue": "Stage 1: Survey 48 blocks on a clear mountain peak. Stage 2: Inspect Spear Pillar or complete a mountain field report.",
+        "clue": "Stages: Survey 48 blocks on a clear mountain peak -> Inspect Spear Pillar or complete a mountain field report -> Close duels with 2 distinct Steel-type moves.",
         "epilogue": "The summit air hums as though two clocks beat out of phase.",
-        "nextAction": "Survey 48 blocks on a clear mountain peak"
+        "nextAction": "Survey 48 blocks on a clear mountain peak."
       }
     },
     {
@@ -3139,7 +3286,7 @@
       ],
       "linkedCodexId": "cv52_01eac47694e9247a",
       "icon": "items/item_azure_flute",
-      "scene": "",
+      "scene": "illustrations/scene_sinnoh_spear_pillar",
       "difficulty": 3,
       "stages": [
         {
@@ -3156,6 +3303,13 @@
           "filter": "day",
           "labelEs": "Captura 1 Dragón durante el día",
           "labelEn": "Catch 1 Dragon during the day"
+        },
+        {
+          "kind": "level_matched_duel",
+          "target": "steel",
+          "count": 1,
+          "labelEs": "Gana 1 duelo igualado con un aliado de tipo Acero",
+          "labelEn": "Win 1 level-matched duel with a Steel-type ally"
         }
       ],
       "reward": {
@@ -3170,16 +3324,16 @@
       "es_es": {
         "title": "Compás del diamante",
         "story": "Los cristales metálicos de la montaña marcan el paso regular del tiempo.",
-        "clue": "Etapa 1: Registra 2 especies de Acero con tipo doble. Etapa 2: Captura 1 Dragón durante el día.",
+        "clue": "Etapas: Registra 2 especies de Acero con tipo doble → Captura 1 Dragón durante el día → Gana 1 duelo igualado con un aliado de tipo Acero.",
         "epilogue": "El eje temporal de Sinnoh queda calibrado en el registro.",
-        "nextAction": "Registra 2 especies de Acero con tipo doble"
+        "nextAction": "Registra 2 especies de Acero con tipo doble."
       },
       "en_us": {
         "title": "Cadence of Diamond",
         "story": "Metallic veins in the ridge tick with the steady measure of time.",
-        "clue": "Stage 1: Log 2 dual-type Steel species. Stage 2: Catch 1 Dragon during the day.",
+        "clue": "Stages: Log 2 dual-type Steel species -> Catch 1 Dragon during the day -> Win 1 level-matched duel with a Steel-type ally.",
         "epilogue": "Sinnoh's temporal axis is now calibrated in the Codex.",
-        "nextAction": "Log 2 dual-type Steel species"
+        "nextAction": "Log 2 dual-type Steel species."
       }
     },
     {
@@ -3195,7 +3349,7 @@
       ],
       "linkedCodexId": "cv52_35693050c289bdbb",
       "icon": "items/item_azure_flute",
-      "scene": "",
+      "scene": "illustrations/scene_sinnoh_distortion",
       "difficulty": 3,
       "stages": [
         {
@@ -3212,6 +3366,13 @@
           "filter": "night",
           "labelEs": "Captura 1 Dragón durante la noche",
           "labelEn": "Catch 1 Dragon at night"
+        },
+        {
+          "kind": "habitat_contrast",
+          "target": "snowy|river",
+          "count": 2,
+          "labelEs": "Registra especies en 2 hábitats distintos (nieve y río)",
+          "labelEn": "Record species across 2 distinct habitats (snow and river)"
         }
       ],
       "reward": {
@@ -3226,16 +3387,16 @@
       "es_es": {
         "title": "Curvatura de la perla",
         "story": "Las distancias entre picos cambian levemente cuando cae la noche.",
-        "clue": "Etapa 1: Registra 3 especies de Agua con tipo doble. Etapa 2: Captura 1 Dragón durante la noche.",
+        "clue": "Etapas: Registra 3 especies de Agua con tipo doble → Captura 1 Dragón durante la noche → Registra especies en 2 hábitats distintos (nieve y río).",
         "epilogue": "El eje espacial responde con precisión al latido de la cumbre.",
-        "nextAction": "Registra 3 especies de Agua con tipo doble"
+        "nextAction": "Registra 3 especies de Agua con tipo doble."
       },
       "en_us": {
         "title": "Curvature of Pearl",
         "story": "Distances between ridges subtly warp once night settles in.",
-        "clue": "Stage 1: Log 3 dual-type Water species. Stage 2: Catch 1 Dragon at night.",
+        "clue": "Stages: Log 3 dual-type Water species -> Catch 1 Dragon at night -> Record species across 2 distinct habitats (snow and river).",
         "epilogue": "The spatial axis locks into phase with the summit's resonance.",
-        "nextAction": "Log 3 dual-type Water species"
+        "nextAction": "Log 3 dual-type Water species."
       }
     },
     {
@@ -3251,7 +3412,7 @@
       ],
       "linkedCodexId": "cv52_6c1e3ef5d7b66cde",
       "icon": "items/item_griseous_orb",
-      "scene": "",
+      "scene": "illustrations/scene_sinnoh_distortion",
       "difficulty": 3,
       "stages": [
         {
@@ -3307,7 +3468,7 @@
       ],
       "linkedCodexId": "cv52_6c1e3ef5d7b66cde",
       "icon": "items/item_griseous_orb",
-      "scene": "",
+      "scene": "illustrations/scene_sinnoh_distortion",
       "difficulty": 4,
       "stages": [
         {
@@ -3362,7 +3523,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_moon_flute",
-      "scene": "",
+      "scene": "illustrations/scene_sinnoh_spear_pillar",
       "difficulty": 3,
       "stages": [
         {
@@ -3419,7 +3580,7 @@
       ],
       "linkedCodexId": "cv52_31fda9ea436cb998",
       "icon": "relics/relic_sinnoh_flute",
-      "scene": "illustrations/scene_sinnoh_arceus",
+      "scene": "illustrations/scene_sinnoh_spear_pillar",
       "difficulty": 4,
       "stages": [
         {
@@ -3474,7 +3635,7 @@
       ],
       "linkedCodexId": "cv52_31fda9ea436cb998",
       "icon": "items/item_azure_flute",
-      "scene": "illustrations/scene_sinnoh_arceus",
+      "scene": "illustrations/scene_sinnoh_spear_pillar",
       "difficulty": 4,
       "stages": [
         {
@@ -3531,7 +3692,7 @@
       ],
       "linkedCodexId": "cv52_31fda9ea436cb998",
       "icon": "portraits/portrait_sinnoh_arceus",
-      "scene": "illustrations/scene_sinnoh_arceus",
+      "scene": "illustrations/scene_sinnoh_spear_pillar",
       "difficulty": 5,
       "stages": [
         {
@@ -3593,7 +3754,7 @@
       ],
       "linkedCodexId": "cv52_31fda9ea436cb998",
       "icon": "relics/relic_sinnoh_flute",
-      "scene": "illustrations/scene_sinnoh_arceus",
+      "scene": "illustrations/scene_sinnoh_spear_pillar",
       "difficulty": 5,
       "stages": [
         {
@@ -3736,7 +3897,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_tidal_bell",
-      "scene": "",
+      "scene": "illustrations/scene_sinnoh_spear_pillar",
       "difficulty": 4,
       "stages": [
         {
@@ -3792,7 +3953,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_rainbow_wing",
-      "scene": "",
+      "scene": "illustrations/scene_sinnoh_spear_pillar",
       "difficulty": 4,
       "stages": [
         {
@@ -3849,7 +4010,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_red_orb",
-      "scene": "",
+      "scene": "illustrations/scene_sinnoh_spear_pillar",
       "difficulty": 4,
       "stages": [
         {
@@ -3904,7 +4065,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_rusted_sword",
-      "scene": "",
+      "scene": "illustrations/scene_unova_dragonspiral",
       "difficulty": 2,
       "stages": [
         {
@@ -3920,6 +4081,13 @@
           "count": 2,
           "labelEs": "Derrota 2 especies distintas con golpe supereficaz (ataque o rival Lucha)",
           "labelEn": "Defeat 2 distinct species with a super-effective hit (Fighting move or foe)"
+        },
+        {
+          "kind": "dual_type_survey",
+          "target": "fighting|steel",
+          "count": 2,
+          "labelEs": "Registra 2 especies de tipo Lucha o Acero",
+          "labelEn": "Record 2 Fighting or Steel species"
         }
       ],
       "reward": {
@@ -3934,16 +4102,16 @@
       "es_es": {
         "title": "Sendero de las Espadas",
         "story": "Cortes limpios en troncos antiguos marcan la patrulla de los defensores del bosque.",
-        "clue": "Etapa 1: Recorre 48 bloques en bosque frondoso. Etapa 2: Derrota 2 especies distintas con golpe supereficaz (ataque o rival Lucha).",
+        "clue": "Etapas: Recorre 48 bloques en bosque frondoso → Derrota 2 especies distintas con golpe supereficaz (ataque o rival Lucha) → Registra 2 especies de tipo Lucha o Acero.",
         "epilogue": "Tres espadas juraron proteger a los hábitats vulnerables frente al fuego.",
-        "nextAction": "Recorre 48 bloques en bosque frondoso"
+        "nextAction": "Recorre 48 bloques en bosque frondoso."
       },
       "en_us": {
         "title": "Trail of the Swords",
         "story": "Clean blade marks along old trunks trace the forest guardians' patrol.",
-        "clue": "Stage 1: Survey 48 blocks in lush forest. Stage 2: Defeat 2 distinct species with a super-effective hit (Fighting move or foe).",
+        "clue": "Stages: Survey 48 blocks in lush forest -> Defeat 2 distinct species with a super-effective hit (Fighting move or foe) -> Record 2 Fighting or Steel species.",
         "epilogue": "Three blades swore to defend fragile habitats from harm.",
-        "nextAction": "Survey 48 blocks in lush forest"
+        "nextAction": "Survey 48 blocks in lush forest."
       }
     },
     {
@@ -3959,7 +4127,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_rusted_sword",
-      "scene": "",
+      "scene": "illustrations/scene_unova_dragonspiral",
       "difficulty": 3,
       "stages": [
         {
@@ -3976,6 +4144,13 @@
           "count": 1,
           "labelEs": "Vence 1 rival de Acero de nivel igual o superior",
           "labelEn": "Beat 1 equal/higher-level Steel foe"
+        },
+        {
+          "kind": "super_effective_hit",
+          "target": "steel",
+          "count": 2,
+          "labelEs": "Derrota 2 especies distintas con golpes supereficaces de tipo Acero",
+          "labelEn": "Defeat 2 distinct species with super-effective Steel-type hits"
         }
       ],
       "reward": {
@@ -3990,16 +4165,16 @@
       "es_es": {
         "title": "Filo de cobalto",
         "story": "En cavernas minerales se concentra una energía firme e inquebrantable.",
-        "clue": "Etapa 1: Observa o captura 2 especies de Acero en cuevas. Etapa 2: Vence 1 rival de Acero de nivel igual o superior.",
+        "clue": "Etapas: Observa o captura 2 especies de Acero en cuevas → Vence 1 rival de Acero de nivel igual o superior → Derrota 2 especies distintas con golpes supereficaces de tipo Acero.",
         "epilogue": "La voluntad de hierro sostiene la formación de las Espadas de la Justicia.",
-        "nextAction": "Observa o captura 2 especies de Acero en cuevas"
+        "nextAction": "Observa o captura 2 especies de Acero en cuevas."
       },
       "en_us": {
         "title": "Cobalt Edge",
         "story": "Mineral caverns hold a steady, unyielding resonance.",
-        "clue": "Stage 1: Scan or catch 2 Steel species in caves. Stage 2: Beat 1 equal/higher-level Steel foe.",
+        "clue": "Stages: Scan or catch 2 Steel species in caves -> Beat 1 equal/higher-level Steel foe -> Defeat 2 distinct species with super-effective Steel-type hits.",
         "epilogue": "An iron will anchors the Swords of Justice.",
-        "nextAction": "Scan or catch 2 Steel species in caves"
+        "nextAction": "Scan or catch 2 Steel species in caves."
       }
     },
     {
@@ -4015,7 +4190,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_amber_fossil",
-      "scene": "",
+      "scene": "illustrations/scene_unova_dragonspiral",
       "difficulty": 3,
       "stages": [
         {
@@ -4032,6 +4207,13 @@
           "count": 1,
           "labelEs": "Recorre 48 bloques en paredes rocosas",
           "labelEn": "Survey 48 blocks on rocky mountain ridges"
+        },
+        {
+          "kind": "weather_time_study",
+          "target": "day|clear:rock",
+          "count": 1,
+          "labelEs": "Registra 1 especie de tipo Roca en día despejado",
+          "labelEn": "Record 1 Rock-type species on a clear day"
         }
       ],
       "reward": {
@@ -4046,16 +4228,16 @@
       "es_es": {
         "title": "Muralla de terracota",
         "story": "Desprendimientos precisos bloquean los pasos que amenazan el valle.",
-        "clue": "Etapa 1: Vence 2 rivales de Roca de igual nivel sin caer. Etapa 2: Recorre 48 bloques en paredes rocosas.",
+        "clue": "Etapas: Vence 2 rivales de Roca de igual nivel sin caer → Recorre 48 bloques en paredes rocosas → Registra 1 especie de tipo Roca en día despejado.",
         "epilogue": "La fuerza contenida protege más que cualquier golpe desmedido.",
-        "nextAction": "Vence 2 rivales de Roca de igual nivel sin caer"
+        "nextAction": "Vence 2 rivales de Roca de igual nivel sin caer."
       },
       "en_us": {
         "title": "Terracotta Bulwark",
         "story": "Measured rockslides seal passes that threaten the valley.",
-        "clue": "Stage 1: Beat 2 equal/higher-level Rock foes without fainting. Stage 2: Survey 48 blocks on rocky mountain ridges.",
+        "clue": "Stages: Beat 2 equal/higher-level Rock foes without fainting -> Survey 48 blocks on rocky mountain ridges -> Record 1 Rock-type species on a clear day.",
         "epilogue": "Restrained strength shields more than reckless force.",
-        "nextAction": "Beat 2 equal/higher-level Rock foes without fainting"
+        "nextAction": "Beat 2 equal/higher-level Rock foes without fainting."
       }
     },
     {
@@ -4071,7 +4253,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_rainbow_wing",
-      "scene": "",
+      "scene": "illustrations/scene_unova_dragonspiral",
       "difficulty": 3,
       "stages": [
         {
@@ -4088,6 +4270,13 @@
           "count": 2,
           "labelEs": "Derrota 2 especies distintas con golpe supereficaz (ataque o rival Planta)",
           "labelEn": "Defeat 2 distinct species with a super-effective hit (Grass move or foe)"
+        },
+        {
+          "kind": "party_synergy_victory",
+          "target": "grass",
+          "count": 1,
+          "labelEs": "Gana 1 combate con 2 aliados de tipo Planta en tu equipo",
+          "labelEn": "Win 1 battle with 2 Grass-type allies in your party"
         }
       ],
       "reward": {
@@ -4102,16 +4291,16 @@
       "es_es": {
         "title": "Claro esmeralda",
         "story": "Un rastro ágil sobre la hierba húmeda desaparece sin doblar los tallos.",
-        "clue": "Etapa 1: Observa o captura 2 Planta en pradera de día. Etapa 2: Derrota 2 especies distintas con golpe supereficaz (ataque o rival Planta).",
+        "clue": "Etapas: Observa o captura 2 Planta en pradera de día → Derrota 2 especies distintas con golpe supereficaz (ataque o rival Planta) → Gana 1 combate con 2 aliados de tipo Planta en tu equipo.",
         "epilogue": "El trío de espadas completa su vigilancia sobre bosque, roca y pradera.",
-        "nextAction": "Observa o captura 2 Planta en pradera de día"
+        "nextAction": "Observa o captura 2 Planta en pradera de día."
       },
       "en_us": {
         "title": "Emerald Glade",
         "story": "A swift trail skims dew-drenched grass without bending a single blade.",
-        "clue": "Stage 1: Scan or catch 2 Grass species in meadow by day. Stage 2: Defeat 2 distinct species with a super-effective hit (Grass move or foe).",
+        "clue": "Stages: Scan or catch 2 Grass species in meadow by day -> Defeat 2 distinct species with a super-effective hit (Grass move or foe) -> Win 1 battle with 2 Grass-type allies in your party.",
         "epilogue": "The trio of blades completes its watch across woods, stone, and meadow.",
-        "nextAction": "Scan or catch 2 Grass species in meadow by day"
+        "nextAction": "Scan or catch 2 Grass species in meadow by day."
       }
     },
     {
@@ -4127,7 +4316,7 @@
       ],
       "linkedCodexId": "cv52_524ce7e6765f6fd5",
       "icon": "structures/struct_dragonspiral",
-      "scene": "",
+      "scene": "illustrations/scene_unova_dragonspiral",
       "difficulty": 3,
       "stages": [
         {
@@ -4183,7 +4372,7 @@
       ],
       "linkedCodexId": "cv52_524ce7e6765f6fd5",
       "icon": "items/item_light_stone",
-      "scene": "",
+      "scene": "illustrations/scene_unova_dragonspiral",
       "difficulty": 3,
       "stages": [
         {
@@ -4239,7 +4428,7 @@
       ],
       "linkedCodexId": "cv52_60a0e7b3ee51147b",
       "icon": "items/item_dark_stone",
-      "scene": "",
+      "scene": "illustrations/scene_unova_dragonspiral",
       "difficulty": 3,
       "stages": [
         {
@@ -4296,7 +4485,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_thunder_feather",
-      "scene": "",
+      "scene": "illustrations/scene_unova_dragonspiral",
       "difficulty": 3,
       "stages": [
         {
@@ -4353,7 +4542,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_unova_stone",
-      "scene": "",
+      "scene": "illustrations/scene_unova_chasm",
       "difficulty": 4,
       "stages": [
         {
@@ -4408,7 +4597,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_unova_stone",
-      "scene": "",
+      "scene": "illustrations/scene_unova_chasm",
       "difficulty": 4,
       "stages": [
         {
@@ -4463,7 +4652,7 @@
       ],
       "linkedCodexId": "",
       "icon": "portraits/portrait_unova_kyurem",
-      "scene": "",
+      "scene": "illustrations/scene_unova_dragonspiral",
       "difficulty": 4,
       "stages": [
         {
@@ -4480,6 +4669,13 @@
           "filter": "no_faint",
           "labelEs": "Vence 3 rivales distintos de igual nivel sin caer",
           "labelEn": "Beat 3 distinct level-matched foes without fainting"
+        },
+        {
+          "kind": "evolve_species",
+          "target": "dragon",
+          "count": 1,
+          "labelEs": "Evoluciona 1 Pokémon de tipo Dragón",
+          "labelEn": "Evolve 1 Dragon-type Pokémon"
         }
       ],
       "reward": {
@@ -4494,16 +4690,16 @@
       "es_es": {
         "title": "Expedición: Guardia de las Espadas",
         "story": "Recorre los hábitats protegidos por las Espadas de la Justicia.",
-        "clue": "Etapa 1: Gana 3 duelos llevando Lucha, Acero y Planta en tu equipo. Etapa 2: Vence 3 rivales distintos de igual nivel sin caer.",
+        "clue": "Etapas: Gana 3 duelos llevando Lucha, Acero y Planta en tu equipo → Vence 3 rivales distintos de igual nivel sin caer → Evoluciona 1 Pokémon de tipo Dragón.",
         "epilogue": "El pacto de los bosques y montañas de Teselia queda documentado.",
-        "nextAction": "Gana 3 duelos llevando Lucha, Acero y Planta en tu equipo"
+        "nextAction": "Gana 3 duelos llevando Lucha, Acero y Planta en tu equipo."
       },
       "en_us": {
         "title": "Expedition: Guard of the Swords",
         "story": "Patrol the habitats defended by the Swords of Justice.",
-        "clue": "Stage 1: Win 3 duels carrying Fighting, Steel, and Grass. Stage 2: Beat 3 distinct level-matched foes without fainting.",
+        "clue": "Stages: Win 3 duels carrying Fighting, Steel, and Grass -> Beat 3 distinct level-matched foes without fainting -> Evolve 1 Dragon-type Pokémon.",
         "epilogue": "Unova's pact of woodland and mountain stands documented.",
-        "nextAction": "Win 3 duels carrying Fighting, Steel, and Grass"
+        "nextAction": "Win 3 duels carrying Fighting, Steel, and Grass."
       }
     },
     {
@@ -4519,7 +4715,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_unova_stone",
-      "scene": "",
+      "scene": "illustrations/scene_unova_dragonspiral",
       "difficulty": 5,
       "stages": [
         {
@@ -4581,7 +4777,7 @@
       ],
       "linkedCodexId": "cv52_524ce7e6765f6fd5",
       "icon": "badges/badge_unova",
-      "scene": "",
+      "scene": "illustrations/scene_unova_dragonspiral",
       "difficulty": 5,
       "stages": [
         {
@@ -4662,7 +4858,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_ember_feather",
-      "scene": "",
+      "scene": "illustrations/scene_unova_dragonspiral",
       "difficulty": 4,
       "stages": [
         {
@@ -4718,7 +4914,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_clear_bell",
-      "scene": "",
+      "scene": "illustrations/scene_unova_dragonspiral",
       "difficulty": 4,
       "stages": [
         {
@@ -4774,7 +4970,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_amber_fossil",
-      "scene": "",
+      "scene": "illustrations/scene_unova_dragonspiral",
       "difficulty": 4,
       "stages": [
         {
@@ -4829,24 +5025,29 @@
       ],
       "linkedCodexId": "",
       "icon": "structures/struct_kalos_sundial",
-      "scene": "",
+      "scene": "illustrations/scene_kalos_prism_glade",
       "difficulty": 2,
       "stages": [
         {
-          "kind": "biome_survey",
-          "target": "beach",
+          "kind": "weather_time_study",
+          "target": "day|clear:fairy",
           "count": 1,
-          "filter": "day",
-          "labelEs": "Recorre 48 bloques en la costa de día",
-          "labelEn": "Survey 48 blocks along the coast by day"
+          "labelEs": "Registra 1 especie Hada en día despejado",
+          "labelEn": "Record 1 Fairy species on a clear day"
         },
         {
-          "kind": "capture_condition",
+          "kind": "dual_type_survey",
+          "target": "fairy|psychic",
+          "count": 2,
+          "labelEs": "Registra 2 especies Hada o Psíquicas",
+          "labelEn": "Record 2 Fairy or Psychic species"
+        },
+        {
+          "kind": "party_synergy_victory",
           "target": "fairy",
           "count": 1,
-          "filter": "day",
-          "labelEs": "Captura 1 especie Hada durante el día",
-          "labelEn": "Catch 1 Fairy species during the day"
+          "labelEs": "Gana 1 combate con 2 aliados Hada en tu equipo",
+          "labelEn": "Win 1 battle with 2 Fairy allies in your party"
         }
       ],
       "reward": {
@@ -4861,16 +5062,16 @@
       "es_es": {
         "title": "Reflejo del reloj solar",
         "story": "Un cristal rosado refracta la luz del mediodía en siete direcciones distintas.",
-        "clue": "Etapa 1: Recorre 48 bloques en la costa de día. Etapa 2: Captura 1 especie Hada durante el día.",
+        "clue": "Etapas: Registra 1 especie Hada en día despejado → Registra 2 especies Hada o Psíquicas → Gana 1 combate con 2 aliados Hada en tu equipo.",
         "epilogue": "El reloj solar amplifica el pulso vital que recorre Kalos.",
-        "nextAction": "Recorre 48 bloques en la costa de día"
+        "nextAction": "Registra 1 especie Hada en día despejado."
       },
       "en_us": {
         "title": "Sundial Glint",
         "story": "A rose crystal refracts noon sunlight across seven distinct rays.",
-        "clue": "Stage 1: Survey 48 blocks along the coast by day. Stage 2: Catch 1 Fairy species during the day.",
+        "clue": "Stages: Record 1 Fairy species on a clear day -> Record 2 Fairy or Psychic species -> Win 1 battle with 2 Fairy allies in your party.",
         "epilogue": "The sundial amplifies the life pulse flowing across Kalos.",
-        "nextAction": "Survey 48 blocks along the coast by day"
+        "nextAction": "Record 1 Fairy species on a clear day."
       }
     },
     {
@@ -4886,7 +5087,7 @@
       ],
       "linkedCodexId": "cv52_658d290bf45d2bac",
       "icon": "relics/relic_kalos_prism",
-      "scene": "",
+      "scene": "illustrations/scene_kalos_prism_glade",
       "difficulty": 3,
       "stages": [
         {
@@ -4903,6 +5104,13 @@
           "filter": "forest",
           "labelEs": "Observa o captura 2 Hadas en bosque",
           "labelEn": "Scan or catch 2 Fairy species in forest"
+        },
+        {
+          "kind": "level_matched_duel",
+          "target": "fairy",
+          "count": 1,
+          "labelEs": "Gana 1 duelo igualado con un aliado de tipo Hada",
+          "labelEn": "Win 1 level-matched duel with a Fairy-type ally"
         }
       ],
       "reward": {
@@ -4917,16 +5125,16 @@
       "es_es": {
         "title": "Astas de savia",
         "story": "Árboles centenarios florecen fuera de temporada cuando pasa un destello azulado.",
-        "clue": "Etapa 1: Registra 2 especies Hada de tipo doble. Etapa 2: Observa o captura 2 Hadas en bosque.",
+        "clue": "Etapas: Registra 2 especies Hada de tipo doble → Observa o captura 2 Hadas en bosque → Gana 1 duelo igualado con un aliado de tipo Hada.",
         "epilogue": "La biodiversidad se multiplica a lo largo de la rama de la vida.",
-        "nextAction": "Registra 2 especies Hada de tipo doble"
+        "nextAction": "Registra 2 especies Hada de tipo doble."
       },
       "en_us": {
         "title": "Antlers of Sap",
         "story": "Ancient trees blossom out of season whenever an azure glimmer passes.",
-        "clue": "Stage 1: Log 2 dual-type Fairy species. Stage 2: Scan or catch 2 Fairy species in forest.",
+        "clue": "Stages: Log 2 dual-type Fairy species -> Scan or catch 2 Fairy species in forest -> Win 1 level-matched duel with a Fairy-type ally.",
         "epilogue": "Biodiversity blooms along the branch of life.",
-        "nextAction": "Log 2 dual-type Fairy species"
+        "nextAction": "Log 2 dual-type Fairy species."
       }
     },
     {
@@ -4942,7 +5150,7 @@
       ],
       "linkedCodexId": "cv52_01b459e62d92659d",
       "icon": "relics/relic_kalos_prism",
-      "scene": "",
+      "scene": "illustrations/scene_kalos_cavern",
       "difficulty": 3,
       "stages": [
         {
@@ -4959,6 +5167,13 @@
           "count": 2,
           "labelEs": "Registra 2 Siniestros de tipo doble",
           "labelEn": "Log 2 dual-type Dark species"
+        },
+        {
+          "kind": "habitat_contrast",
+          "target": "forest|cave",
+          "count": 2,
+          "labelEs": "Registra especies en 2 hábitats distintos (bosque y cueva)",
+          "labelEn": "Record species across 2 distinct habitats (forest and cave)"
         }
       ],
       "reward": {
@@ -4973,16 +5188,16 @@
       "es_es": {
         "title": "Sombra del capullo",
         "story": "El musgo del pantano se marchita en círculos perfectos al anochecer.",
-        "clue": "Etapa 1: Observa o captura 2 Siniestros en pantano o ribera. Etapa 2: Registra 2 Siniestros de tipo doble.",
+        "clue": "Etapas: Observa o captura 2 Siniestros en pantano o ribera → Registra 2 Siniestros de tipo doble → Registra especies en 2 hábitats distintos (bosque y cueva).",
         "epilogue": "El ciclo natural también exige descanso y renovación tras la caída.",
-        "nextAction": "Observa o captura 2 Siniestros en pantano o ribera"
+        "nextAction": "Observa o captura 2 Siniestros en pantano o ribera."
       },
       "en_us": {
         "title": "Shadow of the Cocoon",
         "story": "Swamp moss withers in crisp rings as nightfall settles.",
-        "clue": "Stage 1: Scan or catch 2 Dark species in swamp or riverbank. Stage 2: Log 2 dual-type Dark species.",
+        "clue": "Stages: Scan or catch 2 Dark species in swamp or riverbank -> Log 2 dual-type Dark species -> Record species across 2 distinct habitats (forest and cave).",
         "epilogue": "Nature's cycle pairs decline with quiet renewal.",
-        "nextAction": "Scan or catch 2 Dark species in swamp or riverbank"
+        "nextAction": "Scan or catch 2 Dark species in swamp or riverbank."
       }
     },
     {
@@ -4998,7 +5213,7 @@
       ],
       "linkedCodexId": "cv52_01b459e62d92659d",
       "icon": "items/item_ember_feather",
-      "scene": "",
+      "scene": "illustrations/scene_kalos_cavern",
       "difficulty": 3,
       "stages": [
         {
@@ -5016,6 +5231,13 @@
           "filter": "dusk",
           "labelEs": "Captura 1 Volador al atardecer",
           "labelEn": "Catch 1 Flying species at dusk"
+        },
+        {
+          "kind": "evolve_species",
+          "target": "dark",
+          "count": 1,
+          "labelEs": "Evoluciona 1 Pokémon de tipo Siniestro",
+          "labelEn": "Evolve 1 Dark-type Pokémon"
         }
       ],
       "reward": {
@@ -5030,16 +5252,16 @@
       "es_es": {
         "title": "Alas carmesí al ocaso",
         "story": "Una silueta en forma de Y cruza el cielo rojo antes de desaparecer.",
-        "clue": "Etapa 1: Vence 2 rivales Siniestros de noche. Etapa 2: Captura 1 Volador al atardecer.",
+        "clue": "Etapas: Vence 2 rivales Siniestros de noche → Captura 1 Volador al atardecer → Evoluciona 1 Pokémon de tipo Siniestro.",
         "epilogue": "El registro confirma el contrapeso exacto entre creación y absorción.",
-        "nextAction": "Vence 2 rivales Siniestros de noche"
+        "nextAction": "Vence 2 rivales Siniestros de noche."
       },
       "en_us": {
         "title": "Crimson Wings at Dusk",
         "story": "A Y-shaped silhouette sweeps across the red sky before fading.",
-        "clue": "Stage 1: Defeat 2 Dark foes at night. Stage 2: Catch 1 Flying species at dusk.",
+        "clue": "Stages: Defeat 2 Dark foes at night -> Catch 1 Flying species at dusk -> Evolve 1 Dark-type Pokémon.",
         "epilogue": "The log confirms the exact counterweight between creation and decay.",
-        "nextAction": "Defeat 2 Dark foes at night"
+        "nextAction": "Defeat 2 Dark foes at night."
       }
     },
     {
@@ -5055,7 +5277,7 @@
       ],
       "linkedCodexId": "cv52_30f6a0bb697e49fd",
       "icon": "items/item_zygarde_cell",
-      "scene": "",
+      "scene": "illustrations/scene_kalos_cavern",
       "difficulty": 2,
       "stages": [
         {
@@ -5071,6 +5293,13 @@
           "count": 2,
           "labelEs": "Registra 2 especies Tierra de tipo doble",
           "labelEn": "Log 2 dual-type Ground species"
+        },
+        {
+          "kind": "super_effective_hit",
+          "target": "ground",
+          "count": 2,
+          "labelEs": "Derrota 2 especies distintas con golpes supereficaces de tipo Tierra",
+          "labelEn": "Defeat 2 distinct species with super-effective Ground-type hits"
         }
       ],
       "reward": {
@@ -5085,16 +5314,16 @@
       "es_es": {
         "title": "Células bajo la piedra",
         "story": "Pequeños destellos verdes vigilan la salud del ecosistema desde grietas húmedas.",
-        "clue": "Etapa 1: Explora 48 bloques en grutas subterráneas. Etapa 2: Registra 2 especies Tierra de tipo doble.",
+        "clue": "Etapas: Explora 48 bloques en grutas subterráneas → Registra 2 especies Tierra de tipo doble → Derrota 2 especies distintas con golpes supereficaces de tipo Tierra.",
         "epilogue": "Las células se comunican cuando detectan un desequilibrio ecológico.",
-        "nextAction": "Explora 48 bloques en grutas subterráneas"
+        "nextAction": "Explora 48 bloques en grutas subterráneas."
       },
       "en_us": {
         "title": "Cells Beneath the Stone",
         "story": "Tiny emerald glints monitor ecosystem health from damp crevices.",
-        "clue": "Stage 1: Survey 48 blocks in underground caverns. Stage 2: Log 2 dual-type Ground species.",
+        "clue": "Stages: Survey 48 blocks in underground caverns -> Log 2 dual-type Ground species -> Defeat 2 distinct species with super-effective Ground-type hits.",
         "epilogue": "The cells signal one another whenever ecological balance wavers.",
-        "nextAction": "Survey 48 blocks in underground caverns"
+        "nextAction": "Survey 48 blocks in underground caverns."
       }
     },
     {
@@ -5110,7 +5339,7 @@
       ],
       "linkedCodexId": "cv52_30f6a0bb697e49fd",
       "icon": "items/item_zygarde_cell",
-      "scene": "",
+      "scene": "illustrations/scene_kalos_cavern",
       "difficulty": 3,
       "stages": [
         {
@@ -5165,7 +5394,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_kalos_prism",
-      "scene": "",
+      "scene": "illustrations/scene_kalos_prism_glade",
       "difficulty": 3,
       "stages": [
         {
@@ -5221,7 +5450,7 @@
       ],
       "linkedCodexId": "",
       "icon": "structures/struct_kalos_sundial",
-      "scene": "",
+      "scene": "illustrations/scene_kalos_cavern",
       "difficulty": 3,
       "stages": [
         {
@@ -5278,7 +5507,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_zygarde_cell",
-      "scene": "",
+      "scene": "illustrations/scene_kalos_prism_glade",
       "difficulty": 4,
       "stages": [
         {
@@ -5334,7 +5563,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_kalos_prism",
-      "scene": "",
+      "scene": "illustrations/scene_kalos_prism_glade",
       "difficulty": 4,
       "stages": [
         {
@@ -5389,7 +5618,7 @@
       ],
       "linkedCodexId": "cv52_30f6a0bb697e49fd",
       "icon": "portraits/portrait_kalos_zygarde",
-      "scene": "",
+      "scene": "illustrations/scene_kalos_prism_glade",
       "difficulty": 4,
       "stages": [
         {
@@ -5405,6 +5634,13 @@
           "count": 3,
           "labelEs": "Registra 3 especies en bosque y 3 en cueva",
           "labelEn": "Log 3 species in forest and 3 in cave"
+        },
+        {
+          "kind": "distinct_move_finisher",
+          "target": "fairy",
+          "count": 2,
+          "labelEs": "Cierra duelos con 2 movimientos de tipo Hada distintos",
+          "labelEn": "Close duels with 2 distinct Fairy-type moves"
         }
       ],
       "reward": {
@@ -5419,16 +5655,16 @@
       "es_es": {
         "title": "Expedición: Ecosistema Completo",
         "story": "Documenta vida, declive y orden en todos los biomas clave de Kalos.",
-        "clue": "Etapa 1: Registra 6 especies de tipo doble distintas. Etapa 2: Registra 3 especies en bosque y 3 en cueva.",
+        "clue": "Etapas: Registra 6 especies de tipo doble distintas → Registra 3 especies en bosque y 3 en cueva → Cierra duelos con 2 movimientos de tipo Hada distintos.",
         "epilogue": "La célula y el prisma confirman la estabilidad total del mapa.",
-        "nextAction": "Registra 6 especies de tipo doble distintas"
+        "nextAction": "Registra 6 especies de tipo doble distintas."
       },
       "en_us": {
         "title": "Expedition: Full Ecosystem",
         "story": "Document life, decline, and order across Kalos' key biomes.",
-        "clue": "Stage 1: Log 6 distinct dual-type species. Stage 2: Log 3 species in forest and 3 in cave.",
+        "clue": "Stages: Log 6 distinct dual-type species -> Log 3 species in forest and 3 in cave -> Close duels with 2 distinct Fairy-type moves.",
         "epilogue": "Cell and prism confirm total ecological stability.",
-        "nextAction": "Log 6 distinct dual-type species"
+        "nextAction": "Log 6 distinct dual-type species."
       }
     },
     {
@@ -5444,7 +5680,7 @@
       ],
       "linkedCodexId": "",
       "icon": "structures/struct_kalos_sundial",
-      "scene": "",
+      "scene": "illustrations/scene_kalos_prism_glade",
       "difficulty": 5,
       "stages": [
         {
@@ -5510,7 +5746,7 @@
       ],
       "linkedCodexId": "cv52_30f6a0bb697e49fd",
       "icon": "badges/badge_kalos",
-      "scene": "",
+      "scene": "illustrations/scene_kalos_prism_glade",
       "difficulty": 5,
       "stages": [
         {
@@ -5591,7 +5827,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_kalos_prism",
-      "scene": "",
+      "scene": "illustrations/scene_kalos_prism_glade",
       "difficulty": 4,
       "stages": [
         {
@@ -5639,7 +5875,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_paradox_disk",
-      "scene": "",
+      "scene": "illustrations/scene_kalos_prism_glade",
       "difficulty": 4,
       "stages": [
         {
@@ -5696,7 +5932,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_red_orb",
-      "scene": "",
+      "scene": "illustrations/scene_kalos_prism_glade",
       "difficulty": 4,
       "stages": [
         {
@@ -5751,24 +5987,29 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_alola_zcrest",
-      "scene": "",
+      "scene": "illustrations/scene_alola_altar",
       "difficulty": 2,
       "stages": [
         {
-          "kind": "biome_survey",
-          "target": "beach",
+          "kind": "weather_time_study",
+          "target": "night|clear:electric",
           "count": 1,
-          "filter": "dusk",
-          "labelEs": "Recorre 48 bloques de playa al atardecer",
-          "labelEn": "Survey 48 beach blocks at dusk"
+          "labelEs": "Registra 1 especie Eléctrica en noche despejada",
+          "labelEn": "Record 1 Electric species on a clear night"
+        },
+        {
+          "kind": "level_matched_duel",
+          "target": "electric",
+          "count": 1,
+          "labelEs": "Gana 1 duelo igualado con equipo Eléctrico",
+          "labelEn": "Win 1 level-matched duel with an Electric ally"
         },
         {
           "kind": "capture_condition",
           "target": "electric",
           "count": 1,
-          "filter": "dusk",
-          "labelEs": "Captura 1 Eléctrico al ocaso o noche",
-          "labelEn": "Catch 1 Electric species at dusk or night"
+          "labelEs": "Captura 1 especie Eléctrica",
+          "labelEn": "Capture 1 Electric species"
         }
       ],
       "reward": {
@@ -5783,16 +6024,16 @@
       "es_es": {
         "title": "Señales en la playa al ocaso",
         "story": "Antorchas de madera vibran con estática cuando cae el sol sobre la isla.",
-        "clue": "Etapa 1: Recorre 48 bloques de playa al atardecer. Etapa 2: Captura 1 Eléctrico al ocaso o noche.",
+        "clue": "Etapas: Registra 1 especie Eléctrica en noche despejada → Gana 1 duelo igualado con equipo Eléctrico → Captura 1 especie Eléctrica.",
         "epilogue": "El guardián de la primera isla responde a los viajeros curiosos.",
-        "nextAction": "Recorre 48 bloques de playa al atardecer"
+        "nextAction": "Registra 1 especie Eléctrica en noche despejada."
       },
       "en_us": {
         "title": "Dusk Signals on the Shore",
         "story": "Wooden torches crackle with static as sunset touches the reef.",
-        "clue": "Stage 1: Survey 48 beach blocks at dusk. Stage 2: Catch 1 Electric species at dusk or night.",
+        "clue": "Stages: Record 1 Electric species on a clear night -> Win 1 level-matched duel with an Electric ally -> Capture 1 Electric species.",
         "epilogue": "The first island guardian answers watchful travelers.",
-        "nextAction": "Survey 48 beach blocks at dusk"
+        "nextAction": "Record 1 Electric species on a clear night."
       }
     },
     {
@@ -5808,7 +6049,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_alola_zcrest",
-      "scene": "",
+      "scene": "illustrations/scene_alola_altar",
       "difficulty": 3,
       "stages": [
         {
@@ -5826,6 +6067,13 @@
           "filter": "fairy",
           "labelEs": "Registra 1 especie Hada de día y 1 de noche",
           "labelEn": "Log 1 Fairy species by day and 1 at night"
+        },
+        {
+          "kind": "super_effective_hit",
+          "target": "fairy",
+          "count": 2,
+          "labelEs": "Derrota 2 especies distintas con golpes supereficaces de tipo Hada",
+          "labelEn": "Defeat 2 distinct species with super-effective Fairy-type hits"
         }
       ],
       "reward": {
@@ -5840,16 +6088,16 @@
       "es_es": {
         "title": "Bosque de los guardianes",
         "story": "Los pétalos flotantes marcan el límite sagrado de las ruinas isleñas.",
-        "clue": "Etapa 1: Observa o captura 2 Hadas en jungla. Etapa 2: Registra 1 especie Hada de día y 1 de noche.",
+        "clue": "Etapas: Observa o captura 2 Hadas en jungla → Registra 1 especie Hada de día y 1 de noche → Derrota 2 especies distintas con golpes supereficaces de tipo Hada.",
         "epilogue": "Cuatro guardianes vigilan la paz entre las islas del archipiélago.",
-        "nextAction": "Observa o captura 2 Hadas en jungla"
+        "nextAction": "Observa o captura 2 Hadas en jungla."
       },
       "en_us": {
         "title": "Grove of the Guardians",
         "story": "Drifting petals mark the sacred border of the island ruins.",
-        "clue": "Stage 1: Scan or catch 2 Fairy species in jungle. Stage 2: Log 1 Fairy species by day and 1 at night.",
+        "clue": "Stages: Scan or catch 2 Fairy species in jungle -> Log 1 Fairy species by day and 1 at night -> Defeat 2 distinct species with super-effective Fairy-type hits.",
         "epilogue": "Four guardians keep watch over the archipelago's peace.",
-        "nextAction": "Scan or catch 2 Fairy species in jungle"
+        "nextAction": "Scan or catch 2 Fairy species in jungle."
       }
     },
     {
@@ -5865,7 +6113,7 @@
       ],
       "linkedCodexId": "cv52_36b24de8aa40dc42",
       "icon": "items/item_sun_flute",
-      "scene": "",
+      "scene": "illustrations/scene_alola_altar",
       "difficulty": 3,
       "stages": [
         {
@@ -5883,6 +6131,13 @@
           "filter": "day",
           "labelEs": "Vence 2 Psíquicos durante el día",
           "labelEn": "Defeat 2 Psychic foes during the day"
+        },
+        {
+          "kind": "weather_time_study",
+          "target": "day|clear:steel",
+          "count": 1,
+          "labelEs": "Registra 1 especie de tipo Acero en día despejado",
+          "labelEn": "Record 1 Steel-type species on a clear day"
         }
       ],
       "reward": {
@@ -5897,16 +6152,16 @@
       "es_es": {
         "title": "Flauta del Sol",
         "story": "Un rayo vertical ilumina el altar escalonado cuando el sol alcanza el cenit.",
-        "clue": "Etapa 1: Captura 1 Acero bajo el sol diurno. Etapa 2: Vence 2 Psíquicos durante el día.",
+        "clue": "Etapas: Captura 1 Acero bajo el sol diurno → Vence 2 Psíquicos durante el día → Registra 1 especie de tipo Acero en día despejado.",
         "epilogue": "El emisario solar prepara el umbral hacia el espacio ultra.",
-        "nextAction": "Captura 1 Acero bajo el sol diurno"
+        "nextAction": "Captura 1 Acero bajo el sol diurno."
       },
       "en_us": {
         "title": "Sun Flute Beam",
         "story": "A vertical shaft of light strikes the stepped altar at high noon.",
-        "clue": "Stage 1: Catch 1 Steel species during the day. Stage 2: Defeat 2 Psychic foes during the day.",
+        "clue": "Stages: Catch 1 Steel species during the day -> Defeat 2 Psychic foes during the day -> Record 1 Steel-type species on a clear day.",
         "epilogue": "The solar emissary primes the threshold toward Ultra Space.",
-        "nextAction": "Catch 1 Steel species during the day"
+        "nextAction": "Catch 1 Steel species during the day."
       }
     },
     {
@@ -5922,7 +6177,7 @@
       ],
       "linkedCodexId": "cv52_33edf5c423e850da",
       "icon": "items/item_moon_flute",
-      "scene": "",
+      "scene": "illustrations/scene_alola_altar",
       "difficulty": 3,
       "stages": [
         {
@@ -5940,6 +6195,13 @@
           "filter": "night",
           "labelEs": "Vence 2 Psíquicos durante la noche",
           "labelEn": "Defeat 2 Psychic foes at night"
+        },
+        {
+          "kind": "party_synergy_victory",
+          "target": "ghost",
+          "count": 1,
+          "labelEs": "Gana 1 combate con 2 aliados de tipo Fantasma en tu equipo",
+          "labelEn": "Win 1 battle with 2 Ghost-type allies in your party"
         }
       ],
       "reward": {
@@ -5954,16 +6216,16 @@
       "es_es": {
         "title": "Flauta de la Luna",
         "story": "La melodía nocturna dibuja un halo violeta sobre las olas tranquilas.",
-        "clue": "Etapa 1: Captura 1 Fantasma bajo la luna. Etapa 2: Vence 2 Psíquicos durante la noche.",
+        "clue": "Etapas: Captura 1 Fantasma bajo la luna → Vence 2 Psíquicos durante la noche → Gana 1 combate con 2 aliados de tipo Fantasma en tu equipo.",
         "epilogue": "El emisario lunar completa el dúo necesario para abrir la grieta.",
-        "nextAction": "Captura 1 Fantasma bajo la luna"
+        "nextAction": "Captura 1 Fantasma bajo la luna."
       },
       "en_us": {
         "title": "Moon Flute Echo",
         "story": "A midnight melody traces a violet halo above calm surf.",
-        "clue": "Stage 1: Catch 1 Ghost species at night. Stage 2: Defeat 2 Psychic foes at night.",
+        "clue": "Stages: Catch 1 Ghost species at night -> Defeat 2 Psychic foes at night -> Win 1 battle with 2 Ghost-type allies in your party.",
         "epilogue": "The lunar emissary completes the duet needed to open the rift.",
-        "nextAction": "Catch 1 Ghost species at night"
+        "nextAction": "Catch 1 Ghost species at night."
       }
     },
     {
@@ -5979,7 +6241,7 @@
       ],
       "linkedCodexId": "cv52_36b24de8aa40dc42",
       "icon": "structures/struct_sunne_altar",
-      "scene": "",
+      "scene": "illustrations/scene_alola_altar",
       "difficulty": 3,
       "stages": [
         {
@@ -5997,6 +6259,13 @@
           "filter": "dusk",
           "labelEs": "Explora 48 bloques en montaña al atardecer",
           "labelEn": "Survey 48 mountain blocks at dusk"
+        },
+        {
+          "kind": "distinct_move_finisher",
+          "target": "electric",
+          "count": 2,
+          "labelEs": "Cierra duelos con 2 movimientos de tipo Eléctrico distintos",
+          "labelEn": "Close duels with 2 distinct Electric-type moves"
         }
       ],
       "reward": {
@@ -6011,16 +6280,16 @@
       "es_es": {
         "title": "Dúo en el Altar Solar",
         "story": "Sol y luna se entrelazan en la cumbre del templo cuando ambas flautas suenan.",
-        "clue": "Etapa 1: Registra 2 Psíquicos de día y 2 de noche. Etapa 2: Explora 48 bloques en montaña al atardecer.",
+        "clue": "Etapas: Registra 2 Psíquicos de día y 2 de noche → Explora 48 bloques en montaña al atardecer → Cierra duelos con 2 movimientos de tipo Eléctrico distintos.",
         "epilogue": "El cielo se abre en una hendidura iridiscente de luz prestada.",
-        "nextAction": "Registra 2 Psíquicos de día y 2 de noche"
+        "nextAction": "Registra 2 Psíquicos de día y 2 de noche."
       },
       "en_us": {
         "title": "Duet at the Sunne Altar",
         "story": "Sun and moon entwine atop the temple when both flutes sound.",
-        "clue": "Stage 1: Log 2 Psychic species by day and 2 at night. Stage 2: Survey 48 mountain blocks at dusk.",
+        "clue": "Stages: Log 2 Psychic species by day and 2 at night -> Survey 48 mountain blocks at dusk -> Close duels with 2 distinct Electric-type moves.",
         "epilogue": "The sky parts into an iridescent rift of borrowed light.",
-        "nextAction": "Log 2 Psychic species by day and 2 at night"
+        "nextAction": "Log 2 Psychic species by day and 2 at night."
       }
     },
     {
@@ -6036,7 +6305,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_paradox_disk",
-      "scene": "",
+      "scene": "illustrations/scene_alola_ultra_rift",
       "difficulty": 3,
       "stages": [
         {
@@ -6052,6 +6321,13 @@
           "count": 2,
           "labelEs": "Registra 2 especies Veneno de tipo doble",
           "labelEn": "Log 2 dual-type Poison species"
+        },
+        {
+          "kind": "level_matched_duel",
+          "target": "poison",
+          "count": 1,
+          "labelEs": "Gana 1 duelo igualado con un aliado de tipo Veneno",
+          "labelEn": "Win 1 level-matched duel with a Poison-type ally"
         }
       ],
       "reward": {
@@ -6066,16 +6342,16 @@
       "es_es": {
         "title": "Muestra del ultraumbral",
         "story": "Partículas de un cielo ajeno flotan alrededor de las grietas recién abiertas.",
-        "clue": "Etapa 1: Explora 48 bloques en el End. Etapa 2: Registra 2 especies Veneno de tipo doble.",
+        "clue": "Etapas: Explora 48 bloques en el End → Registra 2 especies Veneno de tipo doble → Gana 1 duelo igualado con un aliado de tipo Veneno.",
         "epilogue": "Las criaturas del otro lado responden a frecuencias luminosas inusuales.",
-        "nextAction": "Explora 48 bloques en el End"
+        "nextAction": "Explora 48 bloques en el End."
       },
       "en_us": {
         "title": "Ultra Rift Sample",
         "story": "Motes from an alien sky drift around freshly opened rifts.",
-        "clue": "Stage 1: Survey 48 blocks in the End. Stage 2: Log 2 dual-type Poison species.",
+        "clue": "Stages: Survey 48 blocks in the End -> Log 2 dual-type Poison species -> Win 1 level-matched duel with a Poison-type ally.",
         "epilogue": "Beasts from beyond respond to unfamiliar light frequencies.",
-        "nextAction": "Survey 48 blocks in the End"
+        "nextAction": "Survey 48 blocks in the End."
       }
     },
     {
@@ -6091,7 +6367,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_tidal_bell",
-      "scene": "",
+      "scene": "illustrations/scene_alola_altar",
       "difficulty": 3,
       "stages": [
         {
@@ -6147,7 +6423,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_alola_zcrest",
-      "scene": "",
+      "scene": "illustrations/scene_alola_altar",
       "difficulty": 3,
       "stages": [
         {
@@ -6203,7 +6479,7 @@
       ],
       "linkedCodexId": "cv52_05dd48ccc386ec3f",
       "icon": "portraits/portrait_alola_necrozma",
-      "scene": "",
+      "scene": "illustrations/scene_alola_ultra_rift",
       "difficulty": 4,
       "stages": [
         {
@@ -6259,7 +6535,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_alola_zcrest",
-      "scene": "",
+      "scene": "illustrations/scene_alola_altar",
       "difficulty": 4,
       "stages": [
         {
@@ -6315,7 +6591,7 @@
       ],
       "linkedCodexId": "",
       "icon": "structures/struct_sunne_altar",
-      "scene": "",
+      "scene": "illustrations/scene_alola_altar",
       "difficulty": 4,
       "stages": [
         {
@@ -6377,7 +6653,7 @@
       ],
       "linkedCodexId": "cv52_05dd48ccc386ec3f",
       "icon": "portraits/portrait_alola_necrozma",
-      "scene": "",
+      "scene": "illustrations/scene_alola_ultra_rift",
       "difficulty": 5,
       "stages": [
         {
@@ -6442,7 +6718,7 @@
       ],
       "linkedCodexId": "cv52_05dd48ccc386ec3f",
       "icon": "badges/badge_alola",
-      "scene": "",
+      "scene": "illustrations/scene_alola_ultra_rift",
       "difficulty": 5,
       "stages": [
         {
@@ -6523,7 +6799,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_griseous_orb",
-      "scene": "",
+      "scene": "illustrations/scene_alola_altar",
       "difficulty": 4,
       "stages": [
         {
@@ -6571,7 +6847,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_clear_bell",
-      "scene": "",
+      "scene": "illustrations/scene_alola_altar",
       "difficulty": 4,
       "stages": [
         {
@@ -6619,7 +6895,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_thunder_feather",
-      "scene": "",
+      "scene": "illustrations/scene_alola_altar",
       "difficulty": 4,
       "stages": [
         {
@@ -6675,23 +6951,29 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_rusted_sword",
-      "scene": "",
+      "scene": "illustrations/scene_galar_slumbering",
       "difficulty": 2,
       "stages": [
         {
-          "kind": "biome_survey",
-          "target": "forest",
-          "count": 1,
-          "labelEs": "Explora 48 bloques en bosque entre brumas",
-          "labelEn": "Survey 48 blocks in misty woods"
+          "kind": "scan_habitat",
+          "target": "forest:fairy",
+          "count": 2,
+          "labelEs": "Observa 2 especies Hada en bosques",
+          "labelEn": "Observe 2 Fairy species in forests"
+        },
+        {
+          "kind": "habitat_contrast",
+          "target": "forest|meadow",
+          "count": 2,
+          "labelEs": "Contrasta especies en 2 hábitats (bosque y pradera)",
+          "labelEn": "Contrast species across 2 habitats (forest and meadow)"
         },
         {
           "kind": "capture_condition",
           "target": "fairy",
           "count": 1,
-          "filter": "dusk",
-          "labelEs": "Captura 1 especie Hada al atardecer",
-          "labelEn": "Catch 1 Fairy species at dusk"
+          "labelEs": "Captura 1 especie Hada",
+          "labelEn": "Capture 1 Fairy species"
         }
       ],
       "reward": {
@@ -6706,16 +6988,16 @@
       "es_es": {
         "title": "Niebla del bosque dormido",
         "story": "Dos siluetas de lobo se dibujan entre la bruma espesa del sendero norte.",
-        "clue": "Etapa 1: Explora 48 bloques en bosque entre brumas. Etapa 2: Captura 1 especie Hada al atardecer.",
+        "clue": "Etapas: Observa 2 especies Hada en bosques → Contrasta especies en 2 hábitats (bosque y pradera) → Captura 1 especie Hada.",
         "epilogue": "El bosque guarda la memoria de los dos héroes que detuvieron la noche oscura.",
-        "nextAction": "Explora 48 bloques en bosque entre brumas"
+        "nextAction": "Observa 2 especies Hada en bosques."
       },
       "en_us": {
         "title": "Mist of the Slumbering Weald",
         "story": "Two lupine silhouettes form inside thick fog along the north path.",
-        "clue": "Stage 1: Survey 48 blocks in misty woods. Stage 2: Catch 1 Fairy species at dusk.",
+        "clue": "Stages: Observe 2 Fairy species in forests -> Contrast species across 2 habitats (forest and meadow) -> Capture 1 Fairy species.",
         "epilogue": "The weald keeps the memory of the twin heroes who ended the Darkest Day.",
-        "nextAction": "Survey 48 blocks in misty woods"
+        "nextAction": "Observe 2 Fairy species in forests."
       }
     },
     {
@@ -6731,7 +7013,7 @@
       ],
       "linkedCodexId": "cv52_4858f655261ce9c9",
       "icon": "items/item_rusted_sword",
-      "scene": "",
+      "scene": "illustrations/scene_galar_slumbering",
       "difficulty": 3,
       "stages": [
         {
@@ -6747,6 +7029,13 @@
           "count": 2,
           "labelEs": "Derrota 2 especies distintas con golpe supereficaz (ataque o rival Acero)",
           "labelEn": "Defeat 2 distinct species with a super-effective hit (Steel move or foe)"
+        },
+        {
+          "kind": "evolve_species",
+          "target": "steel",
+          "count": 1,
+          "labelEs": "Evoluciona 1 Pokémon de tipo Acero",
+          "labelEn": "Evolve 1 Steel-type Pokémon"
         }
       ],
       "reward": {
@@ -6761,16 +7050,16 @@
       "es_es": {
         "title": "Vestigio de la Espada Oxidada",
         "story": "Un filo cubierto de óxido recupera su brillo cuando lo empuña la determinación.",
-        "clue": "Etapa 1: Gana 2 duelos llevando Acero y Hada en equipo. Etapa 2: Derrota 2 especies distintas con golpe supereficaz (ataque o rival Acero).",
+        "clue": "Etapas: Gana 2 duelos llevando Acero y Hada en equipo → Derrota 2 especies distintas con golpe supereficaz (ataque o rival Acero) → Evoluciona 1 Pokémon de tipo Acero.",
         "epilogue": "El rastro cortante asciende hacia la corona nevada.",
-        "nextAction": "Gana 2 duelos llevando Acero y Hada en equipo"
+        "nextAction": "Gana 2 duelos llevando Acero y Hada en equipo."
       },
       "en_us": {
         "title": "Vestige of the Rusted Sword",
         "story": "A rusted blade regains its gleam when met with resolve.",
-        "clue": "Stage 1: Win 2 duels carrying Steel and Fairy. Stage 2: Defeat 2 distinct species with a super-effective hit (Steel move or foe).",
+        "clue": "Stages: Win 2 duels carrying Steel and Fairy -> Defeat 2 distinct species with a super-effective hit (Steel move or foe) -> Evolve 1 Steel-type Pokémon.",
         "epilogue": "The keen trail climbs toward the snowy crown.",
-        "nextAction": "Win 2 duels carrying Steel and Fairy"
+        "nextAction": "Win 2 duels carrying Steel and Fairy."
       }
     },
     {
@@ -6786,7 +7075,7 @@
       ],
       "linkedCodexId": "cv52_3990c767657cbbb2",
       "icon": "items/item_rusted_shield",
-      "scene": "",
+      "scene": "illustrations/scene_galar_slumbering",
       "difficulty": 3,
       "stages": [
         {
@@ -6803,6 +7092,13 @@
           "filter": "no_faint",
           "labelEs": "Vence 2 rivales Acero de igual nivel sin caer",
           "labelEn": "Beat 2 level-matched Steel foes without fainting"
+        },
+        {
+          "kind": "dual_type_survey",
+          "target": "steel|rock",
+          "count": 2,
+          "labelEs": "Registra 2 especies de tipo Acero o Roca",
+          "labelEn": "Record 2 Steel or Rock species"
         }
       ],
       "reward": {
@@ -6817,16 +7113,16 @@
       "es_es": {
         "title": "Vestigio del Escudo Oxidado",
         "story": "Un blasón antiguo absorbe el impacto de las tormentas sin ceder un paso.",
-        "clue": "Etapa 1: Gana 2 duelos llevando Acero y Lucha en equipo. Etapa 2: Vence 2 rivales Acero de igual nivel sin caer.",
+        "clue": "Etapas: Gana 2 duelos llevando Acero y Lucha en equipo → Vence 2 rivales Acero de igual nivel sin caer → Registra 2 especies de tipo Acero o Roca.",
         "epilogue": "Espada y escudo convergen hacia el corazón de la región.",
-        "nextAction": "Gana 2 duelos llevando Acero y Lucha en equipo"
+        "nextAction": "Gana 2 duelos llevando Acero y Lucha en equipo."
       },
       "en_us": {
         "title": "Vestige of the Rusted Shield",
         "story": "An ancient crest absorbs gale impacts without yielding a step.",
-        "clue": "Stage 1: Win 2 duels carrying Steel and Fighting. Stage 2: Beat 2 level-matched Steel foes without fainting.",
+        "clue": "Stages: Win 2 duels carrying Steel and Fighting -> Beat 2 level-matched Steel foes without fainting -> Record 2 Steel or Rock species.",
         "epilogue": "Sword and shield converge toward the heart of Galar.",
-        "nextAction": "Win 2 duels carrying Steel and Fighting"
+        "nextAction": "Win 2 duels carrying Steel and Fighting."
       }
     },
     {
@@ -6842,7 +7138,7 @@
       ],
       "linkedCodexId": "cv52_7225563fde10a7a4",
       "icon": "items/item_griseous_orb",
-      "scene": "",
+      "scene": "illustrations/scene_galar_slumbering",
       "difficulty": 3,
       "stages": [
         {
@@ -6859,6 +7155,13 @@
           "count": 2,
           "labelEs": "Derrota 2 especies distintas con golpe supereficaz (ataque o rival Veneno)",
           "labelEn": "Defeat 2 distinct species with a super-effective hit (Poison move or foe)"
+        },
+        {
+          "kind": "weather_time_study",
+          "target": "day|clear:poison",
+          "count": 1,
+          "labelEs": "Registra 1 especie de tipo Veneno en día despejado",
+          "labelEn": "Record 1 Poison-type species on a clear day"
         }
       ],
       "reward": {
@@ -6873,16 +7176,16 @@
       "es_es": {
         "title": "Núcleo de la noche oscura",
         "story": "Grietas carmesí bajo la roca liberan energía capaz de alterar el tamaño.",
-        "clue": "Etapa 1: Explora 48 bloques en profundidades de noche. Etapa 2: Derrota 2 especies distintas con golpe supereficaz (ataque o rival Veneno).",
+        "clue": "Etapas: Explora 48 bloques en profundidades de noche → Derrota 2 especies distintas con golpe supereficaz (ataque o rival Veneno) → Registra 1 especie de tipo Veneno en día despejado.",
         "epilogue": "El foco energético exige la unión de espada y escudo para contenerse.",
-        "nextAction": "Explora 48 bloques en profundidades de noche"
+        "nextAction": "Explora 48 bloques en profundidades de noche."
       },
       "en_us": {
         "title": "Core of the Darkest Day",
         "story": "Crimson fissures beneath stone vent energy that warps scale.",
-        "clue": "Stage 1: Survey 48 deep-cavern blocks at night. Stage 2: Defeat 2 distinct species with a super-effective hit (Poison move or foe).",
+        "clue": "Stages: Survey 48 deep-cavern blocks at night -> Defeat 2 distinct species with a super-effective hit (Poison move or foe) -> Record 1 Poison-type species on a clear day.",
         "epilogue": "The energy core demands both sword and shield to contain.",
-        "nextAction": "Survey 48 deep-cavern blocks at night"
+        "nextAction": "Survey 48 deep-cavern blocks at night."
       }
     },
     {
@@ -6898,24 +7201,29 @@
       ],
       "linkedCodexId": "",
       "icon": "structures/struct_crown_shrine",
-      "scene": "",
+      "scene": "illustrations/scene_galar_crown_tundra",
       "difficulty": 3,
       "stages": [
         {
-          "kind": "biome_survey",
-          "target": "snowy",
+          "kind": "scan_habitat",
+          "target": "snowy:psychic",
+          "count": 2,
+          "labelEs": "Observa 2 especies Psíquicas en biomas nevados",
+          "labelEn": "Observe 2 Psychic species in snowy biomes"
+        },
+        {
+          "kind": "party_synergy_victory",
+          "target": "psychic",
           "count": 1,
-          "filter": "clear",
-          "labelEs": "Recorre 48 bloques en tundra despejada",
-          "labelEn": "Survey 48 blocks in clear snowy tundra"
+          "labelEs": "Gana 1 combate con 2 aliados Psíquicos en tu equipo",
+          "labelEn": "Win 1 battle with 2 Psychic allies in your party"
         },
         {
           "kind": "capture_condition",
           "target": "psychic",
           "count": 1,
-          "filter": "clear",
-          "labelEs": "Captura 1 Psíquico con cielo despejado",
-          "labelEn": "Catch 1 Psychic under clear skies"
+          "labelEs": "Captura 1 especie Psíquica",
+          "labelEn": "Capture 1 Psychic species"
         }
       ],
       "reward": {
@@ -6930,16 +7238,16 @@
       "es_es": {
         "title": "Santuario de la Corona",
         "story": "En las tierras nevadas, una estatua antigua espera recuperar su corona tallada.",
-        "clue": "Etapa 1: Recorre 48 bloques en tundra despejada. Etapa 2: Captura 1 Psíquico con cielo despejado.",
+        "clue": "Etapas: Observa 2 especies Psíquicas en biomas nevados → Gana 1 combate con 2 aliados Psíquicos en tu equipo → Captura 1 especie Psíquica.",
         "epilogue": "El rey de la cosecha observa cómo convergen todos los senderos en la cima.",
-        "nextAction": "Recorre 48 bloques en tundra despejada"
+        "nextAction": "Observa 2 especies Psíquicas en biomas nevados."
       },
       "en_us": {
         "title": "Shrine of the Crown",
         "story": "In the snowy highlands, an old statue awaits its carved crown.",
-        "clue": "Stage 1: Survey 48 blocks in clear snowy tundra. Stage 2: Catch 1 Psychic under clear skies.",
+        "clue": "Stages: Observe 2 Psychic species in snowy biomes -> Win 1 battle with 2 Psychic allies in your party -> Capture 1 Psychic species.",
         "epilogue": "The harvest king watches every trail converge upon the peak.",
-        "nextAction": "Survey 48 blocks in clear snowy tundra"
+        "nextAction": "Observe 2 Psychic species in snowy biomes."
       }
     },
     {
@@ -6955,7 +7263,7 @@
       ],
       "linkedCodexId": "cv52_4b84de7b507cfc4c",
       "icon": "items/item_frost_feather",
-      "scene": "",
+      "scene": "illustrations/scene_galar_crown_tundra",
       "difficulty": 3,
       "stages": [
         {
@@ -6971,6 +7279,13 @@
           "count": 2,
           "labelEs": "Registra 2 especies Voladoras de tipo doble",
           "labelEn": "Log 2 dual-type Flying species"
+        },
+        {
+          "kind": "weather_time_study",
+          "target": "day|clear:flying",
+          "count": 1,
+          "labelEs": "Registra 1 especie de tipo Volador en día despejado",
+          "labelEn": "Record 1 Flying-type species on a clear day"
         }
       ],
       "reward": {
@@ -6985,16 +7300,16 @@
       "es_es": {
         "title": "Aves del árbol gigante",
         "story": "Tres aves de formas distintas a las de Kanto disputan un árbol colosal.",
-        "clue": "Etapa 1: Registra 2 especies en tundra nevada y 2 en montaña. Etapa 2: Registra 2 especies Voladoras de tipo doble.",
+        "clue": "Etapas: Registra 2 especies en tundra nevada y 2 en montaña → Registra 2 especies Voladoras de tipo doble → Registra 1 especie de tipo Volador en día despejado.",
         "epilogue": "Sus perfiles confirman que son variantes regionales únicas, nunca clones de Kanto.",
-        "nextAction": "Registra 2 especies en tundra nevada y 2 en montaña"
+        "nextAction": "Registra 2 especies en tundra nevada y 2 en montaña."
       },
       "en_us": {
         "title": "Birds of the Giant Tree",
         "story": "Three birds unlike Kanto's dispute a colossal crimson tree.",
-        "clue": "Stage 1: Log 2 species in snowy tundra and 2 in mountains. Stage 2: Log 2 dual-type Flying species.",
+        "clue": "Stages: Log 2 species in snowy tundra and 2 in mountains -> Log 2 dual-type Flying species -> Record 1 Flying-type species on a clear day.",
         "epilogue": "Their profiles confirm distinct regional forms, never Kanto substitutes.",
-        "nextAction": "Log 2 species in snowy tundra and 2 in mountains"
+        "nextAction": "Log 2 species in snowy tundra and 2 in mountains."
       }
     },
     {
@@ -7010,7 +7325,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_thunder_feather",
-      "scene": "",
+      "scene": "illustrations/scene_galar_slumbering",
       "difficulty": 3,
       "stages": [
         {
@@ -7065,7 +7380,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_galar_crown",
-      "scene": "",
+      "scene": "illustrations/scene_galar_slumbering",
       "difficulty": 3,
       "stages": [
         {
@@ -7121,7 +7436,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_galar_crown",
-      "scene": "",
+      "scene": "illustrations/scene_galar_slumbering",
       "difficulty": 4,
       "stages": [
         {
@@ -7178,7 +7493,7 @@
       ],
       "linkedCodexId": "",
       "icon": "portraits/portrait_galar_calyrex",
-      "scene": "",
+      "scene": "illustrations/scene_galar_crown_tundra",
       "difficulty": 4,
       "stages": [
         {
@@ -7227,7 +7542,7 @@
       ],
       "linkedCodexId": "cv52_4858f655261ce9c9",
       "icon": "relics/relic_galar_crown",
-      "scene": "",
+      "scene": "illustrations/scene_galar_slumbering",
       "difficulty": 4,
       "stages": [
         {
@@ -7244,6 +7559,13 @@
           "filter": "no_switch",
           "labelEs": "Gana 3 duelos de igual nivel sin cambiar de Pokémon",
           "labelEn": "Win 3 level-matched duels without switching"
+        },
+        {
+          "kind": "habitat_contrast",
+          "target": "forest|snowy",
+          "count": 2,
+          "labelEs": "Registra especies en 2 hábitats distintos (bosque y nieve)",
+          "labelEn": "Record species across 2 distinct habitats (forest and snow)"
         }
       ],
       "reward": {
@@ -7258,16 +7580,16 @@
       "es_es": {
         "title": "Expedición: Estandarte Real",
         "story": "Reúne las pruebas de la Espada, el Escudo y el Santuario de la Corona.",
-        "clue": "Etapa 1: Gana 3 duelos llevando Acero y Lucha en tu equipo. Etapa 2: Gana 3 duelos de igual nivel sin cambiar de Pokémon.",
+        "clue": "Etapas: Gana 3 duelos llevando Acero y Lucha en tu equipo → Gana 3 duelos de igual nivel sin cambiar de Pokémon → Registra especies en 2 hábitats distintos (bosque y nieve).",
         "epilogue": "El estandarte de los héroes ondea completo en el Códice.",
-        "nextAction": "Gana 3 duelos llevando Acero y Lucha en tu equipo"
+        "nextAction": "Gana 3 duelos llevando Acero y Lucha en tu equipo."
       },
       "en_us": {
         "title": "Expedition: Royal Banner",
         "story": "Unite the proofs of Sword, Shield, and the Crown Shrine.",
-        "clue": "Stage 1: Win 3 duels carrying Steel and Fighting. Stage 2: Win 3 level-matched duels without switching.",
+        "clue": "Stages: Win 3 duels carrying Steel and Fighting -> Win 3 level-matched duels without switching -> Record species across 2 distinct habitats (forest and snow).",
         "epilogue": "The heroes' banner flies whole within the Codex.",
-        "nextAction": "Win 3 duels carrying Steel and Fighting"
+        "nextAction": "Win 3 duels carrying Steel and Fighting."
       }
     },
     {
@@ -7283,7 +7605,7 @@
       ],
       "linkedCodexId": "",
       "icon": "portraits/portrait_galar_calyrex",
-      "scene": "",
+      "scene": "illustrations/scene_galar_crown_tundra",
       "difficulty": 5,
       "stages": [
         {
@@ -7347,7 +7669,7 @@
       ],
       "linkedCodexId": "cv52_4858f655261ce9c9",
       "icon": "badges/badge_galar",
-      "scene": "",
+      "scene": "illustrations/scene_galar_crown_tundra",
       "difficulty": 5,
       "stages": [
         {
@@ -7428,7 +7750,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_rainbow_wing",
-      "scene": "",
+      "scene": "illustrations/scene_galar_slumbering",
       "difficulty": 4,
       "stages": [
         {
@@ -7485,7 +7807,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_amber_fossil",
-      "scene": "",
+      "scene": "illustrations/scene_galar_slumbering",
       "difficulty": 4,
       "stages": [
         {
@@ -7540,7 +7862,7 @@
       ],
       "linkedCodexId": "cv52_7225563fde10a7a4",
       "icon": "items/item_meteorite",
-      "scene": "",
+      "scene": "illustrations/scene_galar_slumbering",
       "difficulty": 4,
       "stages": [
         {
@@ -7597,7 +7919,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_teal_mask",
-      "scene": "",
+      "scene": "illustrations/scene_paldea_shrine",
       "difficulty": 2,
       "stages": [
         {
@@ -7615,6 +7937,13 @@
           "filter": "forest|day",
           "labelEs": "Observa o captura 2 Planta en bosque de día",
           "labelEn": "Scan or catch 2 Grass species in forest by day"
+        },
+        {
+          "kind": "distinct_move_finisher",
+          "target": "grass",
+          "count": 2,
+          "labelEs": "Cierra duelos con 2 movimientos de tipo Planta distintos",
+          "labelEn": "Close duels with 2 distinct Grass-type moves"
         }
       ],
       "reward": {
@@ -7629,16 +7958,16 @@
       "es_es": {
         "title": "Estacas del santuario verde",
         "story": "Clavos antiguos sellan una puerta tallada en el barranco del bosque.",
-        "clue": "Etapa 1: Explora 48 bloques en bosque durante el día. Etapa 2: Observa o captura 2 Planta en bosque de día.",
+        "clue": "Etapas: Explora 48 bloques en bosque durante el día → Observa o captura 2 Planta en bosque de día → Cierra duelos con 2 movimientos de tipo Planta distintos.",
         "epilogue": "El primero de los cuatro tesoros funestos dormita bajo tablillas de madera.",
-        "nextAction": "Explora 48 bloques en bosque durante el día"
+        "nextAction": "Explora 48 bloques en bosque durante el día."
       },
       "en_us": {
         "title": "Stakes of the Verdant Shrine",
         "story": "Ancient stakes seal a carved gate set into the forest ravine.",
-        "clue": "Stage 1: Survey 48 forest blocks by day. Stage 2: Scan or catch 2 Grass species in forest by day.",
+        "clue": "Stages: Survey 48 forest blocks by day -> Scan or catch 2 Grass species in forest by day -> Close duels with 2 distinct Grass-type moves.",
         "epilogue": "The first of four ruinous treasures slumbers behind wooden tablets.",
-        "nextAction": "Survey 48 forest blocks by day"
+        "nextAction": "Survey 48 forest blocks by day."
       }
     },
     {
@@ -7654,7 +7983,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_frost_feather",
-      "scene": "",
+      "scene": "illustrations/scene_paldea_shrine",
       "difficulty": 3,
       "stages": [
         {
@@ -7711,7 +8040,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_amber_fossil",
-      "scene": "",
+      "scene": "illustrations/scene_paldea_shrine",
       "difficulty": 3,
       "stages": [
         {
@@ -7728,6 +8057,13 @@
           "count": 2,
           "labelEs": "Derrota 2 especies distintas con golpe supereficaz (ataque o rival Tierra)",
           "labelEn": "Defeat 2 distinct species with a super-effective hit (Ground move or foe)"
+        },
+        {
+          "kind": "level_matched_duel",
+          "target": "ground",
+          "count": 1,
+          "labelEs": "Gana 1 duelo igualado con un aliado de tipo Tierra",
+          "labelEn": "Win 1 level-matched duel with a Ground-type ally"
         }
       ],
       "reward": {
@@ -7742,16 +8078,16 @@
       "es_es": {
         "title": "Vasija de la grieta",
         "story": "Tierra agrietada rodea un santuario tallado en arenisca oscura.",
-        "clue": "Etapa 1: Observa o captura 2 Tierra en meseta de día. Etapa 2: Derrota 2 especies distintas con golpe supereficaz (ataque o rival Tierra).",
+        "clue": "Etapas: Observa o captura 2 Tierra en meseta de día → Derrota 2 especies distintas con golpe supereficaz (ataque o rival Tierra) → Gana 1 duelo igualado con un aliado de tipo Tierra.",
         "epilogue": "El tercer sello retiene el peso de la vasija ritual.",
-        "nextAction": "Observa o captura 2 Tierra en meseta de día"
+        "nextAction": "Observa o captura 2 Tierra en meseta de día."
       },
       "en_us": {
         "title": "Vessel of the Fissure",
         "story": "Cracked clay rings a shrine carved into dark sandstone.",
-        "clue": "Stage 1: Scan or catch 2 Ground species in badlands by day. Stage 2: Defeat 2 distinct species with a super-effective hit (Ground move or foe).",
+        "clue": "Stages: Scan or catch 2 Ground species in badlands by day -> Defeat 2 distinct species with a super-effective hit (Ground move or foe) -> Win 1 level-matched duel with a Ground-type ally.",
         "epilogue": "The third seal bears the weight of the ritual vessel.",
-        "nextAction": "Scan or catch 2 Ground species in badlands by day"
+        "nextAction": "Scan or catch 2 Ground species in badlands by day."
       }
     },
     {
@@ -7767,24 +8103,29 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_ember_feather",
-      "scene": "",
+      "scene": "illustrations/scene_paldea_shrine",
       "difficulty": 3,
       "stages": [
         {
-          "kind": "biome_survey",
-          "target": "mountain",
-          "count": 1,
-          "filter": "night",
-          "labelEs": "Explora 48 bloques de montaña de noche",
-          "labelEn": "Survey 48 mountain blocks at night"
+          "kind": "scan_habitat",
+          "target": "mountain:fire",
+          "count": 2,
+          "labelEs": "Observa 2 especies de Fuego en montañas",
+          "labelEn": "Observe 2 Fire species in mountains"
+        },
+        {
+          "kind": "distinct_move_finisher",
+          "target": "fire",
+          "count": 2,
+          "labelEs": "Cierra duelos con 2 movimientos de Fuego distintos",
+          "labelEn": "Close duels with 2 distinct Fire moves"
         },
         {
           "kind": "capture_condition",
           "target": "fire",
           "count": 1,
-          "filter": "night",
-          "labelEs": "Captura 1 especie de Fuego de noche",
-          "labelEn": "Catch 1 Fire species at night"
+          "labelEs": "Captura 1 especie de Fuego",
+          "labelEn": "Capture 1 Fire species"
         }
       ],
       "reward": {
@@ -7799,16 +8140,16 @@
       "es_es": {
         "title": "Cuentas de fuego azul",
         "story": "Cuatro cuentas ardientes brillan entre las piedras del santuario oriental.",
-        "clue": "Etapa 1: Explora 48 bloques de montaña de noche. Etapa 2: Captura 1 especie de Fuego de noche.",
+        "clue": "Etapas: Observa 2 especies de Fuego en montañas → Cierra duelos con 2 movimientos de Fuego distintos → Captura 1 especie de Fuego.",
         "epilogue": "Los cuatro santuarios rodean el gran cráter central como puntos cardinales.",
-        "nextAction": "Explora 48 bloques de montaña de noche"
+        "nextAction": "Observa 2 especies de Fuego en montañas."
       },
       "en_us": {
         "title": "Beads of Blue Flame",
         "story": "Four glowing beads burn among the stones of the eastern shrine.",
-        "clue": "Stage 1: Survey 48 mountain blocks at night. Stage 2: Catch 1 Fire species at night.",
+        "clue": "Stages: Observe 2 Fire species in mountains -> Close duels with 2 distinct Fire moves -> Capture 1 Fire species.",
         "epilogue": "All four shrines ring the central crater like compass points.",
-        "nextAction": "Survey 48 mountain blocks at night"
+        "nextAction": "Observe 2 Fire species in mountains."
       }
     },
     {
@@ -7824,23 +8165,29 @@
       ],
       "linkedCodexId": "cv52_1ec66a1a525a2700",
       "icon": "items/item_teal_mask",
-      "scene": "",
+      "scene": "illustrations/scene_paldea_shrine",
       "difficulty": 3,
       "stages": [
         {
-          "kind": "biome_survey",
-          "target": "cherry",
+          "kind": "scan_habitat",
+          "target": "cherry:grass",
+          "count": 2,
+          "labelEs": "Observa 2 especies de Planta en bosques de cerezo",
+          "labelEn": "Observe 2 Grass species in cherry groves"
+        },
+        {
+          "kind": "evolve_species",
+          "target": "grass",
           "count": 1,
-          "labelEs": "Recorre 48 bloques en arboleda o pradera floral",
-          "labelEn": "Survey 48 blocks in cherry grove or flower meadow"
+          "labelEs": "Evoluciona 1 Pokémon de tipo Planta",
+          "labelEn": "Evolve 1 Grass-type Pokémon"
         },
         {
           "kind": "capture_condition",
           "target": "grass",
           "count": 1,
-          "filter": "dusk",
-          "labelEs": "Captura 1 Planta al atardecer",
-          "labelEn": "Catch 1 Grass species at dusk"
+          "labelEs": "Captura 1 especie de Planta",
+          "labelEn": "Capture 1 Grass species"
         }
       ],
       "reward": {
@@ -7855,16 +8202,16 @@
       "es_es": {
         "title": "La máscara turquesa",
         "story": "Una máscara festiva tallada con cristales conserva una historia mal contada.",
-        "clue": "Etapa 1: Recorre 48 bloques en arboleda o pradera floral. Etapa 2: Captura 1 Planta al atardecer.",
+        "clue": "Etapas: Observa 2 especies de Planta en bosques de cerezo → Evoluciona 1 Pokémon de tipo Planta → Captura 1 especie de Planta.",
         "epilogue": "El supuesto ogro de la montaña era en realidad un guardián solitario.",
-        "nextAction": "Recorre 48 bloques en arboleda o pradera floral"
+        "nextAction": "Observa 2 especies de Planta en bosques de cerezo."
       },
       "en_us": {
         "title": "The Teal Mask",
         "story": "A festival mask inlaid with crystals hides a misremembered tale.",
-        "clue": "Stage 1: Survey 48 blocks in cherry grove or flower meadow. Stage 2: Catch 1 Grass species at dusk.",
+        "clue": "Stages: Observe 2 Grass species in cherry groves -> Evolve 1 Grass-type Pokémon -> Capture 1 Grass species.",
         "epilogue": "The mountain ogre was a solitary guardian all along.",
-        "nextAction": "Survey 48 blocks in cherry grove or flower meadow"
+        "nextAction": "Observe 2 Grass species in cherry groves."
       }
     },
     {
@@ -7880,7 +8227,7 @@
       ],
       "linkedCodexId": "cv52_1ec66a1a525a2700",
       "icon": "items/item_teal_mask",
-      "scene": "",
+      "scene": "illustrations/scene_paldea_shrine",
       "difficulty": 3,
       "stages": [
         {
@@ -7896,6 +8243,13 @@
           "count": 2,
           "labelEs": "Gana 2 duelos llevando Planta y Agua en equipo",
           "labelEn": "Win 2 duels carrying Grass and Water"
+        },
+        {
+          "kind": "habitat_contrast",
+          "target": "cherry|mountain",
+          "count": 2,
+          "labelEs": "Registra especies en 2 hábitats distintos (cerezo y montaña)",
+          "labelEn": "Record species across 2 distinct habitats (cherry grove and mountain)"
         }
       ],
       "reward": {
@@ -7910,16 +8264,16 @@
       "es_es": {
         "title": "Danza de las cuatro máscaras",
         "story": "Turquesa, fuente, horno y cimiento cambian la afinidad elemental al vuelo.",
-        "clue": "Etapa 1: Cierra 4 victorias con 4 tipos de movimiento distintos. Etapa 2: Gana 2 duelos llevando Planta y Agua en equipo.",
+        "clue": "Etapas: Cierra 4 victorias con 4 tipos de movimiento distintos → Gana 2 duelos llevando Planta y Agua en equipo → Registra especies en 2 hábitats distintos (cerezo y montaña).",
         "epilogue": "Las cuatro máscaras honran la amistad que resistió siglos de rumores.",
-        "nextAction": "Cierra 4 victorias con 4 tipos de movimiento distintos"
+        "nextAction": "Cierra 4 victorias con 4 tipos de movimiento distintos."
       },
       "en_us": {
         "title": "Dance of Four Masks",
         "story": "Teal, wellspring, hearthflame, and cornerstone shift affinities at will.",
-        "clue": "Stage 1: Close 4 victories with 4 distinct move types. Stage 2: Win 2 duels carrying Grass and Water.",
+        "clue": "Stages: Close 4 victories with 4 distinct move types -> Win 2 duels carrying Grass and Water -> Record species across 2 distinct habitats (cherry grove and mountain).",
         "epilogue": "All four masks honor a friendship that outlasted centuries of rumor.",
-        "nextAction": "Close 4 victories with 4 distinct move types"
+        "nextAction": "Close 4 victories with 4 distinct move types."
       }
     },
     {
@@ -7935,7 +8289,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_red_chain",
-      "scene": "",
+      "scene": "illustrations/scene_paldea_shrine",
       "difficulty": 3,
       "stages": [
         {
@@ -7952,6 +8306,13 @@
           "count": 2,
           "labelEs": "Derrota 2 especies distintas con golpe supereficaz (ataque o rival Veneno)",
           "labelEn": "Defeat 2 distinct species with a super-effective hit (Poison move or foe)"
+        },
+        {
+          "kind": "evolve_species",
+          "target": "poison",
+          "count": 1,
+          "labelEs": "Evoluciona 1 Pokémon de tipo Veneno",
+          "labelEn": "Evolve 1 Poison-type Pokémon"
         }
       ],
       "reward": {
@@ -7966,16 +8327,16 @@
       "es_es": {
         "title": "Cadenas tóxicas",
         "story": "Un rastro morado une tres estatuas que ocultaban la verdad del festival.",
-        "clue": "Etapa 1: Observa o captura 3 especies Veneno distintas. Etapa 2: Derrota 2 especies distintas con golpe supereficaz (ataque o rival Veneno).",
+        "clue": "Etapas: Observa o captura 3 especies Veneno distintas → Derrota 2 especies distintas con golpe supereficaz (ataque o rival Veneno) → Evoluciona 1 Pokémon de tipo Veneno.",
         "epilogue": "El archivo de Kitakami corrige por fin la crónica del pueblo.",
-        "nextAction": "Observa o captura 3 especies Veneno distintas"
+        "nextAction": "Observa o captura 3 especies Veneno distintas."
       },
       "en_us": {
         "title": "Toxic Chains",
         "story": "A violet trail links three statues that hid the festival's truth.",
-        "clue": "Stage 1: Scan or catch 3 distinct Poison species. Stage 2: Defeat 2 distinct species with a super-effective hit (Poison move or foe).",
+        "clue": "Stages: Scan or catch 3 distinct Poison species -> Defeat 2 distinct species with a super-effective hit (Poison move or foe) -> Evolve 1 Poison-type Pokémon.",
         "epilogue": "Kitakami's archive finally sets the village chronicle straight.",
-        "nextAction": "Scan or catch 3 distinct Poison species"
+        "nextAction": "Scan or catch 3 distinct Poison species."
       }
     },
     {
@@ -7991,7 +8352,7 @@
       ],
       "linkedCodexId": "cv52_4b065ce217d80fa3",
       "icon": "structures/struct_area_zero",
-      "scene": "",
+      "scene": "illustrations/scene_paldea_crater",
       "difficulty": 3,
       "stages": [
         {
@@ -8046,7 +8407,7 @@
       ],
       "linkedCodexId": "cv52_264f1fef03e9acbc",
       "icon": "relics/relic_paldea_tera",
-      "scene": "",
+      "scene": "illustrations/scene_paldea_crater",
       "difficulty": 4,
       "stages": [
         {
@@ -8102,7 +8463,7 @@
       ],
       "linkedCodexId": "cv52_264f1fef03e9acbc",
       "icon": "portraits/portrait_paldea_terapagos",
-      "scene": "",
+      "scene": "illustrations/scene_paldea_crater",
       "difficulty": 4,
       "stages": [
         {
@@ -8158,7 +8519,7 @@
       ],
       "linkedCodexId": "",
       "icon": "structures/struct_area_zero",
-      "scene": "",
+      "scene": "illustrations/scene_paldea_shrine",
       "difficulty": 4,
       "stages": [
         {
@@ -8220,7 +8581,7 @@
       ],
       "linkedCodexId": "cv52_264f1fef03e9acbc",
       "icon": "portraits/portrait_paldea_terapagos",
-      "scene": "",
+      "scene": "illustrations/scene_paldea_shrine",
       "difficulty": 5,
       "stages": [
         {
@@ -8237,6 +8598,13 @@
           "filter": "no_faint",
           "labelEs": "Gana 3 duelos de igual nivel sin que caiga ningún aliado",
           "labelEn": "Win 3 level-matched duels without fainting"
+        },
+        {
+          "kind": "party_synergy_victory",
+          "target": "dark",
+          "count": 1,
+          "labelEs": "Gana 1 combate con 2 aliados de tipo Siniestro en tu equipo",
+          "labelEn": "Win 1 battle with 2 Dark-type allies in your party"
         }
       ],
       "reward": {
@@ -8251,16 +8619,16 @@
       "es_es": {
         "title": "Expedición: Máscaras y Teracristal",
         "story": "Une la historia de Kitakami con el tesoro oculto del Área Cero.",
-        "clue": "Etapa 1: Observa 3 especies de día y 3 de noche. Etapa 2: Gana 3 duelos de igual nivel sin que caiga ningún aliado.",
+        "clue": "Etapas: Observa 3 especies de día y 3 de noche → Gana 3 duelos de igual nivel sin que caiga ningún aliado → Gana 1 combate con 2 aliados de tipo Siniestro en tu equipo.",
         "epilogue": "Máscaras, santuarios y cristales forman un solo mapa coherente.",
-        "nextAction": "Observa 3 especies de día y 3 de noche"
+        "nextAction": "Observa 3 especies de día y 3 de noche."
       },
       "en_us": {
         "title": "Expedition: Masks and Terastal",
         "story": "Link Kitakami's masks with Area Zero's hidden treasure.",
-        "clue": "Stage 1: Observe 3 species by day and 3 at night. Stage 2: Win 3 level-matched duels without fainting.",
+        "clue": "Stages: Observe 3 species by day and 3 at night -> Win 3 level-matched duels without fainting -> Win 1 battle with 2 Dark-type allies in your party.",
         "epilogue": "Masks, shrines, and crystals align into one coherent chart.",
-        "nextAction": "Observe 3 species by day and 3 at night"
+        "nextAction": "Observe 3 species by day and 3 at night."
       }
     },
     {
@@ -8276,7 +8644,7 @@
       ],
       "linkedCodexId": "cv52_264f1fef03e9acbc",
       "icon": "badges/badge_paldea",
-      "scene": "",
+      "scene": "illustrations/scene_paldea_shrine",
       "difficulty": 5,
       "stages": [
         {
@@ -8357,7 +8725,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_red_chain",
-      "scene": "",
+      "scene": "illustrations/scene_paldea_crater",
       "difficulty": 4,
       "stages": [
         {
@@ -8414,7 +8782,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_paldea_tera",
-      "scene": "",
+      "scene": "illustrations/scene_paldea_crater",
       "difficulty": 4,
       "stages": [
         {
@@ -8462,7 +8830,7 @@
       ],
       "linkedCodexId": "cv52_264f1fef03e9acbc",
       "icon": "relics/relic_paldea_tera",
-      "scene": "",
+      "scene": "illustrations/scene_paldea_crater",
       "difficulty": 4,
       "stages": [
         {
@@ -8517,7 +8885,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_paradox_lens",
-      "scene": "",
+      "scene": "illustrations/scene_paradox_past",
       "difficulty": 2,
       "stages": [
         {
@@ -8534,6 +8902,13 @@
           "filter": "badlands",
           "labelEs": "Observa o captura 2 especies Roca en zona árida",
           "labelEn": "Scan or catch 2 Rock species in arid terrain"
+        },
+        {
+          "kind": "dual_type_survey",
+          "target": "rock|ground",
+          "count": 2,
+          "labelEs": "Registra 2 especies de tipo Roca o Tierra",
+          "labelEn": "Record 2 Rock or Ground species"
         }
       ],
       "reward": {
@@ -8548,16 +8923,16 @@
       "es_es": {
         "title": "Estratos del pasado remoto",
         "story": "Rocas rojizas conservan impresiones de escamas y plumas primitivas.",
-        "clue": "Etapa 1: Explora 48 bloques en estratos antiguos áridos. Etapa 2: Observa o captura 2 especies Roca en zona árida.",
+        "clue": "Etapas: Explora 48 bloques en estratos antiguos áridos → Observa o captura 2 especies Roca en zona árida → Registra 2 especies de tipo Roca o Tierra.",
         "epilogue": "La columna del pasado se abre con rasgos salvajes y orgánicos.",
-        "nextAction": "Explora 48 bloques en estratos antiguos áridos"
+        "nextAction": "Explora 48 bloques en estratos antiguos áridos."
       },
       "en_us": {
         "title": "Strata of the Distant Past",
         "story": "Crimson stone preserves imprints of primal scales and plumes.",
-        "clue": "Stage 1: Survey 48 blocks in ancient arid strata. Stage 2: Scan or catch 2 Rock species in arid terrain.",
+        "clue": "Stages: Survey 48 blocks in ancient arid strata -> Scan or catch 2 Rock species in arid terrain -> Record 2 Rock or Ground species.",
         "epilogue": "The ancient branch opens with untamed organic traits.",
-        "nextAction": "Survey 48 blocks in ancient arid strata"
+        "nextAction": "Survey 48 blocks in ancient arid strata."
       }
     },
     {
@@ -8573,7 +8948,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_paradox_lens",
-      "scene": "",
+      "scene": "illustrations/scene_paradox_future",
       "difficulty": 3,
       "stages": [
         {
@@ -8629,7 +9004,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_paradox_disk",
-      "scene": "",
+      "scene": "illustrations/scene_paradox_future",
       "difficulty": 2,
       "stages": [
         {
@@ -8647,6 +9022,13 @@
           "filter": "mountain",
           "labelEs": "Observa o captura 2 especies Acero en montaña",
           "labelEn": "Scan or catch 2 Steel species in mountains"
+        },
+        {
+          "kind": "super_effective_hit",
+          "target": "steel",
+          "count": 2,
+          "labelEs": "Derrota 2 especies distintas con golpes supereficaces de tipo Acero",
+          "labelEn": "Defeat 2 distinct species with super-effective Steel-type hits"
         }
       ],
       "reward": {
@@ -8661,16 +9043,16 @@
       "es_es": {
         "title": "Telemetría del futuro lejano",
         "story": "Destellos metálicos pulsan con precisión geométrica en la altura.",
-        "clue": "Etapa 1: Explora 48 bloques de montaña durante la noche. Etapa 2: Observa o captura 2 especies Acero en montaña.",
+        "clue": "Etapas: Explora 48 bloques de montaña durante la noche → Observa o captura 2 especies Acero en montaña → Derrota 2 especies distintas con golpes supereficaces de tipo Acero.",
         "epilogue": "La columna del futuro responde con aleaciones ligeras y luz fría.",
-        "nextAction": "Explora 48 bloques de montaña durante la noche"
+        "nextAction": "Explora 48 bloques de montaña durante la noche."
       },
       "en_us": {
         "title": "Telemetry of the Far Future",
         "story": "Metallic glints pulse with geometric precision along high peaks.",
-        "clue": "Stage 1: Survey 48 mountain blocks at night. Stage 2: Scan or catch 2 Steel species in mountains.",
+        "clue": "Stages: Survey 48 mountain blocks at night -> Scan or catch 2 Steel species in mountains -> Defeat 2 distinct species with super-effective Steel-type hits.",
         "epilogue": "The future branch answers with light alloys and cool luminescence.",
-        "nextAction": "Survey 48 mountain blocks at night"
+        "nextAction": "Survey 48 mountain blocks at night."
       }
     },
     {
@@ -8686,7 +9068,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_paradox_disk",
-      "scene": "",
+      "scene": "illustrations/scene_paradox_future",
       "difficulty": 3,
       "stages": [
         {
@@ -8703,6 +9085,13 @@
           "filter": "night",
           "labelEs": "Derrota 2 especies distintas con golpe supereficaz (ataque o rival Eléctrico) de noche",
           "labelEn": "Defeat 2 distinct species with a super-effective hit (Electric move or foe) at night"
+        },
+        {
+          "kind": "weather_time_study",
+          "target": "day|clear:fire",
+          "count": 1,
+          "labelEs": "Registra 1 especie de tipo Fuego en día despejado",
+          "labelEn": "Record 1 Fire-type species on a clear day"
         }
       ],
       "reward": {
@@ -8717,16 +9106,16 @@
       "es_es": {
         "title": "Calor solar frente a impulso eléctrico",
         "story": "Contrasta la combustión orgánica con la descarga regulada de circuitos.",
-        "clue": "Etapa 1: Contrasta 2 especies Fuego (pasado) con 2 Eléctricas (futuro). Etapa 2: Derrota 2 especies distintas con golpe supereficaz (ataque o rival Eléctrico) de noche.",
+        "clue": "Etapas: Contrasta 2 especies Fuego (pasado) con 2 Eléctricas (futuro) → Derrota 2 especies distintas con golpe supereficaz (ataque o rival Eléctrico) de noche → Registra 1 especie de tipo Fuego en día despejado.",
         "epilogue": "Ambos diseños optimizan el mismo nicho energético por vías opuestas.",
-        "nextAction": "Contrasta 2 especies Fuego (pasado) con 2 Eléctricas (futuro)"
+        "nextAction": "Contrasta 2 especies Fuego (pasado) con 2 Eléctricas (futuro)."
       },
       "en_us": {
         "title": "Solar Heat vs. Electric Drive",
         "story": "Contrast organic combustion against regulated circuit discharges.",
-        "clue": "Stage 1: Compare 2 Fire (past) with 2 Electric (future) species. Stage 2: Defeat 2 distinct species with a super-effective hit (Electric move or foe) at night.",
+        "clue": "Stages: Compare 2 Fire (past) with 2 Electric (future) species -> Defeat 2 distinct species with a super-effective hit (Electric move or foe) at night -> Record 1 Fire-type species on a clear day.",
         "epilogue": "Both designs solve the same energy niche through opposite paths.",
-        "nextAction": "Compare 2 Fire (past) with 2 Electric (future) species"
+        "nextAction": "Compare 2 Fire (past) with 2 Electric (future) species."
       }
     },
     {
@@ -8742,7 +9131,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_amber_fossil",
-      "scene": "",
+      "scene": "illustrations/scene_paradox_past",
       "difficulty": 3,
       "stages": [
         {
@@ -8760,6 +9149,13 @@
           "filter": "jungle",
           "labelEs": "Registra 2 especies Planta de tipo doble en jungla",
           "labelEn": "Log 2 dual-type Grass species in jungle"
+        },
+        {
+          "kind": "party_synergy_victory",
+          "target": "grass",
+          "count": 1,
+          "labelEs": "Gana 1 combate con 2 aliados de tipo Planta en tu equipo",
+          "labelEn": "Win 1 battle with 2 Grass-type allies in your party"
         }
       ],
       "reward": {
@@ -8774,16 +9170,16 @@
       "es_es": {
         "title": "Esporas del cretácico",
         "story": "Hongos y hojas gigantes prosperaban bajo atmósferas más cálidas.",
-        "clue": "Etapa 1: Explora 48 bloques de jungla con cielo despejado. Etapa 2: Registra 2 especies Planta de tipo doble en jungla.",
+        "clue": "Etapas: Explora 48 bloques de jungla con cielo despejado → Registra 2 especies Planta de tipo doble en jungla → Gana 1 combate con 2 aliados de tipo Planta en tu equipo.",
         "epilogue": "Las muestras botánicas completan el perfil ecológico del pasado.",
-        "nextAction": "Explora 48 bloques de jungla con cielo despejado"
+        "nextAction": "Explora 48 bloques de jungla con cielo despejado."
       },
       "en_us": {
         "title": "Cretaceous Spores",
         "story": "Giant fungi and fronds thrived under warmer ancient skies.",
-        "clue": "Stage 1: Survey 48 jungle blocks in clear weather. Stage 2: Log 2 dual-type Grass species in jungle.",
+        "clue": "Stages: Survey 48 jungle blocks in clear weather -> Log 2 dual-type Grass species in jungle -> Win 1 battle with 2 Grass-type allies in your party.",
         "epilogue": "Botanical samples round out the past ecological profile.",
-        "nextAction": "Survey 48 jungle blocks in clear weather"
+        "nextAction": "Survey 48 jungle blocks in clear weather."
       }
     },
     {
@@ -8799,24 +9195,29 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_frost_feather",
-      "scene": "",
+      "scene": "illustrations/scene_paradox_future",
       "difficulty": 3,
       "stages": [
         {
-          "kind": "biome_survey",
-          "target": "snowy",
+          "kind": "multi_era_compare",
+          "target": "ice|water",
+          "count": 2,
+          "labelEs": "Compara 2 especies de Hielo y Agua de eras distintas",
+          "labelEn": "Compare 2 Ice and Water species across eras"
+        },
+        {
+          "kind": "level_matched_duel",
+          "target": "ice",
           "count": 1,
-          "filter": "night",
-          "labelEs": "Explora 48 bloques nevados durante la noche",
-          "labelEn": "Survey 48 snowy blocks at night"
+          "labelEs": "Gana 1 duelo igualado con equipo de Hielo",
+          "labelEn": "Win 1 level-matched duel with an Ice ally"
         },
         {
           "kind": "capture_condition",
           "target": "ice",
           "count": 1,
-          "filter": "night",
-          "labelEs": "Captura 1 especie Hielo de noche",
-          "labelEn": "Catch 1 Ice species at night"
+          "labelEs": "Captura 1 especie de Hielo",
+          "labelEn": "Capture 1 Ice species"
         }
       ],
       "reward": {
@@ -8831,16 +9232,16 @@
       "es_es": {
         "title": "Criogenia de precisión",
         "story": "Un depósito helado mantiene temperaturas constantes sin escarcha irregular.",
-        "clue": "Etapa 1: Explora 48 bloques nevados durante la noche. Etapa 2: Captura 1 especie Hielo de noche.",
+        "clue": "Etapas: Compara 2 especies de Hielo y Agua de eras distintas → Gana 1 duelo igualado con equipo de Hielo → Captura 1 especie de Hielo.",
         "epilogue": "La ingeniería térmica del futuro imita a la naturaleza con líneas exactas.",
-        "nextAction": "Explora 48 bloques nevados durante la noche"
+        "nextAction": "Compara 2 especies de Hielo y Agua de eras distintas."
       },
       "en_us": {
         "title": "Precision Cryogenics",
         "story": "A frosted canister holds steady temperatures without jagged rime.",
-        "clue": "Stage 1: Survey 48 snowy blocks at night. Stage 2: Catch 1 Ice species at night.",
+        "clue": "Stages: Compare 2 Ice and Water species across eras -> Win 1 level-matched duel with an Ice ally -> Capture 1 Ice species.",
         "epilogue": "Future thermal engineering mirrors nature with clean geometry.",
-        "nextAction": "Survey 48 snowy blocks at night"
+        "nextAction": "Compare 2 Ice and Water species across eras."
       }
     },
     {
@@ -8856,7 +9257,7 @@
       ],
       "linkedCodexId": "cv52_0c40fe0242f0a093",
       "icon": "relics/relic_paradox_lens",
-      "scene": "",
+      "scene": "illustrations/scene_paradox_past",
       "difficulty": 4,
       "stages": [
         {
@@ -8873,6 +9274,13 @@
           "filter": "dusk",
           "labelEs": "Captura 1 Siniestro al atardecer",
           "labelEn": "Catch 1 Dark species at dusk"
+        },
+        {
+          "kind": "distinct_move_finisher",
+          "target": "dark",
+          "count": 2,
+          "labelEs": "Cierra duelos con 2 movimientos de tipo Siniestro distintos",
+          "labelEn": "Close duels with 2 distinct Dark-type moves"
         }
       ],
       "reward": {
@@ -8887,16 +9295,16 @@
       "es_es": {
         "title": "Alas de la luna rugiente",
         "story": "Un depredador alado ancestral dominaba los cielos crepusculares.",
-        "clue": "Etapa 1: Gana 2 duelos llevando Dragón y Siniestro en equipo. Etapa 2: Captura 1 Siniestro al atardecer.",
+        "clue": "Etapas: Gana 2 duelos llevando Dragón y Siniestro en equipo → Captura 1 Siniestro al atardecer → Cierra duelos con 2 movimientos de tipo Siniestro distintos.",
         "epilogue": "La silueta creciente cierra la rama de estudios del pasado.",
-        "nextAction": "Gana 2 duelos llevando Dragón y Siniestro en equipo"
+        "nextAction": "Gana 2 duelos llevando Dragón y Siniestro en equipo."
       },
       "en_us": {
         "title": "Wings of the Roaring Moon",
         "story": "An ancestral winged predator ruled the twilight skies.",
-        "clue": "Stage 1: Win 2 duels carrying Dragon and Dark. Stage 2: Catch 1 Dark species at dusk.",
+        "clue": "Stages: Win 2 duels carrying Dragon and Dark -> Catch 1 Dark species at dusk -> Close duels with 2 distinct Dark-type moves.",
         "epilogue": "The crescent silhouette closes the ancient study branch.",
-        "nextAction": "Win 2 duels carrying Dragon and Dark"
+        "nextAction": "Win 2 duels carrying Dragon and Dark."
       }
     },
     {
@@ -8912,7 +9320,7 @@
       ],
       "linkedCodexId": "cv52_53bc6608f831bd71",
       "icon": "items/item_paradox_disk",
-      "scene": "",
+      "scene": "illustrations/scene_paradox_future",
       "difficulty": 4,
       "stages": [
         {
@@ -8968,7 +9376,7 @@
       ],
       "linkedCodexId": "",
       "icon": "structures/struct_area_zero",
-      "scene": "",
+      "scene": "illustrations/scene_paradox_past",
       "difficulty": 4,
       "stages": [
         {
@@ -9023,7 +9431,7 @@
       ],
       "linkedCodexId": "",
       "icon": "portraits/portrait_paradox_chrono",
-      "scene": "",
+      "scene": "illustrations/scene_paradox_past",
       "difficulty": 4,
       "stages": [
         {
@@ -9079,7 +9487,7 @@
       ],
       "linkedCodexId": "cv52_0c40fe0242f0a093",
       "icon": "relics/relic_paradox_lens",
-      "scene": "",
+      "scene": "illustrations/scene_paradox_past",
       "difficulty": 5,
       "stages": [
         {
@@ -9141,7 +9549,7 @@
       ],
       "linkedCodexId": "cv52_53bc6608f831bd71",
       "icon": "portraits/portrait_paradox_chrono",
-      "scene": "",
+      "scene": "illustrations/scene_paradox_future",
       "difficulty": 5,
       "stages": [
         {
@@ -9204,7 +9612,7 @@
       ],
       "linkedCodexId": "cv52_0c40fe0242f0a093",
       "icon": "badges/badge_paradox",
-      "scene": "",
+      "scene": "illustrations/scene_paradox_future",
       "difficulty": 5,
       "stages": [
         {
@@ -9285,7 +9693,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_paradox_lens",
-      "scene": "",
+      "scene": "illustrations/scene_paradox_past",
       "difficulty": 4,
       "stages": [
         {
@@ -9340,7 +9748,7 @@
       ],
       "linkedCodexId": "",
       "icon": "items/item_paradox_disk",
-      "scene": "",
+      "scene": "illustrations/scene_paradox_future",
       "difficulty": 4,
       "stages": [
         {
@@ -9395,7 +9803,7 @@
       ],
       "linkedCodexId": "",
       "icon": "relics/relic_atlas_seal",
-      "scene": "",
+      "scene": "illustrations/scene_paradox_past",
       "difficulty": 5,
       "stages": [
         {

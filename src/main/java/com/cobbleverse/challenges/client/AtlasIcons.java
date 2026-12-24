@@ -536,38 +536,7 @@ final class AtlasIcons {
         boolean drawn = false;
 
         // 1. Live 3D Cobblemon profile portrait positioned matching Cobblemon's ModelWidget (top-centered!)
-        if (e.pokemon != null && !liveRenderDisabled) {
-            try {
-                Identifier spId = e.pokemon.getSpecies().getResourceIdentifier();
-                poseState.setCurrentAspects(e.pokemon.getAspects());
-                boolean modelPresent = VaryingModelRepository.INSTANCE.getPoser(spId, poseState) != null;
-                if (modelPresent) {
-                    ctx.enableScissor(x + 1, y + 1, x + size - 1, y + size - 1);
-                    var matrices = ctx.getMatrices();
-                    matrices.push();
-                    // Cobblemon's ModelWidget translates to (centerX, topY + offsetY) because drawProfilePokemon
-                    // draws the model downward from the origin using PROFILE profileTranslation/scale!
-                    double topOffset = pad + Math.max(2.0, inner * 0.08);
-                    matrices.translate(x + size * 0.5, y + topOffset + pose.offsetY(), 50.0);
-                    float scale = Math.max(12.0F, inner * 0.44F * pose.scale());
-                    Quaternionf rotation = new Quaternionf().rotationXYZ(
-                        (float) Math.toRadians(13.0),
-                        (float) Math.toRadians(35.0 + pose.yawDegrees()),
-                        0.0F
-                    );
-                    PokemonGuiUtilsKt.drawProfilePokemon(
-                        e.pokemon, matrices, rotation, PoseType.PROFILE, poseState,
-                        delta, scale, ProfileTransformType.PROFILE, true,
-                        1.0F, 1.0F, 1.0F, 1.0F, 0.0F, 0.0F, 15728880);
-                    matrices.pop();
-                    ctx.disableScissor();
-                    drawn = true;
-                }
-            } catch (Throwable failed) {
-                try { ctx.disableScissor(); } catch (Throwable ignored) {}
-                drawn = false;
-            }
-        }
+        drawn = drawLive3DModel(ctx, e, x, y, size, pad, inner, delta, pose);
 
         // 2. Crisp original 2D fallback (structure / item / regional emblem — NEVER leave box empty!)
         if (!drawn) {
@@ -591,6 +560,56 @@ final class AtlasIcons {
             drawShinyEmblem(ctx, x + size - 9, y + 3);
         }
         return drawn;
+    }
+
+    /**
+     * Renders ONLY the live 3D Cobblemon model transparently over an existing 128x128 scene backdrop.
+     * Returns false when the species is unimplemented or has no registered poser, leaving the caller's scene intact.
+     */
+    boolean drawLive3DOverlay(DrawContext ctx, String quest, int x, int y, int size, float delta,
+                              long elapsedMs, boolean reducedMotion) {
+        Entry e = byQuest.get(quest);
+        if (e == null || e.pokemon == null || liveRenderDisabled || size < 16) return false;
+        CodexGuide.Pose pose = CodexGuide.portrait(elapsedMs, reducedMotion);
+        boolean drawn = drawLive3DModel(ctx, e, x, y, size, 2, size - 4, delta, pose);
+        if (drawn && e.shiny) {
+            drawShinyEmblem(ctx, x + size - 9, y + 3);
+        }
+        return drawn;
+    }
+
+    private boolean drawLive3DModel(DrawContext ctx, Entry e, int x, int y, int size, int pad, int inner,
+                                    float delta, CodexGuide.Pose pose) {
+        if (e.pokemon == null || liveRenderDisabled) return false;
+        try {
+            Identifier spId = e.pokemon.getSpecies().getResourceIdentifier();
+            poseState.setCurrentAspects(e.pokemon.getAspects());
+            boolean modelPresent = VaryingModelRepository.INSTANCE.getPoser(spId, poseState) != null;
+            if (!modelPresent) return false;
+            ctx.enableScissor(x + 1, y + 1, x + size - 1, y + size - 1);
+            var matrices = ctx.getMatrices();
+            matrices.push();
+            // Cobblemon's ModelWidget translates to (centerX, topY + offsetY) because drawProfilePokemon
+            // draws the model downward from the origin using PROFILE profileTranslation/scale!
+            double topOffset = pad + Math.max(2.0, inner * 0.08);
+            matrices.translate(x + size * 0.5, y + topOffset + pose.offsetY(), 50.0);
+            float scale = Math.max(12.0F, inner * 0.44F * pose.scale());
+            Quaternionf rotation = new Quaternionf().rotationXYZ(
+                (float) Math.toRadians(13.0),
+                (float) Math.toRadians(35.0 + pose.yawDegrees()),
+                0.0F
+            );
+            PokemonGuiUtilsKt.drawProfilePokemon(
+                e.pokemon, matrices, rotation, PoseType.PROFILE, poseState,
+                delta, scale, ProfileTransformType.PROFILE, true,
+                1.0F, 1.0F, 1.0F, 1.0F, 0.0F, 0.0F, 15728880);
+            matrices.pop();
+            ctx.disableScissor();
+            return true;
+        } catch (Throwable failed) {
+            try { ctx.disableScissor(); } catch (Throwable ignored) {}
+            return false;
+        }
     }
 
     static void drawShinyEmblem(DrawContext ctx, int x, int y) {

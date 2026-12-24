@@ -294,4 +294,77 @@ final class Chronicles142Test {
             assertNotNull(Chronicles142Test.class.getResource(res), "Missing fallback PNG for annex mission " + id + ": " + res);
         }
     }
+
+    // -------------------------------------------------------------------------
+    // Phase 2 Art Pack & Dimensions: original frame, 160/160 128x128 scenes, 32x32 icons, 48x48 relics
+    // -------------------------------------------------------------------------
+    @Test
+    void phase2OwnArtAssetsHaveExactDimensionsAndFull160SceneCoverage() throws Exception {
+        // 1. Original Atlas Pokédex frame (replaces cobblemon:textures/gui/pokedex/pokedex_base_red.png)
+        var frameUrl = Chronicles142Test.class.getResource("/assets/cobbleverse_challenges/textures/gui/atlas_frame.png");
+        assertNotNull(frameUrl, "Missing original atlas_frame.png");
+        var frameImg = javax.imageio.ImageIO.read(frameUrl);
+        assertEquals(345, frameImg.getWidth());
+        assertEquals(207, frameImg.getHeight());
+
+        // 2. All 160 Chronicles have an assigned 128x128 scene PNG AND a valid icon PNG
+        ChronicleCatalog cat = ChronicleCatalog.loadBundled();
+        assertEquals(160, cat.entries().size());
+        java.util.Set<String> checkedScenes = new java.util.HashSet<>();
+        java.util.Set<String> checkedIcons = new java.util.HashSet<>();
+        for (Entry e : cat.entries()) {
+            assertNotNull(e.scene(), "Null scene on " + e.id());
+            assertFalse(e.scene().isBlank(), "Empty scene on " + e.id());
+            if (checkedScenes.add(e.scene())) {
+                String res = "/assets/cobbleverse_challenges/textures/gui/chronicles/" + e.scene() + ".png";
+                var url = Chronicles142Test.class.getResource(res);
+                assertNotNull(url, "Missing scene PNG for " + e.id() + ": " + res);
+                var img = javax.imageio.ImageIO.read(url);
+                assertEquals(128, img.getWidth(), "Scene width must be 128: " + res);
+                assertEquals(128, img.getHeight(), "Scene height must be 128: " + res);
+            }
+            if (checkedIcons.add(e.icon())) {
+                String res = "/assets/cobbleverse_challenges/textures/gui/chronicles/" + e.icon() + ".png";
+                var url = Chronicles142Test.class.getResource(res);
+                assertNotNull(url, "Missing icon PNG for " + e.id() + ": " + res);
+                var img = javax.imageio.ImageIO.read(url);
+                if (e.icon().startsWith("items/")) {
+                    assertEquals(32, img.getWidth(), "Item icon must be 32x32: " + res);
+                    assertEquals(32, img.getHeight(), "Item icon must be 32x32: " + res);
+                } else if (e.icon().startsWith("relics/")) {
+                    assertEquals(48, img.getWidth(), "Relic icon must be 48x48: " + res);
+                    assertEquals(48, img.getHeight(), "Relic icon must be 48x48: " + res);
+                }
+            }
+        }
+        assertTrue(checkedScenes.size() >= 20, "Expected at least 20 distinct 128x128 scenes, got " + checkedScenes.size());
+    }
+
+    // -------------------------------------------------------------------------
+    // Phase 3 Variety: >= 75 three-stage chronicles, 0 (biome_survey + capture_condition) 2-stage clones, 96,200 CD intact
+    // -------------------------------------------------------------------------
+    @Test
+    void phase3ChronicleVarietyEliminatesRepeatedTwoStageBoilerplateAndPreservesEconomy() throws Exception {
+        ChronicleCatalog cat = ChronicleCatalog.loadBundled();
+        int threeStage = 0;
+        int biomeCaptureTwoStage = 0;
+        int totalCd = 0;
+        java.util.Set<String> stageSigs = new java.util.HashSet<>();
+        for (Entry e : cat.entries()) {
+            totalCd += e.reward() == null ? 0 : e.reward().cobbleDollars();
+            var stages = e.safeStages();
+            if (stages.size() >= 3) threeStage++;
+            if (stages.size() == 2
+                && "biome_survey".equals(stages.get(0).kind())
+                && "capture_condition".equals(stages.get(1).kind())) {
+                biomeCaptureTwoStage++;
+            }
+            StringBuilder sig = new StringBuilder();
+            for (var s : stages) sig.append(s.kind()).append('|').append(s.target()).append('|').append(s.safeCount()).append(';');
+            assertTrue(stageSigs.add(sig.toString()), "Duplicate stage signature on " + e.id() + ": " + sig);
+        }
+        assertTrue(threeStage >= 75, "Expected >= 75 three-stage Chronicles, got " + threeStage);
+        assertEquals(0, biomeCaptureTwoStage, "All 11 biome_survey+capture_condition boilerplate pairs must be reworked");
+        assertEquals(96200, totalCd, "Total Chronicles economy must remain exactly 96,200 CD");
+    }
 }

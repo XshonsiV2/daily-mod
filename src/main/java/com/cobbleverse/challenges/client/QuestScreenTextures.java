@@ -12,7 +12,7 @@ final class QuestScreenTextures {
 
     private static final int ATLAS_SIZE = 64;
     private static final Identifier ATLAS = Identifier.of("cobbleverse_challenges", "textures/gui/quest_icons.png");
-    private static final Identifier FRAME = Identifier.of("cobblemon", "textures/gui/pokedex/pokedex_base_red.png");
+    private static final Identifier FRAME = Identifier.of("cobbleverse_challenges", "textures/gui/atlas_frame.png");
     private static final int FRAME_WIDTH = 345;
     private static final int FRAME_HEIGHT = 207;
     private static final int FRAME_EDGE = 20;
