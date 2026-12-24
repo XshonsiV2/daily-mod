@@ -6606,5 +6606,22 @@
   "screen.cobbleverse_challenges.legends_reason.missing_fossil": "No registered fossil recipe produces %s on this server",
   "screen.cobbleverse_challenges.legends_reason.missing_biome": "Biome %s is not generated in loaded dimensions",
   "screen.cobbleverse_challenges.legends_reason.unverified_structure": "Structure %s could not be verified as reachable",
-  "screen.cobbleverse_challenges.legends_reason.alt_disabled": "Original route missing (alternative expeditions disabled in legends.json)"
+  "screen.cobbleverse_challenges.legends_reason.alt_disabled": "Original route missing (alternative expeditions disabled in legends.json)",
+  "screen.cobbleverse_challenges.chronicle_tab_codex": "Codex (294)",
+  "screen.cobbleverse_challenges.chronicle_tab_chronicles": "Chronicles (160)",
+  "screen.cobbleverse_challenges.chronicle_tab_archive": "Archive",
+  "screen.cobbleverse_challenges.chronicle_stats_bar": "Region %s/%s · Total %s/%s · Secrets %s/%s",
+  "screen.cobbleverse_challenges.chronicle_secret_locked": "Hidden Secret",
+  "screen.cobbleverse_challenges.chronicle_secret_hint": "Unlock prerequisite investigations to reveal this secret.",
+  "screen.cobbleverse_challenges.chronicle_clue_label": "Field Clue",
+  "screen.cobbleverse_challenges.chronicle_stages_label": "Stages (%s/%s)",
+  "screen.cobbleverse_challenges.chronicle_epilogue_label": "Resolution",
+  "screen.cobbleverse_challenges.chronicle_reward_label": "Reward: %s CobbleDollars + items",
+  "screen.cobbleverse_challenges.chronicle_open_codex_link": "View Codex Entry",
+  "screen.cobbleverse_challenges.chronicle_archive_codex": "Legendary Codex: %s/%s · ★ Shiny %s/%s",
+  "screen.cobbleverse_challenges.chronicle_archive_chronicles": "Legendary Chronicles: %s/%s · Secrets %s/%s",
+  "screen.cobbleverse_challenges.chronicle_titles_heading": "Titles & Master Seal",
+  "screen.cobbleverse_challenges.chronicle_regions_heading": "Regional Progress & Badges",
+  "screen.cobbleverse_challenges.chronicle_history_heading": "Completion History",
+  "screen.cobbleverse_challenges.chronicle_history_empty": "No chronicles completed yet."
 }
