@@ -46,7 +46,11 @@ final class LegendsCodexView {
     private static final State[] STATE_CYCLE = {null, State.ACTIVE, State.DONE, State.LOCKED, State.UNAVAILABLE};
     private static final String[] TIER_CYCLE = {"", "easy", "normal", "hard", "elite"};
 
+    private enum Section { CODEX, CHRONICLES, ARCHIVE }
+
     private final Deque<String> detailStack = new ArrayDeque<>();
+    private final ChroniclesView chroniclesView = new ChroniclesView();
+    private Section section = Section.CODEX;
     private boolean mapMode;
     private boolean reducedMotion;
     private int chapterFilter = -1; // -1 = All regions (List), 0..9 = specific region
@@ -94,14 +98,33 @@ final class LegendsCodexView {
 
     void reset() {
         detailStack.clear();
+        chroniclesView.reset();
         searchFocused = false;
         draggingMap = false;
         detailScroll = 0;
         builtDetailId = null;
     }
 
-    boolean inDetail() { return !detailStack.isEmpty(); }
-    boolean isSearchFocused() { return searchFocused && !inDetail() && !mapMode; }
+    boolean inDetail() {
+        return section == Section.CHRONICLES ? chroniclesView.inDetail() : !detailStack.isEmpty();
+    }
+
+    boolean isSearchFocused() {
+        if (section == Section.CHRONICLES) return chroniclesView.isSearchFocused();
+        if (section == Section.ARCHIVE) return false;
+        return searchFocused && !inDetail() && !mapMode;
+    }
+
+    private Rect subTabRect(Rect area, int idx) {
+        int third = (area.width() - 4) / 3;
+        int l = area.left() + idx * (third + 2);
+        int r = idx == 2 ? area.right() : l + third;
+        return new Rect(l, area.top(), r, area.top() + 15);
+    }
+
+    private Rect innerArea(Rect area) {
+        return new Rect(area.left(), area.top() + 18, area.right(), area.bottom());
+    }
 
     void refresh(Host host) {
         AtlasCatalog catalog = ClientAtlasState.catalog();
@@ -331,15 +354,29 @@ final class LegendsCodexView {
     // -------------------------------------------------------------------------
 
     void render(DrawContext ctx, Rect area, Rect scrollbarTrack, int mouseX, int mouseY, float delta, Host host) {
-        if (inDetail()) {
-            renderDetail(ctx, area, scrollbarTrack, mouseX, mouseY, delta, host);
+        TextRenderer font = host.font();
+        drawButton(ctx, font, subTabRect(area, 0), translate("chronicle_tab_codex"), true, section == Section.CODEX, mouseX, mouseY);
+        drawButton(ctx, font, subTabRect(area, 1), translate("chronicle_tab_chronicles"), true, section == Section.CHRONICLES, mouseX, mouseY);
+        drawButton(ctx, font, subTabRect(area, 2), translate("chronicle_tab_archive"), true, section == Section.ARCHIVE, mouseX, mouseY);
+
+        Rect inner = innerArea(area);
+        if (section == Section.CHRONICLES) {
+            chroniclesView.renderChronicles(ctx, inner, mouseX, mouseY, reducedMotion, host);
             return;
         }
-        renderChrome(ctx, area, mouseX, mouseY, host);
+        if (section == Section.ARCHIVE) {
+            chroniclesView.renderArchive(ctx, inner, mouseX, mouseY, host);
+            return;
+        }
+        if (!detailStack.isEmpty()) {
+            renderDetail(ctx, inner, scrollbarTrack, mouseX, mouseY, delta, host);
+            return;
+        }
+        renderChrome(ctx, inner, mouseX, mouseY, host);
         if (mapMode) {
-            renderMap(ctx, area, scrollbarTrack, mouseX, mouseY, host);
+            renderMap(ctx, inner, scrollbarTrack, mouseX, mouseY, host);
         } else {
-            renderList(ctx, area, scrollbarTrack, mouseX, mouseY, host);
+            renderList(ctx, inner, scrollbarTrack, mouseX, mouseY, host);
         }
     }
 
@@ -929,12 +966,35 @@ final class LegendsCodexView {
     // -------------------------------------------------------------------------
 
     boolean mouseClicked(double mx, double my, int button, Rect area, Host host) {
+        if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT && button != GLFW.GLFW_MOUSE_BUTTON_RIGHT) return false;
+        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+            if (subTabRect(area, 0).contains(mx, my)) { section = Section.CODEX; host.playClick(); return true; }
+            if (subTabRect(area, 1).contains(mx, my)) { section = Section.CHRONICLES; host.playClick(); return true; }
+            if (subTabRect(area, 2).contains(mx, my)) { section = Section.ARCHIVE; host.playClick(); return true; }
+        }
+        Rect inner = innerArea(area);
+        if (section != Section.CODEX) {
+            if (button == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
+                if (section == Section.CHRONICLES && chroniclesView.inDetail()) {
+                    chroniclesView.reset();
+                    host.playClick();
+                } else {
+                    section = Section.CODEX;
+                    host.playClick();
+                }
+                return true;
+            }
+            return chroniclesView.mouseClicked(mx, my, button, inner, section == Section.ARCHIVE, host, codexId -> {
+                section = Section.CODEX;
+                openDetail(codexId, host);
+            });
+        }
+        area = inner;
         if (button == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
-            if (inDetail()) popDetail(host);
+            if (!detailStack.isEmpty()) popDetail(host);
             else host.closeCodex();
             return true;
         }
-        if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT) return false;
 
         if (motionButton(area).contains(mx, my)) {
             reducedMotion = !reducedMotion;
@@ -1119,7 +1179,11 @@ final class LegendsCodexView {
     }
 
     boolean mouseDragged(double mx, double my, int button, Rect area, Host host) {
-        if (!mapMode || inDetail() || !draggingMap || button != GLFW.GLFW_MOUSE_BUTTON_LEFT) return false;
+        Rect inner = innerArea(area);
+        if (section == Section.CHRONICLES) return chroniclesView.mouseDragged(mx, my, button, inner);
+        if (section != Section.CODEX) return false;
+        area = inner;
+        if (!mapMode || !detailStack.isEmpty() || !draggingMap || button != GLFW.GLFW_MOUSE_BUTTON_LEFT) return false;
         double dx = mx - dragStartX;
         double dy = my - dragStartY;
         if (dx * dx + dy * dy > 16.0) mapDraggedMoved = true;
@@ -1129,9 +1193,13 @@ final class LegendsCodexView {
     }
 
     boolean mouseReleased(double mx, double my, int button, Rect area, Host host) {
+        Rect inner = innerArea(area);
+        if (section == Section.CHRONICLES) return chroniclesView.mouseReleased(mx, my, button, inner, host);
+        if (section != Section.CODEX) return false;
+        area = inner;
         if (!draggingMap || button != GLFW.GLFW_MOUSE_BUTTON_LEFT) return false;
         draggingMap = false;
-        if (mapMode && !inDetail() && !mapDraggedMoved) {
+        if (mapMode && detailStack.isEmpty() && !mapDraggedMoved) {
             Rect vp = listViewport(area, host);
             if (vp.contains(mx, my)) {
                 for (Slot slot : mapSlots) {
@@ -1147,8 +1215,38 @@ final class LegendsCodexView {
         return true;
     }
 
+    boolean mouseScrolled(double mx, double my, double verticalAmount, boolean shiftDown, Rect area, Host host) {
+        Rect inner = innerArea(area);
+        if (section != Section.CODEX) {
+            return chroniclesView.mouseScrolled(mx, my, verticalAmount, inner, section == Section.ARCHIVE);
+        }
+        if (shiftDown && verticalAmount != 0) {
+            scrollMapX(-(int) Math.round(verticalAmount * 36), inner, host);
+        } else if (verticalAmount != 0) {
+            setScroll(scroll() - (int) Math.round(verticalAmount * 29), inner, host);
+        }
+        return true;
+    }
+
     boolean keyPressed(int keyCode, Rect area, Host host) {
-        if (searchFocused && !inDetail() && !mapMode) {
+        Rect inner = innerArea(area);
+        if (section == Section.CHRONICLES) {
+            if (chroniclesView.keyPressed(keyCode, inner, host)) return true;
+            if (keyCode == GLFW.GLFW_KEY_ESCAPE || keyCode == GLFW.GLFW_KEY_BACKSPACE) {
+                host.closeCodex();
+                return true;
+            }
+            return false;
+        }
+        if (section == Section.ARCHIVE) {
+            if (keyCode == GLFW.GLFW_KEY_ESCAPE || keyCode == GLFW.GLFW_KEY_BACKSPACE) {
+                host.closeCodex();
+                return true;
+            }
+            return false;
+        }
+        area = inner;
+        if (searchFocused && detailStack.isEmpty() && !mapMode) {
             if (keyCode == GLFW.GLFW_KEY_ESCAPE) { searchFocused = false; return true; }
             if (keyCode == GLFW.GLFW_KEY_BACKSPACE) {
                 if (!searchQuery.isEmpty()) {
@@ -1162,11 +1260,11 @@ final class LegendsCodexView {
             return true;
         }
         if (keyCode == GLFW.GLFW_KEY_ESCAPE || keyCode == GLFW.GLFW_KEY_BACKSPACE) {
-            if (inDetail()) popDetail(host);
+            if (!detailStack.isEmpty()) popDetail(host);
             else host.closeCodex();
             return true;
         }
-        if (mapMode && !inDetail()) {
+        if (mapMode && detailStack.isEmpty()) {
             if (keyCode == GLFW.GLFW_KEY_LEFT) { setMapScrollX(mapScrollX - 48, area, host); return true; }
             if (keyCode == GLFW.GLFW_KEY_RIGHT) { setMapScrollX(mapScrollX + 48, area, host); return true; }
         }
@@ -1174,7 +1272,9 @@ final class LegendsCodexView {
     }
 
     boolean charTyped(char chr, Host host) {
-        if (!searchFocused || inDetail() || mapMode) return false;
+        if (section == Section.CHRONICLES) return chroniclesView.charTyped(chr);
+        if (section != Section.CODEX) return false;
+        if (!searchFocused || !detailStack.isEmpty() || mapMode) return false;
         if (Character.isISOControl(chr) || searchQuery.length() >= 48) return true;
         searchQuery += chr;
         listScroll = 0;

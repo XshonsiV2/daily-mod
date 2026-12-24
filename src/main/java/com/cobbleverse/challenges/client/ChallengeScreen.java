@@ -1104,12 +1104,7 @@ public final class ChallengeScreen extends Screen {
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
         if (tab == Tab.MAIN && inLegends && (verticalAmount != 0 || horizontalAmount != 0)
             && (layout.list.contains(mouseX, mouseY) || layout.scrollbar.contains(mouseX, mouseY))) {
-            if (hasShiftDown() && verticalAmount != 0) {
-                legendsView.scrollMapX(-(int) Math.round(verticalAmount * 36), layout.list, legendsHost);
-            } else if (verticalAmount != 0) {
-                legendsView.setScroll(legendsView.scroll() - (int) Math.round(verticalAmount * 29), layout.list, legendsHost);
-            }
-            return true;
+            return legendsView.mouseScrolled(mouseX, mouseY, verticalAmount, hasShiftDown(), layout.list, legendsHost);
         }
         if (verticalAmount != 0 && (layout.list.contains(mouseX, mouseY) || scrollbar().contains(mouseX, mouseY))) {
             focus = -1;

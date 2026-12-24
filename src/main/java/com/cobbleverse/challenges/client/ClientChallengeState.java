@@ -80,6 +80,14 @@ final class ClientChallengeState {
         if (id != null && id.matches("cv52_[a-f0-9]{16}")) sendRequest("atlas:claim:" + id);
     }
 
+    static void requestChronicleClaim(String id) {
+        if (id != null && id.matches("chr_[a-z0-9_]{3,64}")) sendRequest("chronicle:claim:" + id);
+    }
+
+    static void requestChronicleTitle(String titleId) {
+        if (titleId != null && titleId.matches("title_[a-z0-9_]{3,40}")) sendRequest("chronicle:title:" + titleId);
+    }
+
     static void requestSync() {
         sendRequest("sync");
     }

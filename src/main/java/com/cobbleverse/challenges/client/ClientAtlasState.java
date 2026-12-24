@@ -10,6 +10,8 @@ import com.cobbleverse.challenges.atlas133.CodexGuide;
 import com.cobbleverse.challenges.atlas133.CodexGuide.State;
 import com.cobbleverse.challenges.atlas133.CodexGuide.Totals;
 import com.cobbleverse.challenges.atlas133.CodexRoutes.Entry;
+import com.cobbleverse.challenges.atlas134.ChronicleCatalog;
+import com.cobbleverse.challenges.atlas134.ChronicleManager;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.io.IOException;
@@ -25,11 +27,29 @@ import net.minecraft.text.Text;
 final class ClientAtlasState {
     static final String CHARTER_GATE_ID = "gate52_02fd55d3061fb0de";
     static final ClientAtlasState EMPTY = new ClientAtlasState(false, false, false, "",
-        Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Map.of(), Map.of(), Map.of());
+        Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Map.of(), Map.of(), Map.of(),
+        ChronicleClientData.EMPTY);
 
     private static volatile AtlasCatalog cachedCatalog;
     private static volatile CodexGuide cachedGuide;
     private static volatile Map<String, Entry> cachedRoutes;
+    private static volatile ChronicleCatalog cachedChronicles;
+
+    record ChronicleClientData(
+        Set<String> completed,
+        Set<String> claimed,
+        Set<String> unlocked,
+        Map<String, Integer> stageIndex,
+        Map<String, Integer> stageProgress,
+        Map<String, Long> history,
+        Set<String> badges,
+        Set<String> trophies,
+        Set<String> titles,
+        String selectedTitle
+    ) {
+        static final ChronicleClientData EMPTY = new ChronicleClientData(
+            Set.of(), Set.of(), Set.of(), Map.of(), Map.of(), Map.of(), Set.of(), Set.of(), Set.of(), "");
+    }
 
     private final boolean loaded;
     private final boolean compatible;
@@ -46,11 +66,13 @@ final class ClientAtlasState {
     private final Map<String, String> overrides;
     private final Map<String, Integer> partial;
     private final Map<String, State> states;
+    private final ChronicleClientData chronicles;
 
     private ClientAtlasState(boolean loaded, boolean compatible, boolean altEnabled, String hash,
                              Set<String> enabled, Set<String> fieldRoutes, Set<String> unverifiedRoutes,
                              Set<String> completed, Set<String> claimed, Set<String> doneTasks, Set<String> pending,
-                             Map<String, String> reasons, Map<String, String> overrides, Map<String, Integer> partial) {
+                             Map<String, String> reasons, Map<String, String> overrides, Map<String, Integer> partial,
+                             ChronicleClientData chronicles) {
         this.loaded = loaded;
         this.compatible = compatible;
         this.altEnabled = altEnabled;
@@ -65,6 +87,7 @@ final class ClientAtlasState {
         this.reasons = reasons;
         this.overrides = overrides;
         this.partial = partial;
+        this.chronicles = chronicles == null ? ChronicleClientData.EMPTY : chronicles;
         CodexGuide g = guide();
         this.states = (loaded && compatible && g != null) ? g.states(enabled, completed) : Map.of();
     }
@@ -107,6 +130,20 @@ final class ClientAtlasState {
         }
     }
 
+    static ChronicleCatalog chroniclesCatalog() {
+        ChronicleCatalog current = cachedChronicles;
+        if (current != null) return current;
+        synchronized (ClientAtlasState.class) {
+            if (cachedChronicles != null) return cachedChronicles;
+            try {
+                cachedChronicles = ChronicleCatalog.loadBundled();
+            } catch (IOException exception) {
+                CobbleverseChallenges.LOGGER.error("Could not load local Legendary Chronicles catalog.", exception);
+            }
+            return cachedChronicles;
+        }
+    }
+
     static ClientAtlasState read(JsonElement element) {
         if (element == null || !element.isJsonObject()) return EMPTY;
         JsonObject root = element.getAsJsonObject();
@@ -117,7 +154,8 @@ final class ClientAtlasState {
         AtlasCatalog cat = catalog();
         if (!serverLoaded || cat == null || protocol != 1 || !serverHash.equals(cat.hash())) {
             return new ClientAtlasState(serverLoaded, false, altOn, serverHash,
-                Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Map.of(), Map.of(), Map.of());
+                Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Map.of(), Map.of(), Map.of(),
+                ChronicleClientData.EMPTY);
         }
 
         List<Row> rows = cat.orderedRows();
@@ -192,11 +230,81 @@ final class ClientAtlasState {
             }
         }
 
+        ChronicleClientData chrData = readChronicles(root.has("chronicles") ? root.get("chronicles") : null);
+
         return new ClientAtlasState(true, true, altOn, serverHash,
             Set.copyOf(enabled), Set.copyOf(fieldRoutes), Set.copyOf(unverifiedRoutes),
             Set.copyOf(completed), Set.copyOf(claimed), Set.copyOf(doneTasks), Set.copyOf(pending),
-            Map.copyOf(reasons), Map.copyOf(overrides), Map.copyOf(partial));
+            Map.copyOf(reasons), Map.copyOf(overrides), Map.copyOf(partial), chrData);
     }
+
+    private static ChronicleClientData readChronicles(JsonElement el) {
+        ChronicleCatalog ccat = chroniclesCatalog();
+        if (el == null || !el.isJsonObject() || ccat == null) return ChronicleClientData.EMPTY;
+        JsonObject obj = el.getAsJsonObject();
+        byte[] compBytes = decodeRaw(string(obj, "completedBits"));
+        byte[] claimBytes = decodeRaw(string(obj, "claimedBits"));
+        byte[] unlkBytes = decodeRaw(string(obj, "unlockedBits"));
+        Set<String> comp = new LinkedHashSet<>();
+        Set<String> claim = new LinkedHashSet<>();
+        Set<String> unlk = new LinkedHashSet<>();
+        List<ChronicleCatalog.Entry> entries = ccat.entries();
+        for (int i = 0; i < entries.size(); i++) {
+            String id = entries.get(i).id();
+            if (ChronicleManager.bitSet(compBytes, i)) comp.add(id);
+            if (ChronicleManager.bitSet(claimBytes, i)) claim.add(id);
+            if (ChronicleManager.bitSet(unlkBytes, i)) unlk.add(id);
+        }
+        Map<String, Integer> sIdx = new HashMap<>();
+        if (obj.has("activeStageIndex") && obj.get("activeStageIndex").isJsonObject()) {
+            for (var e : obj.getAsJsonObject("activeStageIndex").entrySet()) {
+                try { sIdx.put(e.getKey(), e.getValue().getAsInt()); } catch (RuntimeException ignored) {}
+            }
+        }
+        Map<String, Integer> sProg = new HashMap<>();
+        if (obj.has("activeStageProgress") && obj.get("activeStageProgress").isJsonObject()) {
+            for (var e : obj.getAsJsonObject("activeStageProgress").entrySet()) {
+                try { sProg.put(e.getKey(), e.getValue().getAsInt()); } catch (RuntimeException ignored) {}
+            }
+        }
+        Map<String, Long> hist = new LinkedHashMap<>();
+        if (obj.has("recentHistory") && obj.get("recentHistory").isJsonObject()) {
+            for (var e : obj.getAsJsonObject("recentHistory").entrySet()) {
+                try { hist.put(e.getKey(), e.getValue().getAsLong()); } catch (RuntimeException ignored) {}
+            }
+        }
+        Set<String> badges = readStringSet(obj, "badges");
+        Set<String> trophies = readStringSet(obj, "trophies");
+        Set<String> titles = readStringSet(obj, "titles");
+        String selTitle = string(obj, "selectedTitle");
+        return new ChronicleClientData(Set.copyOf(comp), Set.copyOf(claim), Set.copyOf(unlk),
+            Map.copyOf(sIdx), Map.copyOf(sProg), Collections.unmodifiableMap(hist),
+            Set.copyOf(badges), Set.copyOf(trophies), Set.copyOf(titles), selTitle);
+    }
+
+    private static byte[] decodeRaw(String s) {
+        if (s == null || s.isEmpty()) return new byte[0];
+        try { return Base64.getDecoder().decode(s); } catch (IllegalArgumentException bad) { return new byte[0]; }
+    }
+
+    private static Set<String> readStringSet(JsonObject obj, String key) {
+        Set<String> out = new LinkedHashSet<>();
+        if (obj.has(key) && obj.get(key).isJsonArray()) {
+            for (JsonElement e : obj.getAsJsonArray(key)) {
+                if (e.isJsonPrimitive()) out.add(e.getAsString());
+            }
+        }
+        return out;
+    }
+
+    ChronicleClientData chronicles() { return chronicles; }
+    boolean isChronicleCompleted(String id) { return chronicles.completed().contains(id); }
+    boolean isChronicleClaimed(String id) { return chronicles.claimed().contains(id); }
+    boolean isChronicleUnlocked(String id) { return chronicles.unlocked().contains(id) || isChronicleCompleted(id); }
+    boolean isChronicleVisible(ChronicleCatalog.Entry e) { return e != null && (!e.isSecret() || isChronicleUnlocked(e.id())); }
+    boolean isChronicleReady(String id) { return isChronicleCompleted(id) && !isChronicleClaimed(id); }
+    int chronicleStageIndex(String id) { return chronicles.stageIndex().getOrDefault(id, 0); }
+    int chronicleStageProgress(String id) { return chronicles.stageProgress().getOrDefault(id, 0); }
 
     private static String string(JsonObject obj, String key) {
         JsonElement e = obj.get(key);
