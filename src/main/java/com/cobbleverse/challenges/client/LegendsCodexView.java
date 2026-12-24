@@ -50,7 +50,7 @@ final class LegendsCodexView {
 
     private final Deque<String> detailStack = new ArrayDeque<>();
     private final ChroniclesView chroniclesView = new ChroniclesView();
-    private Section section = Section.CODEX;
+    private Section section = Section.CHRONICLES;
     private boolean mapMode;
     private boolean reducedMotion;
     private int chapterFilter = -1; // -1 = All regions (List), 0..9 = specific region

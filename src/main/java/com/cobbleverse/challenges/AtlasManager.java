@@ -552,7 +552,7 @@ public final class AtlasManager {
             perChapter.append(chapter.id()).append('=').append(orig).append("orig/").append(field).append("alt/").append(unv + unav).append("pend");
         }
         CobbleverseChallenges.LOGGER.info(
-            "Legendary Codex 1.3.3 loaded (alternatives={}): {}/294 accessible [original={}, field={}, unverified={}, unavailable={}]. Regions: [{}]",
+            "Legendary Codex 1.3.4 loaded (+ 160 Chronicles, alternatives={}): {}/294 accessible [original={}, field={}, unverified={}, unavailable={}]. Regions: [{}]",
             altEnabled, origTotal + fieldTotal, origTotal, fieldTotal, unverifiedTotal, unavailTotal, perChapter);
     }
 

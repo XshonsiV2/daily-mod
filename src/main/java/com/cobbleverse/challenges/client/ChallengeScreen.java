@@ -673,10 +673,20 @@ public final class ChallengeScreen extends Screen {
         tileText = List.copyOf(labels);
     }
 
-    private Rect section(boolean extra) {
+    private Rect sectionSlot(int idx) {
         Rect r = layout.list;
-        int mid = r.left + r.width()/2;
-        return new Rect(extra ? mid+2 : r.left, r.top, extra ? r.right : mid-2, r.top+19);
+        int w = (r.width() - 6) / 3;
+        int left = r.left + idx * (w + 3);
+        int right = idx == 2 ? r.right : left + w;
+        return new Rect(left, r.top, right, r.top + 19);
+    }
+
+    private Rect section(boolean extra) {
+        return sectionSlot(extra ? 1 : 0);
+    }
+
+    private Rect codexSectionButton() {
+        return sectionSlot(2);
     }
 
     private int chapterRowHeight() {
@@ -699,6 +709,8 @@ public final class ChallengeScreen extends Screen {
         }
         if (section(false).contains(x,y) || section(true).contains(x,y)) {
             selectSection(section(true).contains(x,y));
+        } else if (codexSectionButton().contains(x,y) && ClientAtlasState.catalog() != null) {
+            setChapter(LEGENDS_CHAPTER_ID);
         } else if (viewport().contains(x,y)) {
             for (int i=0; i<chapters.size(); i++) {
                 if (tile(i).contains(x,y)) { setChapter(chapters.get(i).id); break; }
@@ -718,6 +730,11 @@ public final class ChallengeScreen extends Screen {
     private void drawIndex(DrawContext c, int mx, int my) {
         control(c, section(false), storyLabel, true, !specials, mx, my);
         control(c, section(true), specialsLabel, true, specials, mx, my);
+        Rect cb = codexSectionButton();
+        boolean cbHov = cb.contains(mx, my);
+        plate(c, cb.left, cb.top, cb.right, cb.bottom, cbHov ? AQUA : MILESTONE_GOLD, cbHov ? TAB_HOVER : TAB_SELECTED);
+        String cbLabel = trim("★ " + translate("legends_codex"), cb.width() - 6);
+        c.drawText(textRenderer, cbLabel, cb.left + (cb.width() - textRenderer.getWidth(cbLabel)) / 2, cb.top + 6, AQUA, false);
         Rect v = viewport();
         c.enableScissor(v.left, v.top, v.right, v.bottom);
         if (chapters.isEmpty()) c.drawText(textRenderer, emptyMessage, v.left+6, v.top+6, WHITE, false);
