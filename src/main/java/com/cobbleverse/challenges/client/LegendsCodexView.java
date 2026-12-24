@@ -36,12 +36,12 @@ final class LegendsCodexView {
     private static final int CARD_HEIGHT = 42;
     private static final int LINE_HEIGHT = 11;
 
-    // Region Map node geometry
-    private static final int MAP_NODE_W = 108;
-    private static final int MAP_NODE_H = 34;
-    private static final int MAP_COL_GAP = 22;
-    private static final int MAP_ROW_GAP = 10;
-    private static final int MAP_PAD = 10;
+    // Original Daily Quest Pokédex Medallion geometry (split-pane atlas + specimen scanner)
+    private static final int MAP_NODE_W = 40;
+    private static final int MAP_NODE_H = 40;
+    private static final int MAP_COL_GAP = 24;
+    private static final int MAP_ROW_GAP = 14;
+    private static final int MAP_PAD = 14;
 
     private static final State[] STATE_CYCLE = {null, State.ACTIVE, State.DONE, State.LOCKED, State.UNAVAILABLE};
     private static final String[] TIER_CYCLE = {"", "easy", "normal", "hard", "elite"};
@@ -69,6 +69,7 @@ final class LegendsCodexView {
     private int dragOriginScrollX;
     private int dragOriginScrollY;
     private boolean mapDraggedMoved;
+    private String selectedCodexMapId;
     private long detailOpenedAtMs;
 
     // Precomputed caches (never rebuilt per frame)
@@ -597,6 +598,22 @@ final class LegendsCodexView {
     // Interactive Region Progression Map (CodexGuide.layout(region))
     // -------------------------------------------------------------------------
 
+    private Rect codexMapCanvas(Rect vp) {
+        if (vp.width() < 260) return vp;
+        int scannerW = Math.min(168, Math.max(118, vp.width() * 36 / 100));
+        return new Rect(vp.left(), vp.top(), vp.right() - scannerW - 3, vp.bottom());
+    }
+
+    private Rect codexScannerPanel(Rect vp) {
+        if (vp.width() < 260) return new Rect(vp.right(), vp.top(), vp.right(), vp.top());
+        Rect mc = codexMapCanvas(vp);
+        return new Rect(mc.right() + 3, vp.top(), vp.right(), vp.bottom());
+    }
+
+    private Rect codexScannerActionBtn(Rect sc) {
+        return new Rect(sc.left() + 5, sc.bottom() - 20, sc.right() - 5, sc.bottom() - 4);
+    }
+
     private void renderMap(DrawContext ctx, Rect area, Rect scrollbarTrack, int mouseX, int mouseY, Host host) {
         TextRenderer font = host.font();
         AtlasCatalog catalog = ClientAtlasState.catalog();
@@ -630,103 +647,170 @@ final class LegendsCodexView {
 
         Rect vp = listViewport(area, host);
         if (vp.width() <= 0 || vp.height() <= 0 || catalog == null) return;
-        plate(ctx, vp.left(), vp.top(), vp.right(), vp.bottom(), OUTLINE, HEADER);
+        Rect mc = codexMapCanvas(vp);
+        Rect sc = codexScannerPanel(vp);
+        plate(ctx, mc.left(), mc.top(), mc.right(), mc.bottom(), OUTLINE, HEADER);
 
         if (mapSlots.isEmpty()) {
-            String msg = trim(font, translate("codex_map_select_region"), vp.width() - 16);
-            ctx.drawText(font, msg, vp.left() + (vp.width() - font.getWidth(msg)) / 2, vp.top() + 14, DISPLAY_MUTED, false);
+            String msg = trim(font, translate("codex_map_select_region"), mc.width() - 16);
+            ctx.drawText(font, msg, mc.left() + (mc.width() - font.getWidth(msg)) / 2, mc.top() + 14, DISPLAY_MUTED, false);
             return;
         }
 
-        int sx = Math.min(maxMapScrollX(area, host), Math.max(0, mapScrollX));
-        int sy = Math.min(maxScroll(area, host), Math.max(0, mapScrollY));
+        int sx = Math.min(Math.max(0, mapContentW - mc.width()), Math.max(0, mapScrollX));
+        int sy = Math.min(Math.max(0, mapContentH - mc.height()), Math.max(0, mapScrollY));
         mapScrollX = sx;
         mapScrollY = sy;
 
-        ctx.enableScissor(vp.left() + 1, vp.top() + 1, vp.right() - 1, vp.bottom() - 1);
+        ctx.enableScissor(mc.left() + 1, mc.top() + 1, mc.right() - 1, mc.bottom() - 1);
 
-        // 1. Draw parent -> child edges first (behind cards)
+        // Subtle Pokédex cartographic radar grid
+        for (int gx = mc.left() + 16; gx < mc.right(); gx += 32) {
+            ctx.fill(gx, mc.top() + 1, gx + 1, mc.bottom() - 1, 0x2089F0EB);
+        }
+        for (int gy = mc.top() + 16; gy < mc.bottom(); gy += 32) {
+            ctx.fill(mc.left() + 1, gy, mc.right() - 1, gy + 1, 0x2089F0EB);
+        }
+
+        // 1. Draw orthogonal radar paths strictly behind medallions
         for (Slot slot : mapSlots) {
-            int cx = vp.left() + MAP_PAD + slot.column() * (MAP_NODE_W + MAP_COL_GAP) - sx;
-            int cy = vp.top() + MAP_PAD + slot.row() * (MAP_NODE_H + MAP_ROW_GAP) - sy;
+            int cx = mc.left() + MAP_PAD + slot.column() * (MAP_NODE_W + MAP_COL_GAP) - sx;
+            int cy = mc.top() + MAP_PAD + slot.row() * (MAP_NODE_H + MAP_ROW_GAP) - sy;
             int targetY = cy + MAP_NODE_H / 2;
 
             boolean hasCrossRegion = false;
             for (String parentId : slot.incoming()) {
                 Slot parent = mapSlotById.get(parentId);
                 boolean parentDone = atlas.isCompleted(parentId);
-                int lineColor = slot.anyOf() ? MILESTONE_GOLD : parentDone ? COMPLETE : HEADER_LINE;
+                int lineColor = slot.anyOf() ? MILESTONE_GOLD : parentDone ? AQUA : HEADER_LINE;
                 if (parent == null) {
                     hasCrossRegion = true;
                     continue;
                 }
-                int px = vp.left() + MAP_PAD + parent.column() * (MAP_NODE_W + MAP_COL_GAP) - sx + MAP_NODE_W;
-                int py = vp.top() + MAP_PAD + parent.row() * (MAP_NODE_H + MAP_ROW_GAP) - sy + MAP_NODE_H / 2;
+                int px = mc.left() + MAP_PAD + parent.column() * (MAP_NODE_W + MAP_COL_GAP) - sx + MAP_NODE_W;
+                int py = mc.top() + MAP_PAD + parent.row() * (MAP_NODE_H + MAP_ROW_GAP) - sy + MAP_NODE_H / 2;
                 int midX = (px + cx) / 2;
-                // Horizontal out -> vertical connector -> horizontal into child
                 drawHLine(ctx, px, midX, py, lineColor);
                 drawVLine(ctx, midX, py, targetY, lineColor);
                 drawHLine(ctx, midX, cx, targetY, lineColor);
             }
             if (hasCrossRegion) {
-                // Visual stub indicating incoming cross-region or gate prerequisite
                 drawHLine(ctx, cx - 7, cx, targetY, MILESTONE_GOLD);
                 ctx.fill(cx - 9, targetY - 2, cx - 6, targetY + 2, MILESTONE_GOLD_BACKGROUND);
             }
         }
 
-        // 2. Draw region node cards
-        boolean inVp = vp.contains(mouseX, mouseY);
+        // 2. Draw compact Pixel-Art Medallion Cartridges (distinct silhouettes, zero truncated text boxes!)
+        boolean inMc = mc.contains(mouseX, mouseY);
+        Row hoveredRow = null;
         for (Slot slot : mapSlots) {
-            int x = vp.left() + MAP_PAD + slot.column() * (MAP_NODE_W + MAP_COL_GAP) - sx;
-            int y = vp.top() + MAP_PAD + slot.row() * (MAP_NODE_H + MAP_ROW_GAP) - sy;
-            if (x + MAP_NODE_W < vp.left() || x > vp.right() || y + MAP_NODE_H < vp.top() || y > vp.bottom()) continue;
+            int x = mc.left() + MAP_PAD + slot.column() * (MAP_NODE_W + MAP_COL_GAP) - sx;
+            int y = mc.top() + MAP_PAD + slot.row() * (MAP_NODE_H + MAP_ROW_GAP) - sy;
+            if (x + MAP_NODE_W < mc.left() || x > mc.right() || y + MAP_NODE_H < mc.top() || y > mc.bottom()) continue;
 
             Row row = catalog.row(slot.id());
             if (row == null) continue;
             State st = atlas.state(row.id());
             boolean ready = atlas.isReady(row);
             boolean field = atlas.isFieldRoute(row.id());
-            boolean hover = inVp && mouseX >= x && mouseX < x + MAP_NODE_W && mouseY >= y && mouseY < y + MAP_NODE_H;
+            boolean hover = inMc && mouseX >= x && mouseX < x + MAP_NODE_W && mouseY >= y && mouseY < y + MAP_NODE_H;
+            boolean sel = row.id().equals(selectedCodexMapId);
+            if (hover) hoveredRow = row;
 
-            int bg = st == State.UNAVAILABLE ? NEUTRAL
+            int bg = st == State.UNAVAILABLE ? TAB_IDLE
                 : ready ? MILESTONE_GOLD_BACKGROUND
                 : st == State.DONE ? COMPLETE_BACKGROUND
                 : st == State.LOCKED ? NEUTRAL : CARD;
-            int border = row.shiny() && st != State.UNAVAILABLE ? MILESTONE_GOLD
-                : slot.anyOf() ? AQUA : OUTLINE;
-            plate(ctx, x, y, x + MAP_NODE_W, y + MAP_NODE_H, border, hover ? CARD_HOVER : bg);
-
-            // Icon
-            plate(ctx, x + 4, y + 7, x + 22, y + 25, CARD_EDGE, HEADER);
-            if (!host.icons().draw(ctx, row.id(), x + 5, y + 8)) {
-                ctx.drawText(font, row.shiny() ? "★" : "◆", x + 9, y + 12, AQUA, false);
+            int border = (hover || sel) ? AQUA
+                : (row.shiny() && st != State.UNAVAILABLE) ? MILESTONE_GOLD
+                : slot.anyOf() ? AQUA : (st == State.ACTIVE ? CARD_EDGE : OUTLINE);
+            plate(ctx, x, y, x + MAP_NODE_W, y + MAP_NODE_H, border, hover || sel ? CARD_HOVER : bg);
+            if (hover || sel) {
+                ctx.fill(x - 2, y - 2, x + 5, y - 1, AQUA);
+                ctx.fill(x - 2, y - 2, x - 1, y + 5, AQUA);
+                ctx.fill(x + MAP_NODE_W - 5, y + MAP_NODE_H + 1, x + MAP_NODE_W + 2, y + MAP_NODE_H + 2, AQUA);
+                ctx.fill(x + MAP_NODE_W + 1, y + MAP_NODE_H - 5, x + MAP_NODE_W + 2, y + MAP_NODE_H + 2, AQUA);
             }
 
-            int tx = x + 25;
-            int tw = MAP_NODE_W - 29;
-            String title = (row.shiny() ? "★ " : "") + ClientAtlasState.localizedTitle(row, es);
-            ctx.drawText(font, trim(font, title, tw), tx, y + 5,
-                row.shiny() && st != State.UNAVAILABLE ? GOLD_INK : CARD_TEXT, false);
-
-            String sub = ready ? translate("claim")
-                : st == State.DONE ? translate("claimed")
-                : field ? translate("codex_alt_short") + " · " + atlas.partialAmount(row.id()) + "/" + (atlas.routeEntry(row.id()) == null ? 1 : atlas.routeEntry(row.id()).count())
-                : st == State.ACTIVE ? translate("in_progress")
-                : st == State.LOCKED ? translate("mission_locked")
-                : translate("legends_unavailable");
-            if (slot.anyOf()) sub = "OR · " + sub;
-            ctx.drawText(font, trim(font, sub, tw), tx, y + 18,
-                ready ? GOLD_INK : st == State.DONE ? COMPLETE : field ? TAB_SELECTED : CARD_MUTED, false);
+            // Crisp 24x24 distinct pixel-art icon centered inside the medallion
+            if (!host.icons().drawSized(ctx, row.id(), x + 8, y + 8, 24)) {
+                ctx.drawText(font, row.shiny() ? "★" : "◆", x + 16, y + 16, AQUA, false);
+            }
+            // Status pip top-left (ALT / READY / DONE)
+            int pipColor = ready ? MILESTONE_GOLD : st == State.DONE ? COMPLETE : field ? AQUA : st == State.ACTIVE ? CLAIM_BUTTON : HEADER_LINE;
+            ctx.fill(x + 2, y + 2, x + 6, y + 6, pipColor);
         }
 
-        // Subtle bottom hint bar inside map
-        String hint = trim(font, translate("codex_map_drag_hint"), vp.width() - 10);
-        ctx.fill(vp.left() + 1, vp.bottom() - 12, vp.right() - 1, vp.bottom() - 1, OUTLINE);
-        ctx.drawText(font, hint, vp.left() + 5, vp.bottom() - 10, DISPLAY_MUTED, false);
-
         ctx.disableScissor();
-        drawScrollbar(ctx, new Rect(scrollbarTrack.left(), vp.top(), scrollbarTrack.right(), vp.bottom()), area, host);
+
+        // --- RIGHT: Live Pokédex Specimen Scanner ---
+        Row focusRow = hoveredRow;
+        if (focusRow == null && selectedCodexMapId != null) {
+            Row cand = catalog.row(selectedCodexMapId);
+            if (cand != null && mapSlotById.containsKey(cand.id())) focusRow = cand;
+        }
+        if (focusRow == null && !mapSlots.isEmpty()) focusRow = catalog.row(mapSlots.getFirst().id());
+
+        if (sc.width() >= 90 && focusRow != null) {
+            renderCodexScanner(ctx, sc, focusRow, mouseX, mouseY, host);
+        }
+    }
+
+    private void renderCodexScanner(DrawContext ctx, Rect sc, Row row, int mouseX, int mouseY, Host host) {
+        TextRenderer font = host.font();
+        ClientAtlasState atlas = host.atlas();
+        boolean es = host.isSpanish();
+        State st = atlas.state(row.id());
+        boolean ready = atlas.isReady(row);
+        boolean field = atlas.isFieldRoute(row.id());
+        boolean linked = row.reward() != null && !row.node().separatePayout();
+
+        plate(ctx, sc.left(), sc.top(), sc.right(), sc.bottom(), row.shiny() ? MILESTONE_GOLD : AQUA, CARD);
+        ctx.fill(sc.left() + 1, sc.top() + 1, sc.right() - 1, sc.top() + 13, HEADER);
+        String badge = row.shiny() ? "★ SHINY" : field ? translate("codex_alt_short") : st.name();
+        ctx.drawText(font, trim(font, badge, sc.width() - 8), sc.left() + 4, sc.top() + 3,
+            row.shiny() ? MILESTONE_GOLD_BACKGROUND : AQUA, false);
+
+        int y = sc.top() + 16;
+        int pSize = Math.min(54, Math.max(38, sc.width() - 24));
+        int pX = sc.left() + (sc.width() - pSize) / 2;
+        host.icons().drawPortrait(ctx, row.id(), pX, y, pSize, 0f, System.currentTimeMillis() - detailOpenedAtMs, reducedMotion);
+        y += pSize + 5;
+
+        int padX = sc.left() + 5;
+        int w = sc.width() - 10;
+        int btnTop = codexScannerActionBtn(sc).top() - 3;
+
+        String title = (row.shiny() ? "★ " : "") + ClientAtlasState.localizedTitle(row, es);
+        for (OrderedText l : font.wrapLines(Text.literal(title), w)) {
+            if (y + 9 > btnTop) break;
+            ctx.drawText(font, l, padX, y, row.shiny() ? GOLD_INK : CARD_TEXT, false);
+            y += 10;
+        }
+        y += 3;
+        String desc = st == State.UNAVAILABLE ? atlas.localizedReason(row.id())
+            : field ? atlas.localizedRouteObjective(row, es)
+            : ClientAtlasState.localizedObjective(row, es);
+        for (OrderedText l : font.wrapLines(Text.literal(desc), w)) {
+            if (y + 9 > btnTop) break;
+            ctx.drawText(font, l, padX, y, st == State.UNAVAILABLE ? CARD_MUTED : CLAIM_BUTTON, false);
+            y += 10;
+        }
+        String hint = ClientAtlasState.localizedHint(row, es);
+        if (!hint.isBlank() && y + 12 < btnTop) {
+            y += 2;
+            for (OrderedText l : font.wrapLines(Text.literal(hint), w)) {
+                if (y + 9 > btnTop) break;
+                ctx.drawText(font, l, padX, y, CARD_MUTED, false);
+                y += 10;
+            }
+        }
+
+        Rect btn = codexScannerActionBtn(sc);
+        String label = ready ? translate("claim")
+            : (linked && st != State.UNAVAILABLE) ? translate("legends_go_campaign")
+            : (es ? "Ver ficha" : "Open entry");
+        drawButton(ctx, font, btn, label, true, ready, mouseX, mouseY);
     }
 
     // -------------------------------------------------------------------------
@@ -1107,7 +1191,25 @@ final class LegendsCodexView {
                 return true;
             }
             Rect vp = listViewport(area, host);
-            if (vp.contains(mx, my)) {
+            Rect sc = codexScannerPanel(vp);
+            if (sc.width() >= 90 && codexScannerActionBtn(sc).contains(mx, my) && catalog != null) {
+                Row focusRow = selectedCodexMapId != null ? catalog.row(selectedCodexMapId) : null;
+                if (focusRow == null && !mapSlots.isEmpty()) focusRow = catalog.row(mapSlots.getFirst().id());
+                if (focusRow != null) {
+                    if (host.atlas().isReady(focusRow)) {
+                        ClientChallengeState.requestAtlasClaim(focusRow.id());
+                        host.playClick();
+                    } else if (focusRow.reward() != null && !focusRow.node().separatePayout()
+                            && host.atlas().state(focusRow.id()) != State.UNAVAILABLE) {
+                        host.openCampaignMission(focusRow.relatedCampaign());
+                        host.playClick();
+                    } else {
+                        openDetail(focusRow.id(), host);
+                    }
+                    return true;
+                }
+            }
+            if (codexMapCanvas(vp).contains(mx, my)) {
                 draggingMap = true;
                 mapDraggedMoved = false;
                 dragStartX = mx;
@@ -1200,13 +1302,18 @@ final class LegendsCodexView {
         if (!draggingMap || button != GLFW.GLFW_MOUSE_BUTTON_LEFT) return false;
         draggingMap = false;
         if (mapMode && detailStack.isEmpty() && !mapDraggedMoved) {
-            Rect vp = listViewport(area, host);
-            if (vp.contains(mx, my)) {
+            Rect mc = codexMapCanvas(listViewport(area, host));
+            if (mc.contains(mx, my)) {
                 for (Slot slot : mapSlots) {
-                    int x = vp.left() + MAP_PAD + slot.column() * (MAP_NODE_W + MAP_COL_GAP) - mapScrollX;
-                    int y = vp.top() + MAP_PAD + slot.row() * (MAP_NODE_H + MAP_ROW_GAP) - mapScrollY;
+                    int x = mc.left() + MAP_PAD + slot.column() * (MAP_NODE_W + MAP_COL_GAP) - mapScrollX;
+                    int y = mc.top() + MAP_PAD + slot.row() * (MAP_NODE_H + MAP_ROW_GAP) - mapScrollY;
                     if (mx >= x && mx < x + MAP_NODE_W && my >= y && my < y + MAP_NODE_H) {
-                        openDetail(slot.id(), host);
+                        if (slot.id().equals(selectedCodexMapId)) {
+                            openDetail(slot.id(), host);
+                        } else {
+                            selectedCodexMapId = slot.id();
+                            host.playClick();
+                        }
                         return true;
                     }
                 }

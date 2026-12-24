@@ -58,6 +58,7 @@ final class ChroniclesView {
     private int archiveScroll = 0;
     private int detailScroll = 0;
     private String detailId = null;
+    private String selectedMapId = null;
     private long detailOpenedAtMs = 0L;
     private long lastClaimAnimMs = 0L;
 
@@ -181,10 +182,23 @@ final class ChroniclesView {
         int top = statsBar(area).bottom() + 2;
         return new Rect(area.left(), top, area.right(), area.bottom());
     }
-    private Rect minimapRect(Rect vp) {
-        int w = Math.min(82, Math.max(54, vp.width() / 4));
-        int h = Math.min(48, Math.max(32, vp.height() / 4));
-        return new Rect(vp.right() - w - 5, vp.bottom() - h - 5, vp.right() - 5, vp.bottom() - 5);
+    private Rect mapCanvas(Rect vp) {
+        if (vp.width() < 260) return vp;
+        int scannerW = Math.min(168, Math.max(118, vp.width() * 36 / 100));
+        return new Rect(vp.left(), vp.top(), vp.right() - scannerW - 3, vp.bottom());
+    }
+    private Rect scannerPanel(Rect vp) {
+        if (vp.width() < 260) return new Rect(vp.right(), vp.top(), vp.right(), vp.top());
+        Rect mc = mapCanvas(vp);
+        return new Rect(mc.right() + 3, vp.top(), vp.right(), vp.bottom());
+    }
+    private Rect scannerOpenBtn(Rect sc) {
+        return new Rect(sc.left() + 5, sc.bottom() - 20, sc.right() - 5, sc.bottom() - 4);
+    }
+    private Rect minimapRect(Rect mc) {
+        int w = Math.min(72, Math.max(48, mc.width() / 4));
+        int h = Math.min(44, Math.max(30, mc.height() / 4));
+        return new Rect(mc.right() - w - 5, mc.bottom() - h - 5, mc.right() - 5, mc.bottom() - 5);
     }
 
     // -------------------------------------------------------------------------
@@ -254,31 +268,43 @@ final class ChroniclesView {
     private void renderMap(DrawContext ctx, Rect vp, RegionInfo reg, int mouseX, int mouseY,
                            boolean reducedMotion, LegendsCodexView.Host host, ChronicleCatalog cat) {
         RegionPlan plan = planFor(cat, reg.id());
+        Rect mc = mapCanvas(vp);
+        Rect sc = scannerPanel(vp);
         ViewportState cam = camera.viewport(reg.id());
-        cam.clamp(vp.width(), vp.height(), plan.contentWidth(), plan.contentHeight());
+        cam.clamp(mc.width(), mc.height(), plan.contentWidth(), plan.contentHeight());
         TextRenderer font = host.font();
         ClientAtlasState atlas = host.atlas();
         boolean es = host.isSpanish();
 
-        plate(ctx, vp.left(), vp.top(), vp.right(), vp.bottom(), OUTLINE, DISPLAY);
-        ctx.enableScissor(vp.left() + 1, vp.top() + 1, vp.right() - 1, vp.bottom() - 1);
+        // --- LEFT: Original Daily Quest Pokédex Radar Medallion Canvas ---
+        plate(ctx, mc.left(), mc.top(), mc.right(), mc.bottom(), OUTLINE, HEADER);
+        ctx.enableScissor(mc.left() + 1, mc.top() + 1, mc.right() - 1, mc.bottom() - 1);
 
-        // Subtle pixel landscape badge in top-right background corner (256px nearest-neighbor)
-        int landSize = Math.min(72, Math.max(44, vp.height() / 3));
-        drawIcon(ctx, reg.landscapeIcon(), vp.right() - landSize - 4, vp.top() + 4, landSize);
-        ctx.fill(vp.right() - landSize - 4, vp.top() + 4, vp.right() - 4, vp.top() + 4 + landSize, 0x66183C45);
+        // Subtle cartographic Pokédex radar grid (distinct from FTB Quests flat gray!)
+        for (int gx = mc.left() + 16; gx < mc.right(); gx += 32) {
+            ctx.fill(gx, mc.top() + 1, gx + 1, mc.bottom() - 1, 0x2289F0EB);
+        }
+        for (int gy = mc.top() + 16; gy < mc.bottom(); gy += 32) {
+            ctx.fill(mc.left() + 1, gy, mc.right() - 1, gy + 1, 0x2289F0EB);
+        }
 
-        // 1. Orthogonal edges drawn STRICTLY BEHIND nodes
+        // Framed regional pixel-art landscape watermark in top-right of radar
+        int landSize = Math.min(58, Math.max(38, mc.height() / 3));
+        drawIcon(ctx, reg.landscapeIcon(), mc.right() - landSize - 5, mc.top() + 5, landSize);
+        ctx.fill(mc.right() - landSize - 5, mc.top() + 5, mc.right() - 5, mc.top() + 5 + landSize, 0x55183C45);
+        ctx.drawBorder(mc.right() - landSize - 5, mc.top() + 5, landSize, landSize, HEADER_LINE);
+
+        // 1. Orthogonal radar paths strictly behind medallions
         long now = System.currentTimeMillis();
         boolean pulse = !reducedMotion && ((now / 450L) % 2L == 0L);
         for (OrthogonalEdge edge : plan.edges()) {
             boolean done = atlas.isChronicleCompleted(edge.fromId());
             int lineColor = done ? (pulse ? AQUA : COMPLETE) : HEADER_LINE;
             for (Segment s : edge.segments()) {
-                int x1 = vp.left() + Math.round(s.x1() * cam.zoom - cam.panX);
-                int y1 = vp.top() + Math.round(s.y1() * cam.zoom - cam.panY);
-                int x2 = vp.left() + Math.round(s.x2() * cam.zoom - cam.panX);
-                int y2 = vp.top() + Math.round(s.y2() * cam.zoom - cam.panY);
+                int x1 = mc.left() + Math.round(s.x1() * cam.zoom - cam.panX);
+                int y1 = mc.top() + Math.round(s.y1() * cam.zoom - cam.panY);
+                int x2 = mc.left() + Math.round(s.x2() * cam.zoom - cam.panX);
+                int y2 = mc.top() + Math.round(s.y2() * cam.zoom - cam.panY);
                 if (x1 == x2) {
                     ctx.fill(x1, Math.min(y1, y2), x1 + 2, Math.max(y1, y2) + 2, lineColor);
                 } else {
@@ -287,53 +313,47 @@ final class ChroniclesView {
             }
         }
 
-        // 2. Viewport-culled nodes (only visible nodes drawn!)
+        // 2. Viewport-culled Pixel-Art Medallion Cartridges (NO truncated text boxes!)
         Entry hoveredEntry = null;
-        for (MapNode node : CodexMapLayout.visibleNodes(plan, cam, vp.width(), vp.height())) {
+        for (MapNode node : CodexMapLayout.visibleNodes(plan, cam, mc.width(), mc.height())) {
             Entry e = cat.entry(node.id());
             if (e == null) continue;
-            ScreenRect sr = CodexMapLayout.toScreen(node, cam, vp.left(), vp.top());
+            ScreenRect sr = CodexMapLayout.toScreen(node, cam, mc.left(), mc.top());
             boolean visible = atlas.isChronicleVisible(e);
-            boolean comp = atlas.isChronicleCompleted(e.id());
             boolean clm = atlas.isChronicleClaimed(e.id());
             boolean ready = atlas.isChronicleReady(e.id());
             boolean unlk = atlas.isChronicleUnlocked(e.id());
-            boolean hov = vp.contains(mouseX, mouseY) && sr.contains(mouseX, mouseY);
+            boolean hov = mc.contains(mouseX, mouseY) && sr.contains(mouseX, mouseY);
+            boolean sel = e.id().equals(selectedMapId);
             if (hov) hoveredEntry = e;
 
-            int border = ready ? MILESTONE_GOLD : (clm ? COMPLETE : (hov ? AQUA : (unlk ? CARD_EDGE : OUTLINE)));
-            int bg = clm ? COMPLETE_BACKGROUND : (ready ? MILESTONE_GOLD_BACKGROUND : (unlk ? (hov ? CARD_HOVER : CARD) : TAB_IDLE));
+            int border = (hov || sel) ? AQUA : ready ? MILESTONE_GOLD : clm ? COMPLETE : e.isFinale() ? MILESTONE_GOLD : (unlk ? CARD_EDGE : OUTLINE);
+            int bg = clm ? COMPLETE_BACKGROUND : ready ? MILESTONE_GOLD_BACKGROUND : unlk ? (hov || sel ? CARD_HOVER : CARD) : TAB_IDLE;
+            // Pokédex cartridge bevel
             plate(ctx, sr.x(), sr.y(), sr.x() + sr.w(), sr.y() + sr.h(), border, bg);
+            if (hov || sel) {
+                // Pokédex targeting corner brackets
+                ctx.fill(sr.x() - 2, sr.y() - 2, sr.x() + 5, sr.y() - 1, AQUA);
+                ctx.fill(sr.x() - 2, sr.y() - 2, sr.x() - 1, sr.y() + 5, AQUA);
+                ctx.fill(sr.x() + sr.w() - 5, sr.y() + sr.h() + 1, sr.x() + sr.w() + 2, sr.y() + sr.h() + 2, AQUA);
+                ctx.fill(sr.x() + sr.w() + 1, sr.y() + sr.h() - 5, sr.x() + sr.w() + 2, sr.y() + sr.h() + 2, AQUA);
+            }
 
-            int iconSz = Math.min(24, Math.max(12, sr.h() - 10));
+            // Big centered pixel-art icon (28px at 1.0x)
+            int iconSz = Math.max(14, Math.min(sr.w() - 10, sr.h() - 10));
             String iconPath = visible ? e.icon() : "indicators/ind_secret";
-            drawIcon(ctx, iconPath, sr.x() + 4, sr.y() + (sr.h() - iconSz) / 2, iconSz);
+            drawIcon(ctx, iconPath, sr.x() + (sr.w() - iconSz) / 2, sr.y() + (sr.h() - iconSz) / 2, iconSz);
 
-            // Status indicator 16px in top-right corner
+            // Crisp 16px status pip in top-right
             String ind = clm ? "indicators/ind_claimed" : ready ? "indicators/ind_ready"
                 : !visible ? "indicators/ind_secret" : unlk ? (e.isFinale() ? "indicators/ind_finale" : "indicators/ind_active")
                 : "indicators/ind_locked";
-            drawIcon(ctx, ind, sr.x() + sr.w() - 11, sr.y() + 2, 9);
-
-            int textX = sr.x() + iconSz + 7;
-            int textW = sr.w() - iconSz - 18;
-            if (textW >= 18) {
-                String label = visible ? e.text(es).title() : "???";
-                ctx.drawText(font, trim(font, label, textW), textX, sr.y() + 5, unlk ? CARD_TEXT : DISPLAY_MUTED, false);
-                if (sr.h() >= 26) {
-                    String sub = !visible ? translate("chronicle_secret_locked")
-                        : clm ? translate("claimed")
-                        : ready ? translate("claim")
-                        : (atlas.chronicleStageIndex(e.id()) + "/" + e.safeStages().size());
-                    ctx.drawText(font, trim(font, sub, textW), textX, sr.y() + sr.h() - 11,
-                        ready ? GOLD_INK : (unlk ? CARD_MUTED : DISPLAY_MUTED), false);
-                }
-            }
+            drawIcon(ctx, ind, sr.x() + sr.w() - 10, sr.y() + 1, 9);
         }
 
         // 3. Optional Minimap overlay
-        if (showMinimap && vp.width() >= 180 && vp.height() >= 110) {
-            Rect mm = minimapRect(vp);
+        if (showMinimap && mc.width() >= 150 && mc.height() >= 100) {
+            Rect mm = minimapRect(mc);
             plate(ctx, mm.left(), mm.top(), mm.right(), mm.bottom(), AQUA, 0xCC153542);
             float sx = (mm.width() - 4) / (float) Math.max(1, plan.contentWidth());
             float sy = (mm.height() - 4) / (float) Math.max(1, plan.contentHeight());
@@ -345,26 +365,117 @@ final class ChroniclesView {
                     : atlas.isChronicleUnlocked(n.id()) ? AQUA : DISPLAY_MUTED;
                 ctx.fill(nx - 1, ny - 1, nx + 2, ny + 2, c);
             }
-            ScreenRect vBox = CodexMapLayout.minimapViewportRect(plan, cam, vp.width(), vp.height(),
+            ScreenRect vBox = CodexMapLayout.minimapViewportRect(plan, cam, mc.width(), mc.height(),
                 mm.left() + 2, mm.top() + 2, mm.width() - 4, mm.height() - 4);
             ctx.drawBorder(vBox.x(), vBox.y(), vBox.w(), vBox.h(), WHITE);
         }
-
         ctx.disableScissor();
 
-        // Hover tooltip (strictly masks locked secrets!)
-        if (hoveredEntry != null) {
+        // --- RIGHT: Live Pokédex Field Scanner Panel ---
+        Entry focusEntry = hoveredEntry != null ? hoveredEntry : resolveDefaultFocus(cat, reg.id(), atlas);
+        if (sc.width() >= 90 && focusEntry != null) {
+            renderFieldScanner(ctx, sc, focusEntry, mouseX, mouseY, host);
+        } else if (hoveredEntry != null) {
             boolean vis = atlas.isChronicleVisible(hoveredEntry);
             List<Text> tip = new ArrayList<>();
-            if (!vis) {
-                tip.add(Text.literal("??? · " + translate("chronicle_secret_locked")));
-            } else {
-                var t = hoveredEntry.text(es);
-                tip.add(Text.literal(t.title()));
-                tip.add(Text.literal(t.nextAction()));
-            }
+            tip.add(Text.literal(vis ? hoveredEntry.text(es).title() : "??? · " + translate("chronicle_secret_locked")));
+            if (vis) tip.add(Text.literal(hoveredEntry.text(es).nextAction()));
             ctx.drawTooltip(font, tip, mouseX, mouseY);
         }
+    }
+
+    private Entry resolveDefaultFocus(ChronicleCatalog cat, String regId, ClientAtlasState atlas) {
+        if (selectedMapId != null) {
+            Entry sel = cat.entry(selectedMapId);
+            if (sel != null && regId.equals(sel.region())) return sel;
+        }
+        for (Entry e : cat.entriesForRegion(regId)) {
+            if (atlas.isChronicleReady(e.id())) return e;
+        }
+        for (Entry e : cat.entriesForRegion(regId)) {
+            if (atlas.isChronicleUnlocked(e.id()) && !atlas.isChronicleCompleted(e.id())) return e;
+        }
+        List<Entry> list = cat.entriesForRegion(regId);
+        return list.isEmpty() ? null : list.getFirst();
+    }
+
+    private void renderFieldScanner(DrawContext ctx, Rect sc, Entry e, int mouseX, int mouseY, LegendsCodexView.Host host) {
+        TextRenderer font = host.font();
+        ClientAtlasState atlas = host.atlas();
+        boolean es = host.isSpanish();
+        boolean vis = atlas.isChronicleVisible(e);
+        boolean comp = atlas.isChronicleCompleted(e.id());
+        boolean clm = atlas.isChronicleClaimed(e.id());
+        boolean ready = atlas.isChronicleReady(e.id());
+
+        plate(ctx, sc.left(), sc.top(), sc.right(), sc.bottom(), AQUA, CARD);
+        // Top Pokédex scanner strip
+        ctx.fill(sc.left() + 1, sc.top() + 1, sc.right() - 1, sc.top() + 13, HEADER);
+        String tag = !vis ? "???" : e.category().toUpperCase(Locale.ROOT) + " · " + "★".repeat(Math.max(1, Math.min(5, e.difficulty())));
+        ctx.drawText(font, trim(font, tag, sc.width() - 8), sc.left() + 4, sc.top() + 3, AQUA, false);
+
+        int y = sc.top() + 16;
+        int artSz = Math.min(54, Math.max(36, sc.width() - 20));
+        int artX = sc.left() + (sc.width() - artSz) / 2;
+        plate(ctx, artX - 2, y, artX + artSz + 2, y + artSz + 2, OUTLINE, HEADER);
+        String scenePath = resolveScenePath(e, atlas);
+        if (vis && !scenePath.isEmpty()) {
+            drawIcon(ctx, scenePath, artX, y + 1, artSz);
+        } else {
+            drawIcon(ctx, vis ? e.icon() : "indicators/ind_secret", artX + 6, y + 7, artSz - 12);
+        }
+        y += artSz + 6;
+
+        int padX = sc.left() + 5;
+        int w = sc.width() - 10;
+        int btnTop = scannerOpenBtn(sc).top() - 3;
+
+        if (!vis) {
+            ctx.drawText(font, trim(font, translate("chronicle_secret_locked"), w), padX, y, CARD_TEXT, false);
+            y += 12;
+            for (OrderedText l : font.wrapLines(Text.literal(translate("chronicle_secret_hint")), w)) {
+                if (y + 9 > btnTop) break;
+                ctx.drawText(font, l, padX, y, CARD_MUTED, false);
+                y += 10;
+            }
+        } else {
+            var txt = e.text(es);
+            for (OrderedText l : font.wrapLines(Text.literal(txt.title()), w)) {
+                if (y + 9 > btnTop) break;
+                ctx.drawText(font, l, padX, y, CARD_TEXT, false);
+                y += 10;
+            }
+            y += 3;
+            // Stage progress bar
+            int stages = Math.max(1, e.safeStages().size());
+            int done = comp ? stages : atlas.chronicleStageIndex(e.id());
+            if (y + 12 < btnTop) {
+                ctx.fill(padX, y, padX + w, y + 4, TRACK);
+                ctx.fill(padX, y, padX + (w * done / stages), y + 4, clm ? COMPLETE : ready ? MILESTONE_GOLD : CLAIM_BUTTON);
+                y += 7;
+            }
+            // Clear "what to do" / story clue
+            String guidance = comp ? txt.epilogue() : txt.nextAction();
+            for (OrderedText l : font.wrapLines(Text.literal(guidance), w)) {
+                if (y + 9 > btnTop) break;
+                ctx.drawText(font, l, padX, y, CLAIM_BUTTON, false);
+                y += 10;
+            }
+            if (!comp && y + 12 < btnTop) {
+                y += 2;
+                for (OrderedText l : font.wrapLines(Text.literal(txt.story()), w)) {
+                    if (y + 9 > btnTop) break;
+                    ctx.drawText(font, l, padX, y, CARD_MUTED, false);
+                    y += 10;
+                }
+            }
+        }
+
+        // Bottom action button inside scanner
+        Rect btn = scannerOpenBtn(sc);
+        String bLabel = ready ? translate("claim") : translate("chronicle_open_codex_link").replace("Códice", "Ficha").replace("Codex Entry", "Dossier");
+        if (!ready) bLabel = es ? "Abrir ficha" : "Open dossier";
+        drawBtn(ctx, font, btn, bLabel, true, ready, mouseX, mouseY);
     }
 
     private void renderList(DrawContext ctx, Rect vp, int mouseX, int mouseY, LegendsCodexView.Host host) {
@@ -665,30 +776,45 @@ final class ChroniclesView {
         if (nextRegBtn(area).contains(mx, my)) { regionIndex = Math.floorMod(regionIndex + 1, cat.regions().size()); listScroll = 0; host.playClick(); return true; }
 
         if (mapMode) {
+            Rect mc = mapCanvas(vp);
+            Rect sc = scannerPanel(vp);
+            if (sc.width() >= 90 && scannerOpenBtn(sc).contains(mx, my)) {
+                Entry focus = resolveDefaultFocus(cat, reg.id(), host.atlas());
+                if (focus != null) {
+                    if (host.atlas().isChronicleReady(focus.id())) {
+                        ClientChallengeState.requestChronicleClaim(focus.id());
+                        lastClaimAnimMs = System.currentTimeMillis();
+                    } else {
+                        detailId = focus.id(); detailScroll = 0; detailOpenedAtMs = System.currentTimeMillis();
+                    }
+                    host.playClick();
+                    return true;
+                }
+            }
             if (zoomInBtn(area).contains(mx, my)) {
-                cam.zoomAt(1.25f, vp.left() + vp.width() * 0.5, vp.top() + vp.height() * 0.5, vp.left(), vp.top(), vp.width(), vp.height(), plan.contentWidth(), plan.contentHeight());
+                cam.zoomAt(1.25f, mc.left() + mc.width() * 0.5, mc.top() + mc.height() * 0.5, mc.left(), mc.top(), mc.width(), mc.height(), plan.contentWidth(), plan.contentHeight());
                 host.playClick(); return true;
             }
             if (zoomOutBtn(area).contains(mx, my)) {
-                cam.zoomAt(0.80f, vp.left() + vp.width() * 0.5, vp.top() + vp.height() * 0.5, vp.left(), vp.top(), vp.width(), vp.height(), plan.contentWidth(), plan.contentHeight());
+                cam.zoomAt(0.80f, mc.left() + mc.width() * 0.5, mc.top() + mc.height() * 0.5, mc.left(), mc.top(), mc.width(), mc.height(), plan.contentWidth(), plan.contentHeight());
                 host.playClick(); return true;
             }
             if (resetBtn(area).contains(mx, my)) { cam.reset(); host.playClick(); return true; }
             if (miniBtn(area).contains(mx, my)) { showMinimap = !showMinimap; host.playClick(); return true; }
             if (locateBtn(area).contains(mx, my)) {
-                locateNextActive(reg, plan, vp, host.atlas());
+                locateNextActive(reg, plan, mc, host.atlas());
                 host.playClick(); return true;
             }
-            if (showMinimap && minimapRect(vp).contains(mx, my)) {
-                Rect mm = minimapRect(vp);
+            if (showMinimap && minimapRect(mc).contains(mx, my)) {
+                Rect mm = minimapRect(mc);
                 float relX = (float) (mx - mm.left()) / Math.max(1, mm.width());
                 float relY = (float) (my - mm.top()) / Math.max(1, mm.height());
-                cam.panX = relX * plan.contentWidth() * cam.zoom - vp.width() * 0.5f;
-                cam.panY = relY * plan.contentHeight() * cam.zoom - vp.height() * 0.5f;
-                cam.clamp(vp.width(), vp.height(), plan.contentWidth(), plan.contentHeight());
+                cam.panX = relX * plan.contentWidth() * cam.zoom - mc.width() * 0.5f;
+                cam.panY = relY * plan.contentHeight() * cam.zoom - mc.height() * 0.5f;
+                cam.clamp(mc.width(), mc.height(), plan.contentWidth(), plan.contentHeight());
                 host.playClick(); return true;
             }
-            if (vp.contains(mx, my) && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+            if (mc.contains(mx, my) && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
                 dragging = true; draggedMoved = false; lastDragX = mx; lastDragY = my;
                 return true;
             }
@@ -726,10 +852,10 @@ final class ChroniclesView {
         if (cat == null || cat.regions().isEmpty()) return false;
         RegionInfo reg = cat.regions().get(Math.floorMod(regionIndex, cat.regions().size()));
         RegionPlan plan = planFor(cat, reg.id());
-        Rect vp = viewport(area);
+        Rect mc = mapCanvas(viewport(area));
         double dx = mx - lastDragX, dy = my - lastDragY;
         if (dx * dx + dy * dy > 9.0) draggedMoved = true;
-        camera.viewport(reg.id()).panBy((float) dx, (float) dy, vp.width(), vp.height(), plan.contentWidth(), plan.contentHeight());
+        camera.viewport(reg.id()).panBy((float) dx, (float) dy, mc.width(), mc.height(), plan.contentWidth(), plan.contentHeight());
         lastDragX = mx; lastDragY = my;
         return true;
     }
@@ -742,12 +868,16 @@ final class ChroniclesView {
             if (cat != null && !cat.regions().isEmpty()) {
                 RegionInfo reg = cat.regions().get(Math.floorMod(regionIndex, cat.regions().size()));
                 RegionPlan plan = planFor(cat, reg.id());
-                Rect vp = viewport(area);
+                Rect mc = mapCanvas(viewport(area));
                 ViewportState cam = camera.viewport(reg.id());
-                if (vp.contains(mx, my)) {
-                    for (MapNode n : CodexMapLayout.visibleNodes(plan, cam, vp.width(), vp.height())) {
-                        if (CodexMapLayout.toScreen(n, cam, vp.left(), vp.top()).contains(mx, my)) {
-                            detailId = n.id(); detailScroll = 0; detailOpenedAtMs = System.currentTimeMillis();
+                if (mc.contains(mx, my)) {
+                    for (MapNode n : CodexMapLayout.visibleNodes(plan, cam, mc.width(), mc.height())) {
+                        if (CodexMapLayout.toScreen(n, cam, mc.left(), mc.top()).contains(mx, my)) {
+                            if (n.id().equals(selectedMapId)) {
+                                detailId = n.id(); detailScroll = 0; detailOpenedAtMs = System.currentTimeMillis();
+                            } else {
+                                selectedMapId = n.id();
+                            }
                             host.playClick();
                             return true;
                         }
@@ -772,10 +902,10 @@ final class ChroniclesView {
             if (cat == null || cat.regions().isEmpty()) return false;
             RegionInfo reg = cat.regions().get(Math.floorMod(regionIndex, cat.regions().size()));
             RegionPlan plan = planFor(cat, reg.id());
-            Rect vp = viewport(area);
-            if (!vp.contains(mx, my)) return false;
+            Rect mc = mapCanvas(viewport(area));
+            if (!mc.contains(mx, my)) return false;
             float factor = amount > 0 ? 1.15f : 0.87f;
-            camera.viewport(reg.id()).zoomAt(factor, mx, my, vp.left(), vp.top(), vp.width(), vp.height(), plan.contentWidth(), plan.contentHeight());
+            camera.viewport(reg.id()).zoomAt(factor, mx, my, mc.left(), mc.top(), mc.width(), mc.height(), plan.contentWidth(), plan.contentHeight());
             return true;
         }
         listScroll = Math.max(0, listScroll - (int) Math.round(amount * 28));

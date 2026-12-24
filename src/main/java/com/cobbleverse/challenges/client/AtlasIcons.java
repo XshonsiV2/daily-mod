@@ -36,8 +36,8 @@ final class AtlasIcons {
     private final FloatingState poseState = new FloatingState();
     private boolean liveRenderDisabled;
 
-    private record Entry(Identifier sprite, ItemStack stack, Identifier fallback,
-                         RenderablePokemon pokemon, boolean shiny) {}
+    private record Entry(Identifier sprite, ItemStack stack, Identifier fallback, Identifier pixelArt,
+                         int pixelArtSize, RenderablePokemon pokemon, boolean shiny) {}
 
     AtlasIcons(ResourceManager resources) {
         var file = resources.getResource(INDEX);
@@ -60,8 +60,9 @@ final class AtlasIcons {
                 }
                 boolean shiny = v.has("shinyBadge") && v.get("shinyBadge").getAsBoolean();
                 RenderablePokemon pokemon = null;
+                String speciesId = "";
                 if (v.has("species")) {
-                    String speciesId = v.get("species").getAsString();
+                    speciesId = v.get("species").getAsString();
                     String form = v.has("form") ? v.get("form").getAsString() : "";
                     String cacheKey = speciesId + "|" + form + "|" + shiny;
                     if (!speciesCache.containsKey(cacheKey)) {
@@ -69,8 +70,20 @@ final class AtlasIcons {
                     }
                     pokemon = speciesCache.get(cacheKey);
                 }
-                if (sprite != null || !item.isEmpty() || fallback != null || pokemon != null) {
-                    byQuest.put(row.getKey(), new Entry(sprite, item, fallback, pokemon, shiny));
+                String artRel = resolveDistinctPixelArt(speciesId, row.getKey());
+                Identifier pixelArt = null;
+                int pixelArtSize = 32;
+                if (artRel != null) {
+                    Identifier cand = Identifier.of("cobbleverse_challenges", "textures/gui/chronicles/" + artRel + ".png");
+                    if (resources.getResource(cand).isPresent()) {
+                        pixelArt = cand;
+                        pixelArtSize = artRel.startsWith("relics/") ? 48
+                            : (artRel.startsWith("badges/") || artRel.startsWith("structures/") || artRel.startsWith("trophies/")) ? 64
+                            : artRel.startsWith("portraits/") ? 96 : 32;
+                    }
+                }
+                if (sprite != null || !item.isEmpty() || fallback != null || pixelArt != null || pokemon != null) {
+                    byQuest.put(row.getKey(), new Entry(sprite, item, fallback, pixelArt, pixelArtSize, pokemon, shiny));
                 }
             }
         } catch (IOException | RuntimeException badPack) {
@@ -108,20 +121,78 @@ final class AtlasIcons {
         return byQuest.containsKey(questId);
     }
 
-    /** Draws a 16x16 icon for list rows, map nodes, and history cards. */
+    /** Maps legendary species & families to distinct original 1.3.4 pixel-art silhouettes instead of a generic orb. */
+    private static String resolveDistinctPixelArt(String speciesId, String questId) {
+        String s = speciesId == null ? "" : speciesId.toLowerCase(java.util.Locale.ROOT);
+        if (s.contains("articuno")) return "relics/relic_frost_feather";
+        if (s.contains("zapdos")) return "items/item_thunder_feather";
+        if (s.contains("moltres")) return "items/item_ember_feather";
+        if (s.contains("mewtwo")) return "relics/relic_mewtwo_vial";
+        if (s.contains("mew")) return "items/item_dna_helix";
+        if (s.contains("hooh") || s.contains("ho_oh")) return "items/item_rainbow_wing";
+        if (s.contains("lugia")) return "items/item_tidal_bell";
+        if (s.contains("celebi") || s.contains("shaymin") || s.contains("virizion") || s.contains("zarude")) return "items/item_rainbow_wing";
+        if (s.contains("raikou") || s.contains("regieleki") || s.contains("zeraora") || s.contains("tapu_koko") || s.contains("miraidon")) return "items/item_thunder_feather";
+        if (s.contains("entei") || s.contains("heatran") || s.contains("victini") || s.contains("volcanion") || s.contains("chi_yu")) return "items/item_ember_feather";
+        if (s.contains("suicune") || s.contains("kyogre") || s.contains("manaphy") || s.contains("phione") || s.contains("tapu_fini")) return "items/item_blue_orb";
+        if (s.contains("groudon") || s.contains("ting_lu")) return "items/item_red_orb";
+        if (s.contains("rayquaza") || s.contains("deoxys") || s.contains("jirachi")) return "relics/relic_hoenn_meteor";
+        if (s.contains("latias") || s.contains("latios")) return "items/item_jade_orb";
+        if (s.contains("regi")) return "items/item_amber_fossil";
+        if (s.contains("arceus")) return "relics/relic_sinnoh_flute";
+        if (s.contains("dialga") || s.contains("palkia")) return "items/item_azure_flute";
+        if (s.contains("giratina") || s.contains("darkrai") || s.contains("marshadow") || s.contains("spectrier")) return "items/item_griseous_orb";
+        if (s.contains("uxie") || s.contains("mesprit") || s.contains("azelf") || s.contains("pecharunt") || s.contains("okidogi") || s.contains("munkidori") || s.contains("fezandipiti")) return "items/item_red_chain";
+        if (s.contains("cresselia") || s.contains("lunala")) return "items/item_moon_flute";
+        if (s.contains("solgaleo") || s.contains("cosmog")) return "items/item_sun_flute";
+        if (s.contains("reshiram")) return "items/item_light_stone";
+        if (s.contains("zekrom")) return "items/item_dark_stone";
+        if (s.contains("kyurem")) return "relics/relic_unova_stone";
+        if (s.contains("cobalion") || s.contains("terrakion") || s.contains("keldeo") || s.contains("zacian") || s.contains("urshifu") || s.contains("kubfu")) return "items/item_rusted_sword";
+        if (s.contains("zamazenta")) return "items/item_rusted_shield";
+        if (s.contains("zygarde")) return "items/item_zygarde_cell";
+        if (s.contains("xerneas") || s.contains("yveltal") || s.contains("diancie")) return "relics/relic_kalos_prism";
+        if (s.contains("necrozma") || s.contains("tapu_")) return "relics/relic_alola_zcrest";
+        if (s.contains("calyrex") || s.contains("glastrier") || s.contains("eternatus")) return "relics/relic_galar_crown";
+        if (s.contains("ogerpon") || s.contains("wo_chien")) return "items/item_teal_mask";
+        if (s.contains("terapagos") || s.contains("koraidon") || s.contains("chien_pao")) return "relics/relic_paldea_tera";
+        if (s.contains("iron") || s.contains("roaring") || s.contains("walking") || s.contains("raging") || s.contains("gouging") || s.contains("flutter") || s.contains("great_tusk") || s.contains("scream") || s.contains("brute") || s.contains("slither") || s.contains("sandy")) return "relics/relic_paradox_lens";
+        if (!s.isEmpty()) return "items/item_paradox_disk";
+        return null;
+    }
+
+    /** Draws a 16x16 icon for list rows and history cards. */
     boolean draw(DrawContext ctx, String quest, int x, int y) {
+        return drawSized(ctx, quest, x, y, 16);
+    }
+
+    /** Draws a crisp nearest-neighbor icon scaled to any medallion size (16..32px). */
+    boolean drawSized(DrawContext ctx, String quest, int x, int y, int size) {
         Entry e = byQuest.get(quest);
         if (e == null) return false;
         if (e.sprite != null) {
-            ctx.drawTexture(e.sprite, x, y, 16, 16, 0f, 0f, 16, 16, 16, 16);
+            ctx.drawTexture(e.sprite, x, y, size, size, 0f, 0f, 16, 16, 16, 16);
+        } else if (e.pixelArt != null) {
+            int ps = e.pixelArtSize;
+            ctx.drawTexture(e.pixelArt, x, y, size, size, 0f, 0f, ps, ps, ps, ps);
         } else if (!e.stack.isEmpty()) {
-            ctx.drawItemWithoutEntity(e.stack, x, y);
+            if (size == 16) {
+                ctx.drawItemWithoutEntity(e.stack, x, y);
+            } else {
+                var m = ctx.getMatrices();
+                m.push();
+                m.translate(x, y, 0);
+                float sc = size / 16.0F;
+                m.scale(sc, sc, 1.0F);
+                ctx.drawItemWithoutEntity(e.stack, 0, 0);
+                m.pop();
+            }
         } else if (e.fallback != null) {
-            ctx.drawTexture(e.fallback, x, y, 16, 16, 0f, 0f, 64, 64, 64, 64);
+            ctx.drawTexture(e.fallback, x, y, size, size, 0f, 0f, 64, 64, 64, 64);
         } else {
             return false;
         }
-        if (e.shiny) drawShinyEmblem(ctx, x + 11, y);
+        if (e.shiny) drawShinyEmblem(ctx, x + size - 5, y);
         return true;
     }
 
@@ -188,7 +259,11 @@ final class AtlasIcons {
             matrices.push();
             matrices.translate(x + size / 2.0, y + size / 2.0 + pose.offsetY(), 0.0);
             matrices.scale(pose.scale(), pose.scale(), 1.0F);
-            if (!e.stack.isEmpty()) {
+            if (e.pixelArt != null) {
+                int ps = e.pixelArtSize;
+                ctx.drawTexture(e.pixelArt, -inner / 2, -inner / 2, inner, inner, 0f, 0f, ps, ps, ps, ps);
+                drawn = true;
+            } else if (!e.stack.isEmpty()) {
                 float scale = inner / 16.0F;
                 matrices.scale(scale, scale, 1.0F);
                 ctx.drawItemWithoutEntity(e.stack, -8, -8);

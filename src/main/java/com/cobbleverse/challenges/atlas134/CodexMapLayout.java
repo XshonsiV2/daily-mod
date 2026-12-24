@@ -10,10 +10,10 @@ import java.util.*;
 public final class CodexMapLayout {
     public static final float MIN_ZOOM = 0.60f;
     public static final float MAX_ZOOM = 2.40f;
-    public static final int NODE_W = 92;
-    public static final int NODE_H = 38;
-    public static final int COL_STRIDE = 116;
-    public static final int ROW_STRIDE = 56;
+    public static final int NODE_W = 44;
+    public static final int NODE_H = 44;
+    public static final int COL_STRIDE = 72;
+    public static final int ROW_STRIDE = 58;
     public static final int MARGIN = 18;
 
     public record MapNode(String id, int col, int row, int x, int y, int w, int h, List<String> parents) {
