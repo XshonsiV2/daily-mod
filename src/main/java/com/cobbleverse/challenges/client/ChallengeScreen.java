@@ -452,10 +452,13 @@ public final class ChallengeScreen extends Screen {
             plate(context, shell.left, shell.top, shell.right, shell.bottom, OUTLINE, CASING);
             context.fill(shell.left + 13, shell.top + 14, shell.right - 13, shell.bottom - 12, DISPLAY);
         }
+        if (tab == Tab.MAIN && inLegends) {
+            legendsView.render(context, codexArea(), layout.scrollbar, mouseX, mouseY, delta, legendsHost);
+            return;
+        }
         drawHeader(context);
         drawTabs(context, mouseX, mouseY);
-        if (tab == Tab.MAIN && inLegends) legendsView.render(context, layout.list, layout.scrollbar, mouseX, mouseY, delta, legendsHost);
-        else if (detail != null) drawDetail(context, mouseX, mouseY, delta);
+        if (detail != null) drawDetail(context, mouseX, mouseY, delta);
         else if (tab == Tab.TRAINER) drawTrainer(context, mouseX, mouseY);
         else if (tab == Tab.MAIN && chapterId == null) drawIndex(context, mouseX, mouseY);
         else {
@@ -534,6 +537,10 @@ public final class ChallengeScreen extends Screen {
         }
     }
 
+    private Rect codexArea() {
+        return new Rect(layout.header.left, layout.header.top, layout.header.right, layout.list.bottom);
+    }
+
     private final LegendsCodexView.Host legendsHost = new LegendsCodexView.Host() {
         @Override public net.minecraft.client.font.TextRenderer font() { return textRenderer; }
         @Override public NumberFormat money() { return moneyFormat; }
@@ -541,6 +548,13 @@ public final class ChallengeScreen extends Screen {
         @Override public ClientAtlasState atlas() { return snapshot.atlas(); }
         @Override public boolean isSpanish() { return spanishLocale; }
         @Override public void playClick() { ChallengeScreen.this.playClick(); }
+        @Override public void drawBookIcon(DrawContext ctx, int x, int y) {
+            textures.drawBadge(ctx, "main", x, y);
+        }
+        @Override public void closeScreen() {
+            ChallengeScreen.this.playClick();
+            ChallengeScreen.this.close();
+        }
         @Override public void closeCodex() {
             inLegends = false;
             legendsView.reset();
@@ -1026,6 +1040,10 @@ public final class ChallengeScreen extends Screen {
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         focus = -1;
+        if (tab == Tab.MAIN && inLegends) {
+            if (legendsView.mouseClicked(mouseX, mouseY, button, codexArea(), legendsHost)) return true;
+            return super.mouseClicked(mouseX, mouseY, button);
+        }
         if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
             for (Tab view : TABS) {
                 if (layout.tabs[view.ordinal()].contains(mouseX, mouseY)) {
@@ -1033,10 +1051,6 @@ public final class ChallengeScreen extends Screen {
                     return true;
                 }
             }
-        }
-        if (tab == Tab.MAIN && inLegends) {
-            if (legendsView.mouseClicked(mouseX, mouseY, button, layout.list, legendsHost)) return true;
-            return super.mouseClicked(mouseX, mouseY, button);
         }
         if (button == GLFW.GLFW_MOUSE_BUTTON_RIGHT && (detail != null || inChapter())) {
             if (detail != null) closeDetail();
@@ -1095,7 +1109,7 @@ public final class ChallengeScreen extends Screen {
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
-        if (tab == Tab.MAIN && inLegends && legendsView.mouseDragged(mouseX, mouseY, button, layout.list, legendsHost)) {
+        if (tab == Tab.MAIN && inLegends && legendsView.mouseDragged(mouseX, mouseY, button, codexArea(), legendsHost)) {
             return true;
         }
         if (thumbDragOffset >= 0 && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
@@ -1107,7 +1121,7 @@ public final class ChallengeScreen extends Screen {
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
-        if (tab == Tab.MAIN && inLegends && legendsView.mouseReleased(mouseX, mouseY, button, layout.list, legendsHost)) {
+        if (tab == Tab.MAIN && inLegends && legendsView.mouseReleased(mouseX, mouseY, button, codexArea(), legendsHost)) {
             return true;
         }
         if (thumbDragOffset >= 0 && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
@@ -1120,8 +1134,8 @@ public final class ChallengeScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
         if (tab == Tab.MAIN && inLegends && (verticalAmount != 0 || horizontalAmount != 0)
-            && (layout.list.contains(mouseX, mouseY) || layout.scrollbar.contains(mouseX, mouseY))) {
-            return legendsView.mouseScrolled(mouseX, mouseY, verticalAmount, hasShiftDown(), layout.list, legendsHost);
+            && codexArea().contains(mouseX, mouseY)) {
+            return legendsView.mouseScrolled(mouseX, mouseY, verticalAmount, hasShiftDown(), codexArea(), legendsHost);
         }
         if (verticalAmount != 0 && (layout.list.contains(mouseX, mouseY) || scrollbar().contains(mouseX, mouseY))) {
             focus = -1;
@@ -1142,15 +1156,16 @@ public final class ChallengeScreen extends Screen {
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (tab == Tab.MAIN && inLegends) {
-            if (legendsView.keyPressed(keyCode, layout.list, legendsHost)) return true;
+            Rect ca = codexArea();
+            if (legendsView.keyPressed(keyCode, ca, legendsHost)) return true;
             if (legendsView.isSearchFocused()) return true;
             switch (keyCode) {
-                case GLFW.GLFW_KEY_UP -> { legendsView.setScroll(legendsView.scroll() - 46, layout.list, legendsHost); return true; }
-                case GLFW.GLFW_KEY_DOWN -> { legendsView.setScroll(legendsView.scroll() + 46, layout.list, legendsHost); return true; }
-                case GLFW.GLFW_KEY_PAGE_UP -> { legendsView.setScroll(legendsView.scroll() - layout.list.height(), layout.list, legendsHost); return true; }
-                case GLFW.GLFW_KEY_PAGE_DOWN -> { legendsView.setScroll(legendsView.scroll() + layout.list.height(), layout.list, legendsHost); return true; }
-                case GLFW.GLFW_KEY_HOME -> { legendsView.setScroll(0, layout.list, legendsHost); return true; }
-                case GLFW.GLFW_KEY_END -> { legendsView.setScroll(legendsView.maxScroll(layout.list, legendsHost), layout.list, legendsHost); return true; }
+                case GLFW.GLFW_KEY_UP -> { legendsView.setScroll(legendsView.scroll() - 46, ca, legendsHost); return true; }
+                case GLFW.GLFW_KEY_DOWN -> { legendsView.setScroll(legendsView.scroll() + 46, ca, legendsHost); return true; }
+                case GLFW.GLFW_KEY_PAGE_UP -> { legendsView.setScroll(legendsView.scroll() - ca.height(), ca, legendsHost); return true; }
+                case GLFW.GLFW_KEY_PAGE_DOWN -> { legendsView.setScroll(legendsView.scroll() + ca.height(), ca, legendsHost); return true; }
+                case GLFW.GLFW_KEY_HOME -> { legendsView.setScroll(0, ca, legendsHost); return true; }
+                case GLFW.GLFW_KEY_END -> { legendsView.setScroll(legendsView.maxScroll(ca, legendsHost), ca, legendsHost); return true; }
                 default -> {}
             }
         }

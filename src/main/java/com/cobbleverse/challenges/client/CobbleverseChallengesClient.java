@@ -26,7 +26,7 @@ public final class CobbleverseChallengesClient implements ClientModInitializer {
 
             @Override
             public void reload(ResourceManager manager) {
-                ChroniclesView.clearCaches();
+                LegendsCodexView.clearCaches();
             }
         });
         KeyBinding openChallenges = KeyBindingHelper.registerKeyBinding(
