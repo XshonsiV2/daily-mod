@@ -55,6 +55,8 @@ public final class ChallengeManager {
     private static final int MAX_REWARD_CURRENCY = 1_000_000;
     private static final Pattern CHALLENGE_ID = Pattern.compile("[a-z0-9][a-z0-9_-]{0,63}");
     private static final Pattern ATLAS_ID = Pattern.compile("cv52_[a-f0-9]{16}");
+    private static final Pattern CHRONICLE_ID = Pattern.compile("chr_[a-z0-9_]{3,64}");
+    private static final Pattern TITLE_ID = Pattern.compile("title_[a-z0-9_]{3,40}");
     private static final Set<String> DIFFICULTIES = Set.of("easy", "normal", "hard", "elite");
     private static final Set<String> ACTIONS = Set.of(
         "catch", "defeat", "evolve", "breed", "trade", "fish", "mine", "craft", "explore", "heal", "battle",
@@ -1110,7 +1112,65 @@ public final class ChallengeManager {
     }
 
     void recordAtlasWildVictory(ServerPlayerEntity player, String defeatedSpecies) {
-        runAtlasEvent(player, state -> this.atlas.onWildVictory(player, state.atlas, defeatedSpecies));
+        recordAtlasWildVictory(player, defeatedSpecies, Set.of());
+    }
+
+    void recordAtlasWildVictory(ServerPlayerEntity player, String defeatedSpecies, Set<String> types) {
+        runAtlasEvent(player, state -> this.atlas.onWildVictory(player, state.atlas, defeatedSpecies, types));
+    }
+
+    public boolean claimChronicle(ServerPlayerEntity player, String chronicleId) {
+        if (player == null || chronicleId == null || this.server == null || !this.server.isOnThread()
+                || !this.atlas.isLoaded() || this.atlas.chronicles() == null) {
+            return false;
+        }
+        if (this.reconcile(player)) this.saveProgress();
+        PlayerState state = this.players.get(player.getUuid());
+        state.atlas.normalize();
+        var cm = this.atlas.chronicles();
+        var entry = cm.catalog().entry(chronicleId);
+        if (entry == null) return false;
+        var res = cm.claim(state.atlas.chronicles, chronicleId);
+        if (!res.ok()) {
+            player.sendMessage(Text.translatable("message.cobbleverse_challenges.not_complete"), false);
+            return false;
+        }
+        List<TrainerProgress.MilestoneItem> items = new ArrayList<>();
+        for (var it : res.items()) {
+            Identifier id = Identifier.tryParse(it.id());
+            if (id != null && Registries.ITEM.containsId(id)) {
+                items.add(new TrainerProgress.MilestoneItem(it.id(), it.count()));
+            }
+        }
+        String worldKey = this.server.getSaveProperties() == null ? "world" : this.server.getSaveProperties().getLevelName();
+        String payoutKey = AtlasManager.payoutKey(worldKey, chronicleId);
+        state.atlas.pendingRewards.put(payoutKey, new AtlasManager.PendingPayout(res.cobbleDollars(), items));
+        this.dirty = true;
+        if (!this.saveProgress()) {
+            state.atlas.chronicles.claimed.remove(chronicleId);
+            state.atlas.pendingRewards.remove(payoutKey);
+            player.sendMessage(Text.translatable("message.cobbleverse_challenges.save_failed"), false);
+            return false;
+        }
+        this.deliverAtlasRewards(player);
+        this.sync(player);
+        return true;
+    }
+
+    public boolean selectChronicleTitle(ServerPlayerEntity player, String titleId) {
+        if (player == null || titleId == null || this.server == null || !this.server.isOnThread()
+                || !this.atlas.isLoaded()) {
+            return false;
+        }
+        if (this.reconcile(player)) this.saveProgress();
+        PlayerState state = this.players.get(player.getUuid());
+        state.atlas.normalize();
+        if (!state.atlas.chronicles.titles.contains(titleId)) return false;
+        state.atlas.chronicles.selectedTitle = titleId;
+        this.dirty = true;
+        this.saveProgress();
+        this.sync(player);
+        return true;
     }
 
     private void runAtlasEvent(ServerPlayerEntity player, java.util.function.Predicate<PlayerState> action) {
@@ -1365,6 +1425,12 @@ public final class ChallengeManager {
         } else if (request.startsWith("atlas:claim:")) {
             String questId = request.substring("atlas:claim:".length());
             if (ATLAS_ID.matcher(questId).matches()) this.claimAtlas(player, questId);
+        } else if (request.startsWith("chronicle:claim:")) {
+            String cid = request.substring("chronicle:claim:".length());
+            if (CHRONICLE_ID.matcher(cid).matches()) this.claimChronicle(player, cid);
+        } else if (request.startsWith("chronicle:title:")) {
+            String tid = request.substring("chronicle:title:".length());
+            if (TITLE_ID.matcher(tid).matches()) this.selectChronicleTitle(player, tid);
         }
     }
 

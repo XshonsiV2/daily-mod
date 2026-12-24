@@ -233,7 +233,7 @@ public final class CobblemonBridge {
                 ChallengeManager manager = CobbleverseChallenges.manager();
                 manager.record(player, "defeat", 1, targets, pokemon.getUuid().toString());
                 manager.record(player, "defeat_unique", 1, targets, species);
-                manager.recordAtlasWildVictory(player, species);
+                manager.recordAtlasWildVictory(player, species, pokemonTypes(pokemon.getTypes()));
             });
         }
     }

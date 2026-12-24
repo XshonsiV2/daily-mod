@@ -19,6 +19,9 @@ import com.cobbleverse.challenges.atlas133.CodexRoutes.Entry;
 import com.cobbleverse.challenges.atlas133.CodexRoutes.Partial;
 import com.cobbleverse.challenges.atlas133.CodexRoutes.Point;
 import com.cobbleverse.challenges.atlas133.CodexRoutes.Route;
+import com.cobbleverse.challenges.atlas134.ChronicleCatalog;
+import com.cobbleverse.challenges.atlas134.ChronicleManager;
+import com.cobbleverse.challenges.atlas134.ChronicleManager.ChronicleState;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
@@ -66,9 +69,12 @@ public final class AtlasManager {
 
     private final RandomGenerator rng;
     private final Map<UUID, SurveyAnchor> surveyAnchors = new ConcurrentHashMap<>();
+    private final Map<UUID, SurveyAnchor> chronicleAnchors = new ConcurrentHashMap<>();
     private AtlasCatalog catalog;
     private Map<String, Entry> routeEntries = Map.of();
     private CodexGuide guide;
+    private ChronicleManager chronicleManager;
+    private Set<String> verifiedStructures = Set.of();
     private AtlasRules.Index index;
     private Config config = new Config();
     private Map<String, String> activeOverrides = Map.of();
@@ -90,6 +96,7 @@ public final class AtlasManager {
 
     AtlasCatalog catalog() { return catalog; }
     CodexGuide guide() { return guide; }
+    ChronicleManager chronicles() { return chronicleManager; }
     AtlasRules.Index index() { return index; }
     Config config() { return config; }
     Map<String, Entry> routeEntries() { return routeEntries; }
@@ -99,19 +106,24 @@ public final class AtlasManager {
 
     void clearTransientTracking() {
         surveyAnchors.clear();
+        chronicleAnchors.clear();
     }
 
-    /** Load catalog + alternative route definitions and resolve live server capabilities. */
+    /** Load catalog + alternative route definitions + 1.3.4 Chronicles and resolve live server capabilities. */
     boolean reload(MinecraftServer server) {
         try {
             AtlasCatalog loaded = loadBundledCatalog();
             Map<String, Entry> loadedRoutes = loadBundledRoutes();
+            ChronicleCatalog loadedChronicles = ChronicleCatalog.loadBundled();
             Config nextConfig = loadConfig(server);
             boolean ftbPresent = isFtbQuestsLoaded();
             CapabilityCheck check = evaluateCapabilities(loaded, loadedRoutes, nextConfig, server, ftbPresent);
+            Set<String> placed = collectPlacedStructures(server);
             this.catalog = loaded;
             this.routeEntries = loadedRoutes;
             this.guide = buildGuide(loaded);
+            this.chronicleManager = new ChronicleManager(loadedChronicles);
+            this.verifiedStructures = placed;
             this.config = nextConfig;
             this.activeOverrides = check.appliedOverrides;
             this.index = check.index;
@@ -126,13 +138,28 @@ public final class AtlasManager {
         }
     }
 
+    private static Set<String> collectPlacedStructures(MinecraftServer server) {
+        if (server == null) return Set.of();
+        var setRegistry = server.getRegistryManager().get(RegistryKeys.STRUCTURE_SET);
+        Set<String> out = new HashSet<>();
+        for (var set : setRegistry) {
+            for (var entry : set.structures()) {
+                entry.structure().getKey().ifPresent(k -> out.add(k.getValue().toString()));
+            }
+        }
+        return Set.copyOf(out);
+    }
+
     /** Package-private loader for unit tests without a running MinecraftServer. */
     void loadForTest(AtlasCatalog loaded, Config testConfig, CapabilityResolver resolver, boolean ftbPresent) throws IOException {
         Map<String, Entry> loadedRoutes = loadBundledRoutes();
+        ChronicleCatalog loadedChronicles = ChronicleCatalog.loadBundled();
         CapabilityCheck check = evaluateCapabilities(loaded, loadedRoutes, testConfig, resolver, ftbPresent);
         this.catalog = loaded;
         this.routeEntries = loadedRoutes;
         this.guide = buildGuide(loaded);
+        this.chronicleManager = new ChronicleManager(loadedChronicles);
+        this.verifiedStructures = Set.of();
         this.config = testConfig;
         this.activeOverrides = check.appliedOverrides;
         this.index = check.index;
@@ -553,6 +580,14 @@ public final class AtlasManager {
         String fieldForm = normalizeFieldBirdForm(species, normalizedForm);
         changed |= applyFieldEvent(state, new CodexRoutes.Event("catch", species, shiny, fieldForm, null, null, false));
 
+        // 3. 1.3.4 Legendary Chronicles (isolated state & counters; never grants Codex captures)
+        if (chronicleManager != null && state != null) {
+            state.normalize();
+            var completedNow = chronicleManager.applyEvent(state.chronicles, ChronicleManager.Event.ofCapture(
+                species, types, worldWeather(player), worldTimeOfDay(player), Set.of(), System.currentTimeMillis()));
+            changed |= !completedNow.isEmpty();
+        }
+
         if (changed && player != null) {
             changed |= checkDurable(player, state, false);
         }
@@ -564,6 +599,11 @@ public final class AtlasManager {
         String normalizedForm = normalizeForm(form);
         boolean changed = applyEvidence(state, new Evidence("revive_fossil", species, 1, shiny, normalizedForm, types));
         changed |= applyFieldEvent(state, new CodexRoutes.Event("revive_fossil", species, shiny, "", null, null, false));
+        if (chronicleManager != null && state != null) {
+            state.normalize();
+            changed |= !chronicleManager.applyEvent(state.chronicles,
+                ChronicleManager.Event.ofFossil(species, types, System.currentTimeMillis())).isEmpty();
+        }
         if (changed && player != null) {
             changed |= checkDurable(player, state, false);
         }
@@ -577,6 +617,11 @@ public final class AtlasManager {
         if (config.allowMelmetalEvolution && "cobblemon:melmetal".equals(species)) {
             changed |= applyEvidence(state, new Evidence("catch", species, 1, shiny, normalizedForm, types));
         }
+        if (chronicleManager != null && state != null) {
+            state.normalize();
+            changed |= !chronicleManager.applyEvent(state.chronicles,
+                ChronicleManager.Event.ofEvolve(species, types, System.currentTimeMillis())).isEmpty();
+        }
         if (changed && player != null) {
             changed |= checkDurable(player, state, false);
         }
@@ -584,19 +629,35 @@ public final class AtlasManager {
     }
 
     boolean onHatch(ServerPlayerEntity player, AtlasState state, String species, boolean shiny, String form, Set<String> types) {
-        if (!isLoaded() || !config.allowManaphyPhioneHatch || species == null) return false;
-        if (!"cobblemon:manaphy".equals(species) && !"cobblemon:phione".equals(species)) return false;
-        boolean changed = applyEvidence(state, new Evidence("catch", species, 1, shiny, normalizeForm(form), types));
+        if (!isLoaded() || species == null) return false;
+        boolean changed = false;
+        if (config.allowManaphyPhioneHatch && ("cobblemon:manaphy".equals(species) || "cobblemon:phione".equals(species))) {
+            changed |= applyEvidence(state, new Evidence("catch", species, 1, shiny, normalizeForm(form), types));
+        }
+        if (chronicleManager != null && state != null) {
+            state.normalize();
+            changed |= !chronicleManager.applyEvent(state.chronicles,
+                ChronicleManager.Event.ofHatch(species, types, System.currentTimeMillis())).isEmpty();
+        }
         if (changed && player != null) {
             changed |= checkDurable(player, state, false);
         }
         return changed;
     }
 
-    /** Verified server-side wild Pokémon defeat for the 8 regional FIELD training gates. */
+    /** Verified server-side wild Pokémon defeat for the 8 regional FIELD training gates & 1.3.4 Chronicles. */
     boolean onWildVictory(ServerPlayerEntity player, AtlasState state, String defeatedSpecies) {
+        return onWildVictory(player, state, defeatedSpecies, Set.of());
+    }
+
+    boolean onWildVictory(ServerPlayerEntity player, AtlasState state, String defeatedSpecies, Set<String> types) {
         if (!isLoaded() || state == null || defeatedSpecies == null || defeatedSpecies.isBlank()) return false;
         boolean changed = applyFieldEvent(state, new CodexRoutes.Event("species", "wild_victory", false, "", defeatedSpecies, null, true));
+        if (chronicleManager != null) {
+            state.normalize();
+            changed |= !chronicleManager.applyEvent(state.chronicles, ChronicleManager.Event.ofVictory(
+                defeatedSpecies, types, worldWeather(player), worldTimeOfDay(player), System.currentTimeMillis())).isEmpty();
+        }
         if (changed && player != null) {
             changed |= checkDurable(player, state, false);
         }
@@ -605,12 +666,13 @@ public final class AtlasManager {
 
     /**
      * Verified server-side biome survey point check (grounded or swimming, no flight/spectator/teleport,
-     * >= 64 horizontal blocks from all prior points in the same dimension). Runs only when player has
-     * at least one unlocked, incomplete FIELD survey node.
+     * >= 64 blocks for 1.3.3 FIELD routes and >= 48 blocks for 1.3.4 Chronicles).
      */
     boolean checkSurvey(ServerPlayerEntity player, AtlasState state, long serverTick) {
-        if (!isLoaded() || player == null || state == null || !config.enableAlternativeExpeditions) return false;
-        if (!hasUnlockedFieldKind(state, "survey")) return false;
+        if (!isLoaded() || player == null || state == null) return false;
+        boolean runField = config.enableAlternativeExpeditions && hasUnlockedFieldKind(state, "survey");
+        boolean runChronicle = chronicleManager != null;
+        if (!runField && !runChronicle) return false;
 
         ServerWorld world = player.getServerWorld();
         String dim = world.getRegistryKey().getValue().toString();
@@ -636,12 +698,48 @@ public final class AtlasManager {
         String biome = world.getBiome(pos).getKey().map(k -> k.getValue().toString()).orElse(null);
         if (biome == null) return false;
 
-        boolean changed = applyFieldEvent(state, new CodexRoutes.Event(
-            "survey", biome, false, "", null, new Point(dim, pos.getX(), pos.getZ()), true));
+        boolean changed = false;
+        if (runField) {
+            changed |= applyFieldEvent(state, new CodexRoutes.Event(
+                "survey", biome, false, "", null, new Point(dim, pos.getX(), pos.getZ()), true));
+        }
+        if (runChronicle) {
+            SurveyAnchor chrAnchor = chronicleAnchors.get(player.getUuid());
+            if (chrAnchor == null || !chrAnchor.dimension.equals(dim)) {
+                chronicleAnchors.put(player.getUuid(), new SurveyAnchor(dim, pos.getX(), pos.getZ(), serverTick));
+            } else {
+                double dist = Math.hypot((double) pos.getX() - chrAnchor.x, (double) pos.getZ() - chrAnchor.z);
+                if (dist >= ChronicleManager.SURVEY_BLOCKS_REQUIRED) {
+                    chronicleAnchors.put(player.getUuid(), new SurveyAnchor(dim, pos.getX(), pos.getZ(), serverTick));
+                    state.normalize();
+                    String biomePath = biome.contains(":") ? biome.substring(biome.indexOf(':') + 1) : biome;
+                    changed |= !chronicleManager.applyEvent(state.chronicles, ChronicleManager.Event.ofSurvey(
+                        biomePath, worldWeather(player), worldTimeOfDay(player), dist, verifiedStructures,
+                        System.currentTimeMillis())).isEmpty();
+                }
+            }
+        }
         if (changed) {
             changed |= checkDurable(player, state, false);
         }
         return changed;
+    }
+
+    private static String worldWeather(ServerPlayerEntity player) {
+        if (player == null) return "clear";
+        ServerWorld w = player.getServerWorld();
+        if (w.isThundering()) return "thunder";
+        if (w.isRaining()) return "rain";
+        return "clear";
+    }
+
+    private static String worldTimeOfDay(ServerPlayerEntity player) {
+        if (player == null) return "day";
+        long t = player.getServerWorld().getTimeOfDay() % 24000L;
+        if (t < 1000L || t >= 23000L) return "dawn";
+        if (t < 12000L) return "day";
+        if (t < 13500L) return "dusk";
+        return "night";
     }
 
     private boolean hasUnlockedFieldKind(AtlasState state, String kind) {
@@ -949,6 +1047,12 @@ public final class AtlasManager {
         activeOverrides.forEach(overridesJson::addProperty);
         root.add("overrides", overridesJson);
 
+        if (chronicleManager != null) {
+            ChronicleState cs = state == null ? new ChronicleState() : state.chronicles;
+            if (cs == null) cs = new ChronicleState();
+            root.add("chronicles", GSON.toJsonTree(chronicleManager.compactSnapshot(cs)));
+        }
+
         return root;
     }
 
@@ -1003,6 +1107,7 @@ public final class AtlasManager {
         Set<String> claimed = new HashSet<>();
         Map<String, PendingPayout> pendingRewards = new HashMap<>();
         Map<String, PartialRecord> fieldProgress = new HashMap<>();
+        ChronicleState chronicles = new ChronicleState();
 
         void normalize() {
             if (completed == null) completed = new HashSet<>();
@@ -1010,6 +1115,8 @@ public final class AtlasManager {
             if (claimed == null) claimed = new HashSet<>();
             if (pendingRewards == null) pendingRewards = new HashMap<>();
             if (fieldProgress == null) fieldProgress = new HashMap<>();
+            if (chronicles == null) chronicles = new ChronicleState();
+            chronicles.normalize();
         }
 
         Partial partialFor(String key, Entry entry) {
