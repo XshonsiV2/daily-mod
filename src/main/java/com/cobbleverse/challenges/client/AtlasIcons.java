@@ -6,6 +6,7 @@ import com.cobblemon.mod.common.api.pokemon.PokemonSpecies;
 import com.cobblemon.mod.common.client.gui.PokemonGuiUtilsKt;
 import com.cobblemon.mod.common.client.gui.ProfileTransformType;
 import com.cobblemon.mod.common.client.render.models.blockbench.FloatingState;
+import com.cobblemon.mod.common.client.render.models.blockbench.repository.VaryingModelRepository;
 import com.cobblemon.mod.common.entity.PoseType;
 import com.cobblemon.mod.common.pokemon.RenderablePokemon;
 import com.cobblemon.mod.common.pokemon.Species;
@@ -32,17 +33,10 @@ import net.minecraft.util.Identifier;
 import org.joml.Quaternionf;
 
 /**
- * Client-only icon, specimen portrait, and regional map texture resolver for Daily Quest 1.3.5.
+ * Client-only icon, 3D Cobblemon specimen showcase, and regional map texture resolver (Daily Quest 1.4.2).
+ * Zero dependency on external third-party quest packs: species use Cobblemon's native 3D models,
+ * while icons, relics, structures, maps, and emblems use original assets under cobbleverse_challenges.
  * Resolved once on screen init or resource reload; zero JSON parsing or disk reads per frame.
- *
- * Resolution priority for species quests:
- *   1. Runtime user-installed cobblemon_quests resourcepack sprites (117/117 species + shinies, never bundled in JAR)
- *   2. Original bundled atlas135/species/*.png portraits (16 Gen 7-8 legendaries)
- *   3. Live 3D Cobblemon RenderablePokemon in the Inspector showcase when species is implemented
- *   4. Dedicated regional portrait / distinct emblem (never generic repeated purple orbs)
- *
- * Structure and item quests resolve to dedicated 64x64 structure mini-scenes, live registered ItemStacks,
- * or bespoke 32x32 atlas135/items & chronicles/items pixel art.
  */
 final class AtlasIcons {
     private static final Identifier INDEX = Identifier.of(CobbleverseChallenges.MOD_ID, "atlas/icons.json");
@@ -60,56 +54,6 @@ final class AtlasIcons {
         Map.entry("generation_viii", "galar"),
         Map.entry("generation_ix", "paldea"),
         Map.entry("paradox", "paradox")
-    );
-
-    private static final Map<String, String> SPECIES_RP_STEMS = Map.ofEntries(
-        Map.entry("arceus", "arceus-normal"),
-        Map.entry("brutebonnet", "brute-bonnet"),
-        Map.entry("chienpao", "chien-pao"),
-        Map.entry("chiyu", "chi-yu"),
-        Map.entry("deoxys", "deoxys-normal"),
-        Map.entry("enamorus", "enamorus-incarnate"),
-        Map.entry("fluttermane", "flutter-mane"),
-        Map.entry("giratina", "giratina-altered"),
-        Map.entry("gougingfire", "gouging-fire"),
-        Map.entry("greattusk", "great-tusk"),
-        Map.entry("hooh", "ho-oh"),
-        Map.entry("hoopa", "hoopa-confined"),
-        Map.entry("ironboulder", "iron-boulder"),
-        Map.entry("ironbundle", "iron-bundle"),
-        Map.entry("ironcrown", "iron-crown"),
-        Map.entry("ironhands", "iron-hands"),
-        Map.entry("ironjugulis", "iron-jugulis"),
-        Map.entry("ironleaves", "iron-leaves"),
-        Map.entry("ironmoth", "iron-moth"),
-        Map.entry("ironthorns", "iron-thorns"),
-        Map.entry("irontreads", "iron-treads"),
-        Map.entry("ironvaliant", "iron-valiant"),
-        Map.entry("keldeo", "keldeo-ordinary"),
-        Map.entry("landorus", "landorus-incarnate"),
-        Map.entry("meloetta", "meloetta-aria"),
-        Map.entry("ogerpon", "ogerpon-teal"),
-        Map.entry("ragingbolt", "raging-bolt"),
-        Map.entry("roaringmoon", "roaring-moon"),
-        Map.entry("sandyshocks", "sandy-shocks"),
-        Map.entry("screamtail", "scream-tail"),
-        Map.entry("shaymin", "shaymin-land"),
-        Map.entry("slitherwing", "slither-wing"),
-        Map.entry("tapubulu", "tapu-bulu"),
-        Map.entry("tapufini", "tapu-fini"),
-        Map.entry("tapukoko", "tapu-koko"),
-        Map.entry("tapulele", "tapu-lele"),
-        Map.entry("terapagos", "terapagos-normal"),
-        Map.entry("thundurus", "thundurus-incarnate"),
-        Map.entry("tinglu", "ting-lu"),
-        Map.entry("tornadus", "tornadus-incarnate"),
-        Map.entry("typenull", "type-null"),
-        Map.entry("urshifu", "urshifu-single-strike"),
-        Map.entry("walkingwake", "walking-wake"),
-        Map.entry("wochien", "wo-chien"),
-        Map.entry("xerneas", "xerneas-active"),
-        Map.entry("zacian", "zacian-hero"),
-        Map.entry("zamazenta", "zamazenta-hero")
     );
 
     private final Map<String, Entry> byQuest = new HashMap<>();
@@ -225,22 +169,16 @@ final class AtlasIcons {
             pokemon = speciesCache.get(cacheKey);
         }
 
-        String titleHint = row == null ? "" : (row.en_us() != null ? row.en_us().title() : (row.label() != null ? row.label().en_us() : ""));
-        Identifier speciesSprite = speciesId.isEmpty() ? null
-            : resolveRuntimeSpeciesSprite(resources, existsCache, speciesId, form, shiny, titleHint);
-        Identifier bundledSpecies = speciesId.isEmpty() ? null
-            : resolveBundledSpeciesPortrait(resources, existsCache, speciesId);
         Identifier structureArt = resolveStructureArt(resources, existsCache, questId, row);
         Identifier itemArt = resolveItemArt(resources, existsCache, questId, itemRaw, row);
         Identifier pixelArt = resolveFallbackPixelArt(resources, existsCache, speciesId, questId, row);
 
-        boolean individual = speciesSprite != null || bundledSpecies != null || pokemon != null
-            || structureArt != null || itemArt != null || !stack.isEmpty() || sprite != null;
+        boolean individual = pokemon != null || structureArt != null || itemArt != null || !stack.isEmpty() || sprite != null;
         Identifier safeFallback = (fallbackIsGenericOrb && (individual || pixelArt != null)) ? null : fallback;
 
-        if (speciesSprite != null || bundledSpecies != null || structureArt != null || itemArt != null
+        if (structureArt != null || itemArt != null
             || !stack.isEmpty() || sprite != null || pixelArt != null || safeFallback != null || pokemon != null) {
-            byQuest.put(questId, new Entry(speciesSprite, bundledSpecies, structureArt, itemArt,
+            byQuest.put(questId, new Entry(null, null, structureArt, itemArt,
                 stack, sprite, pixelArt, safeFallback, pokemon, shiny, individual));
         }
     }
@@ -254,59 +192,6 @@ final class AtlasIcons {
                                            JsonObject data, String field) {
         if (!data.has(field)) return null;
         Identifier id = Identifier.tryParse(data.get(field).getAsString());
-        return hasResource(resources, cache, id) ? id : null;
-    }
-
-    /**
-     * Resolves an individual Pokémon sprite from the user's locally-enabled Cobbleverse Questbook
-     * resourcepack (cobblemon_quests:textures/item/<stem>.png) without bundling third-party art.
-     */
-    private static Identifier resolveRuntimeSpeciesSprite(ResourceManager resources, Map<Identifier, Boolean> cache,
-                                                          String speciesId, String form, boolean shiny, String titleHint) {
-        String raw = stripNamespace(speciesId).toLowerCase(Locale.ROOT);
-        String compact = raw.replace("_", "").replace("-", "").replace(" ", "");
-        String lowForm = form == null ? "" : form.toLowerCase(Locale.ROOT);
-        String lowTitle = titleHint == null ? "" : titleHint.toLowerCase(Locale.ROOT);
-
-        List<String> baseCandidates = new ArrayList<>(4);
-        if ("armoredmewtwo".equals(compact)) {
-            baseCandidates.add("armored-mewtwo");
-        } else if ("urshifu".equals(compact) && (lowForm.contains("rapid") || lowTitle.contains("rapid") || lowTitle.contains("fluido"))) {
-            baseCandidates.add("urshifu-rapid-strike");
-            baseCandidates.add("urshifu-single-strike");
-        } else if (!lowForm.isEmpty()) {
-            baseCandidates.add(raw + "-" + lowForm.replace("_", "-"));
-            if ("galarian".equals(lowForm) || lowForm.contains("galar")) {
-                baseCandidates.add(raw + "-galarian");
-            }
-        }
-        String mapped = SPECIES_RP_STEMS.get(compact);
-        if (mapped != null) baseCandidates.add(mapped);
-        baseCandidates.add(raw.replace("_", "-"));
-        baseCandidates.add(compact);
-        if ("ogerpon".equals(compact)) baseCandidates.add("ogerpon-cornerstone");
-
-        if (shiny) {
-            for (String stem : baseCandidates) {
-                Identifier a = Identifier.of("cobblemon_quests", "textures/item/" + stem + "-shiny.png");
-                if (hasResource(resources, cache, a)) return a;
-                Identifier b = Identifier.of("cobblemon_quests", "textures/item/shiny-" + stem + ".png");
-                if (hasResource(resources, cache, b)) return b;
-            }
-        }
-        for (String stem : baseCandidates) {
-            Identifier id = Identifier.of("cobblemon_quests", "textures/item/" + stem + ".png");
-            if (hasResource(resources, cache, id)) return id;
-        }
-        return null;
-    }
-
-    /** Resolves our 16 bundled original 64x64 pixel-art portraits in atlas135/species/. */
-    private static Identifier resolveBundledSpeciesPortrait(ResourceManager resources, Map<Identifier, Boolean> cache,
-                                                            String speciesId) {
-        String compact = stripNamespace(speciesId).toLowerCase(Locale.ROOT).replace("_", "").replace("-", "");
-        if (compact.isEmpty()) return null;
-        Identifier id = Identifier.of(CobbleverseChallenges.MOD_ID, "textures/gui/atlas135/species/" + compact + ".png");
         return hasResource(resources, cache, id) ? id : null;
     }
 
@@ -650,33 +535,41 @@ final class AtlasIcons {
         int inner = size - pad * 2;
         boolean drawn = false;
 
-        // 1. Live 3D Cobblemon profile portrait when species is implemented (only 1 per frame in Inspector!)
+        // 1. Live 3D Cobblemon profile portrait positioned matching Cobblemon's ModelWidget (top-centered!)
         if (e.pokemon != null && !liveRenderDisabled) {
             try {
-                ctx.enableScissor(x + 1, y + 1, x + size - 1, y + size - 1);
-                var matrices = ctx.getMatrices();
-                matrices.push();
-                matrices.translate(x + size / 2.0, y + size - 6.0 + pose.offsetY(), 50.0);
-                float scale = Math.max(12.0F, inner * 0.44F * pose.scale());
-                Quaternionf rotation = new Quaternionf().rotationXYZ(
-                    (float) Math.toRadians(13.0),
-                    (float) Math.toRadians(35.0 + pose.yawDegrees()),
-                    0.0F
-                );
-                PokemonGuiUtilsKt.drawProfilePokemon(
-                    e.pokemon, matrices, rotation, PoseType.PROFILE, poseState,
-                    delta, scale, ProfileTransformType.PROFILE, true,
-                    1.0F, 1.0F, 1.0F, 1.0F, 0.0F, 0.0F, 15728880);
-                matrices.pop();
-                ctx.disableScissor();
-                drawn = true;
+                Identifier spId = e.pokemon.getSpecies().getResourceIdentifier();
+                poseState.setCurrentAspects(e.pokemon.getAspects());
+                boolean modelPresent = VaryingModelRepository.INSTANCE.getPoser(spId, poseState) != null;
+                if (modelPresent) {
+                    ctx.enableScissor(x + 1, y + 1, x + size - 1, y + size - 1);
+                    var matrices = ctx.getMatrices();
+                    matrices.push();
+                    // Cobblemon's ModelWidget translates to (centerX, topY + offsetY) because drawProfilePokemon
+                    // draws the model downward from the origin using PROFILE profileTranslation/scale!
+                    double topOffset = pad + Math.max(2.0, inner * 0.08);
+                    matrices.translate(x + size * 0.5, y + topOffset + pose.offsetY(), 50.0);
+                    float scale = Math.max(12.0F, inner * 0.44F * pose.scale());
+                    Quaternionf rotation = new Quaternionf().rotationXYZ(
+                        (float) Math.toRadians(13.0),
+                        (float) Math.toRadians(35.0 + pose.yawDegrees()),
+                        0.0F
+                    );
+                    PokemonGuiUtilsKt.drawProfilePokemon(
+                        e.pokemon, matrices, rotation, PoseType.PROFILE, poseState,
+                        delta, scale, ProfileTransformType.PROFILE, true,
+                        1.0F, 1.0F, 1.0F, 1.0F, 0.0F, 0.0F, 15728880);
+                    matrices.pop();
+                    ctx.disableScissor();
+                    drawn = true;
+                }
             } catch (Throwable failed) {
                 try { ctx.disableScissor(); } catch (Throwable ignored) {}
-                liveRenderDisabled = true;
+                drawn = false;
             }
         }
 
-        // 2. Crisp individual 2D sprite (runtime cobblemon_quests / bundled atlas135 / structure / item)
+        // 2. Crisp original 2D fallback (structure / item / regional emblem — NEVER leave box empty!)
         if (!drawn) {
             Identifier tex = pickBest2DTexture(e);
             var matrices = ctx.getMatrices();

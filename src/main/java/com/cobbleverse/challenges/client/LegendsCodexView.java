@@ -786,7 +786,10 @@ final class LegendsCodexView {
         int artSz = Math.min(72, Math.max(48, sc.width() - 26));
         int artX = sc.left() + (sc.width() - artSz) / 2;
         long elapsed = Math.max(0L, System.currentTimeMillis() - focusChangedAtMs);
-        host.icons().drawShowcase(ctx, row.id(), artX, y, artSz, delta, elapsed, reducedMotion, false);
+        if (!host.icons().drawShowcase(ctx, row.id(), artX, y, artSz, delta, elapsed, reducedMotion, false)) {
+            Identifier fallback = host.icons().sealQuill();
+            if (fallback != null) ctx.drawTexture(fallback, artX + 6, y + 6, artSz - 12, artSz - 12, 0f, 0f, 16, 16, 16, 16);
+        }
         y += artSz + 4;
 
         // 2. Dark Name Banner Pill (exact Galar mockup style!)
@@ -1084,7 +1087,10 @@ final class LegendsCodexView {
 
         int portraitY = vp.top() + 7 - scroll;
         if (portraitY + 56 > vp.top() && portraitY < vp.bottom()) {
-            host.icons().drawPortrait(ctx, row.id(), vp.left() + 8, portraitY, 54, delta, elapsed, reducedMotion);
+            if (!host.icons().drawPortrait(ctx, row.id(), vp.left() + 8, portraitY, 54, delta, elapsed, reducedMotion)) {
+                Identifier fallback = host.icons().sealQuill();
+                if (fallback != null) ctx.drawTexture(fallback, vp.left() + 14, portraitY + 6, 42, 42, 0f, 0f, 16, 16, 16, 16);
+            }
         }
 
         for (DetailLine line : detailLines) {

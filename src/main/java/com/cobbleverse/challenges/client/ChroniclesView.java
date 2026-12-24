@@ -386,7 +386,8 @@ final class ChroniclesView {
             plate(ctx, artX - 2, y, artX + artSz + 2, y + artSz + 2, e.isFinale() ? MILESTONE_GOLD : HEADER_LINE, OUTLINE);
             drawChronicleTex(ctx, scenePath, artX, y + 1, artSz);
         } else if (e.linkedCodexId() != null && !e.linkedCodexId().isBlank() && host.icons().has(e.linkedCodexId())) {
-            host.icons().drawShowcase(ctx, e.linkedCodexId(), artX, y, artSz, delta, elapsed, reducedMotion, false);
+            boolean ok = host.icons().drawShowcase(ctx, e.linkedCodexId(), artX, y, artSz, delta, elapsed, reducedMotion, false);
+            if (!ok) drawChronicleTex(ctx, e.icon(), artX + 4, y + 4, artSz - 8);
         } else {
             CodexGuide.Pose pose = CodexGuide.portrait(elapsed, reducedMotion);
             var m = ctx.getMatrices();
@@ -649,7 +650,8 @@ final class ChroniclesView {
         } else if (!scenePath.isEmpty()) {
             drawChronicleTex(ctx, scenePath, left + 2, y + 2, artSz);
         } else if (e.linkedCodexId() != null && !e.linkedCodexId().isBlank() && host.icons().has(e.linkedCodexId())) {
-            host.icons().drawShowcase(ctx, e.linkedCodexId(), left + 2, y + 2, artSz, delta, elapsed, reducedMotion, false);
+            boolean ok = host.icons().drawShowcase(ctx, e.linkedCodexId(), left + 2, y + 2, artSz, delta, elapsed, reducedMotion, false);
+            if (!ok) drawChronicleTex(ctx, e.icon(), left + 8, y + 8, artSz - 12);
         } else {
             drawChronicleTex(ctx, e.icon(), left + 8, y + 8, artSz - 12);
         }
