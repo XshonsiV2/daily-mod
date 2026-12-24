@@ -6623,5 +6623,18 @@
   "screen.cobbleverse_challenges.chronicle_titles_heading": "Títulos y Sello Maestro",
   "screen.cobbleverse_challenges.chronicle_regions_heading": "Progreso Regional e Insignias",
   "screen.cobbleverse_challenges.chronicle_history_heading": "Historial con fechas",
-  "screen.cobbleverse_challenges.chronicle_history_empty": "Todavía no completaste ninguna crónica."
+  "screen.cobbleverse_challenges.chronicle_history_empty": "Todavía no completaste ninguna crónica.",
+  "screen.cobbleverse_challenges.atlas135_requirement": "Requisito",
+  "screen.cobbleverse_challenges.atlas135_seal_required": "Sello del Códice",
+  "screen.cobbleverse_challenges.atlas135_sign_seal": "Firmar sello",
+  "screen.cobbleverse_challenges.atlas135_status_needs_seal": "Pendiente de sello",
+  "screen.cobbleverse_challenges.atlas135_status_missing_addon": "Complemento ausente",
+  "screen.cobbleverse_challenges.atlas135_status_unverified": "Aparición sin verificar",
+  "screen.cobbleverse_challenges.atlas135_status_ready": "Recompensa pendiente",
+  "screen.cobbleverse_challenges.atlas135_status_discovered": "Descubierta",
+  "screen.cobbleverse_challenges.atlas135_status_alt": "Expedición alternativa",
+  "screen.cobbleverse_challenges.atlas135_locate_req": "Localizar requisito",
+  "screen.cobbleverse_challenges.atlas135_open_dossier": "Abrir ficha completa",
+  "screen.cobbleverse_challenges.atlas135_fit_map": "Ajustar mapa",
+  "screen.cobbleverse_challenges.atlas135_collection_pct": "Colección del Atlas: %s%% (%s / %s)"
 }

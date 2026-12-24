@@ -6623,5 +6623,18 @@
   "screen.cobbleverse_challenges.chronicle_titles_heading": "Titles & Master Seal",
   "screen.cobbleverse_challenges.chronicle_regions_heading": "Regional Progress & Badges",
   "screen.cobbleverse_challenges.chronicle_history_heading": "Completion History",
-  "screen.cobbleverse_challenges.chronicle_history_empty": "No chronicles completed yet."
+  "screen.cobbleverse_challenges.chronicle_history_empty": "No chronicles completed yet.",
+  "screen.cobbleverse_challenges.atlas135_requirement": "Requirement",
+  "screen.cobbleverse_challenges.atlas135_seal_required": "Codex Seal",
+  "screen.cobbleverse_challenges.atlas135_sign_seal": "Sign Seal",
+  "screen.cobbleverse_challenges.atlas135_status_needs_seal": "Seal Required",
+  "screen.cobbleverse_challenges.atlas135_status_missing_addon": "Addon Missing",
+  "screen.cobbleverse_challenges.atlas135_status_unverified": "Unverified Spawn",
+  "screen.cobbleverse_challenges.atlas135_status_ready": "Reward Ready",
+  "screen.cobbleverse_challenges.atlas135_status_discovered": "Discovered",
+  "screen.cobbleverse_challenges.atlas135_status_alt": "Alternative Route",
+  "screen.cobbleverse_challenges.atlas135_locate_req": "Locate Prerequisite",
+  "screen.cobbleverse_challenges.atlas135_open_dossier": "Open Full Entry",
+  "screen.cobbleverse_challenges.atlas135_fit_map": "Fit Map",
+  "screen.cobbleverse_challenges.atlas135_collection_pct": "Atlas Collection: %s%% (%s / %s)"
 }
