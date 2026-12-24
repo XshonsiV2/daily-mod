@@ -47,4 +47,22 @@ class JournalLayoutTest {
             assertTrue(layout.scrollbar().left() > layout.list().right());
         }
     }
+
+    @Test
+    void legendsCodexControlsFitAt720pAnd1080pAcrossScales() {
+        int[][] sizes = {{1280, 720}, {1920, 1080}, {2560, 1440}};
+        for (int[] res : sizes) {
+            for (int scale : new int[]{2, 3, 4}) {
+                int w = Math.ceilDiv(res[0], scale);
+                int h = Math.ceilDiv(res[1], scale);
+                if (w < 300 || h < 200) continue;
+                var layout = ChallengeScreen.Layout.create(w, h);
+                var area = layout.list();
+                // Verify LegendsCodexView top controls (2 rows = 42px, or 64px with charter banner) leave usable viewport
+                assertTrue(area.width() >= 200, "Usable width at " + res[0] + "x" + res[1] + " scale " + scale);
+                assertTrue(area.height() - 64 >= 60, "Usable list height with charter banner at " + res[0] + "x" + res[1] + " scale " + scale);
+                assertTrue(area.height() - 21 - 23 >= 80, "Usable detail viewport at " + res[0] + "x" + res[1] + " scale " + scale);
+            }
+        }
+    }
 }
