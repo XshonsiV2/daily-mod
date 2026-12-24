@@ -1,0 +1,4530 @@
+{
+  "version": 1,
+  "echoes": [
+    {
+      "id": "echo_frost_in_warm",
+      "region": "legendaries",
+      "rarity": "rare",
+      "triggerKind": "biome_anomaly",
+      "triggerTarget": "warm",
+      "icon": "echoes140/echoes/echo_frost_feather",
+      "mysteryId": "mys_kanto_forgotten_project",
+      "title": {
+        "es": "Pluma Helada en Tierra Cálida",
+        "en": "Frozen Plume in Warm Lands"
+      },
+      "discoveryText": {
+        "es": "En pleno calor encontraste una pluma cubierta de escarcha intacta.",
+        "en": "Amid scorching heat you found a feather coated in unbroken frost."
+      },
+      "lore": {
+        "es": "Alguien transportó muestras criogénicas desde las cumbres hacia un laboratorio perdido.",
+        "en": "Someone carried cryogenic samples from snowy peaks toward a lost laboratory."
+      },
+      "stages": [
+        {
+          "kind": "biome_survey",
+          "target": "snowy",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Contrasta el hallazgo en un bioma frío o nevado.",
+            "en": "Cross-check the find in a cold or snowy biome."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 350,
+        "items": [
+          {
+            "id": "cobblemon:great_ball",
+            "count": 3
+          }
+        ],
+        "relicId": "rel_frost_shard",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 70,
+        "specialty": "anomaly_researcher"
+      }
+    },
+    {
+      "id": "echo_storm_signal",
+      "region": "hoenn_legenderies",
+      "rarity": "rare",
+      "triggerKind": "weather",
+      "triggerTarget": "rain",
+      "icon": "echoes140/echoes/echo_storm_signal",
+      "mysteryId": "mys_hoenn_elemental_awakening",
+      "title": {
+        "es": "Señal en la Tormenta",
+        "en": "Signal in the Storm"
+      },
+      "discoveryText": {
+        "es": "La lluvia hizo vibrar el margen del Atlas con un código rítmico.",
+        "en": "Rainfall made the Atlas margin hum with a rhythmic signal."
+      },
+      "lore": {
+        "es": "Los viejos observadores usaban la lluvia para sincronizar brújulas entre archipiélagos.",
+        "en": "Old observers used rainfall to synchronize compasses across archipelagos."
+      },
+      "stages": [
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 2 especies salvajes para fijar la señal.",
+            "en": "Scan 2 wild species to lock onto the signal."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 350,
+        "items": [
+          {
+            "id": "cobblemon:quick_ball",
+            "count": 3
+          }
+        ],
+        "relicId": "rel_storm_coil",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 70,
+        "specialty": "naturalist"
+      }
+    },
+    {
+      "id": "echo_ancient_tracks",
+      "region": "johto_legenderies",
+      "rarity": "common",
+      "triggerKind": "biome_anomaly",
+      "triggerTarget": "forest",
+      "icon": "echoes140/echoes/echo_ancient_tracks",
+      "mysteryId": "mys_johto_silent_bells",
+      "title": {
+        "es": "Huellas hacia la Ruina",
+        "en": "Tracks Toward the Ruin"
+      },
+      "discoveryText": {
+        "es": "Bajo el musgo del bosque distinguiste huellas paralelas a una senda olvidada.",
+        "en": "Beneath forest moss you spotted tracks lining a forgotten trail."
+      },
+      "lore": {
+        "es": "Los antiguos peregrinos marcaban los caminos hacia las torres con piedras talladas.",
+        "en": "Ancient pilgrims marked tower paths with carved stones."
+      },
+      "stages": [
+        {
+          "kind": "biome_survey",
+          "target": "forest",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Sigue la ruta forestal durante otro tramo de reconocimiento.",
+            "en": "Follow the forest trail for another survey stretch."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 250,
+        "items": [
+          {
+            "id": "cobblemon:poke_ball",
+            "count": 6
+          }
+        ],
+        "relicId": "rel_ruin_seal",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 55,
+        "specialty": "explorer"
+      }
+    },
+    {
+      "id": "echo_biome_shard",
+      "region": "generation_vi",
+      "rarity": "common",
+      "triggerKind": "biome_anomaly",
+      "triggerTarget": "plains",
+      "icon": "echoes140/echoes/echo_biome_shard",
+      "mysteryId": "mys_kalos_life_balance",
+      "title": {
+        "es": "Fragmento Reactivo",
+        "en": "Reactive Fragment"
+      },
+      "discoveryText": {
+        "es": "Un cristal minúsculo brilló en tu mochila al cruzar un cambio de bioma.",
+        "en": "A tiny crystal glowed in your pack upon crossing a biome border."
+      },
+      "lore": {
+        "es": "El ámbar resonante registra la transición entre ecosistemas vecinos.",
+        "en": "Resonant amber records transitions between neighboring ecosystems."
+      },
+      "stages": [
+        {
+          "kind": "capture_any",
+          "target": "any",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 1 Pokémon local para comparar su aura con el fragmento.",
+            "en": "Catch 1 local Pokémon to compare its aura with the shard."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 250,
+        "items": [
+          {
+            "id": "cobblemon:nest_ball",
+            "count": 4
+          }
+        ],
+        "relicId": "rel_biome_amber",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 55,
+        "specialty": "naturalist"
+      }
+    },
+    {
+      "id": "echo_temporal_ripple",
+      "region": "paradox",
+      "rarity": "anomaly",
+      "triggerKind": "night",
+      "triggerTarget": "night",
+      "icon": "echoes140/echoes/echo_chrono_rift",
+      "mysteryId": "mys_paradox_fractured_time",
+      "title": {
+        "es": "Anomalía del Reloj",
+        "en": "Anomaly of the Clock"
+      },
+      "discoveryText": {
+        "es": "Bajo el cielo nocturno una página en blanco mostró coordenadas de otra época.",
+        "en": "Under the night sky a blank page displayed coordinates from another era."
+      },
+      "lore": {
+        "es": "Cuando la noche despejada coincide con un Eco, el Atlas recuerda eras distantes.",
+        "en": "When clear night meets an Echo, the Atlas recalls distant eras."
+      },
+      "stages": [
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Supera 2 combates salvajes para estabilizar la lectura.",
+            "en": "Win 2 wild battles to stabilize the reading."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 450,
+        "items": [
+          {
+            "id": "cobblemon:timer_ball",
+            "count": 3
+          }
+        ],
+        "relicId": "rel_chrono_glass",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 85,
+        "specialty": "anomaly_researcher"
+      }
+    },
+    {
+      "id": "echo_lost_explorer_log",
+      "region": "generation_viii",
+      "rarity": "common",
+      "triggerKind": "scan",
+      "triggerTarget": "any",
+      "icon": "echoes140/echoes/echo_lost_log",
+      "mysteryId": "mys_galar_lost_crown",
+      "title": {
+        "es": "Diario de Otro Explorador",
+        "en": "Another Explorer's Log"
+      },
+      "discoveryText": {
+        "es": "Tu escaneo reveló una anotación previa firmada solo con las iniciales 'P.C.'.",
+        "en": "Your scan uncovered a prior field note signed only with the initials 'F.C.'."
+      },
+      "lore": {
+        "es": "El Primer Cartógrafo dejó notas ocultas para quienes observan antes de capturar.",
+        "en": "The First Cartographer left hidden notes for those who observe before catching."
+      },
+      "stages": [
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 3 especies salvajes más para descifrar las iniciales.",
+            "en": "Scan 3 more wild species to decode the initials."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 300,
+        "items": [
+          {
+            "id": "cobblemon:great_ball",
+            "count": 4
+          }
+        ],
+        "relicId": "rel_lost_journal",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 65,
+        "specialty": "naturalist"
+      }
+    },
+    {
+      "id": "echo_subterranean_pulse",
+      "region": "generation_ix",
+      "rarity": "rare",
+      "triggerKind": "underground",
+      "triggerTarget": "any",
+      "icon": "echoes140/echoes/echo_subterranean_pulse",
+      "mysteryId": "mys_paldea_crater_secret",
+      "title": {
+        "es": "Energía del Subsuelo",
+        "en": "Subterranean Pulse"
+      },
+      "discoveryText": {
+        "es": "En las profundidades bajo Y=16, el Atlas captó un zumbido cristalino constante.",
+        "en": "Deep below Y=16, the Atlas picked up a steady crystalline hum."
+      },
+      "lore": {
+        "es": "Las venas subterráneas conectan cuevas remotas con la memoria mineral del cráter.",
+        "en": "Underground veins connect remote caverns with the crater's mineral memory."
+      },
+      "stages": [
+        {
+          "kind": "underground_survey",
+          "target": "any",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Continúa tu reconocimiento subterráneo bajo Y=16.",
+            "en": "Continue your subterranean survey below Y=16."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 400,
+        "items": [
+          {
+            "id": "cobblemon:dusk_ball",
+            "count": 4
+          }
+        ],
+        "relicId": "rel_deep_resonator",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 80,
+        "specialty": "archaeologist"
+      }
+    },
+    {
+      "id": "echo_carved_inscription",
+      "region": "generation_v",
+      "rarity": "common",
+      "triggerKind": "biome_anomaly",
+      "triggerTarget": "mountain",
+      "icon": "echoes140/echoes/echo_inscribed_tablet",
+      "mysteryId": "mys_unova_truth_fragments",
+      "title": {
+        "es": "Inscripción en la Cumbre",
+        "en": "Summit Inscription"
+      },
+      "discoveryText": {
+        "es": "En lo alto de la ladera descubriste un glifo erosionado idéntico al sello del Atlas.",
+        "en": "High on the ridge you found a weathered glyph matching the Atlas seal."
+      },
+      "lore": {
+        "es": "Cada cumbre servía de faro cartográfico para triangular las rutas regionales.",
+        "en": "Each summit served as a cartographic beacon to triangulate regional routes."
+      },
+      "stages": [
+        {
+          "kind": "biome_survey",
+          "target": "any",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Registra otro bioma distinto para triangular la coordenada.",
+            "en": "Chart another biome to triangulate the coordinate."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 300,
+        "items": [
+          {
+            "id": "cobblemon:ultra_ball",
+            "count": 2
+          }
+        ],
+        "relicId": "rel_carved_tablet",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 65,
+        "specialty": "archaeologist"
+      }
+    },
+    {
+      "id": "echo_starlight_shiny",
+      "region": "generation_vii",
+      "rarity": "mythic",
+      "triggerKind": "shiny",
+      "triggerTarget": "any",
+      "icon": "echoes140/echoes/echo_star_mirror",
+      "mysteryId": "mys_alola_beyond_horizon",
+      "title": {
+        "es": "Reflejo de Estrella Variocolor",
+        "en": "Shiny Starlight Reflection"
+      },
+      "discoveryText": {
+        "es": "Un destello cromático inusual iluminó el borde del Atlas como un cometa.",
+        "en": "An unusual chromatic flash lit the edge of the Atlas like a comet."
+      },
+      "lore": {
+        "es": "Los encuentros variocolor dejan una impronta luminosa permanente en el registro.",
+        "en": "Shiny encounters leave a permanent luminous imprint in the ledger."
+      },
+      "stages": [
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea cualquier Pokémon salvaje para cerrar la medición estelar.",
+            "en": "Scan any wild Pokémon to close the stellar reading."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 600,
+        "items": [
+          {
+            "id": "cobblemon:luxury_ball",
+            "count": 3
+          }
+        ],
+        "relicId": "rel_star_mirror",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 110,
+        "specialty": "legendary_researcher"
+      }
+    },
+    {
+      "id": "echo_ocean_whisper",
+      "region": "hoenn_legenderies",
+      "rarity": "common",
+      "triggerKind": "biome_anomaly",
+      "triggerTarget": "ocean",
+      "icon": "echoes140/echoes/echo_storm_signal",
+      "mysteryId": "mys_hoenn_elemental_awakening",
+      "title": {
+        "es": "Murmullo de la Marea",
+        "en": "Whisper of the Tide"
+      },
+      "discoveryText": {
+        "es": "La espuma marina dibujó líneas paralelas a una carta náutica desaparecida.",
+        "en": "Seafoam traced lines parallel to a vanished nautical chart."
+      },
+      "lore": {
+        "es": "Las corrientes profundas aún conservan las rutas de migración acuática.",
+        "en": "Deep currents still preserve ancient aquatic migration routes."
+      },
+      "stages": [
+        {
+          "kind": "capture_type",
+          "target": "water",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 1 Pokémon de tipo Agua para estudiar la corriente.",
+            "en": "Catch 1 Water-type Pokémon to study the current."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 300,
+        "items": [
+          {
+            "id": "cobblemon:net_ball",
+            "count": 4
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 60,
+        "specialty": "naturalist"
+      }
+    },
+    {
+      "id": "echo_evolution_spark",
+      "region": "generation_vi",
+      "rarity": "rare",
+      "triggerKind": "evolve",
+      "triggerTarget": "any",
+      "icon": "echoes140/echoes/echo_biome_shard",
+      "mysteryId": "mys_kalos_life_balance",
+      "title": {
+        "es": "Resonancia Evolutiva",
+        "en": "Evolutionary Resonance"
+      },
+      "discoveryText": {
+        "es": "La luz de la evolución reveló notas ocultas entre líneas del diario.",
+        "en": "Evolution light revealed hidden notes between your journal lines."
+      },
+      "lore": {
+        "es": "La energía del cambio transforma tanto al compañero como al mapa que lo registra.",
+        "en": "The energy of change transforms both partner and the map recording it."
+      },
+      "stages": [
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Combate 2 veces junto a tu equipo para medir el nuevo vínculo.",
+            "en": "Win 2 wild battles with your team to measure the new bond."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 350,
+        "items": [
+          {
+            "id": "cobblemon:friend_ball",
+            "count": 2
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 75,
+        "specialty": "species_researcher"
+      }
+    },
+    {
+      "id": "echo_fossil_memory",
+      "region": "legendaries_6187957a8895dbf9",
+      "rarity": "rare",
+      "triggerKind": "fossil",
+      "triggerTarget": "any",
+      "icon": "echoes140/echoes/echo_inscribed_tablet",
+      "mysteryId": "mys_sinnoh_origin_rifts",
+      "title": {
+        "es": "Memoria Fósil",
+        "en": "Fossil Memory"
+      },
+      "discoveryText": {
+        "es": "Al devolver la vida a un fósil, el Atlas trazó un estrato geológico olvidado.",
+        "en": "Reviving a fossil caused the Atlas to sketch a forgotten geological stratum."
+      },
+      "lore": {
+        "es": "Las especies ancestrales guardan recuerdos de continentes que ya no existen.",
+        "en": "Ancestral species hold memories of continents that no longer exist."
+      },
+      "stages": [
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 2 especies para comparar rasgos antiguos y modernos.",
+            "en": "Scan 2 species to compare ancient and modern traits."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 400,
+        "items": [
+          {
+            "id": "cobblemon:ultra_ball",
+            "count": 3
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 85,
+        "specialty": "archaeologist"
+      }
+    },
+    {
+      "id": "echo_nether_ember",
+      "region": "paradox",
+      "rarity": "anomaly",
+      "triggerKind": "dimension",
+      "triggerTarget": "nether",
+      "icon": "echoes140/echoes/echo_chrono_rift",
+      "mysteryId": "mys_paradox_fractured_time",
+      "title": {
+        "es": "Eco de Ceniza Dimensional",
+        "en": "Dimensional Ember Echo"
+      },
+      "discoveryText": {
+        "es": "El calor del Nether despertó runas incandescentes en el lomo del Atlas.",
+        "en": "The Nether's heat awakened glowing runes along the Atlas spine."
+      },
+      "lore": {
+        "es": "Algunas páginas fueron forjadas para resistir viajes entre dimensiones.",
+        "en": "Certain pages were forged to endure crossings between dimensions."
+      },
+      "stages": [
+        {
+          "kind": "dimension_survey",
+          "target": "nether",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Realiza un reconocimiento a pie en el Nether.",
+            "en": "Complete a grounded survey in the Nether."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 500,
+        "items": [
+          {
+            "id": "cobblemon:ultra_ball",
+            "count": 4
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 95,
+        "specialty": "explorer"
+      }
+    },
+    {
+      "id": "echo_end_horizon",
+      "region": "generation_vii",
+      "rarity": "mythic",
+      "triggerKind": "dimension",
+      "triggerTarget": "end",
+      "icon": "echoes140/echoes/echo_star_mirror",
+      "mysteryId": "mys_alola_beyond_horizon",
+      "title": {
+        "es": "Silencio del Vacío Estelar",
+        "en": "Silence of the Starry Void"
+      },
+      "discoveryText": {
+        "es": "En el End, todas las líneas del Atlas apuntaron hacia un horizonte invisible.",
+        "en": "In the End, every line of the Atlas pointed toward an unseen horizon."
+      },
+      "lore": {
+        "es": "Más allá del cielo normal, los Ecos resuenan sin interferencia atmosférica.",
+        "en": "Beyond normal skies, Echoes ring without atmospheric interference."
+      },
+      "stages": [
+        {
+          "kind": "dimension_survey",
+          "target": "end",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Registra un tramo de exploración en el End.",
+            "en": "Log an exploration survey in the End."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 650,
+        "items": [
+          {
+            "id": "cobblemon:rare_candy",
+            "count": 1
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 120,
+        "specialty": "anomaly_researcher"
+      }
+    },
+    {
+      "id": "echo_first_capture_bond",
+      "region": "legendaries",
+      "rarity": "common",
+      "triggerKind": "capture",
+      "triggerTarget": "any",
+      "icon": "echoes140/echoes/echo_lost_log",
+      "mysteryId": "mys_kanto_forgotten_project",
+      "title": {
+        "es": "Firma del Primer Encuentro",
+        "en": "First Encounter Signature"
+      },
+      "discoveryText": {
+        "es": "Tras tu captura, una página sellada vibró reconociendo tu pulso de investigador.",
+        "en": "After your catch, a sealed page trembled recognizing your researcher's pulse."
+      },
+      "lore": {
+        "es": "Cada nuevo entrenador despierta el Atlas con su propia primera captura.",
+        "en": "Every new trainer awakens the Atlas with their own first catch."
+      },
+      "stages": [
+        {
+          "kind": "capture_any",
+          "target": "any",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 2 Pokémon salvajes más para consolidar tu cuaderno.",
+            "en": "Catch 2 more wild Pokémon to solidify your field log."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 250,
+        "items": [
+          {
+            "id": "cobblemon:great_ball",
+            "count": 3
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 55,
+        "specialty": "species_researcher"
+      }
+    },
+    {
+      "id": "echo_duel_resonance",
+      "region": "generation_v",
+      "rarity": "common",
+      "triggerKind": "battle",
+      "triggerTarget": "any",
+      "icon": "echoes140/echoes/echo_ancient_tracks",
+      "mysteryId": "mys_unova_truth_fragments",
+      "title": {
+        "es": "Pulso de Combate",
+        "en": "Battle Pulse"
+      },
+      "discoveryText": {
+        "es": "La energía del combate reveló un diagrama táctico olvidado en el margen.",
+        "en": "Battle energy revealed a forgotten tactical diagram in the margin."
+      },
+      "lore": {
+        "es": "Los antiguos guardianes de Teselia medían la armonía a través del combate limpio.",
+        "en": "Unova's ancient guardians measured harmony through fair battle."
+      },
+      "stages": [
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Vence en 3 combates salvajes para completar el diagrama.",
+            "en": "Win 3 wild battles to complete the diagram."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 300,
+        "items": [
+          {
+            "id": "cobblemon:hyper_potion",
+            "count": 2
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 65,
+        "specialty": "battle_specialist"
+      }
+    },
+    {
+      "id": "echo_snowy_silence",
+      "region": "generation_viii",
+      "rarity": "rare",
+      "triggerKind": "biome_anomaly",
+      "triggerTarget": "snowy",
+      "icon": "echoes140/echoes/echo_frost_feather",
+      "mysteryId": "mys_galar_lost_crown",
+      "title": {
+        "es": "Ecos de la Tundra",
+        "en": "Tundra Echoes"
+      },
+      "discoveryText": {
+        "es": "La nieve reflejó el contorno de una corona antigua sobre tu mapa.",
+        "en": "Snowlight reflected the outline of an ancient crown onto your map."
+      },
+      "lore": {
+        "es": "En las tierras heladas, los recuerdos de viejos juramentos nunca se borran.",
+        "en": "Across frozen highlands, memories of old oaths never fade."
+      },
+      "stages": [
+        {
+          "kind": "capture_type",
+          "target": "ice",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 1 Pokémon de tipo Hielo o explora otro tramo nevado.",
+            "en": "Catch 1 Ice-type Pokémon to finish the tundra note."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 380,
+        "items": [
+          {
+            "id": "cobblemon:ultra_ball",
+            "count": 3
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 75,
+        "specialty": "explorer"
+      }
+    },
+    {
+      "id": "echo_swamp_lanterns",
+      "region": "johto_legenderies",
+      "rarity": "rare",
+      "triggerKind": "biome_anomaly",
+      "triggerTarget": "swamp",
+      "icon": "echoes140/echoes/echo_subterranean_pulse",
+      "mysteryId": "mys_johto_silent_bells",
+      "title": {
+        "es": "Luces del Pantano",
+        "en": "Marsh Lanterns"
+      },
+      "discoveryText": {
+        "es": "Entre la bruma del pantano brillaron destellos que imitaban una campana.",
+        "en": "Through marsh mist, faint lights flickered in the shape of a bell."
+      },
+      "lore": {
+        "es": "Los exploradores antiguos seguían estas luces para no perderse en la niebla.",
+        "en": "Old explorers followed these lights to keep their bearings in the fog."
+      },
+      "stages": [
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 2 especies en zonas húmedas o salvajes.",
+            "en": "Scan 2 wild species in humid or wild terrain."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 350,
+        "items": [
+          {
+            "id": "cobblemon:dusk_ball",
+            "count": 3
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 70,
+        "specialty": "naturalist"
+      }
+    },
+    {
+      "id": "echo_psychic_whisper",
+      "region": "legendaries_6187957a8895dbf9",
+      "rarity": "rare",
+      "triggerKind": "capture",
+      "triggerTarget": "psychic",
+      "icon": "echoes140/echoes/echo_atlas_heart",
+      "mysteryId": "mys_sinnoh_origin_rifts",
+      "title": {
+        "es": "Susurro Psíquico del Lago",
+        "en": "Psychic Lake Whisper"
+      },
+      "discoveryText": {
+        "es": "Una resonancia mental dibujó tres círculos concéntricos en tu diario.",
+        "en": "A psychic resonance sketched three concentric circles in your journal."
+      },
+      "lore": {
+        "es": "Los tres lagos de Sinnoh conservan ecos de voluntad, emoción y conocimiento.",
+        "en": "Sinnoh's three lakes preserve echoes of willpower, emotion, and knowledge."
+      },
+      "stages": [
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Gana 2 combates para afinar la resonancia mental.",
+            "en": "Win 2 battles to attune the psychic resonance."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 420,
+        "items": [
+          {
+            "id": "cobblemon:ultra_ball",
+            "count": 3
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 85,
+        "specialty": "legendary_researcher"
+      }
+    },
+    {
+      "id": "echo_atlas_heartbeat",
+      "region": "legendaries_6187957a8895dbf9",
+      "rarity": "mythic",
+      "triggerKind": "scan",
+      "triggerTarget": "dragon",
+      "icon": "echoes140/echoes/echo_atlas_heart",
+      "mysteryId": "mys_paradox_fractured_time",
+      "title": {
+        "es": "El Latido del Atlas",
+        "en": "Heartbeat of the Atlas"
+      },
+      "discoveryText": {
+        "es": "Al registrar una presencia dracónica, el núcleo del Atlas latió con luz turquesa.",
+        "en": "Scanning a draconic presence made the Atlas core pulse with turquoise light."
+      },
+      "lore": {
+        "es": "El núcleo demuestra que las diez regiones forman un único organismo vivo de memoria.",
+        "en": "The core proves all ten regions form one living organism of memory."
+      },
+      "stages": [
+        {
+          "kind": "biome_survey",
+          "target": "any",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Recorre terreno abierto siguiendo el pulso del Atlas.",
+            "en": "Survey open terrain following the Atlas pulse."
+          }
+        },
+        {
+          "kind": "capture_any",
+          "target": "any",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 1 especie salvaje para sellar el latido.",
+            "en": "Catch 1 wild species to seal the heartbeat."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 750,
+        "items": [
+          {
+            "id": "cobblemon:rare_candy",
+            "count": 2
+          }
+        ],
+        "relicId": "rel_atlas_heart",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 140,
+        "specialty": "anomaly_researcher"
+      }
+    }
+  ],
+  "expeditions": [
+    {
+      "id": "exp_meadow_survey",
+      "region": "legendaries",
+      "theme": "ecosystem",
+      "difficulty": 1,
+      "minRank": 1,
+      "icon": "echoes140/specialties/spec_explorer",
+      "affinityTypes": [
+        "grass",
+        "normal",
+        "flying"
+      ],
+      "title": {
+        "es": "Cartografía de Praderas",
+        "en": "Meadow Cartography"
+      },
+      "briefing": {
+        "es": "Estudia la flora, fauna y patrones de movimiento en llanuras y bosques abiertos.",
+        "en": "Study flora, fauna, and movement patterns across plains and open woods."
+      },
+      "epilogue": {
+        "es": "Tus mapas base sirven de punto de partida para futuras expediciones regionales.",
+        "en": "Your baseline maps now anchor future regional expeditions."
+      },
+      "fieldRoute": [
+        {
+          "kind": "biome_survey",
+          "target": "plains",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Recorre una pradera o llanura a pie.",
+            "en": "Survey a plains or meadow on foot."
+          }
+        },
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 3 especies salvajes.",
+            "en": "Scan 3 wild species."
+          }
+        },
+        {
+          "kind": "capture_any",
+          "target": "any",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 2 Pokémon salvajes.",
+            "en": "Catch 2 wild Pokémon."
+          }
+        }
+      ],
+      "deepRoute": [
+        {
+          "kind": "biome_survey",
+          "target": "forest",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Adéntrate en un bosque denso.",
+            "en": "Venture into a dense forest."
+          }
+        },
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 4,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 4 especies salvajes distintas.",
+            "en": "Scan 4 wild species."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Vence en 3 combates salvajes.",
+            "en": "Win 3 wild battles."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 450,
+        "items": [
+          {
+            "id": "cobblemon:great_ball",
+            "count": 4
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 90,
+        "specialty": "explorer"
+      }
+    },
+    {
+      "id": "exp_storm_chasers",
+      "region": "hoenn_legenderies",
+      "theme": "weather",
+      "difficulty": 2,
+      "minRank": 1,
+      "icon": "echoes140/echoes/echo_storm_signal",
+      "affinityTypes": [
+        "electric",
+        "water",
+        "flying"
+      ],
+      "title": {
+        "es": "Cazadores de Tormentas",
+        "en": "Storm Chasers"
+      },
+      "briefing": {
+        "es": "Mide la actividad de los hábitats cuando las nubes de lluvia cubren el cielo.",
+        "en": "Measure habitat activity as rain clouds sweep across the sky."
+      },
+      "epilogue": {
+        "es": "El Atlas ahora anticipa las rutas preferidas de las especies climáticas.",
+        "en": "The Atlas now tracks preferred routes of weather-attuned species."
+      },
+      "fieldRoute": [
+        {
+          "kind": "biome_survey",
+          "target": "ocean",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Reconoce costas, ríos u océanos.",
+            "en": "Survey coastlines, rivers, or oceans."
+          }
+        },
+        {
+          "kind": "capture_type",
+          "target": "water",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 2 Pokémon de tipo Agua.",
+            "en": "Catch 2 Water-type Pokémon."
+          }
+        },
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 3 especies en campo.",
+            "en": "Scan 3 wild species in the field."
+          }
+        }
+      ],
+      "deepRoute": [
+        {
+          "kind": "biome_survey",
+          "target": "any",
+          "count": 1,
+          "weather": "rain",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Camina bajo lluvia o tormenta.",
+            "en": "Survey terrain during rain or thunder."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Supera 3 combates salvajes en campaña.",
+            "en": "Win 3 wild battles in the field."
+          }
+        },
+        {
+          "kind": "capture_any",
+          "target": "any",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Registra 2 capturas para el informe climático.",
+            "en": "Log 2 captures for the weather report."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 550,
+        "items": [
+          {
+            "id": "cobblemon:dive_ball",
+            "count": 3
+          },
+          {
+            "id": "cobblemon:quick_ball",
+            "count": 3
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 105,
+        "specialty": "naturalist"
+      }
+    },
+    {
+      "id": "exp_frost_ridge",
+      "region": "legendaries",
+      "theme": "ecosystem",
+      "difficulty": 2,
+      "minRank": 1,
+      "icon": "echoes140/echoes/echo_frost_feather",
+      "affinityTypes": [
+        "ice",
+        "steel",
+        "flying"
+      ],
+      "title": {
+        "es": "Travesía de la Cresta Helada",
+        "en": "Frost Ridge Crossing"
+      },
+      "briefing": {
+        "es": "Investiga cómo sobreviven los ecosistemas de alta montaña y nieve perpetua.",
+        "en": "Investigate how alpine and snowbound ecosystems endure extreme cold."
+      },
+      "epilogue": {
+        "es": "Los vientos polares revelaron nuevas marcas de migración hacia Kanto.",
+        "en": "Polar winds revealed fresh migration marks pointing toward Kanto."
+      },
+      "fieldRoute": [
+        {
+          "kind": "biome_survey",
+          "target": "snowy",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Inspecciona un bioma nevado o helado.",
+            "en": "Survey a snowy or frozen biome."
+          }
+        },
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 3 especies salvajes.",
+            "en": "Scan 3 wild species."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Gana 2 combates salvajes.",
+            "en": "Win 2 wild battles."
+          }
+        }
+      ],
+      "deepRoute": [
+        {
+          "kind": "biome_survey",
+          "target": "mountain",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escala un bioma montañoso.",
+            "en": "Climb and survey a mountain biome."
+          }
+        },
+        {
+          "kind": "capture_type",
+          "target": "ice",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 2 Pokémon de tipo Hielo.",
+            "en": "Catch 2 Ice-type Pokémon."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Gana 3 combates salvajes.",
+            "en": "Win 3 wild battles."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 600,
+        "items": [
+          {
+            "id": "cobblemon:ultra_ball",
+            "count": 3
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 110,
+        "specialty": "explorer"
+      }
+    },
+    {
+      "id": "exp_subterranean_dig",
+      "region": "generation_ix",
+      "theme": "fossil",
+      "difficulty": 2,
+      "minRank": 2,
+      "icon": "echoes140/echoes/echo_subterranean_pulse",
+      "affinityTypes": [
+        "rock",
+        "ground",
+        "steel"
+      ],
+      "title": {
+        "es": "Excavación del Estrato Profundo",
+        "en": "Deep Stratum Excavation"
+      },
+      "briefing": {
+        "es": "Cartografía cavernas profundas y busca evidencias minerales de eras antiguas.",
+        "en": "Map deep caverns and gather mineral evidence of ancient eras."
+      },
+      "epilogue": {
+        "es": "El análisis del subsuelo añadió capas geológicas inéditas al Atlas.",
+        "en": "Subterranean analysis added uncharted geological layers to the Atlas."
+      },
+      "fieldRoute": [
+        {
+          "kind": "underground_survey",
+          "target": "any",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Completa 2 tramos de reconocimiento bajo Y=16.",
+            "en": "Complete 2 survey stretches below Y=16."
+          }
+        },
+        {
+          "kind": "capture_type",
+          "target": "rock",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 1 Pokémon de tipo Roca.",
+            "en": "Catch 1 Rock-type Pokémon."
+          }
+        },
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 3 especies salvajes.",
+            "en": "Scan 3 wild species."
+          }
+        }
+      ],
+      "deepRoute": [
+        {
+          "kind": "underground_survey",
+          "target": "any",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Explora cavernas profundas bajo Y=16.",
+            "en": "Explore deep caverns below Y=16."
+          }
+        },
+        {
+          "kind": "fossil_any",
+          "target": "any",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Revive 1 fósil en un restaurador.",
+            "en": "Revive 1 fossil."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Vence en 3 combates salvajes.",
+            "en": "Win 3 wild battles."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 650,
+        "items": [
+          {
+            "id": "cobblemon:dusk_ball",
+            "count": 4
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 120,
+        "specialty": "archaeologist"
+      }
+    },
+    {
+      "id": "exp_nocturnal_watch",
+      "region": "generation_vii",
+      "theme": "migration",
+      "difficulty": 2,
+      "minRank": 2,
+      "icon": "echoes140/echoes/echo_star_mirror",
+      "affinityTypes": [
+        "dark",
+        "ghost",
+        "psychic"
+      ],
+      "title": {
+        "es": "Vigilia Nocturna",
+        "en": "Nocturnal Watch"
+      },
+      "briefing": {
+        "es": "Observa el relevo de especies que despiertan cuando cae la noche.",
+        "en": "Observe the shift of species that awaken once night falls."
+      },
+      "epilogue": {
+        "es": "Tus anotaciones nocturnas descubrieron rutas invisibles a la luz del día.",
+        "en": "Your night notes uncovered trails invisible by daylight."
+      },
+      "fieldRoute": [
+        {
+          "kind": "biome_survey",
+          "target": "any",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "night",
+          "desc": {
+            "es": "Explora cualquier bioma durante la noche.",
+            "en": "Survey any biome at night."
+          }
+        },
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 3 especies salvajes.",
+            "en": "Scan 3 wild species."
+          }
+        },
+        {
+          "kind": "capture_any",
+          "target": "any",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 2 Pokémon salvajes.",
+            "en": "Catch 2 wild Pokémon."
+          }
+        }
+      ],
+      "deepRoute": [
+        {
+          "kind": "biome_survey",
+          "target": "any",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "night",
+          "desc": {
+            "es": "Realiza 2 tramos de vigilancia nocturna.",
+            "en": "Complete 2 night-watch surveys."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "night",
+          "desc": {
+            "es": "Vence en 3 combates durante la noche.",
+            "en": "Win 3 battles at night."
+          }
+        },
+        {
+          "kind": "capture_any",
+          "target": "any",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "night",
+          "desc": {
+            "es": "Captura 2 especies nocturnas.",
+            "en": "Catch 2 nocturnal species."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 650,
+        "items": [
+          {
+            "id": "cobblemon:moon_ball",
+            "count": 3
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 120,
+        "specialty": "naturalist"
+      }
+    },
+    {
+      "id": "exp_ancient_sanctuaries",
+      "region": "johto_legenderies",
+      "theme": "ruins",
+      "difficulty": 3,
+      "minRank": 3,
+      "icon": "echoes140/echoes/echo_ancient_tracks",
+      "affinityTypes": [
+        "psychic",
+        "ghost",
+        "dragon"
+      ],
+      "title": {
+        "es": "Santuarios Olvidados",
+        "en": "Forgotten Sanctuaries"
+      },
+      "briefing": {
+        "es": "Sigue leyendas locales a través de bosques espirituales y restos arquitectónicos.",
+        "en": "Follow local legends across spiritual forests and ancient stonework."
+      },
+      "epilogue": {
+        "es": "Los glifos copiados refuerzan las pistas de las Campanas del Silencio.",
+        "en": "The copied glyphs reinforce the clues of the Bells of Silence."
+      },
+      "fieldRoute": [
+        {
+          "kind": "structure_or_survey",
+          "target": "forest",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Explora ruinas o realiza 2 tramos en bosques antiguos.",
+            "en": "Visit ruins or survey 2 ancient forest stretches."
+          }
+        },
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 4,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 4 especies salvajes.",
+            "en": "Scan 4 wild species."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Gana 3 combates salvajes.",
+            "en": "Win 3 wild battles."
+          }
+        }
+      ],
+      "deepRoute": [
+        {
+          "kind": "structure_or_survey",
+          "target": "mountain",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Explora ruinas o 2 tramos montañosos.",
+            "en": "Visit ruins or survey 2 mountain stretches."
+          }
+        },
+        {
+          "kind": "evolve_any",
+          "target": "any",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Evoluciona 1 Pokémon de tu equipo.",
+            "en": "Evolve 1 Pokémon in your party."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 4,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Gana 4 combates salvajes.",
+            "en": "Win 4 wild battles."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 750,
+        "items": [
+          {
+            "id": "cobblemon:ultra_ball",
+            "count": 4
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 135,
+        "specialty": "archaeologist"
+      }
+    },
+    {
+      "id": "exp_desert_mirage",
+      "region": "hoenn_legenderies",
+      "theme": "ecosystem",
+      "difficulty": 3,
+      "minRank": 3,
+      "icon": "echoes140/echoes/echo_biome_shard",
+      "affinityTypes": [
+        "fire",
+        "ground",
+        "rock"
+      ],
+      "title": {
+        "es": "Espejismo del Desierto",
+        "en": "Desert Mirage"
+      },
+      "briefing": {
+        "es": "Cruza tierras áridas estudiando la adaptación térmica de sus habitantes.",
+        "en": "Cross arid lands studying thermal adaptation among wild species."
+      },
+      "epilogue": {
+        "es": "El Atlas registró oasis ocultos y vetas minerales bajo las dunas.",
+        "en": "The Atlas logged hidden oases and mineral veins beneath the dunes."
+      },
+      "fieldRoute": [
+        {
+          "kind": "biome_survey",
+          "target": "warm",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Recorre 2 tramos en biomas cálidos o desérticos.",
+            "en": "Survey 2 stretches in warm or desert biomes."
+          }
+        },
+        {
+          "kind": "capture_type",
+          "target": "ground",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 1 Pokémon de tipo Tierra.",
+            "en": "Catch 1 Ground-type Pokémon."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Supera 3 combates salvajes.",
+            "en": "Win 3 wild battles."
+          }
+        }
+      ],
+      "deepRoute": [
+        {
+          "kind": "biome_survey",
+          "target": "warm",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Explora 2 tramos en zonas áridas.",
+            "en": "Explore 2 arid stretches."
+          }
+        },
+        {
+          "kind": "capture_type",
+          "target": "fire",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 2 Pokémon de tipo Fuego.",
+            "en": "Catch 2 Fire-type Pokémon."
+          }
+        },
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 4,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 4 especies salvajes.",
+            "en": "Scan 4 wild species."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 750,
+        "items": [
+          {
+            "id": "cobblemon:repeat_ball",
+            "count": 4
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 135,
+        "specialty": "explorer"
+      }
+    },
+    {
+      "id": "exp_evolution_trial",
+      "region": "generation_vi",
+      "theme": "ecosystem",
+      "difficulty": 3,
+      "minRank": 3,
+      "icon": "echoes140/specialties/spec_species",
+      "affinityTypes": [
+        "fairy",
+        "grass",
+        "bug"
+      ],
+      "title": {
+        "es": "Estudio de Metamorfosis",
+        "en": "Metamorphosis Study"
+      },
+      "briefing": {
+        "es": "Documenta ciclos completos de crecimiento, captura y evolución en campo.",
+        "en": "Document complete growth, capture, and evolution cycles in the field."
+      },
+      "epilogue": {
+        "es": "Tus observaciones enriquecen la enciclopedia evolutiva de Kalos.",
+        "en": "Your observations enrich Kalos's evolutionary encyclopedia."
+      },
+      "fieldRoute": [
+        {
+          "kind": "capture_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 3 Pokémon salvajes.",
+            "en": "Catch 3 wild Pokémon."
+          }
+        },
+        {
+          "kind": "evolve_any",
+          "target": "any",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Completa 1 evolución en tu equipo.",
+            "en": "Complete 1 evolution in your party."
+          }
+        },
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 3 especies salvajes.",
+            "en": "Scan 3 wild species."
+          }
+        }
+      ],
+      "deepRoute": [
+        {
+          "kind": "evolve_any",
+          "target": "any",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Completa 2 evoluciones en tu equipo.",
+            "en": "Complete 2 evolutions in your party."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 4,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Vence en 4 combates salvajes.",
+            "en": "Win 4 wild battles."
+          }
+        },
+        {
+          "kind": "capture_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 3 Pokémon salvajes.",
+            "en": "Catch 3 wild Pokémon."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 800,
+        "items": [
+          {
+            "id": "cobblemon:luxury_ball",
+            "count": 3
+          },
+          {
+            "id": "cobblemon:rare_candy",
+            "count": 1
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 140,
+        "specialty": "species_researcher"
+      }
+    },
+    {
+      "id": "exp_marsh_botany",
+      "region": "generation_v",
+      "theme": "migration",
+      "difficulty": 3,
+      "minRank": 4,
+      "icon": "echoes140/specialties/spec_naturalist",
+      "affinityTypes": [
+        "poison",
+        "grass",
+        "water"
+      ],
+      "title": {
+        "es": "Rutas del Humedal",
+        "en": "Wetland Trails"
+      },
+      "briefing": {
+        "es": "Cataloga especies anfibias y migraciones estacionales en pantanos y ríos.",
+        "en": "Catalog amphibious species and seasonal migrations across marshes and rivers."
+      },
+      "epilogue": {
+        "es": "Los cuadernos botánicos revelaron nuevas conexiones con Teselia.",
+        "en": "Botanical logs revealed new ecological links with Unova."
+      },
+      "fieldRoute": [
+        {
+          "kind": "biome_survey",
+          "target": "swamp",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Explora un pantano o manglar.",
+            "en": "Survey a swamp or mangrove."
+          }
+        },
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 4,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 4 especies salvajes.",
+            "en": "Scan 4 wild species."
+          }
+        },
+        {
+          "kind": "capture_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 3 Pokémon salvajes.",
+            "en": "Catch 3 wild Pokémon."
+          }
+        }
+      ],
+      "deepRoute": [
+        {
+          "kind": "biome_survey",
+          "target": "ocean",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Cartografía 2 tramos de ríos o costas.",
+            "en": "Chart 2 river or coastal stretches."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 4,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Vence en 4 combates salvajes.",
+            "en": "Win 4 wild battles."
+          }
+        },
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 4,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 4 especies salvajes.",
+            "en": "Scan 4 wild species."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 800,
+        "items": [
+          {
+            "id": "cobblemon:net_ball",
+            "count": 4
+          },
+          {
+            "id": "cobblemon:ultra_ball",
+            "count": 2
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 145,
+        "specialty": "naturalist"
+      }
+    },
+    {
+      "id": "exp_tactical_gauntlet",
+      "region": "generation_viii",
+      "theme": "legendary_trace",
+      "difficulty": 4,
+      "minRank": 4,
+      "icon": "echoes140/specialties/spec_battle",
+      "affinityTypes": [
+        "fighting",
+        "steel",
+        "dragon"
+      ],
+      "title": {
+        "es": "Senda de los Campeones",
+        "en": "Path of Champions"
+      },
+      "briefing": {
+        "es": "Pon a prueba la sincronía de tu equipo y tu compañero en combates exigentes.",
+        "en": "Test your team's and companion's synergy across demanding battles."
+      },
+      "epilogue": {
+        "es": "Tu disciplina en campo iguala la de los antiguos caballeros de Galar.",
+        "en": "Your field discipline rivals that of Galar's ancient knights."
+      },
+      "fieldRoute": [
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 5,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Consigue 5 victorias en combates salvajes.",
+            "en": "Achieve 5 wild battle victories."
+          }
+        },
+        {
+          "kind": "capture_any",
+          "target": "any",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 2 Pokémon salvajes.",
+            "en": "Catch 2 wild Pokémon."
+          }
+        },
+        {
+          "kind": "biome_survey",
+          "target": "mountain",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Reconoce una zona montañosa.",
+            "en": "Survey a mountain region."
+          }
+        }
+      ],
+      "deepRoute": [
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 8,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Consigue 8 victorias en combates salvajes.",
+            "en": "Achieve 8 wild battle victories."
+          }
+        },
+        {
+          "kind": "evolve_any",
+          "target": "any",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Completa 1 evolución.",
+            "en": "Complete 1 evolution."
+          }
+        },
+        {
+          "kind": "capture_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 3 especies.",
+            "en": "Catch 3 species."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 950,
+        "items": [
+          {
+            "id": "cobblemon:ultra_ball",
+            "count": 5
+          },
+          {
+            "id": "cobblemon:hyper_potion",
+            "count": 3
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 165,
+        "specialty": "battle_specialist"
+      }
+    },
+    {
+      "id": "exp_nether_expedition",
+      "region": "paradox",
+      "theme": "dimension",
+      "difficulty": 4,
+      "minRank": 5,
+      "icon": "echoes140/echoes/echo_chrono_rift",
+      "affinityTypes": [
+        "fire",
+        "ghost",
+        "dragon"
+      ],
+      "title": {
+        "es": "Incursión al Nether",
+        "en": "Nether Incursion"
+      },
+      "briefing": {
+        "es": "Lleva el Atlas más allá del Overworld para medir anomalías térmicas dimensionales.",
+        "en": "Carry the Atlas beyond the Overworld to measure dimensional heat anomalies."
+      },
+      "epilogue": {
+        "es": "Las lecturas del Nether abren el camino hacia las anomalías temporales.",
+        "en": "Nether readings unlock the trail toward temporal anomalies."
+      },
+      "fieldRoute": [
+        {
+          "kind": "dimension_survey",
+          "target": "nether",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Completa 2 tramos de reconocimiento a pie en el Nether.",
+            "en": "Complete 2 grounded surveys in the Nether."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Vence en 3 combates salvajes.",
+            "en": "Win 3 wild battles."
+          }
+        },
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 3 especies salvajes.",
+            "en": "Scan 3 wild species."
+          }
+        }
+      ],
+      "deepRoute": [
+        {
+          "kind": "dimension_survey",
+          "target": "nether",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Completa 3 tramos de reconocimiento en el Nether.",
+            "en": "Complete 3 surveys in the Nether."
+          }
+        },
+        {
+          "kind": "capture_type",
+          "target": "fire",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 2 Pokémon de tipo Fuego.",
+            "en": "Catch 2 Fire-type Pokémon."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 5,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Vence en 5 combates salvajes.",
+            "en": "Win 5 wild battles."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 1100,
+        "items": [
+          {
+            "id": "cobblemon:ultra_ball",
+            "count": 6
+          },
+          {
+            "id": "cobblemon:rare_candy",
+            "count": 1
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 185,
+        "specialty": "explorer"
+      }
+    },
+    {
+      "id": "exp_origin_peaks",
+      "region": "legendaries_6187957a8895dbf9",
+      "theme": "legendary_trace",
+      "difficulty": 4,
+      "minRank": 5,
+      "icon": "echoes140/relics/rel_sinnoh_sundial",
+      "affinityTypes": [
+        "psychic",
+        "dragon",
+        "ice"
+      ],
+      "title": {
+        "es": "Cumbres del Origen",
+        "en": "Peaks of Origin"
+      },
+      "briefing": {
+        "es": "Rastrea el legado de Sinnoh desde cumbres nevadas hasta cavernas milenarias.",
+        "en": "Trace Sinnoh's legacy from snow-capped summits to ancient caverns."
+      },
+      "epilogue": {
+        "es": "Los registros confirman la alineación entre los tres lagos y las grietas.",
+        "en": "Records confirm the alignment between the three lakes and the rifts."
+      },
+      "fieldRoute": [
+        {
+          "kind": "biome_survey",
+          "target": "mountain",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Recorre 2 tramos en montañas.",
+            "en": "Survey 2 mountain stretches."
+          }
+        },
+        {
+          "kind": "underground_survey",
+          "target": "any",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Mide la resonancia bajo Y=16.",
+            "en": "Measure deep resonance below Y=16."
+          }
+        },
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 4,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 4 especies salvajes.",
+            "en": "Scan 4 wild species."
+          }
+        }
+      ],
+      "deepRoute": [
+        {
+          "kind": "biome_survey",
+          "target": "snowy",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Recorre 2 tramos en biomas nevados.",
+            "en": "Survey 2 snowy biome stretches."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 5,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Vence en 5 combates salvajes.",
+            "en": "Win 5 wild battles."
+          }
+        },
+        {
+          "kind": "capture_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 3 especies salvajes.",
+            "en": "Catch 3 wild species."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 1150,
+        "items": [
+          {
+            "id": "cobblemon:timer_ball",
+            "count": 4
+          },
+          {
+            "id": "cobblemon:ultra_ball",
+            "count": 4
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 190,
+        "specialty": "legendary_researcher"
+      }
+    },
+    {
+      "id": "exp_end_observatory",
+      "region": "generation_vii",
+      "theme": "dimension",
+      "difficulty": 5,
+      "minRank": 6,
+      "icon": "echoes140/relics/rel_alola_lens",
+      "affinityTypes": [
+        "psychic",
+        "dragon",
+        "fairy"
+      ],
+      "title": {
+        "es": "Observatorio del End",
+        "en": "End Observatory"
+      },
+      "briefing": {
+        "es": "Instala puntos de observación en el End para estudiar los Ecos más lejanos.",
+        "en": "Establish observation points in the End to study the furthest Echoes."
+      },
+      "epilogue": {
+        "es": "El Astrolabio del Atlas ya puede leer señales procedentes del vacío estelar.",
+        "en": "The Atlas Astrolabe can now read signals arriving from the starry void."
+      },
+      "fieldRoute": [
+        {
+          "kind": "dimension_survey",
+          "target": "end",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Completa 2 tramos de reconocimiento en el End.",
+            "en": "Complete 2 grounded surveys in the End."
+          }
+        },
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 4,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 4 especies salvajes.",
+            "en": "Scan 4 wild species."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 4,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Vence en 4 combates salvajes.",
+            "en": "Win 4 wild battles."
+          }
+        }
+      ],
+      "deepRoute": [
+        {
+          "kind": "dimension_survey",
+          "target": "end",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Completa 3 tramos de reconocimiento en el End.",
+            "en": "Complete 3 surveys in the End."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 6,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Vence en 6 combates salvajes.",
+            "en": "Win 6 wild battles."
+          }
+        },
+        {
+          "kind": "capture_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 3 especies salvajes.",
+            "en": "Catch 3 wild species."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 1400,
+        "items": [
+          {
+            "id": "cobblemon:rare_candy",
+            "count": 2
+          },
+          {
+            "id": "cobblemon:ultra_ball",
+            "count": 6
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 220,
+        "specialty": "anomaly_researcher"
+      }
+    },
+    {
+      "id": "exp_crater_descent",
+      "region": "generation_ix",
+      "theme": "anomaly",
+      "difficulty": 5,
+      "minRank": 6,
+      "icon": "echoes140/relics/rel_paldea_crystal",
+      "affinityTypes": [
+        "dragon",
+        "rock",
+        "electric"
+      ],
+      "title": {
+        "es": "Descenso al Cráter Cristalino",
+        "en": "Crystalline Crater Descent"
+      },
+      "briefing": {
+        "es": "Sigue las notas de la expedición desaparecida hacia las capas cristalinas.",
+        "en": "Follow the vanished expedition's notes down into crystalline strata."
+      },
+      "epilogue": {
+        "es": "Rescataste el último plano cristalino de Paldea sin perder a tu equipo.",
+        "en": "You recovered Paldea's final crystalline chart intact."
+      },
+      "fieldRoute": [
+        {
+          "kind": "underground_survey",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Completa 3 tramos de exploración bajo Y=16.",
+            "en": "Complete 3 exploration stretches below Y=16."
+          }
+        },
+        {
+          "kind": "capture_any",
+          "target": "any",
+          "count": 4,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 4 Pokémon salvajes.",
+            "en": "Catch 4 wild Pokémon."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 5,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Vence en 5 combates salvajes.",
+            "en": "Win 5 wild battles."
+          }
+        }
+      ],
+      "deepRoute": [
+        {
+          "kind": "underground_survey",
+          "target": "any",
+          "count": 4,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Completa 4 tramos de exploración bajo Y=16.",
+            "en": "Complete 4 stretches below Y=16."
+          }
+        },
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 6,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 6 especies salvajes.",
+            "en": "Scan 6 wild species."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 6,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Vence en 6 combates salvajes.",
+            "en": "Win 6 wild battles."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 1450,
+        "items": [
+          {
+            "id": "cobblemon:rare_candy",
+            "count": 2
+          },
+          {
+            "id": "cobblemon:dusk_ball",
+            "count": 6
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 230,
+        "specialty": "archaeologist"
+      }
+    },
+    {
+      "id": "exp_grand_atlas_circuit",
+      "region": "paradox",
+      "theme": "anomaly",
+      "difficulty": 5,
+      "minRank": 7,
+      "icon": "echoes140/echoes/echo_atlas_heart",
+      "affinityTypes": [
+        "dragon",
+        "psychic",
+        "fire",
+        "electric",
+        "ice"
+      ],
+      "title": {
+        "es": "Circuito Maestro del Atlas",
+        "en": "Grand Atlas Circuit"
+      },
+      "briefing": {
+        "es": "La gran expedición definitiva: conecta ecosistemas extremos, combate, escaneo y descubrimiento.",
+        "en": "The ultimate grand expedition: bridge extreme ecosystems, battle, scanning, and discovery."
+      },
+      "epilogue": {
+        "es": "Tu nombre figura ahora junto al del Primer Cartógrafo en la portada del Atlas.",
+        "en": "Your name now stands beside the First Cartographer on the Atlas frontispiece."
+      },
+      "fieldRoute": [
+        {
+          "kind": "biome_survey",
+          "target": "snowy",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Reconoce un bioma nevado.",
+            "en": "Survey a snowy biome."
+          }
+        },
+        {
+          "kind": "biome_survey",
+          "target": "warm",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Reconoce un bioma cálido.",
+            "en": "Survey a warm biome."
+          }
+        },
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 5,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 5 especies salvajes.",
+            "en": "Scan 5 wild species."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 6,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Vence en 6 combates salvajes.",
+            "en": "Win 6 wild battles."
+          }
+        }
+      ],
+      "deepRoute": [
+        {
+          "kind": "biome_survey",
+          "target": "mountain",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Reconoce una montaña.",
+            "en": "Survey a mountain biome."
+          }
+        },
+        {
+          "kind": "underground_survey",
+          "target": "any",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Completa 2 tramos bajo Y=16.",
+            "en": "Complete 2 surveys below Y=16."
+          }
+        },
+        {
+          "kind": "capture_any",
+          "target": "any",
+          "count": 5,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 5 Pokémon salvajes.",
+            "en": "Catch 5 wild Pokémon."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 8,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Vence en 8 combates salvajes.",
+            "en": "Win 8 wild battles."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 2000,
+        "items": [
+          {
+            "id": "cobblemon:rare_candy",
+            "count": 3
+          },
+          {
+            "id": "cobblemon:luxury_ball",
+            "count": 5
+          }
+        ],
+        "relicId": "",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 300,
+        "specialty": "legendary_researcher"
+      }
+    }
+  ],
+  "mysteries": [
+    {
+      "id": "mys_kanto_forgotten_project",
+      "region": "legendaries",
+      "slug": "kanto",
+      "icon": "echoes140/relics/rel_kanto_helix",
+      "puzzleId": "puz_kanto",
+      "relicId": "rel_kanto_helix",
+      "storyChapterUnlock": 1,
+      "title": {
+        "es": "Kanto — El Proyecto Olvidado",
+        "en": "Kanto — The Forgotten Project"
+      },
+      "premise": {
+        "es": "Unos cuadernos de laboratorio dispersos sugieren que alguien usó el Atlas para estudiar anomalías genéticas antes de desaparecer.",
+        "en": "Scattered lab notebooks suggest someone used the Atlas to study genetic anomalies before vanishing."
+      },
+      "revelation": {
+        "es": "El Proyecto Cero no buscaba crear armas, sino registrar cómo responden los ecosistemas de Kanto ante presencias legendarias.",
+        "en": "Project Zero sought not weapons, but a record of how Kanto's ecosystems react to legendary presences."
+      },
+      "stages": [
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 3 especies salvajes para calibrar el registro genético.",
+            "en": "Scan 3 wild species to calibrate the genetic log."
+          }
+        },
+        {
+          "kind": "biome_survey",
+          "target": "snowy",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Inspecciona un bioma nevado en busca de corrientes anómalas.",
+            "en": "Survey a snowy biome for anomalous currents."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 800,
+        "items": [
+          {
+            "id": "cobblemon:ultra_ball",
+            "count": 4
+          }
+        ],
+        "relicId": "rel_kanto_helix",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 120,
+        "specialty": "legendary_researcher"
+      }
+    },
+    {
+      "id": "mys_johto_silent_bells",
+      "region": "johto_legenderies",
+      "slug": "johto",
+      "icon": "echoes140/relics/rel_johto_chime",
+      "puzzleId": "puz_johto",
+      "relicId": "rel_johto_chime",
+      "storyChapterUnlock": 1,
+      "title": {
+        "es": "Johto — Las Campanas del Silencio",
+        "en": "Johto — Bells of Silence"
+      },
+      "premise": {
+        "es": "Las viejas torres de Johto conservan ecos acústicos que solo resuenan al amanecer o bajo la lluvia.",
+        "en": "Johto's old towers preserve acoustic echoes that only resonate at dawn or in rainfall."
+      },
+      "revelation": {
+        "es": "Las campanas no callaron por accidente: fueron selladas para ocultar las coordenadas del Primer Cartógrafo.",
+        "en": "The bells did not fall silent by accident: they were sealed to guard the First Cartographer's coordinates."
+      },
+      "stages": [
+        {
+          "kind": "biome_survey",
+          "target": "forest",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Recorre un bosque antiguo escuchando el eco del viento.",
+            "en": "Survey an ancient forest listening for wind echoes."
+          }
+        },
+        {
+          "kind": "capture_any",
+          "target": "any",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Captura 2 Pokémon salvajes durante tu expedición en campo.",
+            "en": "Catch 2 wild Pokémon during your field study."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 800,
+        "items": [
+          {
+            "id": "cobblemon:dusk_ball",
+            "count": 4
+          }
+        ],
+        "relicId": "rel_johto_chime",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 120,
+        "specialty": "archaeologist"
+      }
+    },
+    {
+      "id": "mys_hoenn_elemental_awakening",
+      "region": "hoenn_legenderies",
+      "slug": "hoenn",
+      "icon": "echoes140/relics/rel_hoenn_prism",
+      "puzzleId": "puz_hoenn",
+      "relicId": "rel_hoenn_prism",
+      "storyChapterUnlock": 2,
+      "title": {
+        "es": "Hoenn — El Despertar de los Elementos",
+        "en": "Hoenn — Awakening of the Elements"
+      },
+      "premise": {
+        "es": "Mareas inusuales y corrientes térmicas dejan marcas minerales entre la costa y las tierras cálidas.",
+        "en": "Unusual tides and thermal updrafts leave mineral traces between coastlines and warm lands."
+      },
+      "revelation": {
+        "es": "Los antiguos cronistas de Hoenn comprobaron que la lluvia y el sol mantienen el mapa en equilibrio vivo.",
+        "en": "Hoenn's ancient chroniclers proved that rainfall and sun keep the living map in balance."
+      },
+      "stages": [
+        {
+          "kind": "biome_survey",
+          "target": "ocean",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Cartografía una zona costera u oceánica.",
+            "en": "Chart a coastal or ocean zone."
+          }
+        },
+        {
+          "kind": "biome_survey",
+          "target": "warm",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Contrasta la lectura en un bioma cálido o árido.",
+            "en": "Cross-check readings in a warm or arid biome."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 850,
+        "items": [
+          {
+            "id": "cobblemon:dive_ball",
+            "count": 4
+          }
+        ],
+        "relicId": "rel_hoenn_prism",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 130,
+        "specialty": "naturalist"
+      }
+    },
+    {
+      "id": "mys_sinnoh_origin_rifts",
+      "region": "legendaries_6187957a8895dbf9",
+      "slug": "sinnoh",
+      "icon": "echoes140/relics/rel_sinnoh_sundial",
+      "puzzleId": "puz_sinnoh",
+      "relicId": "rel_sinnoh_sundial",
+      "storyChapterUnlock": 2,
+      "title": {
+        "es": "Sinnoh — Las Grietas del Origen",
+        "en": "Sinnoh — Rifts of Origin"
+      },
+      "premise": {
+        "es": "En las cumbres y cavernas profundas el reloj del Atlas registra microdesfases temporales.",
+        "en": "Across high peaks and deep caverns the Atlas clock detects tiny temporal drifts."
+      },
+      "revelation": {
+        "es": "Las páginas ocultas del Atlas se inspiraron en inscripciones de Sinnoh que narran el primer amanecer.",
+        "en": "The Atlas's hidden pages drew from Sinnoh carvings recounting the world's first dawn."
+      },
+      "stages": [
+        {
+          "kind": "biome_survey",
+          "target": "mountain",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Explora terreno montañoso de gran altitud.",
+            "en": "Survey high-altitude mountain terrain."
+          }
+        },
+        {
+          "kind": "underground_survey",
+          "target": "any",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Desciende bajo Y=16 para medir la vibración telúrica.",
+            "en": "Descend below Y=16 to measure deep tremors."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 900,
+        "items": [
+          {
+            "id": "cobblemon:timer_ball",
+            "count": 4
+          }
+        ],
+        "relicId": "rel_sinnoh_sundial",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 140,
+        "specialty": "anomaly_researcher"
+      }
+    },
+    {
+      "id": "mys_unova_truth_fragments",
+      "region": "generation_v",
+      "slug": "unova",
+      "icon": "echoes140/relics/rel_unova_scale",
+      "puzzleId": "puz_unova",
+      "relicId": "rel_unova_scale",
+      "storyChapterUnlock": 3,
+      "title": {
+        "es": "Teselia — Los Fragmentos de la Verdad",
+        "en": "Unova — Fragments of Truth"
+      },
+      "premise": {
+        "es": "Dos crónicas antiguas de Teselia se contradicen sobre quién trazó la primera ruta entre los puentes.",
+        "en": "Two ancient Unova chronicles contradict each other on who charted the first bridge route."
+      },
+      "revelation": {
+        "es": "Ambas crónicas eran ciertas: dos exploradores dividieron el Atlas para proteger sus secretos durante una crisis.",
+        "en": "Both chronicles were true: two explorers split the Atlas to safeguard its secrets during a crisis."
+      },
+      "stages": [
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Vence en 3 combates salvajes para probar tus registros.",
+            "en": "Win 3 wild battles to test your field records."
+          }
+        },
+        {
+          "kind": "biome_survey",
+          "target": "plains",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Recorre llanuras abiertas en busca de hitos antiguos.",
+            "en": "Survey open plains for old boundary markers."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 850,
+        "items": [
+          {
+            "id": "cobblemon:ultra_ball",
+            "count": 4
+          }
+        ],
+        "relicId": "rel_unova_scale",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 130,
+        "specialty": "battle_specialist"
+      }
+    },
+    {
+      "id": "mys_kalos_life_balance",
+      "region": "generation_vi",
+      "slug": "kalos",
+      "icon": "echoes140/relics/rel_kalos_seed",
+      "puzzleId": "puz_kalos",
+      "relicId": "rel_kalos_seed",
+      "storyChapterUnlock": 3,
+      "title": {
+        "es": "Kalos — El Equilibrio de la Vida",
+        "en": "Kalos — Balance of Life"
+      },
+      "premise": {
+        "es": "Ecosistemas florales y zonas sombrías muestran patrones complementarios de energía vital.",
+        "en": "Floral ecosystems and shadowed hollows display complementary vital-energy patterns."
+      },
+      "revelation": {
+        "es": "El Atlas absorbe el crecimiento natural: cada evolución y cada brote refuerzan sus páginas.",
+        "en": "The Atlas resonates with natural growth: every evolution and blossom strengthens its pages."
+      },
+      "stages": [
+        {
+          "kind": "evolve_any",
+          "target": "any",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Estudia 1 evolución completa en tu equipo.",
+            "en": "Study 1 completed evolution in your party."
+          }
+        },
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 3 especies salvajes en distintos entornos.",
+            "en": "Scan 3 wild species across habitats."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 850,
+        "items": [
+          {
+            "id": "cobblemon:luxury_ball",
+            "count": 3
+          }
+        ],
+        "relicId": "rel_kalos_seed",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 130,
+        "specialty": "species_researcher"
+      }
+    },
+    {
+      "id": "mys_alola_beyond_horizon",
+      "region": "generation_vii",
+      "slug": "alola",
+      "icon": "echoes140/relics/rel_alola_lens",
+      "puzzleId": "puz_alola",
+      "relicId": "rel_alola_lens",
+      "storyChapterUnlock": 4,
+      "title": {
+        "es": "Alola — Más Allá del Horizonte",
+        "en": "Alola — Beyond the Horizon"
+      },
+      "premise": {
+        "es": "Señales nocturnas sobre las islas apuntan a grietas silenciosas más allá del cielo conocido.",
+        "en": "Nocturnal signals above the islands point to silent rifts beyond the known sky."
+      },
+      "revelation": {
+        "es": "Los Ecos no solo viajan por el espacio: algunos llegan como reflejos de mundos paralelos.",
+        "en": "Echoes do not merely cross distance: some arrive as reflections of parallel worlds."
+      },
+      "stages": [
+        {
+          "kind": "biome_survey",
+          "target": "any",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "night",
+          "desc": {
+            "es": "Realiza una observación nocturna en cualquier bioma.",
+            "en": "Conduct a nighttime observation in any biome."
+          }
+        },
+        {
+          "kind": "capture_any",
+          "target": "any",
+          "count": 2,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Registra 2 capturas para comparar su firma energética.",
+            "en": "Log 2 captures to compare their energy signatures."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 900,
+        "items": [
+          {
+            "id": "cobblemon:moon_ball",
+            "count": 3
+          }
+        ],
+        "relicId": "rel_alola_lens",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 140,
+        "specialty": "anomaly_researcher"
+      }
+    },
+    {
+      "id": "mys_galar_lost_crown",
+      "region": "generation_viii",
+      "slug": "galar",
+      "icon": "echoes140/relics/rel_galar_crest",
+      "puzzleId": "puz_galar",
+      "relicId": "rel_galar_crest",
+      "storyChapterUnlock": 4,
+      "title": {
+        "es": "Galar — La Corona Perdida",
+        "en": "Galar — The Lost Crown"
+      },
+      "premise": {
+        "es": "Reliquias dispersas entre praderas y cumbres heladas evocan un pacto entre reyes y guardianes.",
+        "en": "Relics scattered between meadows and icy peaks recall a pact between kings and guardians."
+      },
+      "revelation": {
+        "es": "El Sello del Códice nació en Galar como juramento de respeto hacia los hábitats legendarios.",
+        "en": "The Codex Seal originated in Galar as an oath to respect legendary habitats."
+      },
+      "stages": [
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Demuestra tu valía en 3 combates salvajes.",
+            "en": "Prove your mettle in 3 wild battles."
+          }
+        },
+        {
+          "kind": "biome_survey",
+          "target": "snowy",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Inspecciona una zona fría buscando ruinas antiguas.",
+            "en": "Survey a cold region in search of ancient ruins."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 900,
+        "items": [
+          {
+            "id": "cobblemon:heavy_ball",
+            "count": 3
+          }
+        ],
+        "relicId": "rel_galar_crest",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 140,
+        "specialty": "legendary_researcher"
+      }
+    },
+    {
+      "id": "mys_paldea_crater_secret",
+      "region": "generation_ix",
+      "slug": "paldea",
+      "icon": "echoes140/relics/rel_paldea_crystal",
+      "puzzleId": "puz_paldea",
+      "relicId": "rel_paldea_crystal",
+      "storyChapterUnlock": 5,
+      "title": {
+        "es": "Paldea — El Secreto del Cráter",
+        "en": "Paldea — Secret of the Crater"
+      },
+      "premise": {
+        "es": "Los diarios de una expedición desaparecida describen cristales que amplifican los recuerdos del entrenador.",
+        "en": "Journals from a vanished expedition describe crystals that amplify a trainer's memories."
+      },
+      "revelation": {
+        "es": "El Atlas guarda tinta cristalina del cráter: por eso el diario de cada jugador se vuelve irrepetible.",
+        "en": "The Atlas is bound with crater-crystal ink — that is why every player's journal becomes unique."
+      },
+      "stages": [
+        {
+          "kind": "underground_survey",
+          "target": "any",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Explora cavernas profundas bajo Y=16.",
+            "en": "Explore deep caverns below Y=16."
+          }
+        },
+        {
+          "kind": "scan_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Escanea 3 especies para contrastar cristales y hábitats.",
+            "en": "Scan 3 species to cross-check crystals and habitats."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 950,
+        "items": [
+          {
+            "id": "cobblemon:ultra_ball",
+            "count": 5
+          }
+        ],
+        "relicId": "rel_paldea_crystal",
+        "titleId": "",
+        "customizationId": "",
+        "researchXp": 150,
+        "specialty": "archaeologist"
+      }
+    },
+    {
+      "id": "mys_paradox_fractured_time",
+      "region": "paradox",
+      "slug": "paradox",
+      "icon": "echoes140/relics/rel_paradox_compass",
+      "puzzleId": "puz_paradox",
+      "relicId": "rel_paradox_compass",
+      "storyChapterUnlock": 6,
+      "title": {
+        "es": "Paradoja — El Tiempo Fracturado",
+        "en": "Paradox — Fractured Time"
+      },
+      "premise": {
+        "es": "Ecos del pasado prehistórico y señales futuristas convergen en las páginas finales del Atlas.",
+        "en": "Echoes from a prehistoric past and futuristic signals converge on the Atlas's final pages."
+      },
+      "revelation": {
+        "es": "El Atlas es un puente vivo entre generaciones de exploradores: tus descubrimientos se convierten en el próximo Eco.",
+        "en": "The Atlas is a living bridge across generations of explorers: your discoveries become the next Echo."
+      },
+      "stages": [
+        {
+          "kind": "biome_survey",
+          "target": "warm",
+          "count": 1,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Explora un bioma salvaje de ecos antiguos.",
+            "en": "Survey a wild biome echoing ancient eras."
+          }
+        },
+        {
+          "kind": "victory_any",
+          "target": "any",
+          "count": 3,
+          "weather": "",
+          "timeOfDay": "",
+          "desc": {
+            "es": "Supera 3 combates para estabilizar la lectura temporal.",
+            "en": "Win 3 battles to stabilize the temporal reading."
+          }
+        }
+      ],
+      "reward": {
+        "cobbleDollars": 1200,
+        "items": [
+          {
+            "id": "cobblemon:rare_candy",
+            "count": 2
+          }
+        ],
+        "relicId": "rel_paradox_compass",
+        "titleId": "",
+        "customizationId": "cos_effect_ripple",
+        "researchXp": 180,
+        "specialty": "anomaly_researcher"
+      }
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "puz_kanto",
+      "mysteryId": "mys_kanto_forgotten_project",
+      "region": "legendaries",
+      "glyphOptions": [
+        "glyph_frost",
+        "glyph_storm",
+        "glyph_flame",
+        "glyph_star"
+      ],
+      "solution": [
+        "glyph_frost",
+        "glyph_storm",
+        "glyph_flame"
+      ],
+      "prompt": {
+        "es": "Ordena la tríada climática del Proyecto Cero según el registro de Kanto: primero el frío glacial, luego la descarga eléctrica y por último la ceniza ardiente.",
+        "en": "Order Project Zero's Kanto weather triad: first glacial frost, then electric storm, and finally ember flame."
+      },
+      "hints": [
+        {
+          "es": "Pista 1: El primer glifo representa el hielo de las Islas Espuma (Escarcha).",
+          "en": "Hint 1: The first glyph represents Seafoam ice (Frost)."
+        },
+        {
+          "es": "Pista 2: El segundo glifo corresponde a la central eléctrica (Tormenta).",
+          "en": "Hint 2: The second glyph matches the power plant (Storm)."
+        },
+        {
+          "es": "Pista 3: Secuencia completa: Escarcha → Tormenta → Llama.",
+          "en": "Hint 3: Full sequence: Frost → Storm → Flame."
+        }
+      ]
+    },
+    {
+      "id": "puz_johto",
+      "mysteryId": "mys_johto_silent_bells",
+      "region": "johto_legenderies",
+      "glyphOptions": [
+        "glyph_wave",
+        "glyph_flame",
+        "glyph_sun",
+        "glyph_leaf"
+      ],
+      "solution": [
+        "glyph_wave",
+        "glyph_flame",
+        "glyph_sun"
+      ],
+      "prompt": {
+        "es": "Reconstruye el tañido de las Torres Gemelas: la marea plateada despierta el fuego de la torre quemada hasta el amanecer arcoíris.",
+        "en": "Rebuild the Twin Towers chime: silver waves awaken the burned tower's flame toward the rainbow dawn."
+      },
+      "hints": [
+        {
+          "es": "Pista 1: Empieza por el océano de las Islas Remolino (Ola).",
+          "en": "Hint 1: Begin with Whirl Islands' ocean (Wave)."
+        },
+        {
+          "es": "Pista 2: Sigue la chispa de la Torre Quemada (Llama).",
+          "en": "Hint 2: Follow with the Burned Tower spark (Flame)."
+        },
+        {
+          "es": "Pista 3: Secuencia completa: Ola → Llama → Sol.",
+          "en": "Hint 3: Full sequence: Wave → Flame → Sun."
+        }
+      ]
+    },
+    {
+      "id": "puz_hoenn",
+      "mysteryId": "mys_hoenn_elemental_awakening",
+      "region": "hoenn_legenderies",
+      "glyphOptions": [
+        "glyph_wave",
+        "glyph_flame",
+        "glyph_storm",
+        "glyph_star"
+      ],
+      "solution": [
+        "glyph_wave",
+        "glyph_flame",
+        "glyph_star"
+      ],
+      "prompt": {
+        "es": "Equilibra el Despertar de Hoenn: océano profundo, caldera volcánica y la estratosfera estelar que calma a ambos.",
+        "en": "Balance Hoenn's Awakening: deep ocean, volcanic flame, and the starry stratosphere that calms both."
+      },
+      "hints": [
+        {
+          "es": "Pista 1: El abismo marino abre el ciclo (Ola).",
+          "en": "Hint 1: The ocean trench opens the cycle (Wave)."
+        },
+        {
+          "es": "Pista 2: El magma responde inmediatamente después (Llama).",
+          "en": "Hint 2: Magma answers immediately next (Flame)."
+        },
+        {
+          "es": "Pista 3: Secuencia completa: Ola → Llama → Estrella.",
+          "en": "Hint 3: Full sequence: Wave → Flame → Star."
+        }
+      ]
+    },
+    {
+      "id": "puz_sinnoh",
+      "mysteryId": "mys_sinnoh_origin_rifts",
+      "region": "legendaries_6187957a8895dbf9",
+      "glyphOptions": [
+        "glyph_sun",
+        "glyph_moon",
+        "glyph_star",
+        "glyph_frost"
+      ],
+      "solution": [
+        "glyph_sun",
+        "glyph_moon",
+        "glyph_star"
+      ],
+      "prompt": {
+        "es": "Alinea las Grietas del Origen en el Monte Corona: el paso del día, la vigilia nocturna y la chispa creadora.",
+        "en": "Align Mt. Coronet's Origin Rifts: the passage of day, the lunar vigil, and the creator's star."
+      },
+      "hints": [
+        {
+          "es": "Pista 1: El ciclo temporal comienza con la luz diurna (Sol).",
+          "en": "Hint 1: The temporal cycle starts with daylight (Sun)."
+        },
+        {
+          "es": "Pista 2: Continúa con la noche de la Isla Plenilunio (Luna).",
+          "en": "Hint 2: Continue with Fullmoon night (Moon)."
+        },
+        {
+          "es": "Pista 3: Secuencia completa: Sol → Luna → Estrella.",
+          "en": "Hint 3: Full sequence: Sun → Moon → Star."
+        }
+      ]
+    },
+    {
+      "id": "puz_unova",
+      "mysteryId": "mys_unova_truth_fragments",
+      "region": "generation_v",
+      "glyphOptions": [
+        "glyph_flame",
+        "glyph_storm",
+        "glyph_frost",
+        "glyph_leaf"
+      ],
+      "solution": [
+        "glyph_flame",
+        "glyph_storm",
+        "glyph_frost"
+      ],
+      "prompt": {
+        "es": "Une los Fragmentos de Teselia: la verdad ardiente, los ideales del trueno y el cascarón helado que los aguarda.",
+        "en": "Unite Unova's Fragments: blazing truth, ideals of thunder, and the frozen shell awaiting both."
+      },
+      "hints": [
+        {
+          "es": "Pista 1: La verdad blanca arde primero (Llama).",
+          "en": "Hint 1: White truth blazes first (Flame)."
+        },
+        {
+          "es": "Pista 2: Los ideales oscuros resuenan con el rayo (Tormenta).",
+          "en": "Hint 2: Dark ideals resound with lightning (Storm)."
+        },
+        {
+          "es": "Pista 3: Secuencia completa: Llama → Tormenta → Escarcha.",
+          "en": "Hint 3: Full sequence: Flame → Storm → Frost."
+        }
+      ]
+    },
+    {
+      "id": "puz_kalos",
+      "mysteryId": "mys_kalos_life_balance",
+      "region": "generation_vi",
+      "glyphOptions": [
+        "glyph_leaf",
+        "glyph_moon",
+        "glyph_star",
+        "glyph_sun"
+      ],
+      "solution": [
+        "glyph_leaf",
+        "glyph_moon",
+        "glyph_star"
+      ],
+      "prompt": {
+        "es": "Sella el Equilibrio de Kalos: la vida que brota en el bosque, el descanso del ocaso y el orden cristalino que vigila ambos.",
+        "en": "Seal Kalos's Balance: life blooming in the forest, dusk's rest, and the crystalline order watching both."
+      },
+      "hints": [
+        {
+          "es": "Pista 1: El árbol vital inaugura la tríada (Hoja).",
+          "en": "Hint 1: The life tree begins the triad (Leaf)."
+        },
+        {
+          "es": "Pista 2: El reposo oscuro sigue después (Luna).",
+          "en": "Hint 2: Dark slumber follows next (Moon)."
+        },
+        {
+          "es": "Pista 3: Secuencia completa: Hoja → Luna → Estrella.",
+          "en": "Hint 3: Full sequence: Leaf → Moon → Star."
+        }
+      ]
+    },
+    {
+      "id": "puz_alola",
+      "mysteryId": "mys_alola_beyond_horizon",
+      "region": "generation_vii",
+      "glyphOptions": [
+        "glyph_sun",
+        "glyph_moon",
+        "glyph_wave",
+        "glyph_star"
+      ],
+      "solution": [
+        "glyph_wave",
+        "glyph_sun",
+        "glyph_moon"
+      ],
+      "prompt": {
+        "es": "Calibra el Astrolabio de Alola desde el archipiélago hacia los dos altares celestes: mar isleño, altar solar y altar lunar.",
+        "en": "Calibrate Alola's Astrolabe from the archipelago to the twin sky altars: island sea, solar altar, and lunar altar."
+      },
+      "hints": [
+        {
+          "es": "Pista 1: El viaje parte desde las costas tropicales (Ola).",
+          "en": "Hint 1: The journey departs from tropical shores (Wave)."
+        },
+        {
+          "es": "Pista 2: Asciende primero al altar del mediodía (Sol).",
+          "en": "Hint 2: Ascend first to the noon altar (Sun)."
+        },
+        {
+          "es": "Pista 3: Secuencia completa: Ola → Sol → Luna.",
+          "en": "Hint 3: Full sequence: Wave → Sun → Moon."
+        }
+      ]
+    },
+    {
+      "id": "puz_galar",
+      "mysteryId": "mys_galar_lost_crown",
+      "region": "generation_viii",
+      "glyphOptions": [
+        "glyph_leaf",
+        "glyph_frost",
+        "glyph_storm",
+        "glyph_star"
+      ],
+      "solution": [
+        "glyph_leaf",
+        "glyph_frost",
+        "glyph_star"
+      ],
+      "prompt": {
+        "es": "Reconstruye el juramento de la Corona Perdida: el bosque brumoso del inicio, la tundra nevada y la estrella del rey antiguo.",
+        "en": "Rebuild the Lost Crown oath: the misty starting forest, the snowy tundra, and the ancient king's star."
+      },
+      "hints": [
+        {
+          "es": "Pista 1: El Bosque Oniria marca el primer símbolo (Hoja).",
+          "en": "Hint 1: Slumbering Weald marks the first symbol (Leaf)."
+        },
+        {
+          "es": "Pista 2: Las Nieves de la Corona son el segundo (Escarcha).",
+          "en": "Hint 2: Crown Tundra is the second (Frost)."
+        },
+        {
+          "es": "Pista 3: Secuencia completa: Hoja → Escarcha → Estrella.",
+          "en": "Hint 3: Full sequence: Leaf → Frost → Star."
+        }
+      ]
+    },
+    {
+      "id": "puz_paldea",
+      "mysteryId": "mys_paldea_crater_secret",
+      "region": "generation_ix",
+      "glyphOptions": [
+        "glyph_sun",
+        "glyph_leaf",
+        "glyph_star",
+        "glyph_wave"
+      ],
+      "solution": [
+        "glyph_sun",
+        "glyph_leaf",
+        "glyph_star"
+      ],
+      "prompt": {
+        "es": "Descifra el mapa del Gran Cráter: el sol mediterráneo de la superficie, los santuarios ocultos entre vegetación y el cristal del fondo.",
+        "en": "Decode the Great Crater map: surface Mediterranean sun, hidden wooded shrines, and the crystal below."
+      },
+      "hints": [
+        {
+          "es": "Pista 1: Comienza bajo el cielo despejado de la meseta (Sol).",
+          "en": "Hint 1: Begin under the clear plateau sky (Sun)."
+        },
+        {
+          "es": "Pista 2: Desciende por los valles y santuarios verdes (Hoja).",
+          "en": "Hint 2: Descend through wooded valleys and shrines (Leaf)."
+        },
+        {
+          "es": "Pista 3: Secuencia completa: Sol → Hoja → Estrella.",
+          "en": "Hint 3: Full sequence: Sun → Leaf → Star."
+        }
+      ]
+    },
+    {
+      "id": "puz_paradox",
+      "mysteryId": "mys_paradox_fractured_time",
+      "region": "paradox",
+      "glyphOptions": [
+        "glyph_flame",
+        "glyph_storm",
+        "glyph_moon",
+        "glyph_star"
+      ],
+      "solution": [
+        "glyph_flame",
+        "glyph_star",
+        "glyph_storm"
+      ],
+      "prompt": {
+        "es": "Estabiliza la Fractura Temporal: el fuego prehistórico, el punto de convergencia astral y el pulso eléctrico del futuro.",
+        "en": "Stabilize the Temporal Rift: prehistoric fire, the astral convergence point, and the electric pulse of the future."
+      },
+      "hints": [
+        {
+          "es": "Pista 1: El pasado salvaje resuena con el calor primario (Llama).",
+          "en": "Hint 1: The wild past resonates with primal heat (Flame)."
+        },
+        {
+          "es": "Pista 2: El nexo entre ambas eras se marca en el centro (Estrella).",
+          "en": "Hint 2: The nexus between eras sits at the center (Star)."
+        },
+        {
+          "es": "Pista 3: Secuencia completa: Llama → Estrella → Tormenta.",
+          "en": "Hint 3: Full sequence: Flame → Star → Storm."
+        }
+      ]
+    }
+  ],
+  "storyChapters": [
+    {
+      "chapter": 1,
+      "id": "story_1",
+      "mysteriesRequired": 0,
+      "echoesRequired": 0,
+      "title": {
+        "es": "I · Las Páginas Selladas",
+        "en": "I · The Sealed Pages"
+      },
+      "excerpt": {
+        "es": "El Atlas no es un simple cuaderno de tareas: sus márgenes reaccionan a los lugares que pisas y a los Pokémon que caminan contigo.",
+        "en": "The Atlas is no ordinary task ledger: its margins react to the lands you walk and the Pokémon traveling beside you."
+      },
+      "secretNote": {
+        "es": "Detecta tu primer Eco explorando biomas, lluvias, cuevas o escaneando especies salvajes.",
+        "en": "Detect your first Echo by exploring biomes, rainfall, deep caves, or scanning wild species."
+      }
+    },
+    {
+      "chapter": 2,
+      "id": "story_2",
+      "mysteriesRequired": 1,
+      "echoesRequired": 2,
+      "title": {
+        "es": "II · La Firma 'P.C.'",
+        "en": "II · The 'F.C.' Signature"
+      },
+      "excerpt": {
+        "es": "En los márgenes de Kanto y Johto reaparecen las mismas iniciales: el Primer Cartógrafo viajó por las diez regiones buscando unir sus mapas.",
+        "en": "Across Kanto and Johto margins the same initials reappear: the First Cartographer traveled all ten regions seeking to unite their maps."
+      },
+      "secretNote": {
+        "es": "¿Por qué quedaron selladas varias páginas? Porque el conocimiento sin respeto alteraba los hábitats.",
+        "en": "Why were pages sealed? Because knowledge without stewardship disrupted wild habitats."
+      }
+    },
+    {
+      "chapter": 3,
+      "id": "story_3",
+      "mysteriesRequired": 3,
+      "echoesRequired": 4,
+      "title": {
+        "es": "III · Red de Resonancia",
+        "en": "III · Resonance Network"
+      },
+      "excerpt": {
+        "es": "Hoenn, Sinnoh y Teselia confirman que los Ecos no son fallos: son recuerdos dejados por antiguos investigadores cuando el clima y el lugar se alinean.",
+        "en": "Hoenn, Sinnoh, and Unova confirm Echoes are no glitches: they are memories left by past researchers whenever weather and place align."
+      },
+      "secretNote": {
+        "es": "Cada reliquia reunida actúa como una lente que enfoca el mapa global.",
+        "en": "Each recovered relic acts like a lens bringing the global map into focus."
+      }
+    },
+    {
+      "chapter": 4,
+      "id": "story_4",
+      "mysteriesRequired": 5,
+      "echoesRequired": 7,
+      "title": {
+        "es": "IV · Más Allá de un Solo Mundo",
+        "en": "IV · Beyond a Single World"
+      },
+      "excerpt": {
+        "es": "Kalos, Alola y Galar revelan que los antiguos cartógrafos dividieron el Atlas para que solo creciera mediante curiosidad genuina y vínculos reales.",
+        "en": "Kalos, Alola, and Galar reveal the old cartographers divided the Atlas so it would only awaken through genuine curiosity and real bonds."
+      },
+      "secretNote": {
+        "es": "Tu compañero de expedición deja su propia huella en las memorias del libro.",
+        "en": "Your expedition companion leaves its own imprint within the book's memories."
+      }
+    },
+    {
+      "chapter": 5,
+      "id": "story_5",
+      "mysteriesRequired": 7,
+      "echoesRequired": 10,
+      "title": {
+        "es": "V · Tinta del Cráter",
+        "en": "V · Ink of the Crater"
+      },
+      "excerpt": {
+        "es": "En Paldea descubres el secreto material del Atlas: su tinta cristalina absorbe tus logros, convirtiendo tu ejemplar en una historia irrepetible.",
+        "en": "In Paldea you uncover the Atlas's material secret: its crystalline ink absorbs your feats, turning your volume into a one-of-a-kind story."
+      },
+      "secretNote": {
+        "es": "Resuelve los misterios restantes para abrir el capítulo final.",
+        "en": "Solve the remaining mysteries to open the final chapter."
+      }
+    },
+    {
+      "chapter": 6,
+      "id": "story_6",
+      "mysteriesRequired": 9,
+      "echoesRequired": 12,
+      "title": {
+        "es": "VI · El Latido del Atlas",
+        "en": "VI · Heartbeat of the Atlas"
+      },
+      "excerpt": {
+        "es": "Al reunirse las regiones, comprendes el destino de los antiguos investigadores: nunca desaparecieron, se convirtieron en los Ecos que guían a la siguiente generación.",
+        "en": "As the regions reunite, you learn the old researchers' fate: they never vanished — they became the Echoes guiding the next generation."
+      },
+      "secretNote": {
+        "es": "Las páginas finales permanecen abiertas para futuras expediciones más allá de la versión 1.4.0.",
+        "en": "The final pages remain open for future expeditions beyond version 1.4.0."
+      }
+    }
+  ],
+  "specialties": [
+    {
+      "id": "explorer",
+      "icon": "echoes140/specialties/spec_explorer",
+      "name": {
+        "es": "Explorador",
+        "en": "Explorer"
+      },
+      "desc": {
+        "es": "Búsqueda de biomas únicos, dimensiones y rutas largas.",
+        "en": "Charting unique biomes, dimensions, and long field routes."
+      }
+    },
+    {
+      "id": "naturalist",
+      "icon": "echoes140/specialties/spec_naturalist",
+      "name": {
+        "es": "Naturalista",
+        "en": "Naturalist"
+      },
+      "desc": {
+        "es": "Escaneo de especies salvajes, hábitats y fenómenos climáticos.",
+        "en": "Scanning wild species, habitats, and weather patterns."
+      }
+    },
+    {
+      "id": "archaeologist",
+      "icon": "echoes140/specialties/spec_archaeologist",
+      "name": {
+        "es": "Arqueólogo",
+        "en": "Archaeologist"
+      },
+      "desc": {
+        "es": "Ruinas antiguas, fósiles revividos y expediciones subterráneas.",
+        "en": "Ancient ruins, revived fossils, and subterranean digs."
+      }
+    },
+    {
+      "id": "battle_specialist",
+      "icon": "echoes140/specialties/spec_battle",
+      "name": {
+        "es": "Especialista en combate",
+        "en": "Battle Specialist"
+      },
+      "desc": {
+        "es": "Combates salvajes tácticos y duelos frente a entrenadores.",
+        "en": "Tactical wild battles and trainer duels."
+      }
+    },
+    {
+      "id": "species_researcher",
+      "icon": "echoes140/specialties/spec_species",
+      "name": {
+        "es": "Investigador de especies",
+        "en": "Species Researcher"
+      },
+      "desc": {
+        "es": "Capturas únicas, evoluciones y eclosiones estudiadas.",
+        "en": "Unique captures, evolutions, and studied hatchings."
+      }
+    },
+    {
+      "id": "legendary_researcher",
+      "icon": "echoes140/specialties/spec_legendary",
+      "name": {
+        "es": "Investigador legendario",
+        "en": "Legendary Researcher"
+      },
+      "desc": {
+        "es": "Misterios mayores, hallazgos variocolor y registros del Códice.",
+        "en": "Grand mysteries, shiny sightings, and Codex milestones."
+      }
+    },
+    {
+      "id": "anomaly_researcher",
+      "icon": "echoes140/specialties/spec_anomaly",
+      "name": {
+        "es": "Investigador de anomalías",
+        "en": "Anomaly Researcher"
+      },
+      "desc": {
+        "es": "Detección de Ecos del Atlas, cifrados y fracturas temporales.",
+        "en": "Detecting Atlas Echoes, ciphers, and temporal rifts."
+      }
+    }
+  ],
+  "ranks": [
+    {
+      "rank": 1,
+      "id": "rank_1",
+      "xpRequired": 0,
+      "icon": "echoes140/ranks/rank_1",
+      "unlockCustomizationId": "",
+      "name": {
+        "es": "Aprendiz de Campo",
+        "en": "Field Apprentice"
+      },
+      "perk": {
+        "es": "Acceso a expediciones iniciales y detección de Ecos.",
+        "en": "Unlocks starter expeditions and Echo detection."
+      },
+      "cobbleDollars": 0
+    },
+    {
+      "rank": 2,
+      "id": "rank_2",
+      "xpRequired": 120,
+      "icon": "echoes140/ranks/rank_2",
+      "unlockCustomizationId": "cos_seal_compass",
+      "name": {
+        "es": "Cartógrafo Novel",
+        "en": "Novice Cartographer"
+      },
+      "perk": {
+        "es": "Desbloquea expediciones de rango II y Sello Brújula.",
+        "en": "Unlocks Rank II expeditions and Compass Seal."
+      },
+      "cobbleDollars": 400
+    },
+    {
+      "rank": 3,
+      "id": "rank_3",
+      "xpRequired": 300,
+      "icon": "echoes140/ranks/rank_3",
+      "unlockCustomizationId": "cos_backdrop_aurora",
+      "name": {
+        "es": "Rastreador de Biomas",
+        "en": "Biome Tracker"
+      },
+      "perk": {
+        "es": "Desbloquea expediciones climáticas y fondo Aurora.",
+        "en": "Unlocks weather expeditions and Aurora backdrop."
+      },
+      "cobbleDollars": 650
+    },
+    {
+      "rank": 4,
+      "id": "rank_4",
+      "xpRequired": 560,
+      "icon": "echoes140/ranks/rank_4",
+      "unlockCustomizationId": "cos_frame_brass",
+      "name": {
+        "es": "Cronista de Campo",
+        "en": "Field Chronicler"
+      },
+      "perk": {
+        "es": "Desbloquea expediciones arqueológicas y marco Bronce.",
+        "en": "Unlocks archaeological expeditions and Brass frame."
+      },
+      "cobbleDollars": 900
+    },
+    {
+      "rank": 5,
+      "id": "rank_5",
+      "xpRequired": 900,
+      "icon": "echoes140/ranks/rank_5",
+      "unlockCustomizationId": "cos_effect_ripple",
+      "name": {
+        "es": "Erudito del Atlas",
+        "en": "Atlas Scholar"
+      },
+      "perk": {
+        "es": "Desbloquea expediciones dimensionales y efecto Onda de Eco.",
+        "en": "Unlocks dimensional expeditions and Echo Ripple effect."
+      },
+      "cobbleDollars": 1250
+    },
+    {
+      "rank": 6,
+      "id": "rank_6",
+      "xpRequired": 1350,
+      "icon": "echoes140/ranks/rank_6",
+      "unlockCustomizationId": "cos_seal_origin",
+      "name": {
+        "es": "Maestro de Expediciones",
+        "en": "Expedition Master"
+      },
+      "perk": {
+        "es": "Desbloquea expediciones élite y Sello del Origen.",
+        "en": "Unlocks elite expeditions and Origin Seal."
+      },
+      "cobbleDollars": 1700
+    },
+    {
+      "rank": 7,
+      "id": "rank_7",
+      "xpRequired": 1950,
+      "icon": "echoes140/ranks/rank_7",
+      "unlockCustomizationId": "cos_frame_echo",
+      "name": {
+        "es": "Guardián de los Ecos",
+        "en": "Keeper of Echoes"
+      },
+      "perk": {
+        "es": "Desbloquea marco Eco Turquesa e investigaciones finales.",
+        "en": "Unlocks Echo Teal frame and final investigations."
+      },
+      "cobbleDollars": 2300
+    },
+    {
+      "rank": 8,
+      "id": "rank_8",
+      "xpRequired": 2700,
+      "icon": "echoes140/ranks/rank_8",
+      "unlockCustomizationId": "cos_frame_gold",
+      "name": {
+        "es": "Primer Cartógrafo",
+        "en": "First Cartographer"
+      },
+      "perk": {
+        "es": "Rango supremo del Atlas y marco Dorado del Origen.",
+        "en": "Supreme Atlas rank and Origin Gold frame."
+      },
+      "cobbleDollars": 3500
+    }
+  ],
+  "relics": [
+    {
+      "id": "rel_kanto_helix",
+      "region": "legendaries",
+      "setId": "set_ancient_origins",
+      "rarity": "epic",
+      "icon": "echoes140/relics/rel_kanto_helix",
+      "name": {
+        "es": "Ampolla del Proyecto Cero",
+        "en": "Project Zero Vial"
+      },
+      "provenance": {
+        "es": "Kanto · El Proyecto Olvidado",
+        "en": "Kanto · The Forgotten Project"
+      },
+      "lore": {
+        "es": "Contiene apuntes cifrados sobre la primera cartografía genética del Atlas.",
+        "en": "Holds encrypted notes on the Atlas's earliest genetic cartography."
+      }
+    },
+    {
+      "id": "rel_johto_chime",
+      "region": "johto_legenderies",
+      "setId": "set_ancient_origins",
+      "rarity": "epic",
+      "icon": "echoes140/relics/rel_johto_chime",
+      "name": {
+        "es": "Badajo de la Campana Muda",
+        "en": "Clapper of the Silent Bell"
+      },
+      "provenance": {
+        "es": "Johto · Las Campanas del Silencio",
+        "en": "Johto · Bells of Silence"
+      },
+      "lore": {
+        "es": "Aunque no emite sonido al golpearlo, hace vibrar las páginas del Atlas cerca de torres antiguas.",
+        "en": "Silent when struck, yet makes the Atlas pages hum near ancient towers."
+      }
+    },
+    {
+      "id": "rel_hoenn_prism",
+      "region": "hoenn_legenderies",
+      "setId": "set_elemental_balance",
+      "rarity": "epic",
+      "icon": "echoes140/relics/rel_hoenn_prism",
+      "name": {
+        "es": "Prisma Mareal-Magmático",
+        "en": "Tidal-Magma Prism"
+      },
+      "provenance": {
+        "es": "Hoenn · El Despertar de los Elementos",
+        "en": "Hoenn · Awakening of the Elements"
+      },
+      "lore": {
+        "es": "Refracta gotas de lluvia en tonos carmesí y zafiro al compás de las mareas.",
+        "en": "Refracts raindrops into crimson and sapphire bands in rhythm with the tides."
+      }
+    },
+    {
+      "id": "rel_sinnoh_sundial",
+      "region": "legendaries_6187957a8895dbf9",
+      "setId": "set_ancient_origins",
+      "rarity": "mythic",
+      "icon": "echoes140/relics/rel_sinnoh_sundial",
+      "name": {
+        "es": "Reloj Solar de las Grietas",
+        "en": "Rift Sundial"
+      },
+      "provenance": {
+        "es": "Sinnoh · Las Grietas del Origen",
+        "en": "Sinnoh · Rifts of Origin"
+      },
+      "lore": {
+        "es": "Su sombra retrocede un segundo exacto cada amanecer sobre los tres lagos.",
+        "en": "Its shadow steps backward by one exact second each dawn above the three lakes."
+      }
+    },
+    {
+      "id": "rel_unova_scale",
+      "region": "generation_v",
+      "setId": "set_twin_ideals",
+      "rarity": "epic",
+      "icon": "echoes140/relics/rel_unova_scale",
+      "name": {
+        "es": "Escama Bicolor de Teselia",
+        "en": "Bicolor Scale of Unova"
+      },
+      "provenance": {
+        "es": "Teselia · Los Fragmentos de la Verdad",
+        "en": "Unova · Fragments of Truth"
+      },
+      "lore": {
+        "es": "Blanca a la luz del día y obsidiana en tormenta; registra las dos versiones de la leyenda.",
+        "en": "White in sunlight and obsidian in storms; preserves both halves of the legend."
+      }
+    },
+    {
+      "id": "rel_kalos_seed",
+      "region": "generation_vi",
+      "setId": "set_elemental_balance",
+      "rarity": "epic",
+      "icon": "echoes140/relics/rel_kalos_seed",
+      "name": {
+        "es": "Semilla Cristalina de Kalos",
+        "en": "Crystalline Seed of Kalos"
+      },
+      "provenance": {
+        "es": "Kalos · El Equilibrio de la Vida",
+        "en": "Kalos · Balance of Life"
+      },
+      "lore": {
+        "es": "Guarda un pulso esmeralda que equilibra brotes nuevos y raíces petrificadas.",
+        "en": "Holds an emerald pulse balancing new blossoms with petrified roots."
+      }
+    },
+    {
+      "id": "rel_alola_lens",
+      "region": "generation_vii",
+      "setId": "set_cosmic_echoes",
+      "rarity": "mythic",
+      "icon": "echoes140/relics/rel_alola_lens",
+      "name": {
+        "es": "Astrolabio del Horizonte",
+        "en": "Horizon Astrolabe"
+      },
+      "provenance": {
+        "es": "Alola · Más Allá del Horizonte",
+        "en": "Alola · Beyond the Horizon"
+      },
+      "lore": {
+        "es": "Permite distinguir constelaciones que no pertenecen a este cielo nocturno.",
+        "en": "Reveals constellations that do not belong to this night sky."
+      }
+    },
+    {
+      "id": "rel_galar_crest",
+      "region": "generation_viii",
+      "setId": "set_twin_ideals",
+      "rarity": "epic",
+      "icon": "echoes140/relics/rel_galar_crest",
+      "name": {
+        "es": "Estandarte de la Corona Perdida",
+        "en": "Lost Crown Standard"
+      },
+      "provenance": {
+        "es": "Galar · La Corona Perdida",
+        "en": "Galar · The Lost Crown"
+      },
+      "lore": {
+        "es": "Bordado con hilo dorado que brilla con partículas tenues al caer la bruma.",
+        "en": "Embroidered with gold thread that glimmers with faint particles when mist falls."
+      }
+    },
+    {
+      "id": "rel_paldea_crystal",
+      "region": "generation_ix",
+      "setId": "set_elemental_balance",
+      "rarity": "mythic",
+      "icon": "echoes140/relics/rel_paldea_crystal",
+      "name": {
+        "es": "Esquirla del Gran Cráter",
+        "en": "Great Crater Shard"
+      },
+      "provenance": {
+        "es": "Paldea · El Secreto del Cráter",
+        "en": "Paldea · Secret of the Crater"
+      },
+      "lore": {
+        "es": "Sus facetas reflejan mapas topográficos de expediciones desaparecidas.",
+        "en": "Its facets mirror topographic maps from vanished expeditions."
+      }
+    },
+    {
+      "id": "rel_paradox_compass",
+      "region": "paradox",
+      "setId": "set_cosmic_echoes",
+      "rarity": "mythic",
+      "icon": "echoes140/relics/rel_paradox_compass",
+      "name": {
+        "es": "Brújula Bifurcada del Tiempo",
+        "en": "Bifurcated Time Compass"
+      },
+      "provenance": {
+        "es": "Paradoja · El Tiempo Fracturado",
+        "en": "Paradox · Fractured Time"
+      },
+      "lore": {
+        "es": "Posee dos agujas: una apunta al pasado ancestral y otra a una era metálica.",
+        "en": "Bears two needles: one points to an ancient past, the other to a metallic era."
+      }
+    },
+    {
+      "id": "rel_frost_shard",
+      "region": "legendaries",
+      "setId": "set_echo_archive",
+      "rarity": "rare",
+      "icon": "echoes140/echoes/echo_frost_feather",
+      "name": {
+        "es": "Pluma de Escarcha Perpetua",
+        "en": "Perpetual Frost Plume"
+      },
+      "provenance": {
+        "es": "Eco · Pluma en el Desierto",
+        "en": "Echo · Plume in the Desert"
+      },
+      "lore": {
+        "es": "Hallada en arenas ardientes sin perder ni una gota de rocío helado.",
+        "en": "Recovered across scorching sands without losing a single frost crystal."
+      }
+    },
+    {
+      "id": "rel_storm_coil",
+      "region": "hoenn_legenderies",
+      "setId": "set_echo_archive",
+      "rarity": "rare",
+      "icon": "echoes140/echoes/echo_storm_signal",
+      "name": {
+        "es": "Bobina de Relámpago Fósil",
+        "en": "Fossilized Lightning Coil"
+      },
+      "provenance": {
+        "es": "Eco · Señal en la Tormenta",
+        "en": "Echo · Signal in the Storm"
+      },
+      "lore": {
+        "es": "Fulgurita tallada con las siglas de los primeros observadores climáticos.",
+        "en": "Fulgurite etched with the initials of the first storm observers."
+      }
+    },
+    {
+      "id": "rel_ruin_seal",
+      "region": "johto_legenderies",
+      "setId": "set_ancient_origins",
+      "rarity": "rare",
+      "icon": "echoes140/echoes/echo_ancient_tracks",
+      "name": {
+        "es": "Calco de Huellas Antiguas",
+        "en": "Rubbing of Ancient Tracks"
+      },
+      "provenance": {
+        "es": "Eco · Huellas hacia la Ruina",
+        "en": "Echo · Tracks to the Ruin"
+      },
+      "lore": {
+        "es": "Un molde mineral que conserva la pisada de un guardián desconocido.",
+        "en": "A mineral cast preserving the stride of an unnamed guardian."
+      }
+    },
+    {
+      "id": "rel_biome_amber",
+      "region": "generation_vi",
+      "setId": "set_elemental_balance",
+      "rarity": "common",
+      "icon": "echoes140/echoes/echo_biome_shard",
+      "name": {
+        "es": "Ámbar Resonante de Bioma",
+        "en": "Resonant Biome Amber"
+      },
+      "provenance": {
+        "es": "Eco · Fragmento Reactivo",
+        "en": "Echo · Reactive Fragment"
+      },
+      "lore": {
+        "es": "Cambia de matiz al cruzar fronteras entre ecosistemas contrastados.",
+        "en": "Shifts hue whenever carried across contrasting ecosystem borders."
+      }
+    },
+    {
+      "id": "rel_chrono_glass",
+      "region": "paradox",
+      "setId": "set_cosmic_echoes",
+      "rarity": "epic",
+      "icon": "echoes140/echoes/echo_chrono_rift",
+      "name": {
+        "es": "Arena de Reloj Invertido",
+        "en": "Inverted Hourglass Sand"
+      },
+      "provenance": {
+        "es": "Eco · Anomalía del Tiempo",
+        "en": "Echo · Temporal Anomaly"
+      },
+      "lore": {
+        "es": "Los granos ascienden lentamente cuando se sostiene el Atlas abierto.",
+        "en": "Its grains drift upward whenever the Atlas is held open."
+      }
+    },
+    {
+      "id": "rel_lost_journal",
+      "region": "generation_viii",
+      "setId": "set_echo_archive",
+      "rarity": "rare",
+      "icon": "echoes140/echoes/echo_lost_log",
+      "name": {
+        "es": "Cuaderno del Explorador Anónimo",
+        "en": "Unnamed Explorer's Log"
+      },
+      "provenance": {
+        "es": "Eco · Investigación Perdida",
+        "en": "Echo · Lost Investigation"
+      },
+      "lore": {
+        "es": "Sus márgenes mencionan un décimo mapa que solo aparece al reunir los nueve anteriores.",
+        "en": "Its margins mention a tenth map that surfaces only after nine others align."
+      }
+    },
+    {
+      "id": "rel_deep_resonator",
+      "region": "generation_ix",
+      "setId": "set_echo_archive",
+      "rarity": "rare",
+      "icon": "echoes140/echoes/echo_subterranean_pulse",
+      "name": {
+        "es": "Diapasón de las Profundidades",
+        "en": "Deep-Earth Tuning Fork"
+      },
+      "provenance": {
+        "es": "Eco · Pulso del Subsuelo",
+        "en": "Echo · Subterranean Pulse"
+      },
+      "lore": {
+        "es": "Capta vibraciones cristalinas bajo la capa de pizarra profunda.",
+        "en": "Picks up crystalline tremors deep beneath the deepslate layer."
+      }
+    },
+    {
+      "id": "rel_carved_tablet",
+      "region": "generation_v",
+      "setId": "set_twin_ideals",
+      "rarity": "rare",
+      "icon": "echoes140/echoes/echo_inscribed_tablet",
+      "name": {
+        "es": "Tablilla de Coordenadas",
+        "en": "Coordinate Tablet"
+      },
+      "provenance": {
+        "es": "Eco · Inscripción Reveladora",
+        "en": "Echo · Revealing Inscription"
+      },
+      "lore": {
+        "es": "Conserva glifos cartográficos que enlazan las diez regiones en una sola red.",
+        "en": "Preserves cartographic glyphs linking all ten regions into one network."
+      }
+    },
+    {
+      "id": "rel_star_mirror",
+      "region": "generation_vii",
+      "setId": "set_cosmic_echoes",
+      "rarity": "epic",
+      "icon": "echoes140/echoes/echo_star_mirror",
+      "name": {
+        "es": "Espejo de Luz Estelar",
+        "en": "Starlight Mirror"
+      },
+      "provenance": {
+        "es": "Eco · Destello Variocolor",
+        "en": "Echo · Starlight Glint"
+      },
+      "lore": {
+        "es": "Refleja el aura cromática de los encuentros más raros del entrenador.",
+        "en": "Reflects the chromatic aura of a trainer's rarest encounters."
+      }
+    },
+    {
+      "id": "rel_atlas_heart",
+      "region": "legendaries_6187957a8895dbf9",
+      "setId": "set_echo_archive",
+      "rarity": "mythic",
+      "icon": "echoes140/echoes/echo_atlas_heart",
+      "name": {
+        "es": "Núcleo del Primer Cartógrafo",
+        "en": "Core of the First Cartographer"
+      },
+      "provenance": {
+        "es": "Historia Global · La Bóveda del Atlas",
+        "en": "Global Story · The Atlas Vault"
+      },
+      "lore": {
+        "es": "La pieza central que demuestra que el Atlas recuerda cada paso de quienes lo portan.",
+        "en": "The centerpiece proving the Atlas remembers every step of those who carry it."
+      }
+    }
+  ],
+  "relicSets": [
+    {
+      "id": "set_ancient_origins",
+      "relicIds": [
+        "rel_kanto_helix",
+        "rel_johto_chime",
+        "rel_sinnoh_sundial",
+        "rel_ruin_seal"
+      ],
+      "rewardCustomizationId": "cos_backdrop_vault",
+      "name": {
+        "es": "Cronistas del Origen",
+        "en": "Origin Chroniclers"
+      },
+      "bonusDesc": {
+        "es": "Desbloquea el fondo Bóveda Astral + 600 CobbleDollars.",
+        "en": "Unlocks Astral Vault backdrop + 600 CobbleDollars."
+      }
+    },
+    {
+      "id": "set_elemental_balance",
+      "relicIds": [
+        "rel_hoenn_prism",
+        "rel_kalos_seed",
+        "rel_paldea_crystal",
+        "rel_biome_amber"
+      ],
+      "rewardCustomizationId": "cos_seal_origin",
+      "name": {
+        "es": "Equilibrio de Ecosistemas",
+        "en": "Ecosystem Balance"
+      },
+      "bonusDesc": {
+        "es": "Desbloquea el Sello del Primer Cartógrafo + 600 CobbleDollars.",
+        "en": "Unlocks First Cartographer Seal + 600 CobbleDollars."
+      }
+    },
+    {
+      "id": "set_twin_ideals",
+      "relicIds": [
+        "rel_unova_scale",
+        "rel_galar_crest",
+        "rel_carved_tablet"
+      ],
+      "rewardCustomizationId": "cos_frame_brass",
+      "name": {
+        "es": "Héroes de Dos Eras",
+        "en": "Heroes of Two Eras"
+      },
+      "bonusDesc": {
+        "es": "Desbloquea el marco Bronce de Expedición + 600 CobbleDollars.",
+        "en": "Unlocks Expedition Brass frame + 600 CobbleDollars."
+      }
+    },
+    {
+      "id": "set_cosmic_echoes",
+      "relicIds": [
+        "rel_alola_lens",
+        "rel_paradox_compass",
+        "rel_chrono_glass",
+        "rel_star_mirror"
+      ],
+      "rewardCustomizationId": "cos_frame_echo",
+      "name": {
+        "es": "Horizontes del Eco",
+        "en": "Horizons of the Echo"
+      },
+      "bonusDesc": {
+        "es": "Desbloquea el marco Eco Turquesa + 600 CobbleDollars.",
+        "en": "Unlocks Echo Teal frame + 600 CobbleDollars."
+      }
+    }
+  ],
+  "customizations": [
+    {
+      "id": "cos_frame_classic",
+      "category": "frame",
+      "defaultUnlocked": true,
+      "icon": "echoes140/ranks/rank_1",
+      "name": {
+        "es": "Pokédex Clásica (1.2.0)",
+        "en": "Classic Pokédex (1.2.0)"
+      },
+      "unlockHint": {
+        "es": "Apariencia histórica predeterminada.",
+        "en": "Default historical appearance."
+      }
+    },
+    {
+      "id": "cos_frame_brass",
+      "category": "frame",
+      "defaultUnlocked": false,
+      "icon": "echoes140/ranks/rank_4",
+      "name": {
+        "es": "Marco Bronce de Expedición",
+        "en": "Expedition Brass Frame"
+      },
+      "unlockHint": {
+        "es": "Alcanza el Rango 4: Cronista de Campo.",
+        "en": "Reach Rank 4: Field Chronicler."
+      }
+    },
+    {
+      "id": "cos_frame_echo",
+      "category": "frame",
+      "defaultUnlocked": false,
+      "icon": "echoes140/ranks/rank_7",
+      "name": {
+        "es": "Marco Eco Turquesa",
+        "en": "Echo Teal Frame"
+      },
+      "unlockHint": {
+        "es": "Alcanza el Rango 7: Guardián de los Ecos.",
+        "en": "Reach Rank 7: Keeper of Echoes."
+      }
+    },
+    {
+      "id": "cos_frame_gold",
+      "category": "frame",
+      "defaultUnlocked": false,
+      "icon": "echoes140/ranks/rank_8",
+      "name": {
+        "es": "Marco Dorado del Origen",
+        "en": "Origin Gold Frame"
+      },
+      "unlockHint": {
+        "es": "Alcanza el Rango 8: Primer Cartógrafo.",
+        "en": "Reach Rank 8: First Cartographer."
+      }
+    },
+    {
+      "id": "cos_backdrop_aurora",
+      "category": "backdrop",
+      "defaultUnlocked": false,
+      "icon": "echoes140/ranks/rank_3",
+      "name": {
+        "es": "Fondo Aurora Polar",
+        "en": "Polar Aurora Backdrop"
+      },
+      "unlockHint": {
+        "es": "Alcanza el Rango 3: Rastreador de Biomas.",
+        "en": "Reach Rank 3: Biome Tracker."
+      }
+    },
+    {
+      "id": "cos_backdrop_vault",
+      "category": "backdrop",
+      "defaultUnlocked": false,
+      "icon": "echoes140/relics/rel_sinnoh_sundial",
+      "name": {
+        "es": "Fondo Bóveda Astral",
+        "en": "Astral Vault Backdrop"
+      },
+      "unlockHint": {
+        "es": "Completa el conjunto de reliquias Cronistas del Origen.",
+        "en": "Complete the Origin Chroniclers relic set."
+      }
+    },
+    {
+      "id": "cos_effect_subtle",
+      "category": "effect",
+      "defaultUnlocked": true,
+      "icon": "echoes140/specialties/spec_naturalist",
+      "name": {
+        "es": "Pulso Discreto",
+        "en": "Subtle Pulse"
+      },
+      "unlockHint": {
+        "es": "Efecto clásico predeterminado.",
+        "en": "Default classic effect."
+      }
+    },
+    {
+      "id": "cos_effect_ripple",
+      "category": "effect",
+      "defaultUnlocked": false,
+      "icon": "echoes140/echoes/echo_storm_signal",
+      "name": {
+        "es": "Onda de Eco",
+        "en": "Echo Ripple"
+      },
+      "unlockHint": {
+        "es": "Alcanza el Rango 5: Erudito del Atlas.",
+        "en": "Reach Rank 5: Atlas Scholar."
+      }
+    },
+    {
+      "id": "cos_seal_compass",
+      "category": "seal",
+      "defaultUnlocked": false,
+      "icon": "echoes140/ranks/rank_2",
+      "name": {
+        "es": "Sello de la Brújula",
+        "en": "Compass Seal"
+      },
+      "unlockHint": {
+        "es": "Alcanza el Rango 2: Cartógrafo Novel.",
+        "en": "Reach Rank 2: Novice Cartographer."
+      }
+    },
+    {
+      "id": "cos_seal_origin",
+      "category": "seal",
+      "defaultUnlocked": false,
+      "icon": "echoes140/ranks/rank_6",
+      "name": {
+        "es": "Sello del Primer Cartógrafo",
+        "en": "First Cartographer Seal"
+      },
+      "unlockHint": {
+        "es": "Alcanza el Rango 6 o completa un conjunto de reliquias.",
+        "en": "Reach Rank 6 or complete a relic set."
+      }
+    }
+  ]
+}
