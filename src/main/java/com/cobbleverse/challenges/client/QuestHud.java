@@ -1,11 +1,18 @@
 package com.cobbleverse.challenges.client;
 
-import static com.cobbleverse.challenges.client.QuestTheme.*;
 import static com.cobbleverse.challenges.client.QuestText.translate;
+import static com.cobbleverse.challenges.client.QuestTheme.*;
 
 import com.cobbleverse.challenges.client.ClientChallengeState.Mission;
 import com.cobbleverse.challenges.client.ClientChallengeState.Snapshot;
+import com.cobbleverse.challenges.echoes140.EchoesCatalog;
+import com.cobbleverse.challenges.echoes140.EchoesCatalog.EchoDef;
+import com.cobbleverse.challenges.echoes140.EchoesCatalog.ExpeditionDef;
+import com.cobbleverse.challenges.echoes140.EchoesCatalog.MysteryDef;
+import com.cobbleverse.challenges.echoes140.EchoesCatalog.Stage;
+import com.cobbleverse.challenges.echoes140.EchoesManager;
 import java.util.List;
+import java.util.Locale;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -14,13 +21,22 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.Language;
 
-/** Session-local tracker. Pins never transfer to the next rotation, world or server. */
+/**
+ * Configurable, discreet Adventure Tracker HUD (1.2.0 pinned missions + 1.4.0 Echoes/Expeditions).
+ * Supports toggling visibility and choosing screen corner (Top-Right default avoids Cobblemon's
+ * left-side party bar and Minecraft's bottom hotbar).
+ */
 final class QuestHud {
+    enum Corner { TOP_RIGHT, TOP_LEFT, BOTTOM_RIGHT, BOTTOM_LEFT }
+
     private static final Identifier PIN = Identifier.of("cobbleverse_challenges", "textures/gui/chapters/pin.png");
     private static final Identifier FINISHED = Identifier.of("cobbleverse_challenges", "textures/gui/chapters/finished.png");
+
     private static Mission pinned;
     private static String pinnedTab;
     private static Tracker tracker;
+    private static boolean hudVisible = true;
+    private static Corner corner = Corner.TOP_RIGHT;
 
     private QuestHud() {}
 
@@ -32,6 +48,35 @@ final class QuestHud {
         pinned = null;
         pinnedTab = null;
         tracker = null;
+    }
+
+    static boolean isHudVisible() { return hudVisible; }
+    static Corner corner() { return corner; }
+
+    /** Cycles HUD visibility & corner cleanly from the Atlas HUD button: TR -> TL -> BR -> BL -> OFF -> TR. */
+    static void cycleHudPlacement() {
+        if (!hudVisible) {
+            hudVisible = true;
+            corner = Corner.TOP_RIGHT;
+            return;
+        }
+        Corner[] vals = Corner.values();
+        int next = corner.ordinal() + 1;
+        if (next >= vals.length) {
+            hudVisible = false;
+        } else {
+            corner = vals[next];
+        }
+    }
+
+    static String hudShortLabel() {
+        if (!hudVisible) return "HUD: OFF";
+        return switch (corner) {
+            case TOP_RIGHT -> "HUD: ↗";
+            case TOP_LEFT -> "HUD: ↖";
+            case BOTTOM_RIGHT -> "HUD: ↘";
+            case BOTTOM_LEFT -> "HUD: ↙";
+        };
     }
 
     static boolean pinned(Mission mission) {
@@ -104,28 +149,157 @@ final class QuestHud {
     }
 
     private static void draw(DrawContext context, MinecraftClient client) {
-        if (pinned == null || client.options.hudHidden || client.player == null || client.currentScreen != null) return;
-        int width = Math.min(196, context.getScaledWindowWidth() / 2 - 10);
-        if (width < 90) return;
+        if (!hudVisible || client.options.hudHidden || client.player == null || client.currentScreen != null) return;
+        int sw = context.getScaledWindowWidth();
+        int sh = context.getScaledWindowHeight();
+        int width = Math.min(196, sw / 2 - 12);
+        if (width < 92) return;
+
+        if (pinned != null) {
+            drawPinnedMission(context, client, sw, sh, width);
+            return;
+        }
+        // Fallback: track active 1.4.0 Expedition or pinned Echo/Mystery seamlessly
+        drawEchoesTracker(context, client, sw, sh, width);
+    }
+
+    private static int originX(int sw, int width) {
+        return (corner == Corner.TOP_RIGHT || corner == Corner.BOTTOM_RIGHT) ? (sw - width - 8) : 8;
+    }
+
+    private static int originY(int sh, int height) {
+        return (corner == Corner.BOTTOM_LEFT || corner == Corner.BOTTOM_RIGHT) ? Math.max(8, sh - height - 38) : 8;
+    }
+
+    private static void drawPinnedMission(DrawContext context, MinecraftClient client, int sw, int sh, int width) {
         if (tracker == null || tracker.width != width || tracker.language != Language.getInstance()) {
             tracker = prepare(client, width);
         }
         var font = client.textRenderer;
         int height = 26 + 10 * tracker.lines.size();
-        context.fill(7, 8, 7 + width, 8 + height, SHADOW);
-        context.fill(7, 8, 9, 8 + height, AQUA);
-        context.drawTexture(pinned.ready() ? FINISHED : PIN, 12, 10, 0, 0, 16, 16, 16, 16);
-        context.drawText(font, tracker.title, 31, 14, WHITE, false);
-        int right = 1 + width;
-        context.drawText(font, tracker.counter, right - font.getWidth(tracker.counter), 14, AQUA, false);
-        int top = 27;
+        int ox = originX(sw, width);
+        int oy = originY(sh, height);
+        context.fill(ox, oy, ox + width, oy + height, SHADOW);
+        context.fill(ox, oy, ox + 2, oy + height, AQUA);
+        context.drawTexture(pinned.ready() ? FINISHED : PIN, ox + 5, oy + 2, 0, 0, 16, 16, 16, 16);
+        context.drawText(font, tracker.title, ox + 24, oy + 6, WHITE, false);
+        int right = ox + width - 6;
+        context.drawText(font, tracker.counter, right - font.getWidth(tracker.counter), oy + 6, AQUA, false);
+        int top = oy + 19;
         for (var line : tracker.lines) {
-            context.drawText(font, line, 14, top, DISPLAY_MUTED, false);
+            context.drawText(font, line, ox + 7, top, DISPLAY_MUTED, false);
             top += 10;
         }
-        context.fill(14, top + 1, right, top + 3, DISPLAY);
-        int fill = (int) ((long) (right - 14) * pinned.progress() / Math.max(1, pinned.details().amount()));
-        if (fill > 0) context.fill(14, top + 1, 14 + fill, top + 3, AQUA);
+        context.fill(ox + 7, top + 1, right, top + 3, DISPLAY);
+        int fill = (int) ((long) (right - (ox + 7)) * pinned.progress() / Math.max(1, pinned.details().amount()));
+        if (fill > 0) context.fill(ox + 7, top + 1, ox + 7 + fill, top + 3, AQUA);
+    }
+
+    private static void drawEchoesTracker(DrawContext context, MinecraftClient client, int sw, int sh, int width) {
+        EchoesCatalog cat = ClientAtlasState.echoesCatalog();
+        EchoesManager.CompactSnapshot es = ClientChallengeState.snapshot().atlas().echoes();
+        if (cat == null || es == null) return;
+        String targetId = (es.trackedId() != null && !es.trackedId().isBlank()) ? es.trackedId() : es.activeExpeditionId();
+        if (targetId == null || targetId.isBlank()) return;
+
+        String langCode = client.getLanguageManager().getLanguage();
+        boolean spanish = langCode != null && langCode.toLowerCase(Locale.ROOT).startsWith("es");
+
+        String title = "";
+        String objective = "";
+        String counter = "";
+        float ratio = 0f;
+        int accent = AQUA;
+        Identifier iconTex = PIN;
+
+        ExpeditionDef exp = cat.expedition(targetId);
+        if (exp != null && !es.claimedExpeditions().contains(exp.id())) {
+            title = exp.title().get(spanish);
+            List<Stage> stages = exp.stagesFor(es.activeExpeditionRoute());
+            int sIdx = es.expeditionStageIndex().getOrDefault(exp.id(), 0);
+            boolean done = es.completedExpeditions().contains(exp.id()) || sIdx >= stages.size();
+            iconTex = Identifier.of("cobbleverse_challenges", "textures/gui/" + exp.icon() + ".png");
+            if (done) {
+                objective = translate("pin_ready");
+                counter = stages.size() + "/" + stages.size();
+                ratio = 1f;
+                accent = MILESTONE_GOLD_BACKGROUND;
+            } else {
+                Stage st = stages.get(sIdx);
+                int prog = es.expeditionStageProgress().getOrDefault(exp.id(), 0);
+                objective = st.desc().get(spanish);
+                counter = prog + "/" + st.safeCount();
+                ratio = (float) prog / Math.max(1, st.safeCount());
+            }
+        } else {
+            EchoDef echo = cat.echo(targetId);
+            if (echo != null && es.discoveredEchoes().contains(echo.id()) && !es.claimedEchoes().contains(echo.id())) {
+                title = echo.title().get(spanish);
+                int sIdx = es.echoStageIndex().getOrDefault(echo.id(), 0);
+                boolean done = es.completedEchoes().contains(echo.id()) || sIdx >= echo.safeStages().size();
+                iconTex = Identifier.of("cobbleverse_challenges", "textures/gui/" + echo.icon() + ".png");
+                if (done) {
+                    objective = translate("pin_ready");
+                    counter = "★";
+                    ratio = 1f;
+                    accent = MILESTONE_GOLD_BACKGROUND;
+                } else {
+                    Stage st = echo.safeStages().get(sIdx);
+                    int prog = es.echoStageProgress().getOrDefault(echo.id(), 0);
+                    objective = st.desc().get(spanish);
+                    counter = prog + "/" + st.safeCount();
+                    ratio = (float) prog / Math.max(1, st.safeCount());
+                }
+            } else {
+                MysteryDef mys = cat.mystery(targetId);
+                if (mys != null && !es.claimedMysteries().contains(mys.id())) {
+                    title = mys.title().get(spanish);
+                    int sIdx = es.mysteryStageIndex().getOrDefault(mys.id(), 0);
+                    iconTex = Identifier.of("cobbleverse_challenges", "textures/gui/" + mys.icon() + ".png");
+                    if (es.completedMysteries().contains(mys.id())) {
+                        objective = translate("pin_ready");
+                        counter = "★";
+                        ratio = 1f;
+                        accent = MILESTONE_GOLD_BACKGROUND;
+                    } else if (sIdx < mys.safeStages().size()) {
+                        Stage st = mys.safeStages().get(sIdx);
+                        int prog = es.mysteryStageProgress().getOrDefault(mys.id(), 0);
+                        objective = st.desc().get(spanish);
+                        counter = prog + "/" + st.safeCount();
+                        ratio = (float) prog / Math.max(1, st.safeCount());
+                    } else {
+                        objective = translate("echoes140_puzzle_heading");
+                        counter = "?";
+                        ratio = 0.8f;
+                        accent = MILESTONE_GOLD_BACKGROUND;
+                    }
+                }
+            }
+        }
+        if (title.isEmpty()) return;
+
+        var font = client.textRenderer;
+        List<OrderedText> lines = font.wrapLines(Text.literal(objective), width - 16);
+        int shownLines = Math.min(3, lines.size());
+        int height = 26 + 10 * shownLines;
+        int ox = originX(sw, width);
+        int oy = originY(sh, height);
+        int right = ox + width - 6;
+
+        context.fill(ox, oy, ox + width, oy + height, SHADOW);
+        context.fill(ox, oy, ox + 2, oy + height, accent);
+        context.drawTexture(iconTex, ox + 5, oy + 3, 14, 14, 0f, 0f, 16, 16, 16, 16);
+        String trimTitle = font.trimToWidth(title, Math.max(12, width - 34 - font.getWidth(counter)));
+        context.drawText(font, trimTitle, ox + 22, oy + 6, WHITE, false);
+        context.drawText(font, counter, right - font.getWidth(counter), oy + 6, accent, false);
+        int top = oy + 19;
+        for (int i = 0; i < shownLines; i++) {
+            context.drawText(font, lines.get(i), ox + 7, top, DISPLAY_MUTED, false);
+            top += 10;
+        }
+        context.fill(ox + 7, top + 1, right, top + 3, DISPLAY);
+        int fill = Math.round((right - (ox + 7)) * Math.max(0f, Math.min(1f, ratio)));
+        if (fill > 0) context.fill(ox + 7, top + 1, ox + 7 + fill, top + 3, accent);
     }
 
     private static Tracker prepare(MinecraftClient client, int width) {

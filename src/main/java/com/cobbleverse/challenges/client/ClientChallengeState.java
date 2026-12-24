@@ -88,6 +88,12 @@ final class ClientChallengeState {
         if (titleId != null && titleId.matches("title_[a-z0-9_]{3,40}")) sendRequest("chronicle:title:" + titleId);
     }
 
+    static void requestEchoes(String subcommand) {
+        if (subcommand != null && !subcommand.isBlank() && subcommand.length() <= 118) {
+            sendRequest("echoes:" + subcommand);
+        }
+    }
+
     static void requestSync() {
         sendRequest("sync");
     }

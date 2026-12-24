@@ -12,6 +12,9 @@ import com.cobbleverse.challenges.atlas133.CodexGuide.Totals;
 import com.cobbleverse.challenges.atlas133.CodexRoutes.Entry;
 import com.cobbleverse.challenges.atlas134.ChronicleCatalog;
 import com.cobbleverse.challenges.atlas134.ChronicleManager;
+import com.cobbleverse.challenges.echoes140.EchoesCatalog;
+import com.cobbleverse.challenges.echoes140.EchoesManager;
+import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.io.IOException;
@@ -28,12 +31,27 @@ final class ClientAtlasState {
     static final String CHARTER_GATE_ID = "gate52_02fd55d3061fb0de";
     static final ClientAtlasState EMPTY = new ClientAtlasState(false, false, false, "",
         Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Map.of(), Map.of(), Map.of(),
-        ChronicleClientData.EMPTY);
+        ChronicleClientData.EMPTY, emptyEchoes());
 
+    private static final Gson ECHOES_GSON = new Gson();
     private static volatile AtlasCatalog cachedCatalog;
     private static volatile CodexGuide cachedGuide;
     private static volatile Map<String, Entry> cachedRoutes;
     private static volatile ChronicleCatalog cachedChronicles;
+    private static volatile EchoesCatalog cachedEchoes;
+
+    private static EchoesManager.CompactSnapshot emptyEchoes() {
+        return new EchoesManager.CompactSnapshot(
+            0, 1, List.of(), Map.of(), 0, 0, 0,
+            List.of(), List.of(), List.of(), Map.of(), Map.of(),
+            "", "field", Map.of(), Map.of(), List.of(), List.of(),
+            List.of(), Map.of(), List.of(), List.of(), Map.of(), Map.of(),
+            List.of(), List.of(), "", "", "", List.of(), "", 0, 0, false, 0,
+            List.of(), List.of(), List.of(), List.of(),
+            List.of("cos_frame_classic", "cos_effect_subtle"),
+            "cos_frame_classic", "", "cos_effect_subtle", "", false, "", "", "", 0
+        );
+    }
 
     record ChronicleClientData(
         Set<String> completed,
@@ -67,12 +85,13 @@ final class ClientAtlasState {
     private final Map<String, Integer> partial;
     private final Map<String, State> states;
     private final ChronicleClientData chronicles;
+    private final EchoesManager.CompactSnapshot echoes;
 
     private ClientAtlasState(boolean loaded, boolean compatible, boolean altEnabled, String hash,
                              Set<String> enabled, Set<String> fieldRoutes, Set<String> unverifiedRoutes,
                              Set<String> completed, Set<String> claimed, Set<String> doneTasks, Set<String> pending,
                              Map<String, String> reasons, Map<String, String> overrides, Map<String, Integer> partial,
-                             ChronicleClientData chronicles) {
+                             ChronicleClientData chronicles, EchoesManager.CompactSnapshot echoes) {
         this.loaded = loaded;
         this.compatible = compatible;
         this.altEnabled = altEnabled;
@@ -88,6 +107,7 @@ final class ClientAtlasState {
         this.overrides = overrides;
         this.partial = partial;
         this.chronicles = chronicles == null ? ChronicleClientData.EMPTY : chronicles;
+        this.echoes = echoes == null ? emptyEchoes() : echoes;
         CodexGuide g = guide();
         this.states = (loaded && compatible && g != null) ? g.states(enabled, completed) : Map.of();
     }
@@ -144,6 +164,20 @@ final class ClientAtlasState {
         }
     }
 
+    static EchoesCatalog echoesCatalog() {
+        EchoesCatalog current = cachedEchoes;
+        if (current != null) return current;
+        synchronized (ClientAtlasState.class) {
+            if (cachedEchoes != null) return cachedEchoes;
+            try {
+                cachedEchoes = EchoesCatalog.loadBundled();
+            } catch (IOException exception) {
+                CobbleverseChallenges.LOGGER.error("Could not load local Echoes 1.4.0 catalog.", exception);
+            }
+            return cachedEchoes;
+        }
+    }
+
     static ClientAtlasState read(JsonElement element) {
         if (element == null || !element.isJsonObject()) return EMPTY;
         JsonObject root = element.getAsJsonObject();
@@ -155,7 +189,7 @@ final class ClientAtlasState {
         if (!serverLoaded || cat == null || protocol != 1 || !serverHash.equals(cat.hash())) {
             return new ClientAtlasState(serverLoaded, false, altOn, serverHash,
                 Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Map.of(), Map.of(), Map.of(),
-                ChronicleClientData.EMPTY);
+                ChronicleClientData.EMPTY, emptyEchoes());
         }
 
         List<Row> rows = cat.orderedRows();
@@ -231,11 +265,22 @@ final class ClientAtlasState {
         }
 
         ChronicleClientData chrData = readChronicles(root.has("chronicles") ? root.get("chronicles") : null);
+        EchoesManager.CompactSnapshot echoesData = readEchoes(root.has("echoes") ? root.get("echoes") : null);
 
         return new ClientAtlasState(true, true, altOn, serverHash,
             Set.copyOf(enabled), Set.copyOf(fieldRoutes), Set.copyOf(unverifiedRoutes),
             Set.copyOf(completed), Set.copyOf(claimed), Set.copyOf(doneTasks), Set.copyOf(pending),
-            Map.copyOf(reasons), Map.copyOf(overrides), Map.copyOf(partial), chrData);
+            Map.copyOf(reasons), Map.copyOf(overrides), Map.copyOf(partial), chrData, echoesData);
+    }
+
+    private static EchoesManager.CompactSnapshot readEchoes(JsonElement el) {
+        if (el == null || !el.isJsonObject()) return emptyEchoes();
+        try {
+            EchoesManager.CompactSnapshot parsed = ECHOES_GSON.fromJson(el, EchoesManager.CompactSnapshot.class);
+            return parsed == null ? emptyEchoes() : parsed;
+        } catch (RuntimeException ignored) {
+            return emptyEchoes();
+        }
     }
 
     private static ChronicleClientData readChronicles(JsonElement el) {
@@ -298,6 +343,7 @@ final class ClientAtlasState {
     }
 
     ChronicleClientData chronicles() { return chronicles; }
+    EchoesManager.CompactSnapshot echoes() { return echoes; }
     boolean isChronicleCompleted(String id) { return chronicles.completed().contains(id); }
     boolean isChronicleClaimed(String id) { return chronicles.claimed().contains(id); }
     boolean isChronicleUnlocked(String id) { return chronicles.unlocked().contains(id) || isChronicleCompleted(id); }
@@ -461,12 +507,13 @@ final class ClientAtlasState {
             && completed.equals(that.completed) && claimed.equals(that.claimed)
             && doneTasks.equals(that.doneTasks) && pending.equals(that.pending)
             && reasons.equals(that.reasons) && overrides.equals(that.overrides)
-            && partial.equals(that.partial);
+            && partial.equals(that.partial) && chronicles.equals(that.chronicles)
+            && echoes.equals(that.echoes);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(loaded, compatible, altEnabled, hash, enabled, fieldRoutes, unverifiedRoutes,
-            completed, claimed, doneTasks, pending, reasons, overrides, partial);
+            completed, claimed, doneTasks, pending, reasons, overrides, partial, chronicles, echoes);
     }
 }

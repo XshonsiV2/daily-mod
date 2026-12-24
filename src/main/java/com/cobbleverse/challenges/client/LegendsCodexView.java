@@ -56,10 +56,11 @@ final class LegendsCodexView {
 
     private static final Map<String, RegionPlan> CODEX_PLAN_CACHE = new ConcurrentHashMap<>();
 
-    private enum Section { CODEX, CHRONICLES, ARCHIVE }
+    private enum Section { CODEX, CHRONICLES, ECHOES, ARCHIVE }
 
     private final Deque<String> detailStack = new ArrayDeque<>();
     private final ChroniclesView chroniclesView = new ChroniclesView();
+    private final EchoesView echoesView = new EchoesView();
     private final CodexMapLayout codexCamera = new CodexMapLayout();
 
     private Section section = Section.CODEX;
@@ -120,6 +121,7 @@ final class LegendsCodexView {
     static void clearCaches() {
         CODEX_PLAN_CACHE.clear();
         ChroniclesView.clearCaches();
+        EchoesView.clearCaches();
     }
 
     void reset() {
@@ -246,16 +248,23 @@ final class LegendsCodexView {
     private Rect topSectionTab(Rect area, int idx) {
         Rect r1 = row1Rect(area);
         int closeL = closeXBtn(area).left() - 4;
-        int tabsTotalW = Math.min(238, Math.max(150, area.width() * 52 / 100));
+        int tabsTotalW = Math.min(266, Math.max(176, area.width() * 58 / 100));
         int startX = closeL - tabsTotalW;
-        int w0 = tabsTotalW * 36 / 100;
-        int w1 = tabsTotalW * 38 / 100;
-        int w2 = tabsTotalW - w0 - w1 - 4;
+        int w0 = tabsTotalW * 28 / 100;
+        int w1 = tabsTotalW * 30 / 100;
+        int w2 = tabsTotalW * 19 / 100;
+        int w3 = tabsTotalW - w0 - w1 - w2 - 6;
         return switch (idx) {
             case 0 -> new Rect(startX, r1.top() + 1, startX + w0, r1.bottom() - 1);
             case 1 -> new Rect(startX + w0 + 2, r1.top() + 1, startX + w0 + 2 + w1, r1.bottom() - 1);
-            default -> new Rect(startX + w0 + w1 + 4, r1.top() + 1, startX + w0 + w1 + 4 + w2, r1.bottom() - 1);
+            case 2 -> new Rect(startX + w0 + w1 + 4, r1.top() + 1, startX + w0 + w1 + 4 + w2, r1.bottom() - 1);
+            default -> new Rect(startX + w0 + w1 + w2 + 6, r1.top() + 1, startX + w0 + w1 + w2 + 6 + w3, r1.bottom() - 1);
         };
+    }
+
+    private Rect hudToggleBtn(Rect area) {
+        Rect r2 = row2Rect(area);
+        return new Rect(r2.right() - 56, r2.top(), r2.right(), r2.bottom());
     }
 
     private Rect row2Rect(Rect area) {
@@ -404,11 +413,16 @@ final class LegendsCodexView {
     // -------------------------------------------------------------------------
 
     void render(DrawContext ctx, Rect area, Rect scrollbarTrack, int mouseX, int mouseY, float delta, Host host) {
+        drawEquippedFrameAccent(ctx, area, host.atlas().echoes().selectedFrame());
         renderDedicatedHeader(ctx, area, mouseX, mouseY, host);
 
         Rect main = mainWorkspace(area);
+        if (section == Section.ECHOES) {
+            echoesView.renderEchoes(ctx, main, mouseX, mouseY, host);
+            return;
+        }
         if (section == Section.ARCHIVE) {
-            chroniclesView.renderArchive(ctx, main, mouseX, mouseY, host);
+            echoesView.renderExpandedArchive(ctx, main, mouseX, mouseY, chroniclesView, host);
             return;
         }
         if (section == Section.CHRONICLES) {
@@ -425,6 +439,20 @@ final class LegendsCodexView {
         } else {
             renderCodexList(ctx, area, scrollbarTrack, mouseX, mouseY, host);
         }
+    }
+
+    /** Applies optional unlockable decorative inner trim strictly within Daily Quest 1.2.0 QuestTheme colors. */
+    private static void drawEquippedFrameAccent(DrawContext ctx, Rect area, String frameId) {
+        if (frameId == null || "cos_frame_classic".equals(frameId)) return;
+        int trimColor = switch (frameId) {
+            case "cos_frame_brass" -> MILESTONE_GOLD;
+            case "cos_frame_echo" -> AQUA;
+            case "cos_frame_gold" -> MILESTONE_GOLD_BACKGROUND;
+            default -> 0;
+        };
+        if (trimColor == 0) return;
+        ctx.fill(area.left() - 2, area.top() - 2, area.right() + 2, area.top() - 1, trimColor);
+        ctx.fill(area.left() - 2, area.bottom() + 1, area.right() + 2, area.bottom() + 2, trimColor);
     }
 
     private void renderDedicatedHeader(DrawContext ctx, Rect area, int mouseX, int mouseY, Host host) {
@@ -445,7 +473,8 @@ final class LegendsCodexView {
 
         drawSectionTab(ctx, font, topSectionTab(area, 0), translate("chronicle_tab_codex"), section == Section.CODEX, mouseX, mouseY);
         drawSectionTab(ctx, font, topSectionTab(area, 1), translate("chronicle_tab_chronicles"), section == Section.CHRONICLES, mouseX, mouseY);
-        drawSectionTab(ctx, font, topSectionTab(area, 2), translate("chronicle_tab_archive"), section == Section.ARCHIVE, mouseX, mouseY);
+        drawSectionTab(ctx, font, topSectionTab(area, 2), translate("echoes140_tab_echoes"), section == Section.ECHOES, mouseX, mouseY);
+        drawSectionTab(ctx, font, topSectionTab(area, 3), translate("chronicle_tab_archive"), section == Section.ARCHIVE, mouseX, mouseY);
 
         Rect xBtn = closeXBtn(area);
         drawTealActionBtn(ctx, font, xBtn, "×", true, false, mouseX, mouseY);
@@ -454,13 +483,22 @@ final class LegendsCodexView {
         Rect r2 = row2Rect(area);
         drawTealActionBtn(ctx, font, backBtn(area), "‹ " + translate("back"), true, false, mouseX, mouseY);
 
-        if (section == Section.ARCHIVE) {
-            // Compact archive summary on Row 2
-            CodexGuide.Totals ct = atlas.totals("");
-            int done = ct.completed() + atlas.chronicles().completed().size();
-            String sum = translate("atlas135_collection_pct", 100 * done / 454, done, 454);
-            ctx.drawText(font, trim(font, sum, r2.right() - backBtn(area).right() - 12),
-                backBtn(area).right() + 10, r2.top() + 5, AQUA, false);
+        if (section == Section.ECHOES || section == Section.ARCHIVE) {
+            var esSnap = atlas.echoes();
+            String sum;
+            if (section == Section.ECHOES) {
+                sum = "R" + esSnap.currentRank() + " · " + translate("echoes140_tab_echoes") + " "
+                    + esSnap.completedEchoes().size() + "/20 · " + (es ? "Misterios " : "Mysteries ")
+                    + esSnap.completedMysteries().size() + "/10 · " + (es ? "Reliquias " : "Relics ") + esSnap.relics().size() + "/20";
+            } else {
+                CodexGuide.Totals ct = atlas.totals("");
+                int done = ct.completed() + atlas.chronicles().completed().size();
+                sum = translate("atlas135_collection_pct", 100 * done / 454, done, 454);
+            }
+            Rect hudB = hudToggleBtn(area);
+            ctx.drawText(font, trim(font, sum, hudB.left() - backBtn(area).right() - 14),
+                backBtn(area).right() + 8, r2.top() + 5, AQUA, false);
+            drawTealActionBtn(ctx, font, hudB, QuestHud.hudShortLabel(), true, QuestHud.isHudVisible(), mouseX, mouseY);
             return;
         }
 
@@ -1223,13 +1261,14 @@ final class LegendsCodexView {
             return true;
         }
 
-        // Row 1 clicks: [Códice] [Crónicas] [Archivo] [×]
+        // Row 1 clicks: [Códice] [Crónicas] [Ecos] [Archivo] [×]
         if (closeXBtn(area).contains(mx, my)) { host.closeScreen(); return true; }
         if (topSectionTab(area, 0).contains(mx, my)) { section = Section.CODEX; detailStack.clear(); host.playClick(); return true; }
         if (topSectionTab(area, 1).contains(mx, my)) { section = Section.CHRONICLES; chroniclesView.reset(); host.playClick(); return true; }
-        if (topSectionTab(area, 2).contains(mx, my)) { section = Section.ARCHIVE; host.playClick(); return true; }
+        if (topSectionTab(area, 2).contains(mx, my)) { section = Section.ECHOES; host.playClick(); return true; }
+        if (topSectionTab(area, 3).contains(mx, my)) { section = Section.ARCHIVE; host.playClick(); return true; }
 
-        // Row 2 shared clicks: [‹ Volver], [‹ Región ›], [?], [Lista/Mapa]
+        // Row 2 shared clicks: [‹ Volver], [HUD], [‹ Región ›], [?], [Lista/Mapa]
         if (backBtn(area).contains(mx, my)) {
             if (!detailStack.isEmpty()) popDetail(host);
             else if (section == Section.CHRONICLES && chroniclesView.inDetail()) { chroniclesView.reset(); host.playClick(); }
@@ -1238,8 +1277,21 @@ final class LegendsCodexView {
         }
 
         Rect main = mainWorkspace(area);
-        if (section == Section.ARCHIVE) {
-            return chroniclesView.mouseClicked(mx, my, button, main, activeRegionIndex(), mapMode, showMapFilters, true, host, id -> {});
+        if (section == Section.ECHOES || section == Section.ARCHIVE) {
+            if (hudToggleBtn(area).contains(mx, my)) {
+                QuestHud.cycleHudPlacement();
+                host.playClick();
+                return true;
+            }
+            if (section == Section.ECHOES) {
+                return echoesView.mouseClicked(mx, my, button);
+            }
+            if (echoesView.mouseClicked(mx, my, button)) return true;
+            if (echoesView.archiveSub() == EchoesView.ArchiveSub.OVERVIEW) {
+                Rect arcBody = new Rect(main.left(), main.top() + 20, main.right(), main.bottom());
+                return chroniclesView.mouseClicked(mx, my, button, arcBody, activeRegionIndex(), mapMode, showMapFilters, true, host, id -> {});
+            }
+            return true;
         }
 
         AtlasCatalog catalog = ClientAtlasState.catalog();
@@ -1541,8 +1593,17 @@ final class LegendsCodexView {
 
     boolean mouseScrolled(double mx, double my, double verticalAmount, boolean shiftDown, Rect area, Host host) {
         Rect main = mainWorkspace(area);
+        if (section == Section.ECHOES) {
+            return echoesView.mouseScrolled(mx, my, verticalAmount, main, false);
+        }
+        if (section == Section.ARCHIVE) {
+            if (echoesView.archiveSub() != EchoesView.ArchiveSub.OVERVIEW) {
+                return echoesView.mouseScrolled(mx, my, verticalAmount, main, true);
+            }
+            return chroniclesView.mouseScrolled(mx, my, verticalAmount, main, activeRegionIndex(), mapMode, true);
+        }
         if (section != Section.CODEX) {
-            return chroniclesView.mouseScrolled(mx, my, verticalAmount, main, activeRegionIndex(), mapMode, section == Section.ARCHIVE);
+            return chroniclesView.mouseScrolled(mx, my, verticalAmount, main, activeRegionIndex(), mapMode, false);
         }
         if (!detailStack.isEmpty()) {
             setScroll(scroll() - (int) Math.round(verticalAmount * 24), area, host);
@@ -1576,7 +1637,7 @@ final class LegendsCodexView {
             if (keyCode == GLFW.GLFW_KEY_ESCAPE || keyCode == GLFW.GLFW_KEY_BACKSPACE) { host.closeCodex(); return true; }
             return false;
         }
-        if (section == Section.ARCHIVE) {
+        if (section == Section.ARCHIVE || section == Section.ECHOES) {
             if (keyCode == GLFW.GLFW_KEY_ESCAPE || keyCode == GLFW.GLFW_KEY_BACKSPACE) { host.closeCodex(); return true; }
             return false;
         }
