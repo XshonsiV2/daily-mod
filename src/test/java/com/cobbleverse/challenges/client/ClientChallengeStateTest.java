@@ -49,4 +49,26 @@ class ClientChallengeStateTest {
         QuestHud.update(today,Snapshot.read(root));
         assertFalse(QuestHud.pinned(quest));
     }
+
+    @Test
+    void clientAtlasStateReadsCompactBitsetsAndOverridesSafely() {
+        var catalog = ClientAtlasState.catalog();
+        assertNotNull(catalog);
+        assertEquals(294, catalog.quests().size());
+        assertEquals(35, catalog.quests().stream().filter(q -> q.shiny()).count());
+
+        var bad = ClientAtlasState.read(JsonParser.parseString("{\"loaded\":true,\"protocol\":99,\"hash\":\"deadbeef\"}"));
+        assertFalse(bad.isAvailable());
+
+        var validJson = JsonParser.parseString(String.format(
+            "{\"loaded\":true,\"protocol\":1,\"hash\":\"%s\",\"enabled\":\"AQ==\",\"completed\":\"AQ==\",\"claimed\":\"\",\"doneTasks\":\"AQ==\",\"pending\":[],\"reasonDict\":[\"missing_structure:cobbleverse:legendary/moltres\"],\"reasons\":{\"0\":0},\"overrides\":{\"cv52_2d3bf583b8b93eda\":\"cobbleverse:legendary/moltres\"}}",
+            catalog.hash()));
+        var state = ClientAtlasState.read(validJson);
+        assertTrue(state.isAvailable());
+        String firstId = catalog.orderedRows().getFirst().id();
+        assertTrue(state.isEnabled(firstId));
+        assertTrue(state.isCompleted(firstId));
+        var moltres = catalog.row("cv52_2d3bf583b8b93eda");
+        assertEquals("cobbleverse:legendary/moltres", state.effectiveTarget(moltres, moltres.tasks().getFirst()));
+    }
 }

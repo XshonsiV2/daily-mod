@@ -130,13 +130,14 @@ class ChallengeCatalogUpgradeTest {
     }
 
     @Test
-    void upgradesShippedPoolsFromEveryVersionThroughFiveExactlyOnce() throws Exception {
+    void upgradesShippedPoolsFromEveryVersionThroughSixExactlyOnce() throws Exception {
         JsonObject v1 = resource("catalog-v1");
         JsonObject v2 = resource("catalog-v2");
         v2.addProperty("catalog_version", 2);
         JsonObject v3 = resource("catalog-v3");
         JsonObject v5 = resource("catalog-v5");
-        JsonObject v6 = resource("catalog");
+        JsonObject v6 = resource("catalog-v6");
+        JsonObject v7 = resource("catalog");
         JsonObject rewards = resource("catalog-v4-rewards");
         JsonObject v4 = v5.deepCopy();
         v4.addProperty("catalog_version", 4);
@@ -146,16 +147,35 @@ class ChallengeCatalogUpgradeTest {
         }
         assertEquals(800, v5.getAsJsonArray("challenges").size());
         assertEquals(1000, v6.getAsJsonArray("challenges").size());
-        for (var original : List.of(v1, v2, v3, v4, v5)) {
-            JsonObject staged = ChallengeCatalogUpgrade.needsRewardUpdate(original)
-                ? ChallengeCatalogUpgrade.updateRewards(original, v5, rewards)
-                : ChallengeCatalogUpgrade.migrate(original, v5, v1, v2, v3);
-            assertEquals(v5, staged);
-            JsonObject result = ChallengeCatalogUpgrade.upgradeToSix(staged, v6, v5);
-            assertFalse(ChallengeCatalogUpgrade.needsUpgrade(result));
-            assertEquals(v6, result);
-            assertEquals(result, ChallengeCatalogUpgrade.upgradeToSix(result, v6, v5));
+        assertEquals(1036, v7.getAsJsonArray("challenges").size());
+        for (var original : List.of(v1, v2, v3, v4, v5, v6)) {
+            JsonObject staged = original;
+            if (ChallengeCatalogUpgrade.needsLegacyMigration(staged)) {
+                staged = ChallengeCatalogUpgrade.needsRewardUpdate(staged)
+                    ? ChallengeCatalogUpgrade.updateRewards(staged, v5, rewards)
+                    : ChallengeCatalogUpgrade.migrate(staged, v5, v1, v2, v3);
+                assertEquals(v5, staged);
+            }
+            if (ChallengeCatalogUpgrade.needsSixUpgrade(staged)) {
+                staged = ChallengeCatalogUpgrade.upgradeToSix(staged, v6, v5);
+                assertEquals(v6, staged);
+            }
+            var outcome = ChallengeCatalogUpgrade.upgradeToSeven(staged, v7, v6);
+            assertTrue(outcome.conflicts().isEmpty());
+            assertFalse(ChallengeCatalogUpgrade.needsUpgrade(outcome.catalog()));
+            assertEquals(v7, outcome.catalog());
+            assertEquals(outcome.catalog(), ChallengeCatalogUpgrade.upgradeToSeven(outcome.catalog(), v7, v6).catalog());
         }
+
+        // Conflict handling: if a world already defines field_d_01 with custom values, preserve it and report conflict.
+        JsonObject customV6 = v6.deepCopy();
+        customV6.getAsJsonArray("challenges").add(parse("""
+            {"id":"field_d_01","period":"DAILY","difficulty":"easy","action":"catch","amount":99,"weight":1,
+             "title":"Custom","description":"Custom","rewards":{"cobble_dollars":1234,"rare_candy":0,"items":{}}}
+            """));
+        var withConflict = ChallengeCatalogUpgrade.upgradeToSeven(customV6, v7, v6);
+        assertEquals(List.of("field_d_01"), withConflict.conflicts());
+        assertEquals(1036, withConflict.catalog().getAsJsonArray("challenges").size());
     }
 
     @Test
@@ -188,7 +208,8 @@ class ChallengeCatalogUpgradeTest {
         world.getAsJsonArray("challenges").remove(1);
         var subset = ChallengeCatalogUpgrade.upgradeToSix(world, v6, v5);
         assertEquals(world.get("challenges"), subset.get("challenges"));
-        assertFalse(ChallengeCatalogUpgrade.needsUpgrade(subset));
+        assertFalse(ChallengeCatalogUpgrade.needsSixUpgrade(subset));
+        assertTrue(ChallengeCatalogUpgrade.needsUpgrade(subset));
     }
 
     @Test

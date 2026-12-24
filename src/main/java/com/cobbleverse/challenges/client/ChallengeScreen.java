@@ -40,6 +40,7 @@ public final class ChallengeScreen extends Screen {
     private static final int FOOTER_HEIGHT = 24;
     private static final Identifier POKEDEX_CLICK = Identifier.of("cobblemon", "item.pokedex.click");
     private static final String CYCLE_SEPARATOR = " • ";
+    private static final String LEGENDS_CHAPTER_ID = "legends_codex";
     private static final Pattern CYCLE_DATE = Pattern.compile("[0-9]{4}-[0-9]{2}-[0-9]{2}");
 
     private static final int TRAINER_STATS_HEIGHT = 99;
@@ -70,6 +71,9 @@ public final class ChallengeScreen extends Screen {
     private String storyLabel, specialsLabel, backLabel;
     private final boolean[] tabReady = new boolean[TABS.length];
     private boolean specials;
+    private boolean inLegends;
+    private boolean spanishLocale;
+    private final LegendsCodexView legendsView = new LegendsCodexView();
     private String chapterId;
     private List<Chapter> chapters = List.of();
     private int indexScroll;
@@ -79,6 +83,7 @@ public final class ChallengeScreen extends Screen {
     private Layout layout;
     private Language language;
     private QuestScreenTextures textures;
+    private AtlasIcons atlasIcons;
     private NumberFormat moneyFormat;
     private OrderedText journalTitle = OrderedText.EMPTY;
     private int titleScale;
@@ -125,11 +130,20 @@ public final class ChallengeScreen extends Screen {
 
     private void switchTab(Tab next) {
         if (tab == next) {
+            if (inLegends) {
+                inLegends = false;
+                legendsView.reset();
+                refreshRows();
+                playClick();
+                return;
+            }
             if (detail != null) closeDetail();
             else if (inChapter()) setChapter(null);
             return;
         }
         detail = null;
+        inLegends = false;
+        legendsView.reset();
         tab = lastTab = next;
         focus = -1;
         tabChangedAt = System.nanoTime();
@@ -143,7 +157,10 @@ public final class ChallengeScreen extends Screen {
         layout = Layout.create(width, height);
         language = Language.getInstance();
         textures = new QuestScreenTextures(client.getResourceManager());
-        Locale locale = Locale.forLanguageTag(client.getLanguageManager().getLanguage().replace('_', '-'));
+        atlasIcons = new AtlasIcons(client.getResourceManager());
+        String langCode = client.getLanguageManager().getLanguage();
+        spanishLocale = langCode != null && langCode.toLowerCase(Locale.ROOT).startsWith("es");
+        Locale locale = Locale.forLanguageTag(langCode.replace('_', '-'));
         moneyFormat = NumberFormat.getIntegerInstance(locale);
         String localizedReset = translate("reset_label");
         int clockWidth = textRenderer.getWidth("8 d 88:88:88");
@@ -188,7 +205,7 @@ public final class ChallengeScreen extends Screen {
     }
 
     private void refreshRows() {
-        tabReady[Tab.MAIN.ordinal()] = snapshot.main().stream().anyMatch(Mission::ready);
+        tabReady[Tab.MAIN.ordinal()] = snapshot.main().stream().anyMatch(Mission::ready) || snapshot.atlas().hasAnyReady();
         tabReady[Tab.DAILY.ordinal()] = snapshot.daily().stream().anyMatch(Mission::ready);
         tabReady[Tab.WEEKLY.ordinal()] = snapshot.weekly().stream().anyMatch(Mission::ready);
         tabReady[Tab.TRAINER.ordinal()] = snapshot.trainer() != null && snapshot.trainer().milestones().stream()
@@ -200,16 +217,32 @@ public final class ChallengeScreen extends Screen {
                     grouped.computeIfAbsent(mission.details().chapter(), ignored -> new ArrayList<>()).add(mission);
                 }
             }
-            chapters = grouped.entrySet().stream()
-                .map(entry -> Chapter.of(entry.getKey(), entry.getValue())).toList();
+            List<Chapter> built = new ArrayList<>();
+            if (specials && ClientAtlasState.catalog() != null) {
+                ClientAtlasState atlas = snapshot.atlas();
+                built.add(new Chapter(LEGENDS_CHAPTER_ID, translate("legends_codex"), List.of(),
+                    atlas.completedQuests(), atlas.hasAnyReady(), atlas.totalQuests()));
+            }
+            for (var entry : grouped.entrySet()) {
+                built.add(Chapter.of(entry.getKey(), entry.getValue()));
+            }
+            chapters = List.copyOf(built);
             if (!grouped.containsKey(chapterId)) chapterId = null;
             int done = 0, total = 0;
-            for (Chapter ch : chapters) { done += ch.done; total += ch.missions.size(); }
-            atlasCount = done + " / " + total;
+            for (Chapter ch : chapters) {
+                if (LEGENDS_CHAPTER_ID.equals(ch.id)) continue;
+                done += ch.done;
+                total += ch.total;
+            }
+            atlasCount = inLegends
+                ? snapshot.atlas().completedQuests() + " / " + snapshot.atlas().totalQuests()
+                : done + " / " + total;
             atlasCountWidth = textRenderer.getWidth(atlasCount);
-            atlasName = trim(translate("atlas"), layout.header.width() - 47 - atlasCountWidth);
+            String heading = inLegends ? translate("legends_codex") : translate("atlas");
+            atlasName = trim(heading, layout.header.width() - 47 - atlasCountWidth);
             atlasRuleWidth = layout.header.width() - atlasCountWidth - textRenderer.getWidth(atlasName) - 57;
             prepareTiles();
+            if (inLegends) legendsView.refresh(legendsHost);
         }
         List<Mission> missions = switch (tab) {
             case MAIN -> inChapter() ? chapters.get(chapterIndex()).missions : List.of();
@@ -368,6 +401,9 @@ public final class ChallengeScreen extends Screen {
         if (description.startsWith("Main" + CYCLE_SEPARATOR)) {
             return translate("main") + CYCLE_SEPARATOR + Text.translatableWithFallback("chapter." + date + ".title", date).getString();
         }
+        if (description.startsWith("Atlas" + CYCLE_SEPARATOR)) {
+            return translate("legends_codex") + CYCLE_SEPARATOR + date;
+        }
         if (!CYCLE_DATE.matcher(date).matches()) return "";
         String key = switch (description.substring(0, split).toLowerCase(Locale.ROOT)) {
             case "daily", "diarias" -> "daily";
@@ -418,7 +454,8 @@ public final class ChallengeScreen extends Screen {
         }
         drawHeader(context);
         drawTabs(context, mouseX, mouseY);
-        if (detail != null) drawDetail(context, mouseX, mouseY);
+        if (tab == Tab.MAIN && inLegends) legendsView.render(context, layout.list, layout.scrollbar, mouseX, mouseY, delta, legendsHost);
+        else if (detail != null) drawDetail(context, mouseX, mouseY, delta);
         else if (tab == Tab.TRAINER) drawTrainer(context, mouseX, mouseY);
         else if (tab == Tab.MAIN && chapterId == null) drawIndex(context, mouseX, mouseY);
         else {
@@ -434,7 +471,8 @@ public final class ChallengeScreen extends Screen {
         int centerY = (header.top + header.bottom) / 2;
         plate(context, header.left + 5, centerY - 11, header.left + 27, centerY + 11, LENS, OUTLINE);
         if (tab == Tab.MAIN) {
-            textures.drawBadge(context, chapterId == null ? "main" : chapterId, header.left + 8, centerY - 8);
+            String badge = inLegends ? LEGENDS_CHAPTER_ID : chapterId == null ? "main" : chapterId;
+            textures.drawBadge(context, badge, header.left + 8, centerY - 8);
             drawAtlasHeading(context, header, centerY);
             return;
         }
@@ -488,15 +526,44 @@ public final class ChallengeScreen extends Screen {
         return tab == Tab.DAILY || tab == Tab.WEEKLY;
     }
 
-    private record Chapter(String id, String title, List<Mission> missions, int done, boolean ready) {
+    private record Chapter(String id, String title, List<Mission> missions, int done, boolean ready, int total) {
         static Chapter of(String id, List<Mission> missions) {
             return new Chapter(id, localize("chapter." + id + ".title", missions.getFirst().details().chapterTitle()),
-                missions, (int) missions.stream().filter(Mission::finished).count(), missions.stream().anyMatch(Mission::ready));
+                missions, (int) missions.stream().filter(Mission::finished).count(), missions.stream().anyMatch(Mission::ready),
+                missions.size());
         }
     }
 
+    private final LegendsCodexView.Host legendsHost = new LegendsCodexView.Host() {
+        @Override public net.minecraft.client.font.TextRenderer font() { return textRenderer; }
+        @Override public NumberFormat money() { return moneyFormat; }
+        @Override public AtlasIcons icons() { return atlasIcons; }
+        @Override public ClientAtlasState atlas() { return snapshot.atlas(); }
+        @Override public boolean isSpanish() { return spanishLocale; }
+        @Override public void playClick() { ChallengeScreen.this.playClick(); }
+        @Override public void closeCodex() {
+            inLegends = false;
+            legendsView.reset();
+            refreshRows();
+            ChallengeScreen.this.playClick();
+        }
+        @Override public void openCampaignMission(String campaignMissionId) {
+            if (campaignMissionId == null || campaignMissionId.isBlank()) return;
+            Mission found = snapshot.main().stream()
+                .filter(m -> m.details().id().equals(campaignMissionId)).findFirst().orElse(null);
+            if (found == null) return;
+            inLegends = false;
+            legendsView.reset();
+            specials = found.details().optional();
+            chapterId = found.details().chapter();
+            refreshRows();
+            detail = page(found);
+            detailScroll = 0;
+        }
+    };
+
     private int columns() { return layout.list.width() >= 360 ? 2 : 1; }
-    private boolean inChapter() { return tab == Tab.MAIN && chapterId != null; }
+    private boolean inChapter() { return tab == Tab.MAIN && chapterId != null && !inLegends; }
 
     private int chapterIndex() {
         for (int i = 0; i < chapters.size(); i++) if (chapters.get(i).id.equals(chapterId)) return i;
@@ -504,6 +571,16 @@ public final class ChallengeScreen extends Screen {
     }
 
     private void setChapter(String id) {
+        if (LEGENDS_CHAPTER_ID.equals(id)) {
+            indexScroll = scroll();
+            inLegends = true;
+            chapterId = null;
+            detail = null;
+            legendsView.reset();
+            refreshRows();
+            playClick();
+            return;
+        }
         if (id != null) indexScroll = scroll();
         focus = -1;
         chapterId = id;
@@ -575,13 +652,23 @@ public final class ChallengeScreen extends Screen {
         var labels = new ArrayList<TileText>(chapters.size());
         for (int i = 0; i < chapters.size(); i++) {
             Chapter ch = chapters.get(i);
-            boolean locked = ch.missions.stream().allMatch(Mission::locked);
-            boolean complete = ch.done == ch.missions.size();
+            boolean isCodex = LEGENDS_CHAPTER_ID.equals(ch.id);
+            boolean locked = !isCodex && ch.missions.stream().allMatch(Mission::locked);
+            boolean complete = ch.total > 0 && ch.done == ch.total;
             int space = tile(i).width() - 38;
-            String state = locked ? "mission_locked" : complete ? "chapter_complete" : ch.ready ? "claim" : "in_progress";
-            String count = (ch.ready ? "★ " : "") + ch.done + "/" + ch.missions.size();
-            labels.add(new TileText(trim((i + 1) + ". " + ch.title, space), trim(translate(state), space),
-                count, textRenderer.getWidth(count), ch.ready ? GOLD_INK : complete ? COMPLETE : CARD_MUTED));
+            String stateText;
+            if (isCodex) {
+                ClientAtlasState atlas = snapshot.atlas();
+                stateText = translate("legends_subtitle", atlas.activeQuests(), atlas.totalQuests(),
+                    atlas.completedShinyQuests(), atlas.totalShinyQuests());
+            } else {
+                String state = locked ? "mission_locked" : complete ? "chapter_complete" : ch.ready ? "claim" : "in_progress";
+                stateText = translate(state);
+            }
+            String count = (ch.ready ? "★ " : "") + ch.done + "/" + ch.total;
+            String heading = isCodex ? "★ " + ch.title : (i + 1) + ". " + ch.title;
+            labels.add(new TileText(trim(heading, space), trim(stateText, space),
+                count, textRenderer.getWidth(count), ch.ready || isCodex ? GOLD_INK : complete ? COMPLETE : CARD_MUTED));
         }
         tileText = List.copyOf(labels);
     }
@@ -638,12 +725,13 @@ public final class ChallengeScreen extends Screen {
             Rect r = tile(i);
             if (r.top >= v.bottom || r.bottom <= v.top) continue;
             Chapter ch = chapters.get(i);
-            boolean locked = ch.missions.getFirst().locked() && ch.done == 0;
-            int bg = ch.ready ? MILESTONE_GOLD_BACKGROUND : locked ? NEUTRAL : ch.done == ch.missions.size() ? COMPLETE_BACKGROUND : CARD;
-            plate(c, r.left, r.top, r.right, r.bottom, focus == i ? AQUA : OUTLINE,
+            boolean isCodex = LEGENDS_CHAPTER_ID.equals(ch.id);
+            boolean locked = !isCodex && !ch.missions.isEmpty() && ch.missions.getFirst().locked() && ch.done == 0;
+            int bg = ch.ready ? MILESTONE_GOLD_BACKGROUND : locked ? NEUTRAL : ch.total > 0 && ch.done == ch.total ? COMPLETE_BACKGROUND : CARD;
+            plate(c, r.left, r.top, r.right, r.bottom, focus == i ? AQUA : isCodex ? MILESTONE_GOLD : OUTLINE,
                 v.contains(mx, my) && r.contains(mx, my) ? CARD_HOVER : bg);
             int middle = (r.top + r.bottom) / 2;
-            plate(c, r.left + 5, middle - 11, r.left + 28, middle + 12, CARD_EDGE, HEADER);
+            plate(c, r.left + 5, middle - 11, r.left + 28, middle + 12, isCodex ? MILESTONE_GOLD : CARD_EDGE, HEADER);
             textures.drawBadge(c, locked && r.height() < 42 ? "locked" : ch.id, r.left + 8, middle - 8);
             int start = r.left + 32;
             int end = r.right - 6;
@@ -656,7 +744,7 @@ public final class ChallengeScreen extends Screen {
             int y = r.bottom - 14;
             c.drawText(textRenderer, label.count, barEnd + 5, y, label.color, false);
             c.fill(start, y + 2, barEnd, y + 6, TRACK);
-            if (ch.done > 0) c.fill(start, y + 2, start + (barEnd - start) * ch.done / ch.missions.size(), y + 6, COMPLETE);
+            if (ch.done > 0 && ch.total > 0) c.fill(start, y + 2, start + (barEnd - start) * ch.done / ch.total, y + 6, COMPLETE);
         }
         c.disableScissor();
         drawScrollbar(c);
@@ -672,7 +760,7 @@ public final class ChallengeScreen extends Screen {
         navigation(c,chapters.get(chapterIndex()).title,x,y);
     }
 
-    private void drawDetail(DrawContext c, int x, int y) {
+    private void drawDetail(DrawContext c, int x, int y, float delta) {
         Mission m = detail.mission();
         navigation(c, QuestText.title(m.details()), x,y);
         Rect v = viewport();
@@ -844,8 +932,13 @@ public final class ChallengeScreen extends Screen {
         plate(context, list.left + 7, y + 8, list.left + 29, y + 30, CARD_EDGE, HEADER);
         String badge = row.mission.locked() ? "locked" : row.mission.finished() ? "finished"
             : QuestHud.pinned(row.mission) ? "pin" : null;
-        if (badge == null || tab == Tab.HISTORY) textures.drawIcon(context, text.icon, list.left + 10, y + 11, true);
-        else textures.drawBadge(context, badge, list.left + 10, y + 11);
+        if (badge == null || tab == Tab.HISTORY) {
+            if (!atlasIcons.draw(context, row.mission.details().id(), list.left + 10, y + 11)) {
+                textures.drawIcon(context, text.icon, list.left + 10, y + 11, true);
+            }
+        } else {
+            textures.drawBadge(context, badge, list.left + 10, y + 11);
+        }
 
         int left = list.left + 34;
         int right = list.right - 7;
@@ -916,18 +1009,24 @@ public final class ChallengeScreen extends Screen {
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         focus = -1;
+        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+            for (Tab view : TABS) {
+                if (layout.tabs[view.ordinal()].contains(mouseX, mouseY)) {
+                    switchTab(view);
+                    return true;
+                }
+            }
+        }
+        if (tab == Tab.MAIN && inLegends) {
+            if (legendsView.mouseClicked(mouseX, mouseY, button, layout.list, legendsHost)) return true;
+            return super.mouseClicked(mouseX, mouseY, button);
+        }
         if (button == GLFW.GLFW_MOUSE_BUTTON_RIGHT && (detail != null || inChapter())) {
             if (detail != null) closeDetail();
             else setChapter(null);
             return true;
         }
         if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT) return super.mouseClicked(mouseX, mouseY, button);
-        for (Tab view : TABS) {
-            if (layout.tabs[view.ordinal()].contains(mouseX, mouseY)) {
-                switchTab(view);
-                return true;
-            }
-        }
         if (maxScroll() > 0 && scrollbar().contains(mouseX, mouseY)) {
             int top = thumbTop();
             thumbDragOffset = mouseY >= top && mouseY < top + thumbHeight() ? (int) mouseY - top : thumbHeight() / 2;
@@ -997,6 +1096,11 @@ public final class ChallengeScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
+        if (tab == Tab.MAIN && inLegends && verticalAmount != 0
+            && (layout.list.contains(mouseX, mouseY) || layout.scrollbar.contains(mouseX, mouseY))) {
+            legendsView.setScroll(legendsView.scroll() - (int) Math.round(verticalAmount * 29), layout.list, legendsHost);
+            return true;
+        }
         if (verticalAmount != 0 && (layout.list.contains(mouseX, mouseY) || scrollbar().contains(mouseX, mouseY))) {
             focus = -1;
             setScroll(scroll() - (int) Math.round(verticalAmount * 29));
@@ -1006,7 +1110,28 @@ public final class ChallengeScreen extends Screen {
     }
 
     @Override
+    public boolean charTyped(char chr, int modifiers) {
+        if (tab == Tab.MAIN && inLegends && legendsView.charTyped(chr, legendsHost)) {
+            return true;
+        }
+        return super.charTyped(chr, modifiers);
+    }
+
+    @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (tab == Tab.MAIN && inLegends) {
+            if (legendsView.keyPressed(keyCode, layout.list, legendsHost)) return true;
+            if (legendsView.isSearchFocused()) return true;
+            switch (keyCode) {
+                case GLFW.GLFW_KEY_UP -> { legendsView.setScroll(legendsView.scroll() - 46, layout.list, legendsHost); return true; }
+                case GLFW.GLFW_KEY_DOWN -> { legendsView.setScroll(legendsView.scroll() + 46, layout.list, legendsHost); return true; }
+                case GLFW.GLFW_KEY_PAGE_UP -> { legendsView.setScroll(legendsView.scroll() - layout.list.height(), layout.list, legendsHost); return true; }
+                case GLFW.GLFW_KEY_PAGE_DOWN -> { legendsView.setScroll(legendsView.scroll() + layout.list.height(), layout.list, legendsHost); return true; }
+                case GLFW.GLFW_KEY_HOME -> { legendsView.setScroll(0, layout.list, legendsHost); return true; }
+                case GLFW.GLFW_KEY_END -> { legendsView.setScroll(legendsView.maxScroll(layout.list, legendsHost), layout.list, legendsHost); return true; }
+                default -> {}
+            }
+        }
         if (keyCode == GLFW.GLFW_KEY_ESCAPE || keyCode == GLFW.GLFW_KEY_BACKSPACE) {
             if (detail != null) closeDetail();
             else if (inChapter()) setChapter(null);

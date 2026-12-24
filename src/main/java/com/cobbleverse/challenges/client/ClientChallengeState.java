@@ -72,6 +72,14 @@ final class ClientChallengeState {
         if (level >= 1 && level <= 100) sendRequest("milestone:" + level);
     }
 
+    static void requestAtlasAccept() {
+        sendRequest("atlas:accept");
+    }
+
+    static void requestAtlasClaim(String id) {
+        if (id != null && id.matches("cv52_[a-f0-9]{16}")) sendRequest("atlas:claim:" + id);
+    }
+
     static void requestSync() {
         sendRequest("sync");
     }
@@ -85,8 +93,14 @@ final class ClientChallengeState {
     }
 
     record Snapshot(long dailyReset, long weeklyReset, String dailyCycle, String weeklyCycle,
-                    List<Mission> main, List<Mission> daily, List<Mission> weekly, List<Mission> history, View trainer) {
-        private static final Snapshot EMPTY = new Snapshot(0, 0, "", "", List.of(), List.of(), List.of(), List.of(), null);
+                    List<Mission> main, List<Mission> daily, List<Mission> weekly, List<Mission> history, View trainer,
+                    ClientAtlasState atlas) {
+        private static final Snapshot EMPTY = new Snapshot(0, 0, "", "", List.of(), List.of(), List.of(), List.of(), null, ClientAtlasState.EMPTY);
+
+        Snapshot(long dailyReset, long weeklyReset, String dailyCycle, String weeklyCycle,
+                 List<Mission> main, List<Mission> daily, List<Mission> weekly, List<Mission> history, View trainer) {
+            this(dailyReset, weeklyReset, dailyCycle, weeklyCycle, main, daily, weekly, history, trainer, ClientAtlasState.EMPTY);
+        }
 
         String cycle(String tab) {
             return switch (tab) {
@@ -101,7 +115,8 @@ final class ClientChallengeState {
             return new Snapshot(number(json.get("dailyReset")), number(json.get("weeklyReset")),
                 string(json, "dailyCycle"), string(json, "weeklyCycle"),
                 readMissions(json.get("main"), false), readMissions(json.get("daily"), false), readMissions(json.get("weekly"), false),
-                readMissions(json.get("history"), true), GSON.fromJson(json.get("trainer"), View.class));
+                readMissions(json.get("history"), true), GSON.fromJson(json.get("trainer"), View.class),
+                ClientAtlasState.read(json.get("atlas")));
         }
     }
 

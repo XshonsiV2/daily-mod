@@ -36,10 +36,10 @@ class CampaignTest {
         var quests = missions();
         var en = read("lang/en_us");
         var es = read("lang/es_es");
-        assertEquals(80, quests.size());
+        assertEquals(128, quests.size());
         assertEquals(56, quests.stream().filter(q -> !q.chapter.optional()).count());
-        assertEquals(16, quests.stream().map(q -> q.chapter.id()).distinct().count());
-        assertEquals(450250, quests.stream().mapToInt(q -> q.rewards.cobble_dollars).sum());
+        assertEquals(24, quests.stream().map(q -> q.chapter.id()).distinct().count());
+        assertEquals(564400, quests.stream().mapToInt(q -> q.rewards.cobble_dollars).sum());
         for (var q : quests) {
             var chapter = q.chapter.id();
             assertNotNull(getClass().getResource(ASSETS + "textures/gui/chapters/" + chapter + ".png"));
@@ -86,8 +86,8 @@ class CampaignTest {
                     .mapToInt(m -> config.missionXp(m.difficulty)).sum());
             }
         }
-        assertEquals(80, trainer.missions);
-        assertEquals(1772, trainer.xp);
+        assertEquals(128, trainer.missions);
+        assertEquals(2896, trainer.xp);
         assertEquals(0, trainer.streak + trainer.dailyBoards + trainer.weeklyBoards);
         assertTrue(state.claimed.isEmpty());
         assertFalse(state.complete(quests, trainer, config, "2027-01-01"));
@@ -137,9 +137,10 @@ class CampaignTest {
     void oldStagesKeepTheirMeaningAndCreditLowerTargetsOnlyOnce() throws IOException {
         var old = new ChallengeManager().parseCampaign(read("campaign-v1"), List.of(), false);
         var next = missions();
-        assertEquals(old.size(), next.size());
+        assertEquals(80, old.size());
+        assertEquals(128, next.size());
         int reduced = 0;
-        for (int i = 0; i < next.size(); i++) {
+        for (int i = 0; i < old.size(); i++) {
             var a = old.get(i);
             var b = next.get(i);
             assertEquals(a.id, b.id);
@@ -184,6 +185,43 @@ class CampaignTest {
         var gson = new Gson();
         assertFalse(gson.toJson(progress).contains("available"));
         assertEquals(progress.active(fresh), gson.fromJson(gson.toJson(progress), Campaign.Progress.class).active(fresh));
+    }
+
+    @Test
+    void campaignUpgradeHandlesStockV1V2CustomEditsAndIdConflictsAtomically() throws IOException {
+        var v1 = read("campaign-v1");
+        var v2 = read("campaign-v2");
+        var current = read("campaign");
+
+        var fromV1 = Campaign.upgrade(v1, current, v1, v2);
+        assertTrue(fromV1.changed());
+        assertTrue(fromV1.conflicts().isEmpty());
+        assertEquals(current, fromV1.campaign());
+        assertFalse(Campaign.upgrade(fromV1.campaign(), current, v1, v2).changed());
+
+        var fromV2 = Campaign.upgrade(v2, current, v1, v2);
+        assertTrue(fromV2.changed());
+        assertEquals(current, fromV2.campaign());
+
+        // Custom world: edited reward amount on stock mission + colliding custom field_ink_01
+        var custom = v2.deepCopy();
+        custom.getAsJsonArray("chapters").get(0).getAsJsonObject()
+            .getAsJsonArray("missions").get(0).getAsJsonObject()
+            .getAsJsonObject("rewards").addProperty("cobble_dollars", 9999);
+        var collision = JsonParser.parseString("""
+            {"id":"custom_ch","title":"Custom","optional":true,"missions":[
+              {"id":"field_ink_01","difficulty":"easy","weight":1,"requires":[],"action":"catch","amount":2,
+               "title":"Custom Collision","description":"Custom","rewards":{"cobble_dollars":500,"rare_candy":0,"items":{}}}
+            ]}""").getAsJsonObject();
+        custom.getAsJsonArray("chapters").add(collision);
+
+        var upgraded = Campaign.upgrade(custom, current, v1, v2);
+        assertTrue(upgraded.changed());
+        assertEquals(List.of("field_ink_01"), upgraded.conflicts());
+        assertEquals(9999, upgraded.campaign().getAsJsonArray("chapters").get(0).getAsJsonObject()
+            .getAsJsonArray("missions").get(0).getAsJsonObject()
+            .getAsJsonObject("rewards").get("cobble_dollars").getAsInt());
+        assertFalse(Campaign.upgrade(upgraded.campaign(), current, v1, v2).changed());
     }
 
     @Test

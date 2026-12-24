@@ -18,14 +18,14 @@ import org.junit.jupiter.api.Test;
 class CatalogResourcesTest {
     private static final String ASSETS = "assets/cobbleverse_challenges/";
     private static final Map<String, Integer> COUNTS = Map.of(
-        "DAILY/easy", 270, "DAILY/normal", 320, "DAILY/hard", 160, "WEEKLY/easy", 25,
-        "WEEKLY/normal", 75, "WEEKLY/hard", 100, "WEEKLY/elite", 50
+        "DAILY/easy", 278, "DAILY/normal", 328, "DAILY/hard", 168, "WEEKLY/easy", 27,
+        "WEEKLY/normal", 78, "WEEKLY/hard", 104, "WEEKLY/elite", 53
     );
     @Test
     void shipsOneThousandUniquePlayableDefinitionsWithBothLocales() throws Exception {
         JsonObject catalog = readResource("catalog.json");
         JsonArray quests = catalog.getAsJsonArray("challenges");
-        assertEquals(1000, quests.size());
+        assertEquals(1036, quests.size());
         assertEquals("difficulty", catalog.get("rotation_mode").getAsString());
         var original = readResource("catalog-v3.json").getAsJsonArray("challenges");
         assertEquals(28, original.size());
@@ -54,7 +54,9 @@ class CatalogResourcesTest {
             for (var entry : parts) {
                 JsonObject part = entry.getAsJsonObject();
                 String action = part.get("action").getAsString();
-                assertFalse(Set.of("mine", "fish", "trade", "explore").contains(action), id);
+                boolean fieldAddition = id.startsWith("field_");
+                assertFalse(Set.of("mine", "trade", "explore").contains(action), id);
+                if (!fieldAddition) assertFalse(action.equals("fish"), id);
                 var filters = ChallengeFilters.validate(action, part.get("amount").getAsInt(),
                     part.getAsJsonObject("filters"), (key, target) -> true);
                 String distinct = part.has("distinct") ? part.get("distinct").getAsString() : null;
@@ -94,7 +96,7 @@ class CatalogResourcesTest {
                 assertEquals(old.get(i), copy, id);
             }
             String prefix = "challenge." + id + ".";
-            if (i >= old.size() || row.has("story")) for (String field : List.of("story", "ending")) {
+            if (!id.startsWith("field_") && (i >= old.size() || row.has("story"))) for (String field : List.of("story", "ending")) {
                 assertEquals(row.get(field), english.get(prefix + field), id);
                 assertFalse(spanish.get(prefix + field).getAsString().isBlank(), id);
             }

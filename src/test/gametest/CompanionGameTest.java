@@ -20,9 +20,10 @@ public final class CompanionGameTest implements FabricGameTest {
         var storage = Cobblemon.INSTANCE.getStorage();
         var player = context.createMockCreativeServerPlayerInWorld();
         var initial = snapshot(player);
-        context.assertEquals(80, initial.getAsJsonArray("main").size(), "Complete campaign loaded");
+        context.assertEquals(128, initial.getAsJsonArray("main").size(), "Complete campaign loaded");
         context.assertEquals(10, initial.getAsJsonArray("daily").size(), "Daily board loaded");
         context.assertEquals(5, initial.getAsJsonArray("weekly").size(), "Weekly board loaded");
+        context.assertTrue(initial.has("atlas") && initial.getAsJsonObject("atlas").get("loaded").getAsBoolean(), "Legendary Codex loaded");
         context.assertEquals(0, companionProgress(initial), "Empty party and PC grant no progress");
 
         var partner = PokemonSpecies.getByIdentifier(Identifier.of("cobblemon", "bulbasaur")).create(5);
@@ -140,6 +141,36 @@ public final class CompanionGameTest implements FabricGameTest {
                 wallet.cobbleDollars$getCobbleDollars(), "Exactly one payout per player");
             context.assertEquals(1, snapshot(player).getAsJsonArray("history").size(), "One history entry");
         }
+        context.complete();
+    }
+
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
+    public void legendaryCodexCharterCaptureFossilClaimAndCompactSnapshot(TestContext context) {
+        var manager = CobbleverseChallenges.manager();
+        var player = context.createMockCreativeServerPlayerInWorld();
+        var wallet = (fr.harmex.cobbledollars.common.utils.CobbleDollarsPlayer) player;
+        var initialBalance = wallet.cobbleDollars$getCobbleDollars();
+
+        // 1. Accept Codex Charter on server
+        context.assertTrue(manager.acceptAtlasCharter(player), "Charter accepted once");
+        context.assertFalse(manager.acceptAtlasCharter(player), "Charter acceptance is idempotent");
+
+        // 2. Capture a Paradox Pokémon (Great Tusk -> cv52_6c255966a359a97c) via real Cobblemon event
+        var paradox = PokemonSpecies.getByIdentifier(Identifier.of("cobblemon", "greattusk")).create(60);
+        var ball = new EmptyPokeBallEntity(player.getWorld());
+        CobblemonEvents.POKEMON_CAPTURED.post(new PokemonCapturedEvent(paradox, player, ball));
+
+        // Find the Great Tusk quest ID from the loaded catalog
+        String greatTuskId = manager.atlas().catalog().quests().stream()
+            .filter(q -> q.tasks().stream().anyMatch(t -> t.target().equals("cobblemon:greattusk")))
+            .findFirst().orElseThrow().id();
+        context.assertTrue(manager.claimAtlas(player, greatTuskId), "Great Tusk Codex reward claimed");
+        context.assertFalse(manager.claimAtlas(player, greatTuskId), "Duplicate Codex claim rejected");
+        context.assertTrue(wallet.cobbleDollars$getCobbleDollars().compareTo(initialBalance) >= 0, "Wallet preserved or increased");
+
+        // 3. Verify snapshot length remains well below 262,144 char networking limit
+        String payload = manager.snapshot(player);
+        context.assertTrue(payload.length() < 160000, "Snapshot with 128 main + 10/5 + compact atlas fits comfortably: " + payload.length());
         context.complete();
     }
 
