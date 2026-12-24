@@ -54,12 +54,14 @@ public final class ChallengeManager {
     private static final int MAX_CHALLENGE_AMOUNT = 100_000;
     private static final int MAX_REWARD_CURRENCY = 1_000_000;
     private static final Pattern CHALLENGE_ID = Pattern.compile("[a-z0-9][a-z0-9_-]{0,63}");
+    private static final Pattern ATLAS_ID = Pattern.compile("cv52_[a-f0-9]{16}");
     private static final Set<String> DIFFICULTIES = Set.of("easy", "normal", "hard", "elite");
     private static final Set<String> ACTIONS = Set.of(
         "catch", "defeat", "evolve", "breed", "trade", "fish", "mine", "craft", "explore", "heal", "battle",
         "catch_unique", "habitat_catch", "defeat_unique", "scan", "scan_entity", "train", "train_xp", "apricorn", "berry", "berry_yield", "craft_ball", "hatch", "wild_battle", "catch_train", "own"
     );
     private static final Set<String> OPTIONAL_LEGACY_ACTIONS = Set.of("trade", "battle", "breed", "hatch", "heal");
+    private final AtlasManager atlas = new AtlasManager();
     private MinecraftServer server;
     private TrainerProgress.Config progressionConfig = new TrainerProgress.Config();
     private boolean stateWritable;
@@ -115,6 +117,7 @@ public final class ChallengeManager {
         this.loadState();
         this.reloadProgression();
         this.reloadCatalog(false);
+        this.atlas.reload(server);
         if (this.refreshActiveCycles()) {
             this.dirty = true;
         }
@@ -123,6 +126,10 @@ public final class ChallengeManager {
             changed |= this.reconcile(player);
             CobblemonBridge.checkCompanion(player);
             this.trackCrafting(player);
+            PlayerState state = this.players.get(player.getUuid());
+            if (state != null && this.atlas.checkDurable(player, state.atlas, true)) {
+                changed = true;
+            }
             this.sync(player);
         }
         if (changed || this.dirty) {
@@ -147,9 +154,16 @@ public final class ChallengeManager {
             }
         }
         if (this.stateWritable && server.getTicks() % 20 == 0) {
+            boolean checkStructures = server.getTicks() % 40 == 0;
             for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
                 this.deliverMilestones(player);
                 this.deliverMissionRewards(player);
+                this.deliverAtlasRewards(player);
+                PlayerState state = this.players.get(player.getUuid());
+                if (state != null && this.atlas.checkDurable(player, state.atlas, checkStructures)) {
+                    this.dirty = true;
+                    this.pendingSync.add(player.getUuid());
+                }
             }
         }
         long now = System.nanoTime();
@@ -170,7 +184,12 @@ public final class ChallengeManager {
     }
 
     public void onJoin(ServerPlayerEntity player) {
-        if (this.reconcile(player)) {
+        boolean changed = this.reconcile(player);
+        PlayerState state = this.players.get(player.getUuid());
+        if (state != null && this.atlas.checkDurable(player, state.atlas, true)) {
+            changed = true;
+        }
+        if (changed) {
             this.saveProgress();
         }
         CobblemonBridge.checkCompanion(player);
@@ -180,7 +199,8 @@ public final class ChallengeManager {
 
     public boolean reloadCatalog() {
         boolean configLoaded = this.reloadProgression();
-        return this.reloadCatalog(true) && configLoaded;
+        boolean atlasLoaded = this.server == null || this.atlas.reload(this.server);
+        return this.reloadCatalog(true) && configLoaded && atlasLoaded;
     }
 
     private boolean reloadCatalog(boolean syncPlayers) {
@@ -207,6 +227,7 @@ public final class ChallengeManager {
                 try {
                     JsonObject defaults = readBundledCatalog("catalog.json");
                     JsonObject v5 = readBundledCatalog("catalog-v5.json");
+                    JsonObject v6 = readBundledCatalog("catalog-v6.json");
                     JsonObject staged = configured;
                     if (ChallengeCatalogUpgrade.needsLegacyMigration(configured)) {
                         staged = ChallengeCatalogUpgrade.needsRewardUpdate(configured)
@@ -214,11 +235,19 @@ public final class ChallengeManager {
                             : ChallengeCatalogUpgrade.migrate(configured, v5, readBundledCatalog("catalog-v1.json"),
                                 readBundledCatalog("catalog-v2.json"), readBundledCatalog("catalog-v3.json"));
                     }
-                    JsonObject merged = ChallengeCatalogUpgrade.upgradeToSix(staged, defaults, v5);
+                    if (ChallengeCatalogUpgrade.needsSixUpgrade(staged)) {
+                        staged = ChallengeCatalogUpgrade.upgradeToSix(staged, v6, v5);
+                    }
+                    var upgrade = ChallengeCatalogUpgrade.upgradeToSeven(staged, defaults, v6);
+                    JsonObject merged = upgrade.catalog();
+                    if (!upgrade.conflicts().isEmpty()) {
+                        CobbleverseChallenges.LOGGER.warn("Catalog upgrade kept existing custom definitions for conflicting IDs: {}",
+                            upgrade.conflicts());
+                    }
                     List<Challenge> validated = this.parseCatalog(merged);
                     boolean usesDifficulty = usesDifficultyRotation(merged);
                     List<Challenge> eligible = usesDifficulty ? eligiblePool(validated) : List.of();
-                    Path backup = config.resolveSibling("catalog.pre-v6.json");
+                    Path backup = config.resolveSibling("catalog.pre-v7.json");
                     if (!Files.exists(backup)) AtomicStateFile.write(backup, GSON, configured, MAX_CATALOG_BYTES);
                     Path state = this.statePath();
                     if (state != null && (!this.dailyCycle.isEmpty() || !this.weeklyCycle.isEmpty())) {
@@ -272,15 +301,27 @@ public final class ChallengeManager {
     private boolean loadCampaign(Path config, List<Challenge> reserved) {
         try {
             boolean creating = !Files.exists(config);
-            JsonObject root = creating ? readBundledCatalog("campaign.json") : readCatalog(config);
-            boolean stock = !creating && root.equals(readBundledCatalog("campaign-v1.json"));
-            if (stock) root = readBundledCatalog("campaign.json");
-            List<Challenge> next = parseCampaign(root, reserved, true);
-            if (stock) {
-                Path backup = config.resolveSibling("campaign.pre-1.3.1.json");
-                if (!Files.exists(backup)) Files.copy(config, backup);
+            JsonObject configured = creating ? readBundledCatalog("campaign.json") : readCatalog(config);
+            JsonObject root = configured;
+            boolean upgraded = false;
+            if (!creating && this.stateWritable) {
+                var result = Campaign.upgrade(configured, readBundledCatalog("campaign.json"),
+                    readBundledCatalog("campaign-v1.json"), readBundledCatalog("campaign-v2.json"));
+                if (result.changed()) {
+                    root = result.campaign();
+                    upgraded = true;
+                    if (!result.conflicts().isEmpty()) {
+                        CobbleverseChallenges.LOGGER.warn("Campaign upgrade kept existing custom definitions for conflicting IDs: {}",
+                            result.conflicts());
+                    }
+                }
             }
-            if (creating || stock) AtomicStateFile.write(config, GSON, root, MAX_CATALOG_BYTES);
+            List<Challenge> next = parseCampaign(root, reserved, true);
+            if (upgraded) {
+                Path backup = config.resolveSibling("campaign.pre-v3.json");
+                if (!Files.exists(backup)) AtomicStateFile.write(backup, GSON, configured, MAX_CATALOG_BYTES);
+            }
+            if (creating || upgraded) AtomicStateFile.write(config, GSON, root, MAX_CATALOG_BYTES);
             this.campaign = next;
             for (PlayerState player : players.values()) {
                 if (player.campaign != null) player.campaign.invalidate();
@@ -605,6 +646,12 @@ public final class ChallengeManager {
         if (state.campaign == null) {
             state.campaign = new Campaign.Progress();
             changed = true;
+        }
+        if (state.atlas == null) {
+            state.atlas = new AtlasManager.AtlasState();
+            changed = true;
+        } else {
+            state.atlas.normalize();
         }
         if (state.dailyProgress == null) {
             state.dailyProgress = new HashMap<String, Integer>();
@@ -1021,6 +1068,151 @@ public final class ChallengeManager {
         return this.activeActions.contains(action);
     }
 
+    AtlasManager atlas() {
+        return this.atlas;
+    }
+
+    public boolean acceptAtlasCharter(ServerPlayerEntity player) {
+        if (player == null || this.server == null || !this.server.isOnThread() || !this.atlas.isLoaded()) return false;
+        boolean stateChanged = this.reconcile(player);
+        PlayerState state = this.players.get(player.getUuid());
+        boolean changed = this.atlas.acceptCharter(player, state.atlas);
+        if (stateChanged || changed) {
+            this.dirty = true;
+            this.saveProgress();
+            this.sync(player);
+            if (changed) {
+                player.sendMessage(Text.translatable("message.cobbleverse_challenges.atlas_accepted"), true);
+            }
+        }
+        return changed;
+    }
+
+    void recordAtlasCatch(ServerPlayerEntity player, String species, boolean shiny, String form, Set<String> types) {
+        runAtlasEvent(player, state -> this.atlas.onCatch(player, state.atlas, species, shiny, form, types));
+    }
+
+    void recordAtlasReviveFossil(ServerPlayerEntity player, String species, boolean shiny, String form, Set<String> types) {
+        runAtlasEvent(player, state -> this.atlas.onReviveFossil(player, state.atlas, species, shiny, form, types));
+    }
+
+    void recordAtlasEvolve(ServerPlayerEntity player, String species, boolean shiny, String form, Set<String> types) {
+        runAtlasEvent(player, state -> this.atlas.onEvolve(player, state.atlas, species, shiny, form, types));
+    }
+
+    void recordAtlasHatch(ServerPlayerEntity player, String species, boolean shiny, String form, Set<String> types) {
+        runAtlasEvent(player, state -> this.atlas.onHatch(player, state.atlas, species, shiny, form, types));
+    }
+
+    private void runAtlasEvent(ServerPlayerEntity player, java.util.function.Predicate<PlayerState> action) {
+        if (player == null || !this.atlas.isLoaded()) return;
+        MinecraftServer currentServer = this.server;
+        if (currentServer == null) return;
+        if (!currentServer.isOnThread()) {
+            currentServer.execute(() -> {
+                if (this.server == currentServer && currentServer.getPlayerManager().getPlayer(player.getUuid()) == player) {
+                    this.runAtlasEvent(player, action);
+                }
+            });
+            return;
+        }
+        boolean stateChanged = this.reconcile(player);
+        PlayerState state = this.players.get(player.getUuid());
+        boolean changed = action.test(state);
+        if (changed) this.pendingSync.add(player.getUuid());
+        this.dirty |= stateChanged || changed;
+    }
+
+    public boolean claimAtlas(ServerPlayerEntity player, String questId) {
+        if (player == null || questId == null || this.server == null || !this.server.isOnThread() || !this.atlas.isLoaded()) {
+            return false;
+        }
+        if (this.reconcile(player)) this.saveProgress();
+        PlayerState state = this.players.get(player.getUuid());
+        var prep = this.atlas.prepareClaim(state.atlas, questId, false, Registries.ITEM::containsId);
+        switch (prep.status()) {
+            case OK -> {}
+            case LINKED_TO_CAMPAIGN -> {
+                player.sendMessage(Text.translatable("message.cobbleverse_challenges.atlas_linked_campaign"), false);
+                return false;
+            }
+            case UNAVAILABLE, FTB_MANAGED -> {
+                player.sendMessage(Text.translatable("message.cobbleverse_challenges.atlas_unavailable"), false);
+                return false;
+            }
+            case NOT_FOUND -> {
+                player.sendMessage(Text.translatable("message.cobbleverse_challenges.not_active"), false);
+                return false;
+            }
+            case NOT_COMPLETE, ALREADY_CLAIMED -> {
+                player.sendMessage(Text.translatable("message.cobbleverse_challenges.not_complete"), false);
+                return false;
+            }
+        }
+        String worldKey = this.server.getSaveProperties() == null ? "world" : this.server.getSaveProperties().getLevelName();
+        String payoutKey = AtlasManager.payoutKey(worldKey, questId);
+        state.atlas.claimed.add(questId);
+        state.atlas.pendingRewards.put(payoutKey, prep.payout());
+        AtlasCatalog.Row row = prep.row();
+        HistoryEntry history = new HistoryEntry();
+        history.id = row.id();
+        history.title = row.en_us().title();
+        history.objective = row.en_us().objective();
+        history.description = "Atlas \u2022 " + row.chapter();
+        history.difficulty = row.shiny() ? "elite" : "hard";
+        history.action = row.tasks().isEmpty() ? "catch" : row.tasks().getFirst().kind();
+        history.progress = history.amount = 1;
+        history.claimed = true;
+        state.history.add(0, history);
+        HistoryEntry evicted = state.history.size() > 100 ? state.history.remove(state.history.size() - 1) : null;
+        this.dirty = true;
+        if (!this.saveProgress()) {
+            state.atlas.claimed.remove(questId);
+            state.atlas.pendingRewards.remove(payoutKey);
+            state.history.remove(history);
+            if (evicted != null) state.history.add(evicted);
+            player.sendMessage(Text.translatable("message.cobbleverse_challenges.save_failed"), false);
+            return false;
+        }
+        this.deliverAtlasRewards(player);
+        if (!state.atlas.pendingRewards.containsKey(payoutKey)) {
+            player.sendMessage(Text.translatable("message.cobbleverse_challenges.atlas_claimed", row.en_us().title()), true);
+        } else {
+            player.sendMessage(Text.translatable("message.cobbleverse_challenges.mission_reward_pending"), false);
+        }
+        this.sync(player);
+        return true;
+    }
+
+    private void deliverAtlasRewards(ServerPlayerEntity player) {
+        PlayerState state = this.players.get(player.getUuid());
+        if (!this.stateWritable || !player.isAlive() || state == null || state.atlas == null
+            || player.networkHandler == null || !player.networkHandler.isConnectionOpen()
+            || state.atlas.pendingRewards == null || state.atlas.pendingRewards.isEmpty()) return;
+        var completed = new HashMap<String, AtlasManager.PendingPayout>();
+        for (var entry : state.atlas.pendingRewards.entrySet()) {
+            try {
+                AtlasManager.PendingPayout payout = entry.getValue();
+                if (MilestonePayout.deliver(this.server, player, entry.getKey(), payout.cobbleDollars(), payout.items())) {
+                    completed.put(entry.getKey(), payout);
+                }
+            } catch (IOException | RuntimeException exception) {
+                CobbleverseChallenges.LOGGER.error("Could not checkpoint atlas reward {} for {}.",
+                    entry.getKey(), player.getUuid(), exception);
+                break;
+            }
+        }
+        if (completed.isEmpty()) return;
+        state.atlas.pendingRewards.keySet().removeAll(completed.keySet());
+        this.dirty = true;
+        if (this.saveProgress()) {
+            completed.keySet().forEach(key -> MilestonePayout.forgetReceipt(player, key));
+            pendingSync.add(player.getUuid());
+        } else {
+            state.atlas.pendingRewards.putAll(completed);
+        }
+    }
+
     public boolean claim(ServerPlayerEntity player, String challengeId) {
         if (this.server == null || !this.server.isOnThread()) return false;
         boolean cycleChanged = this.reconcile(player);
@@ -1155,6 +1347,11 @@ public final class ChallengeManager {
         } else if (request.startsWith("milestone:")) {
             String level = request.substring("milestone:".length());
             if (level.matches("[1-9][0-9]{0,2}")) this.claimMilestone(player, Integer.parseInt(level));
+        } else if (request.equals("atlas:accept")) {
+            this.acceptAtlasCharter(player);
+        } else if (request.startsWith("atlas:claim:")) {
+            String questId = request.substring("atlas:claim:".length());
+            if (ATLAS_ID.matcher(questId).matches()) this.claimAtlas(player, questId);
         }
     }
 
@@ -1236,6 +1433,7 @@ public final class ChallengeManager {
         }
         root.add("main", main);
         root.add("history", GSON.toJsonTree(state.history));
+        root.add("atlas", this.atlas.compactView(state.atlas));
         return root.toString();
     }
 
@@ -1299,7 +1497,13 @@ public final class ChallengeManager {
     }
 
     public String status() {
-        return "UTC: " + String.valueOf(ZonedDateTime.now(ZoneOffset.UTC)) + " | ciclo diario: " + this.dailyCycle + " | ciclo semanal: " + this.weeklyCycle + " | diarias: " + this.activeDaily.size() + " | semanales: " + this.activeWeekly.size() + " | principales: " + this.campaign.size() + " | jugadores guardados: " + this.players.size();
+        int activeAtlas = this.atlas.isLoaded() ? (int) this.atlas.catalog().quests().stream()
+            .filter(q -> this.atlas.index().enabled(q.id())).count() : 0;
+        int totalAtlas = this.atlas.isLoaded() ? this.atlas.catalog().quests().size() : 0;
+        return "UTC: " + String.valueOf(ZonedDateTime.now(ZoneOffset.UTC)) + " | ciclo diario: " + this.dailyCycle
+            + " | ciclo semanal: " + this.weeklyCycle + " | diarias: " + this.activeDaily.size()
+            + " | semanales: " + this.activeWeekly.size() + " | principales: " + this.campaign.size()
+            + " | códice: " + activeAtlas + "/" + totalAtlas + " | jugadores guardados: " + this.players.size();
     }
 
     private void loadState() {
@@ -1454,6 +1658,7 @@ public final class ChallengeManager {
         Set<String> weeklyCredited;
         TrainerProgress trainer;
         Campaign.Progress campaign = new Campaign.Progress();
+        AtlasManager.AtlasState atlas = new AtlasManager.AtlasState();
         Set<UUID> faintedInBattle = new HashSet<>();
         Map<String, Reward> pendingMissionRewards = new HashMap<>();
         transient boolean normalized;

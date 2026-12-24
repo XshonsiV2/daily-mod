@@ -52,7 +52,14 @@ implements ModInitializer {
             return reloaded ? 1 : 0;
         }))).then(CommandManager.literal((String)"claim").then(CommandManager.argument((String)"id", (ArgumentType)StringArgumentType.word()).executes(context -> {
             ServerPlayerEntity player = ((ServerCommandSource)context.getSource()).getPlayerOrThrow();
-            return manager.claim(player, StringArgumentType.getString((CommandContext)context, (String)"id")) ? 1 : 0;
+            String id = StringArgumentType.getString((CommandContext)context, (String)"id");
+            if (id.startsWith("cv52_")) {
+                return manager.claimAtlas(player, id) ? 1 : 0;
+            }
+            return manager.claim(player, id) ? 1 : 0;
+        }))).then(CommandManager.literal((String)"atlas").then(CommandManager.literal((String)"accept").executes(context -> {
+            ServerPlayerEntity player = ((ServerCommandSource)context.getSource()).getPlayerOrThrow();
+            return manager.acceptAtlasCharter(player) ? 1 : 0;
         })))));
         LOGGER.info("Cobbleverse Challenges inicializado");
     }

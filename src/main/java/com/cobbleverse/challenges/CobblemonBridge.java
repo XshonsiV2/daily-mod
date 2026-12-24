@@ -41,13 +41,26 @@ public final class CobblemonBridge {
         bind(CobblemonEvents.POKEMON_GAINED, event -> withPlayer(event.getPlayerId(), CobblemonBridge::checkCompanion));
         bind(CobblemonEvents.POKEMON_CAPTURED, CobblemonBridge::onCaptured);
         bind(CobblemonEvents.POKEMON_SCANNED, CobblemonBridge::onScanned);
+        bind(CobblemonEvents.FOSSIL_REVIVED, event -> {
+            Pokemon pokemon = event.getPokemon();
+            ServerPlayerEntity player = event.getPlayer() != null ? event.getPlayer() : pokemon.getOwnerPlayer();
+            if (player != null) {
+                CobbleverseChallenges.manager().recordAtlasReviveFossil(player, species(pokemon), pokemon.getShiny(),
+                    form(pokemon), pokemonTypes(pokemon.getTypes()));
+            }
+        });
         bind(CobblemonEvents.EVOLUTION_COMPLETE, event -> {
             Pokemon result = event.getPokemon();
             String source = species(event.getSourcePokemon());
             Map<String, Set<String>> targets = pokemonTargets(result);
             targets.put("source_species", Set.of(source));
-            CobbleverseChallenges.manager().record(result.getOwnerPlayer(), "evolve", 1, Map.copyOf(targets),
+            ServerPlayerEntity owner = result.getOwnerPlayer();
+            CobbleverseChallenges.manager().record(owner, "evolve", 1, Map.copyOf(targets),
                 result.getUuid() + "/" + source + "/" + species(result));
+            if (owner != null) {
+                CobbleverseChallenges.manager().recordAtlasEvolve(owner, species(result), result.getShiny(),
+                    form(result), pokemonTypes(result.getTypes()));
+            }
         });
         bind(CobblemonEvents.TRADE_EVENT_POST, event -> {
             recordUuid(event.getTradeParticipant1().getUuid(), "trade");
@@ -60,6 +73,10 @@ public final class CobblemonBridge {
             Pokemon pokemon = event.getPokemon();
             CobbleverseChallenges.manager().record(event.getPlayer(), "hatch", 1, pokemonTargets(pokemon),
                 pokemon.getUuid().toString());
+            if (event.getPlayer() != null) {
+                CobbleverseChallenges.manager().recordAtlasHatch(event.getPlayer(), species(pokemon), pokemon.getShiny(),
+                    form(pokemon), pokemonTypes(pokemon.getTypes()));
+            }
         });
         bind(CobblemonEvents.BATTLE_VICTORY, CobblemonBridge::onBattleVictory);
         bind(CobblemonEvents.BATTLE_FAINTED, CobblemonBridge::onBattleFainted);
@@ -129,6 +146,7 @@ public final class CobblemonBridge {
         manager.record(player, "catch", 1, facts, pokemon.getUuid().toString());
         manager.record(player, "catch_unique", 1, facts, species(pokemon));
         if (biome != null) manager.record(player, "habitat_catch", 1, facts, biome);
+        manager.recordAtlasCatch(player, species(pokemon), pokemon.getShiny(), form(pokemon), pokemonTypes(pokemon.getTypes()));
     }
 
     private static void onScanned(PokemonScannedEvent event) {
@@ -241,6 +259,18 @@ public final class CobblemonBridge {
 
     private static String species(Pokemon pokemon) {
         return pokemon.getSpecies().getResourceIdentifier().toString();
+    }
+
+    private static String form(Pokemon pokemon) {
+        for (String aspect : pokemon.getAspects()) {
+            String normalized = AtlasManager.normalizeForm(aspect);
+            if (normalized.equals("galarian") || normalized.equals("alolan")
+                || normalized.equals("hisuian") || normalized.equals("paldean")) {
+                return normalized;
+            }
+        }
+        String name = pokemon.getForm() == null ? "" : pokemon.getForm().getName();
+        return "normal".equalsIgnoreCase(name) ? "" : AtlasManager.normalizeForm(name);
     }
 
     private static Map<String, Set<String>> pokemonTargets(Pokemon pokemon) {
