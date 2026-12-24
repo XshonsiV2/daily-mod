@@ -676,7 +676,7 @@ public final class AtlasManager {
     boolean onRichBattleVictory(ServerPlayerEntity player, AtlasState state, String defeatedSpecies, Set<String> types,
                                 int opponentLevel, int playerActiveLevel, String finisherUuid, String finishingMoveType,
                                 boolean superEffective, boolean switched, boolean anyFainted,
-                                Set<String> participated, Set<String> fainted) {
+                                Set<String> participated, Set<String> fainted, String battleId, boolean battleWon) {
         if (!isLoaded() || state == null || defeatedSpecies == null || defeatedSpecies.isBlank()) return false;
         boolean changed = applyFieldEvent(state, new CodexRoutes.Event("species", "wild_victory", false, "", defeatedSpecies, null, true));
         if (chronicleManager != null && player != null) {
@@ -685,7 +685,7 @@ public final class AtlasManager {
                 defeatedSpecies, types, worldBiomePath(player), worldWeather(player), worldTimeOfDay(player),
                 worldDay(player), opponentLevel, playerActiveLevel, finisherUuid, finishingMoveType,
                 superEffective, switched, anyFainted, participated, fainted,
-                CobblemonBridge.readChronicleParty(player), System.currentTimeMillis()));
+                CobblemonBridge.readChronicleParty(player), battleId, battleWon, System.currentTimeMillis()));
             changed |= !done.isEmpty();
         }
         changed |= applyEchoesEvent(player, state, FieldEvent.ofVictory(
@@ -844,19 +844,33 @@ public final class AtlasManager {
         }
         if (runChronicle) {
             SurveyAnchor chrAnchor = chronicleAnchors.get(player.getUuid());
+            // Check real structure occupancy for any active structure_or_field stage (never grant free shrine!)
+            Set<String> structFacts = collectChronicleStructureFacts(player, world, pos, state.chronicles);
+            boolean visitedNewStruct = structFacts.stream().anyMatch(s -> s.startsWith("visited:"));
             if (chrAnchor == null || !chrAnchor.dimension.equals(dim)) {
                 chronicleAnchors.put(player.getUuid(), new SurveyAnchor(dim, pos.getX(), pos.getZ(), serverTick));
-            } else {
-                double dist = Math.hypot((double) pos.getX() - chrAnchor.x, (double) pos.getZ() - chrAnchor.z);
-                if (dist >= ChronicleManager.SURVEY_BLOCKS_REQUIRED) {
-                    chronicleAnchors.put(player.getUuid(), new SurveyAnchor(dim, pos.getX(), pos.getZ(), serverTick));
+                if (visitedNewStruct) {
                     state.normalize();
                     String biomePath = biome.contains(":") ? biome.substring(biome.indexOf(':') + 1) : biome;
                     changed |= !chronicleManager.applyEvent(state.chronicles, ChronicleManager.Event.ofSurvey(
-                        biomePath, worldWeather(player), worldTimeOfDay(player), dist, verifiedStructures,
+                        biomePath, worldWeather(player), worldTimeOfDay(player), 0.0, structFacts,
                         worldDay(player), CobblemonBridge.readChronicleParty(player), System.currentTimeMillis())).isEmpty();
-                    changed |= applyEchoesEvent(player, state, FieldEvent.ofSurvey(
-                        dim, biomePath, worldWeather(player), worldTimeOfDay(player), pos.getY(), dist, System.currentTimeMillis()));
+                }
+            } else {
+                double dist = Math.hypot((double) pos.getX() - chrAnchor.x, (double) pos.getZ() - chrAnchor.z);
+                if (dist >= ChronicleManager.SURVEY_BLOCKS_REQUIRED || visitedNewStruct) {
+                    if (dist >= ChronicleManager.SURVEY_BLOCKS_REQUIRED) {
+                        chronicleAnchors.put(player.getUuid(), new SurveyAnchor(dim, pos.getX(), pos.getZ(), serverTick));
+                    }
+                    state.normalize();
+                    String biomePath = biome.contains(":") ? biome.substring(biome.indexOf(':') + 1) : biome;
+                    changed |= !chronicleManager.applyEvent(state.chronicles, ChronicleManager.Event.ofSurvey(
+                        biomePath, worldWeather(player), worldTimeOfDay(player), dist, structFacts,
+                        worldDay(player), CobblemonBridge.readChronicleParty(player), System.currentTimeMillis())).isEmpty();
+                    if (dist >= ChronicleManager.SURVEY_BLOCKS_REQUIRED) {
+                        changed |= applyEchoesEvent(player, state, FieldEvent.ofSurvey(
+                            dim, biomePath, worldWeather(player), worldTimeOfDay(player), pos.getY(), dist, System.currentTimeMillis()));
+                    }
                 }
             }
         }
@@ -872,6 +886,29 @@ public final class AtlasManager {
         if (w.isThundering()) return "thunder";
         if (w.isRaining()) return "rain";
         return "clear";
+    }
+
+    private Set<String> collectChronicleStructureFacts(ServerPlayerEntity player, ServerWorld world, BlockPos pos,
+                                                       ChronicleState cs) {
+        if (verifiedStructures.isEmpty() || chronicleManager == null || cs == null) return verifiedStructures;
+        MinecraftServer server = player.getServer();
+        if (server == null) return verifiedStructures;
+        var reg = server.getRegistryManager().get(RegistryKeys.STRUCTURE);
+        Set<String> facts = null;
+        for (var e : chronicleManager.catalog().entries()) {
+            if (cs.completedAt.containsKey(e.id()) || !chronicleManager.isUnlocked(cs, e)) continue;
+            int idx = chronicleManager.currentStageIndex(cs, e);
+            if (idx >= e.safeStages().size()) continue;
+            var st = e.safeStages().get(idx);
+            if (!"structure_or_field".equals(st.kind()) || !verifiedStructures.contains(st.target())) continue;
+            Identifier sid = Identifier.tryParse(st.target());
+            Structure s = sid == null ? null : reg.get(sid);
+            if (s != null && world.getStructureAccessor().getStructureAt(pos, s).hasChildren()) {
+                if (facts == null) facts = new HashSet<>(verifiedStructures);
+                facts.add("visited:" + st.target());
+            }
+        }
+        return facts == null ? verifiedStructures : facts;
     }
 
     private static long worldDay(ServerPlayerEntity player) {

@@ -291,7 +291,8 @@ public final class ChronicleFinaleEngine {
             state.stageProgress.put(e.id(), 0);
             return false;
         }
-        if (!"victory".equals(ev.kind()) || ev.speciesId().isBlank()) return false;
+        if (!"victory".equals(ev.kind()) || ev.speciesId().isBlank() || !ev.battleWon()) return false;
+        if (!ev.battleId().isBlank() && ts.stageHits.contains("b:" + ev.battleId())) return false;
         if (!partyContainsAllUuids(ev.party(), ts.lockedUuids)) return false;
         if (ev.anyPlayerFainted() && containsAny(ev.faintedPlayerUuids(), ts.lockedUuids)) {
             ts.resetCurrentStageOnly("kanto_trio_fainted");
@@ -308,6 +309,7 @@ public final class ChronicleFinaleEngine {
             return false;
         }
         if (ev.switchedInBattle()) ts.optionalFailed = true;
+        if (!ev.battleId().isBlank()) ts.stageHits.add("b:" + ev.battleId());
         ts.stageHits.add("u:" + winnerUuid);
         ts.stageHits.add("sp:" + ev.speciesId());
         int wins = (int) ts.stageHits.stream().filter(s -> s.startsWith("u:")).count();
@@ -323,7 +325,8 @@ public final class ChronicleFinaleEngine {
         boolean isObs = isObservation(ev.kind());
         if (stageIdx == 0) {
             if (!isObs || ev.speciesId().isBlank()) return false;
-            if (!ChronicleManager.matchesBiome("forest", ev.biomeCategory()) || !"day".equals(ev.timeOfDay())) return false;
+            boolean isDaytime = "day".equals(ev.timeOfDay()) || "dawn".equals(ev.timeOfDay());
+            if (!ChronicleManager.matchesBiome("forest", ev.biomeCategory()) || !isDaytime) return false;
             if (ts.recordedSpeciesTypes.size() < 3 && !ts.recordedSpeciesTypes.containsKey(ev.speciesId())) {
                 ts.recordedSpeciesTypes.put(ev.speciesId(), List.copyOf(ev.types()));
                 if (ts.startWorldDay < 0) ts.startWorldDay = ev.worldDay();
@@ -618,7 +621,8 @@ public final class ChronicleFinaleEngine {
             state.stageProgress.put(e.id(), 0);
             return false;
         }
-        if (!"victory".equals(ev.kind()) || ev.finishingMoveType().isBlank()) return false;
+        if (!"victory".equals(ev.kind()) || ev.finishingMoveType().isBlank() || !ev.battleWon()) return false;
+        if (!ev.battleId().isBlank() && ts.stageHits.contains("b:" + ev.battleId())) return false;
         if (ev.opponentLevel() < ev.playerActiveLevel()) {
             ts.lastFeedbackCode = "opponent_level_too_low";
             return false;
@@ -630,11 +634,12 @@ public final class ChronicleFinaleEngine {
             state.stageProgress.put(e.id(), 0);
             return false;
         }
+        if (!ev.battleId().isBlank()) ts.stageHits.add("b:" + ev.battleId());
         ts.stageHits.add("mt:" + moveType);
         if (!ev.finisherUuid().isBlank() && ts.lockedUuids.contains(ev.finisherUuid())) {
             ts.optionalMarks.add(ev.finisherUuid());
         }
-        int count = ts.stageHits.size();
+        int count = (int) ts.stageHits.stream().filter(s -> s.startsWith("mt:")).count();
         state.stageProgress.put(e.id(), count);
         return count >= 3;
     }
@@ -839,13 +844,14 @@ public final class ChronicleFinaleEngine {
             state.stageProgress.put(e.id(), count);
             return count >= 3;
         }
-        // Stage 3: 5 consecutive duels vs 5 distinct species of level >= playerActiveLevel using ONLY locked trio!
+        // Stage 3: 5 consecutive BATTLES won vs 5 distinct species of level >= playerActiveLevel using ONLY locked trio!
         if ("defeat".equals(ev.kind())) {
             ts.resetCurrentStageOnly("galar_streak_broken");
             state.stageProgress.put(e.id(), 0);
             return false;
         }
-        if (!"victory".equals(ev.kind()) || ev.speciesId().isBlank()) return false;
+        if (!"victory".equals(ev.kind()) || ev.speciesId().isBlank() || !ev.battleWon()) return false;
+        if (!ev.battleId().isBlank() && ts.stageHits.contains("b:" + ev.battleId())) return false;
         // Verify no outsider participated
         for (String u : ev.participatedUuids()) {
             if (!ts.lockedUuids.contains(u)) {
@@ -858,11 +864,13 @@ public final class ChronicleFinaleEngine {
             ts.lastFeedbackCode = "opponent_level_too_low";
             return false;
         }
-        if (ts.stageHits.contains(ev.speciesId())) return false;
+        if (ts.stageHits.contains("sp:" + ev.speciesId())) return false;
         if (ev.anyPlayerFainted()) ts.optionalFailed = true;
-        ts.stageHits.add(ev.speciesId());
-        state.stageProgress.put(e.id(), ts.stageHits.size());
-        return ts.stageHits.size() >= 5;
+        if (!ev.battleId().isBlank()) ts.stageHits.add("b:" + ev.battleId());
+        ts.stageHits.add("sp:" + ev.speciesId());
+        int wins = (int) ts.stageHits.stream().filter(s -> s.startsWith("sp:")).count();
+        state.stageProgress.put(e.id(), wins);
+        return wins >= 5;
     }
 
     // -------------------------------------------------------------------------
@@ -1038,7 +1046,8 @@ public final class ChronicleFinaleEngine {
             state.stageProgress.put(e.id(), 0);
             return false;
         }
-        if (!"victory".equals(ev.kind()) || ev.speciesId().isBlank()) return false;
+        if (!"victory".equals(ev.kind()) || ev.speciesId().isBlank() || !ev.battleWon()) return false;
+        if (!ev.battleId().isBlank() && ts.stageHits.contains("b:" + ev.battleId())) return false;
         if (ts.stageHits.contains("sp:" + ev.speciesId())) return false;
         String finisher = ev.finisherUuid();
         if (finisher.isBlank() || !ts.lockedUuids.contains(finisher) || ts.stageHits.contains("u:" + finisher)) {
@@ -1052,6 +1061,7 @@ public final class ChronicleFinaleEngine {
             return false;
         }
         if (ev.anyPlayerFainted()) ts.optionalFailed = true;
+        if (!ev.battleId().isBlank()) ts.stageHits.add("b:" + ev.battleId());
         ts.sequence.add(finisher);
         ts.stageHits.add("u:" + finisher);
         ts.stageHits.add("sp:" + ev.speciesId());

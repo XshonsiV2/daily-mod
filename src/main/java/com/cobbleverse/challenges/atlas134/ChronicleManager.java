@@ -50,12 +50,14 @@ public final class ChronicleManager {
         public Set<String> titles = new LinkedHashSet<>();
         public String selectedTitle = "";
 
-        // 1.4.1 additive fields (100% backwards-compatible with pre-1.4.1 saves)
+        // 1.4.1 / 1.4.2 additive fields (100% backwards-compatible with pre-1.4.1 saves)
         public Set<String> distinctions = new LinkedHashSet<>();
         public Set<String> legacyOpenedRegions = new LinkedHashSet<>();
         public Map<String, LegacyGrace> legacyGraceStages = new LinkedHashMap<>();
         public Map<String, TrialState> finaleTrials = new LinkedHashMap<>();
         public String pinnedChronicleId = "";
+        public Map<String, Integer> stageAltProgress = new LinkedHashMap<>();
+        public Map<String, Set<String>> stageAltDistinct = new LinkedHashMap<>();
 
         public void normalize() {
             if (stageIndex == null) stageIndex = new LinkedHashMap<>();
@@ -72,6 +74,8 @@ public final class ChronicleManager {
             if (legacyGraceStages == null) legacyGraceStages = new LinkedHashMap<>();
             if (finaleTrials == null) finaleTrials = new LinkedHashMap<>();
             if (pinnedChronicleId == null) pinnedChronicleId = "";
+            if (stageAltProgress == null) stageAltProgress = new LinkedHashMap<>();
+            if (stageAltDistinct == null) stageAltDistinct = new LinkedHashMap<>();
         }
     }
 
@@ -99,7 +103,9 @@ public final class ChronicleManager {
         boolean anyPlayerFainted,
         Set<String> participatedUuids,
         Set<String> faintedPlayerUuids,
-        List<PartyMember> party
+        List<PartyMember> party,
+        String battleId,
+        boolean battleWon
     ) {
         // Legacy 1.3.4 compact constructor preserved for backwards compatibility
         public Event(String kind, String speciesId, Set<String> types, String biomeCategory,
@@ -107,7 +113,21 @@ public final class ChronicleManager {
                      Set<String> verifiedStructures, Set<String> pokedexSpecies, long timestampMs) {
             this(kind, speciesId, types, biomeCategory, weather, timeOfDay, movedBlocks,
                 verifiedStructures, pokedexSpecies, timestampMs,
-                0L, 0, 0, "", "", "", false, false, false, Set.of(), Set.of(), List.of());
+                0L, 0, 0, "", "", "", false, false, false, Set.of(), Set.of(), List.of(), "", true);
+        }
+
+        // Legacy 1.4.1 constructor preserved for backwards compatibility
+        public Event(String kind, String speciesId, Set<String> types, String biomeCategory,
+                     String weather, String timeOfDay, double movedBlocks,
+                     Set<String> verifiedStructures, Set<String> pokedexSpecies, long timestampMs,
+                     long worldDay, int opponentLevel, int playerActiveLevel,
+                     String actorUuid, String finisherUuid, String finishingMoveType,
+                     boolean superEffectiveHit, boolean switchedInBattle, boolean anyPlayerFainted,
+                     Set<String> participatedUuids, Set<String> faintedPlayerUuids, List<PartyMember> party) {
+            this(kind, speciesId, types, biomeCategory, weather, timeOfDay, movedBlocks,
+                verifiedStructures, pokedexSpecies, timestampMs, worldDay, opponentLevel, playerActiveLevel,
+                actorUuid, finisherUuid, finishingMoveType, superEffectiveHit, switchedInBattle,
+                anyPlayerFainted, participatedUuids, faintedPlayerUuids, party, "", true);
         }
 
         public static Event ofSurvey(String biomeCategory, String weather, String timeOfDay,
@@ -159,6 +179,19 @@ public final class ChronicleManager {
                                                 boolean superEffectiveHit, boolean switchedInBattle,
                                                 boolean anyPlayerFainted, Set<String> participatedUuids,
                                                 Set<String> faintedPlayerUuids, List<PartyMember> party, long ts) {
+            return ofRichBattleVictory(speciesId, types, biomeCategory, weather, timeOfDay, worldDay,
+                opponentLevel, playerActiveLevel, finisherUuid, finishingMoveType, superEffectiveHit,
+                switchedInBattle, anyPlayerFainted, participatedUuids, faintedPlayerUuids, party, "", true, ts);
+        }
+
+        public static Event ofRichBattleVictory(String speciesId, Set<String> types, String biomeCategory,
+                                                String weather, String timeOfDay, long worldDay,
+                                                int opponentLevel, int playerActiveLevel,
+                                                String finisherUuid, String finishingMoveType,
+                                                boolean superEffectiveHit, boolean switchedInBattle,
+                                                boolean anyPlayerFainted, Set<String> participatedUuids,
+                                                Set<String> faintedPlayerUuids, List<PartyMember> party,
+                                                String battleId, boolean battleWon, long ts) {
             return new Event("victory", norm(speciesId), normSet(types), norm(biomeCategory), norm(weather), norm(timeOfDay),
                 0.0, Set.of(), Set.of(), ts, worldDay, opponentLevel, playerActiveLevel,
                 finisherUuid == null ? "" : finisherUuid,
@@ -166,7 +199,9 @@ public final class ChronicleManager {
                 norm(finishingMoveType), superEffectiveHit, switchedInBattle, anyPlayerFainted,
                 participatedUuids == null ? Set.of() : participatedUuids,
                 faintedPlayerUuids == null ? Set.of() : faintedPlayerUuids,
-                party == null ? List.of() : party);
+                party == null ? List.of() : party,
+                battleId == null ? "" : battleId,
+                battleWon);
         }
 
         public static Event ofSuperEffective(String speciesId, Set<String> defenderTypes, String moveType,
@@ -447,7 +482,17 @@ public final class ChronicleManager {
         if (idx >= stages.size()) return false;
         Stage stage = stages.get(idx);
 
-        boolean progressed = evaluateStage(state, entry.id(), stage, event);
+        boolean progressed = evaluateStage(state.stageProgress, state.stageDistinct, entry.id(), stage, event);
+        boolean altCompleted = false;
+        if (stage.hasAlternative()) {
+            Stage alt = stage.asAlternativeStage();
+            if (evaluateStage(state.stageAltProgress, state.stageAltDistinct, entry.id(), alt, event)) {
+                progressed = true;
+                if (state.stageAltProgress.getOrDefault(entry.id(), 0) >= alt.safeCount()) {
+                    altCompleted = true;
+                }
+            }
+        }
         // One-time legacy grace for in-progress pre-1.4.1 stages (allows verifiable field progress to finish that single stage!)
         LegacyGrace grace = state.legacyGraceStages.get(entry.id());
         if (!progressed && grace != null) {
@@ -459,12 +504,14 @@ public final class ChronicleManager {
 
         int required = grace != null ? Math.min(stage.safeCount(), grace.count) : stage.safeCount();
         int progress = state.stageProgress.getOrDefault(entry.id(), 0);
-        if (progress >= required) {
+        if (progress >= required || altCompleted) {
             state.legacyGraceStages.remove(entry.id());
             idx++;
             state.stageIndex.put(entry.id(), idx);
             state.stageProgress.remove(entry.id());
             state.stageDistinct.remove(entry.id());
+            state.stageAltProgress.remove(entry.id());
+            state.stageAltDistinct.remove(entry.id());
             if (idx >= stages.size()) {
                 long ts = event.timestampMs() > 0 ? event.timestampMs() : System.currentTimeMillis();
                 state.completedAt.put(entry.id(), ts);
@@ -488,30 +535,32 @@ public final class ChronicleManager {
         return false;
     }
 
-    private boolean evaluateStage(ChronicleState state, String cid, Stage stage, Event ev) {
+    private boolean evaluateStage(Map<String, Integer> progMap, Map<String, Set<String>> distinctMap,
+                                  String cid, Stage stage, Event ev) {
         String kind = stage.kind() == null ? "" : stage.kind();
         return switch (kind) {
             case "biome_survey" -> {
                 if (!"survey".equals(ev.kind()) || ev.movedBlocks() < SURVEY_BLOCKS_REQUIRED) yield false;
                 if (!matchesBiome(stage.target(), ev.biomeCategory())) yield false;
                 if (!matchesCondition(stage.safeFilter(), ev.weather(), ev.timeOfDay())) yield false;
-                increment(state, cid, 1);
+                increment(progMap, cid, 1);
                 yield true;
             }
             case "structure_or_field" -> {
                 if (!"survey".equals(ev.kind())) yield false;
                 boolean structAvailable = ev.verifiedStructures().contains(stage.target());
                 if (structAvailable) {
-                    if (ev.verifiedStructures().contains("visited:" + stage.target()) || ev.movedBlocks() >= SURVEY_BLOCKS_REQUIRED) {
-                        increment(state, cid, 1);
+                    // 1.4.2 fix: when the structure exists on this server, strictly require having visited it!
+                    if (ev.verifiedStructures().contains("visited:" + stage.target())) {
+                        increment(progMap, cid, 1);
                         yield true;
                     }
                     yield false;
                 }
-                // Field report fallback when structure is absent on this server: never grants capture/shiny!
+                // Field report fallback ONLY when structure is absent on this server: never grants capture/shiny!
                 String fallbackBiome = stage.safeFallback().isBlank() ? "any" : stage.safeFallback();
                 if (ev.movedBlocks() >= SURVEY_BLOCKS_REQUIRED && matchesBiome(fallbackBiome, ev.biomeCategory())) {
-                    increment(state, cid, 1);
+                    increment(progMap, cid, 1);
                     yield true;
                 }
                 yield false;
@@ -520,20 +569,20 @@ public final class ChronicleManager {
                 if (!"capture".equals(ev.kind()) && !"victory".equals(ev.kind()) && !"scan".equals(ev.kind())) yield false;
                 if (ev.speciesId().isBlank() || !matchesType(stage.target(), ev.types())) yield false;
                 if (!matchesFilterCombo(stage.safeFilter(), ev.biomeCategory(), ev.weather(), ev.timeOfDay())) yield false;
-                yield recordDistinct(state, cid, ev.speciesId());
+                yield recordDistinct(progMap, distinctMap, cid, ev.speciesId());
             }
             case "scan_habitat" -> {
                 if (!"scan".equals(ev.kind()) && !"capture".equals(ev.kind())) yield false;
                 if (ev.speciesId().isBlank() || !matchesType(stage.target(), ev.types())) yield false;
                 if (!matchesFilterCombo(stage.safeFilter(), ev.biomeCategory(), ev.weather(), ev.timeOfDay())) yield false;
-                yield recordDistinct(state, cid, ev.speciesId());
+                yield recordDistinct(progMap, distinctMap, cid, ev.speciesId());
             }
             case "dual_type_survey" -> {
                 if (!"scan".equals(ev.kind()) && !"capture".equals(ev.kind()) && !"victory".equals(ev.kind())) yield false;
                 if (ev.speciesId().isBlank() || ev.types().size() < 2) yield false;
                 if (!matchesType(stage.target(), ev.types())) yield false;
                 if (!matchesFilterCombo(stage.safeFilter(), ev.biomeCategory(), ev.weather(), ev.timeOfDay())) yield false;
-                yield recordDistinct(state, cid, ev.speciesId());
+                yield recordDistinct(progMap, distinctMap, cid, ev.speciesId());
             }
             case "super_effective_hit" -> {
                 boolean se = ev.superEffectiveHit() || "super_effective".equals(ev.kind());
@@ -544,7 +593,7 @@ public final class ChronicleManager {
                     if (!matchesMove && !matchesDef) yield false;
                 }
                 if (!matchesFilterCombo(stage.safeFilter(), ev.biomeCategory(), ev.weather(), ev.timeOfDay())) yield false;
-                yield recordDistinct(state, cid, ev.speciesId());
+                yield recordDistinct(progMap, distinctMap, cid, ev.speciesId());
             }
             case "level_matched_duel" -> {
                 if (!"victory".equals(ev.kind()) || ev.speciesId().isBlank()) yield false;
@@ -553,14 +602,14 @@ public final class ChronicleManager {
                 String f = stage.safeFilter().toLowerCase(Locale.ROOT);
                 if (f.contains("no_faint") && ev.anyPlayerFainted()) yield false;
                 if (f.contains("no_switch") && ev.switchedInBattle()) yield false;
-                yield recordDistinct(state, cid, ev.speciesId());
+                yield recordDistinct(progMap, distinctMap, cid, ev.speciesId());
             }
             case "party_synergy_victory" -> {
                 if (!"victory".equals(ev.kind()) || ev.speciesId().isBlank()) yield false;
                 String[] reqTypes = stage.target().split("\\+");
                 if (!partyHasAllTypes(ev.party(), reqTypes)) yield false;
                 if (!matchesFilterCombo(stage.safeFilter(), ev.biomeCategory(), ev.weather(), ev.timeOfDay())) yield false;
-                yield recordDistinct(state, cid, ev.speciesId());
+                yield recordDistinct(progMap, distinctMap, cid, ev.speciesId());
             }
             case "habitat_contrast" -> {
                 if (!"scan".equals(ev.kind()) && !"capture".equals(ev.kind()) && !"victory".equals(ev.kind())) yield false;
@@ -571,15 +620,10 @@ public final class ChronicleManager {
                 boolean inB = matchesBiome(biomes[1], ev.biomeCategory());
                 if (!inA && !inB) yield false;
                 if (!matchesType(stage.safeFilter(), ev.types())) yield false;
-                String bucket = (inA ? "A:" : "B:") + ev.speciesId();
-                Set<String> set = state.stageDistinct.computeIfAbsent(cid, k -> new LinkedHashSet<>());
-                if (!set.add(bucket)) yield false;
-                int aCount = 0, bCount = 0;
-                for (String s : set) {
-                    if (s.startsWith("A:")) aCount++;
-                    else if (s.startsWith("B:")) bCount++;
-                }
-                state.stageProgress.put(cid, Math.min(aCount, bCount));
+                Set<String> set = distinctMap.computeIfAbsent(cid, k -> new LinkedHashSet<>());
+                String bucket = pickBalancedBucket(set, inA, inB, ev.speciesId());
+                if (bucket == null || !set.add(bucket)) yield false;
+                progMap.put(cid, pairedMinCount(set));
                 yield true;
             }
             case "weather_time_study" -> {
@@ -587,25 +631,26 @@ public final class ChronicleManager {
                 if (ev.speciesId().isBlank()) yield false;
                 String[] conds = stage.target().split("\\|");
                 if (conds.length != 2) yield false;
+                if (!matchesType(stage.safeFilter(), ev.types())) yield false;
                 boolean inA = matchesCondition(conds[0], ev.weather(), ev.timeOfDay());
                 boolean inB = matchesCondition(conds[1], ev.weather(), ev.timeOfDay());
-                if (!inA && !inB) yield false;
-                if (!matchesType(stage.safeFilter(), ev.types())) yield false;
-                String bucket = (inA ? "A:" : "B:") + ev.speciesId();
-                Set<String> set = state.stageDistinct.computeIfAbsent(cid, k -> new LinkedHashSet<>());
-                if (!set.add(bucket)) yield false;
-                int aCount = 0, bCount = 0;
-                for (String s : set) {
-                    if (s.startsWith("A:")) aCount++;
-                    else if (s.startsWith("B:")) bCount++;
+                // 1.4.2 fix: cross-axis pairs (e.g. day|clear, night|clear) require BOTH conditions simultaneously!
+                if (isWeatherToken(conds[0]) != isWeatherToken(conds[1])) {
+                    if (!inA || !inB) yield false;
+                    yield recordDistinct(progMap, distinctMap, cid, ev.speciesId());
                 }
-                state.stageProgress.put(cid, Math.min(aCount, bCount));
+                // Same-axis contrast pairs (e.g. day|night, rain|clear, dawn|dusk, dawn|day): balanced buckets A & B!
+                if (!inA && !inB) yield false;
+                Set<String> set = distinctMap.computeIfAbsent(cid, k -> new LinkedHashSet<>());
+                String bucket = pickBalancedBucket(set, inA, inB, ev.speciesId());
+                if (bucket == null || !set.add(bucket)) yield false;
+                progMap.put(cid, pairedMinCount(set));
                 yield true;
             }
             case "distinct_move_finisher" -> {
                 if (!"victory".equals(ev.kind()) || ev.finishingMoveType().isBlank()) yield false;
                 if (!matchesType(stage.target(), ev.types())) yield false;
-                yield recordDistinct(state, cid, ev.finishingMoveType());
+                yield recordDistinct(progMap, distinctMap, cid, ev.finishingMoveType());
             }
             case "pokedex_distinct" -> {
                 if (!"capture".equals(ev.kind()) && !"victory".equals(ev.kind()) && !"evolve".equals(ev.kind())
@@ -614,11 +659,11 @@ public final class ChronicleManager {
                 }
                 boolean changed = false;
                 if (!ev.speciesId().isBlank() && matchesType(stage.target(), ev.types())) {
-                    changed = recordDistinct(state, cid, ev.speciesId());
+                    changed = recordDistinct(progMap, distinctMap, cid, ev.speciesId());
                 }
                 if ("any".equalsIgnoreCase(stage.target()) && !ev.pokedexSpecies().isEmpty()) {
                     for (String sp : ev.pokedexSpecies()) {
-                        changed |= recordDistinct(state, cid, sp);
+                        changed |= recordDistinct(progMap, distinctMap, cid, sp);
                     }
                 }
                 yield changed;
@@ -627,32 +672,32 @@ public final class ChronicleManager {
                 if (!"victory".equals(ev.kind())) yield false;
                 if (!matchesType(stage.target(), ev.types())) yield false;
                 if (!matchesFilterCombo(stage.safeFilter(), ev.biomeCategory(), ev.weather(), ev.timeOfDay())) yield false;
-                increment(state, cid, 1);
+                increment(progMap, cid, 1);
                 yield true;
             }
             case "capture_condition" -> {
                 if (!"capture".equals(ev.kind())) yield false;
                 if (!matchesType(stage.target(), ev.types())) yield false;
                 if (!matchesFilterCombo(stage.safeFilter(), ev.biomeCategory(), ev.weather(), ev.timeOfDay())) yield false;
-                increment(state, cid, 1);
+                increment(progMap, cid, 1);
                 yield true;
             }
             case "evolve_species" -> {
                 if (!"evolve".equals(ev.kind())) yield false;
                 if (!matchesType(stage.target(), ev.types())) yield false;
-                increment(state, cid, 1);
+                increment(progMap, cid, 1);
                 yield true;
             }
             case "hatch_egg" -> {
                 if (!"hatch".equals(ev.kind())) yield false;
                 if (!matchesType(stage.target(), ev.types())) yield false;
-                increment(state, cid, 1);
+                increment(progMap, cid, 1);
                 yield true;
             }
             case "revive_fossil" -> {
                 if (!"fossil".equals(ev.kind())) yield false;
                 if (!"any".equalsIgnoreCase(stage.target()) && !stage.target().equalsIgnoreCase(ev.speciesId())) yield false;
-                increment(state, cid, 1);
+                increment(progMap, cid, 1);
                 yield true;
             }
             case "multi_era_compare" -> {
@@ -663,19 +708,44 @@ public final class ChronicleManager {
                 boolean matchesA = matchesType(parts[0], ev.types());
                 boolean matchesB = matchesType(parts[1], ev.types());
                 if (!matchesA && !matchesB) yield false;
-                String bucket = (matchesA ? "A:" : "B:") + ev.speciesId();
-                Set<String> set = state.stageDistinct.computeIfAbsent(cid, k -> new LinkedHashSet<>());
-                if (!set.add(bucket)) yield false;
-                int aCount = 0, bCount = 0;
-                for (String s : set) {
-                    if (s.startsWith("A:")) aCount++;
-                    else if (s.startsWith("B:")) bCount++;
-                }
-                state.stageProgress.put(cid, Math.min(aCount, bCount));
+                Set<String> set = distinctMap.computeIfAbsent(cid, k -> new LinkedHashSet<>());
+                String bucket = pickBalancedBucket(set, matchesA, matchesB, ev.speciesId());
+                if (bucket == null || !set.add(bucket)) yield false;
+                progMap.put(cid, pairedMinCount(set));
                 yield true;
             }
             default -> false;
         };
+    }
+
+    private static boolean isWeatherToken(String tok) {
+        if (tok == null) return false;
+        String t = tok.trim().toLowerCase(Locale.ROOT);
+        return "clear".equals(t) || "rain".equals(t) || "thunder".equals(t);
+    }
+
+    private static String pickBalancedBucket(Set<String> set, boolean inA, boolean inB, String speciesId) {
+        if (inA && inB) {
+            int aCount = 0, bCount = 0;
+            for (String s : set) {
+                if (s.startsWith("A:")) aCount++;
+                else if (s.startsWith("B:")) bCount++;
+            }
+            if (aCount <= bCount && !set.contains("A:" + speciesId)) return "A:" + speciesId;
+            if (!set.contains("B:" + speciesId)) return "B:" + speciesId;
+            if (!set.contains("A:" + speciesId)) return "A:" + speciesId;
+            return null;
+        }
+        return (inA ? "A:" : "B:") + speciesId;
+    }
+
+    private static int pairedMinCount(Set<String> set) {
+        int aCount = 0, bCount = 0;
+        for (String s : set) {
+            if (s.startsWith("A:")) aCount++;
+            else if (s.startsWith("B:")) bCount++;
+        }
+        return Math.min(aCount, bCount);
     }
 
     private static boolean partyHasAllTypes(List<PartyMember> party, String[] reqTypes) {
@@ -715,13 +785,18 @@ public final class ChronicleManager {
     }
 
     private static void increment(ChronicleState state, String cid, int delta) {
-        state.stageProgress.put(cid, state.stageProgress.getOrDefault(cid, 0) + delta);
+        increment(state.stageProgress, cid, delta);
     }
 
-    private static boolean recordDistinct(ChronicleState state, String cid, String key) {
-        Set<String> set = state.stageDistinct.computeIfAbsent(cid, k -> new LinkedHashSet<>());
+    private static void increment(Map<String, Integer> progMap, String cid, int delta) {
+        progMap.put(cid, progMap.getOrDefault(cid, 0) + delta);
+    }
+
+    private static boolean recordDistinct(Map<String, Integer> progMap, Map<String, Set<String>> distinctMap,
+                                          String cid, String key) {
+        Set<String> set = distinctMap.computeIfAbsent(cid, k -> new LinkedHashSet<>());
         if (!set.add(key)) return false;
-        state.stageProgress.put(cid, set.size());
+        progMap.put(cid, set.size());
         return true;
     }
 
@@ -767,7 +842,7 @@ public final class ChronicleManager {
             case "thunder" -> "thunder".equals(weather) || "rain".equals(weather);
             case "clear" -> "clear".equals(weather);
             case "night" -> "night".equals(timeOfDay);
-            case "day" -> "day".equals(timeOfDay);
+            case "day" -> "day".equals(timeOfDay) || "dawn".equals(timeOfDay); // ticks 0..12000 count as daytime!
             case "dawn" -> "dawn".equals(timeOfDay);
             case "dusk" -> "dusk".equals(timeOfDay) || "night".equals(timeOfDay);
             default -> true;

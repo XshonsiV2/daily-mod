@@ -245,28 +245,45 @@ public final class CobblemonBridge {
 
     private static void onBattleVictory(BattleVictoryEvent event) {
         if (event.getWasWildCapture()) return;
-        boolean trainerBattle = event.getLosers().stream().anyMatch(actor -> actor.getType() == ActorType.NPC);
-        boolean wildBattle = event.getLosers().stream().anyMatch(actor -> actor.getType() == ActorType.WILD);
-        if (!trainerBattle && !wildBattle) return;
+        boolean winnerNpc = event.getWinners().stream().anyMatch(actor -> actor.getType() == ActorType.NPC);
+        boolean winnerWild = event.getWinners().stream().anyMatch(actor -> actor.getType() == ActorType.WILD);
+        boolean loserNpc = event.getLosers().stream().anyMatch(actor -> actor.getType() == ActorType.NPC);
+        boolean loserWild = event.getLosers().stream().anyMatch(actor -> actor.getType() == ActorType.WILD);
+
+        // 1. Process player victories (PvN / PvW)
         Set<UUID> winners = new HashSet<>();
-        event.getWinners().forEach(actor -> actor.getPlayerUUIDs().forEach(winners::add));
+        event.getWinners().forEach(actor -> {
+            if (actor.getType() == ActorType.PLAYER) actor.getPlayerUUIDs().forEach(winners::add);
+        });
         for (UUID winner : winners) {
-            withPlayer(winner, player -> {
-                String battleId = event.getBattle().getBattleId().toString();
-                if (trainerBattle) {
-                    CobbleverseChallenges.manager().recordUnique(player, "battle", battleId);
-                    CobbleverseChallenges.manager().recordAtlasTrainerVictory(player);
-                }
-                if (wildBattle) CobbleverseChallenges.manager().recordUnique(player, "wild_battle", battleId);
-            });
+            var outcome = CobblemonBattleTranslator.classifyBattleVictory(
+                false, true, winnerNpc, winnerWild, false, loserNpc, loserWild);
+            if (outcome == CobblemonBattleTranslator.Outcome.PLAYER_WIN_NPC
+                    || outcome == CobblemonBattleTranslator.Outcome.PLAYER_WIN_WILD) {
+                withPlayer(winner, player -> {
+                    String battleId = event.getBattle().getBattleId().toString();
+                    if (outcome == CobblemonBattleTranslator.Outcome.PLAYER_WIN_NPC) {
+                        CobbleverseChallenges.manager().recordUnique(player, "battle", battleId);
+                        CobbleverseChallenges.manager().recordAtlasTrainerVictory(player);
+                    }
+                    if (outcome == CobblemonBattleTranslator.Outcome.PLAYER_WIN_WILD) {
+                        CobbleverseChallenges.manager().recordUnique(player, "wild_battle", battleId);
+                    }
+                });
+            }
         }
-        // Only true battle defeats (player in losers, non-capture) count as defeat; disconnects/stops never fire this.
+
+        // 2. Process true player battle defeats (player in losers vs NPC/WILD; disconnects/stops never fire this!)
         Set<UUID> defeatedPlayers = new HashSet<>();
         for (var loser : event.getLosers()) {
             if (loser.getType() == ActorType.PLAYER) loser.getPlayerUUIDs().forEach(defeatedPlayers::add);
         }
         for (UUID loserId : defeatedPlayers) {
-            withPlayer(loserId, player -> CobbleverseChallenges.manager().recordAtlasBattleDefeat(player));
+            var outcome = CobblemonBattleTranslator.classifyBattleVictory(
+                false, false, winnerNpc, winnerWild, true, loserNpc, loserWild);
+            if (outcome == CobblemonBattleTranslator.Outcome.PLAYER_DEFEAT) {
+                withPlayer(loserId, player -> CobbleverseChallenges.manager().recordAtlasBattleDefeat(player));
+            }
         }
     }
 
@@ -306,28 +323,43 @@ public final class CobblemonBridge {
                     manager.record(player, "defeat", 1, targets, pokemon.getUuid().toString());
                     manager.record(player, "defeat_unique", 1, targets, species);
                 }
-                BattleSnapshot snap = inspectBattleForPlayer(event.getBattle(), player, defTypes);
+                BattleSnapshot snap = inspectBattleForPlayer(event.getBattle(), player, defTypes, actor.getSide());
                 manager.recordAtlasRichBattleVictory(player, species, defTypes, oppLevel, snap.activeLevel,
                     snap.finisherUuid, snap.finishingMoveType, snap.superEffective, snap.switched,
-                    snap.anyFainted, snap.participated, snap.fainted);
+                    snap.anyFainted, snap.participated, snap.fainted,
+                    event.getBattle().getBattleId().toString(), snap.battleWon);
             });
         }
     }
 
     private record BattleSnapshot(int activeLevel, String finisherUuid, String finishingMoveType,
                                   boolean superEffective, boolean switched, boolean anyFainted,
-                                  Set<String> participated, Set<String> fainted) {}
+                                  Set<String> participated, Set<String> fainted, boolean battleWon) {}
 
     private static BattleSnapshot inspectBattleForPlayer(com.cobblemon.mod.common.api.battles.model.PokemonBattle battle,
-                                                         ServerPlayerEntity player, Set<String> defenderTypes) {
+                                                         ServerPlayerEntity player, Set<String> defenderTypes,
+                                                         com.cobblemon.mod.common.battles.BattleSide defeatedSide) {
         int activeLevel = 1;
         String finisherUuid = "";
         String finishingMoveType = "";
         boolean superEffective = false;
         boolean switched = false;
+        boolean battleWon = true;
         Set<String> participated = new HashSet<>();
         Set<String> fainted = new HashSet<>();
         try {
+            // Check whether every opposing Pokémon on defeatedSide has now fainted (so 1 battle = 1 duel win!)
+            if (defeatedSide != null) {
+                for (var oppActor : defeatedSide.getActors()) {
+                    for (var obp : oppActor.getPokemonList()) {
+                        if (obp != null && obp.getHealth() > 0 && obp.getFaintedAt() == null) {
+                            battleWon = false;
+                            break;
+                        }
+                    }
+                    if (!battleWon) break;
+                }
+            }
             var pActor = battle.getActor(player);
             if (pActor != null) {
                 for (var bp : pActor.getPokemonList()) {
@@ -348,41 +380,25 @@ public final class CobblemonBridge {
                         break;
                     }
                 }
-                String sidePrefix = pActor.getShowdownId();
-                int playerSwitches = 0;
-                boolean lastMoveByPlayer = false;
-                for (String raw : battle.getShowdownMessages()) {
-                    if (raw == null || raw.isEmpty()) continue;
-                    for (String line : raw.split("\n")) {
-                        if (line.startsWith("|switch|" + sidePrefix) || line.startsWith("|drag|" + sidePrefix)) {
-                            playerSwitches++;
-                        } else if (line.startsWith("|move|" + sidePrefix)) {
-                            lastMoveByPlayer = true;
-                            String[] parts = line.split("\\|");
-                            if (parts.length >= 4) {
-                                String moveKey = parts[3].toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");
-                                var tpl = com.cobblemon.mod.common.api.moves.Moves.getByName(moveKey);
-                                if (tpl != null && tpl.getElementalType() != null) {
-                                    finishingMoveType = tpl.getElementalType().getName().toLowerCase(Locale.ROOT);
-                                }
-                            }
-                        } else if (line.startsWith("|move|")) {
-                            lastMoveByPlayer = false;
-                        } else if (line.startsWith("|-supereffective|") && lastMoveByPlayer) {
-                            superEffective = true;
-                        }
-                    }
-                }
-                switched = playerSwitches > 1 || participated.size() > 1;
-                if (!superEffective && !finishingMoveType.isEmpty() && !defenderTypes.isEmpty()) {
-                    superEffective = com.cobbleverse.challenges.atlas134.TypeChart.isSuperEffective(finishingMoveType, defenderTypes);
-                }
+                var analysis = CobblemonBattleTranslator.analyzeLatestKo(
+                    battle.getShowdownMessages(), pActor.getShowdownId(), defenderTypes, participated.size(),
+                    moveKey -> {
+                        var tpl = com.cobblemon.mod.common.api.moves.Moves.getByName(moveKey);
+                        if (tpl == null || tpl.getElementalType() == null) return null;
+                        var cat = tpl.getDamageCategory();
+                        boolean damaging = cat != null && !"status".equalsIgnoreCase(cat.getName());
+                        return new CobblemonBattleTranslator.MoveInfo(
+                            tpl.getElementalType().getName().toLowerCase(Locale.ROOT), damaging);
+                    });
+                finishingMoveType = analysis.finishingMoveType();
+                superEffective = analysis.superEffectiveKo();
+                switched = analysis.switchedInBattle();
             }
         } catch (Throwable ignored) {
             // Safe fallback if a custom battle format omits showdown messages
         }
         return new BattleSnapshot(activeLevel, finisherUuid, finishingMoveType, superEffective, switched,
-            !fainted.isEmpty(), Set.copyOf(participated), Set.copyOf(fainted));
+            !fainted.isEmpty(), Set.copyOf(participated), Set.copyOf(fainted), battleWon);
     }
 
     private static void onHealing(PokemonHealedEvent event) {

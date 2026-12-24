@@ -27,13 +27,23 @@ public final class ChronicleCatalog {
     private static final Gson GSON = new GsonBuilder().disableHtmlEscaping().create();
 
     public record Stage(String kind, String target, int count, String filter, String fallback,
-                        String labelEs, String labelEn) {
+                        String labelEs, String labelEn,
+                        String altKind, String altTarget, int altCount, String altFilter) {
         public Stage(String kind, String target, int count, String filter, String fallback) {
-            this(kind, target, count, filter, fallback, "", "");
+            this(kind, target, count, filter, fallback, "", "", "", "", 0, "");
+        }
+        public Stage(String kind, String target, int count, String filter, String fallback,
+                     String labelEs, String labelEn) {
+            this(kind, target, count, filter, fallback, labelEs, labelEn, "", "", 0, "");
         }
         public int safeCount() { return Math.max(1, count); }
         public String safeFilter() { return filter == null ? "" : filter; }
         public String safeFallback() { return fallback == null ? "" : fallback; }
+        public boolean hasAlternative() { return altKind != null && !altKind.isBlank(); }
+        public Stage asAlternativeStage() {
+            return new Stage(altKind, altTarget == null ? "any" : altTarget, Math.max(1, altCount),
+                altFilter == null ? "" : altFilter, "", labelEs, labelEn);
+        }
         public String label(boolean spanish) {
             String primary = spanish ? labelEs : labelEn;
             if (primary != null && !primary.isBlank()) return primary;

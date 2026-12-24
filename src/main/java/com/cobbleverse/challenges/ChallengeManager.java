@@ -1137,10 +1137,11 @@ public final class ChallengeManager {
     void recordAtlasRichBattleVictory(ServerPlayerEntity player, String defeatedSpecies, Set<String> types,
                                       int opponentLevel, int playerActiveLevel, String finisherUuid,
                                       String finishingMoveType, boolean superEffective, boolean switched,
-                                      boolean anyFainted, Set<String> participated, Set<String> fainted) {
+                                      boolean anyFainted, Set<String> participated, Set<String> fainted,
+                                      String battleId, boolean battleWon) {
         runAtlasEvent(player, state -> this.atlas.onRichBattleVictory(player, state.atlas, defeatedSpecies, types,
             opponentLevel, playerActiveLevel, finisherUuid, finishingMoveType, superEffective, switched,
-            anyFainted, participated, fainted));
+            anyFainted, participated, fainted, battleId, battleWon));
     }
 
     void recordAtlasPlayerFaint(ServerPlayerEntity player, String faintedUuid) {
