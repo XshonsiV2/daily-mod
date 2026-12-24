@@ -10,9 +10,10 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 /**
- * Immutable catalog for Daily Quest 1.3.4 Legendary Chronicles (160 unique entries:
- * 10 investigations, 3 secrets, 2 expeditions, and 1 finale across 10 regions).
- * Completely separated from the 1,036 rotating quests, 128 campaign quests, and 294 base Codex entries.
+ * Immutable catalog for Daily Quest 1.4.1 Regional Chronicles (160 unique entries:
+ * 100 investigations, 20 expeditions, 30 optional secrets, and 10 regional finales across 10 regions).
+ * Completely separated from the 1,036 rotating quests, 128 campaign quests, 294 Codex entries,
+ * and 1.4.0 Echoes systems.
  */
 public final class ChronicleCatalog {
     public static final String RESOURCE_PATH = "/data/cobbleverse_challenges/atlas134/chronicles.json";
@@ -21,19 +22,58 @@ public final class ChronicleCatalog {
     public static final int EXPECTED_SECRETS = 30;
     public static final int EXPECTED_EXPEDITIONS = 20;
     public static final int EXPECTED_FINALES = 10;
+    public static final int EXPECTED_MAIN_PATH = 130;
 
     private static final Gson GSON = new GsonBuilder().disableHtmlEscaping().create();
 
-    public record Stage(String kind, String target, int count, String filter, String fallback) {
+    public record Stage(String kind, String target, int count, String filter, String fallback,
+                        String labelEs, String labelEn) {
+        public Stage(String kind, String target, int count, String filter, String fallback) {
+            this(kind, target, count, filter, fallback, "", "");
+        }
         public int safeCount() { return Math.max(1, count); }
         public String safeFilter() { return filter == null ? "" : filter; }
         public String safeFallback() { return fallback == null ? "" : fallback; }
+        public String label(boolean spanish) {
+            String primary = spanish ? labelEs : labelEn;
+            if (primary != null && !primary.isBlank()) return primary;
+            String other = spanish ? labelEn : labelEs;
+            return other == null ? "" : other;
+        }
     }
 
     public record RewardItem(String id, int count) {}
 
     public record Reward(int cobbleDollars, List<RewardItem> items, String badgeId, String trophyId, String titleId) {
         public List<RewardItem> safeItems() { return items == null ? List.of() : items; }
+    }
+
+    /** Optional 1.4.1 finale briefing, failure rule, optional challenge, and cosmetic distinction metadata. */
+    public record FinaleSpec(
+        String trialId,
+        String themeEs,
+        String themeEn,
+        String rulesEs,
+        String rulesEn,
+        String failRuleEs,
+        String failRuleEn,
+        String optionalEs,
+        String optionalEn,
+        String distinctionId,
+        String distinctionKind, // "badge", "title", "trophy"
+        String distinctionIcon,
+        String distinctionEs,
+        String distinctionEn
+    ) {
+        public String theme(boolean es) { return pick(es, themeEs, themeEn); }
+        public String rules(boolean es) { return pick(es, rulesEs, rulesEn); }
+        public String failRule(boolean es) { return pick(es, failRuleEs, failRuleEn); }
+        public String optional(boolean es) { return pick(es, optionalEs, optionalEn); }
+        public String distinctionName(boolean es) { return pick(es, distinctionEs, distinctionEn); }
+        private static String pick(boolean es, String a, String b) {
+            String p = es ? a : b;
+            return p != null && !p.isBlank() ? p : (es ? (b == null ? "" : b) : (a == null ? "" : a));
+        }
     }
 
     public record LocaleText(String title, String story, String clue, String epilogue, String nextAction) {}
@@ -53,6 +93,7 @@ public final class ChronicleCatalog {
         int difficulty,
         List<Stage> stages,
         Reward reward,
+        FinaleSpec finale,
         LocaleText es_es,
         LocaleText en_us
     ) {
@@ -64,6 +105,7 @@ public final class ChronicleCatalog {
         public boolean isFinale() { return "finale".equals(category); }
         public boolean isExpedition() { return "expedition".equals(category); }
         public boolean isSecret() { return secret || "secret".equals(category); }
+        public boolean isMainPath() { return !isSecret(); }
     }
 
     public record RegionInfo(
@@ -98,10 +140,12 @@ public final class ChronicleCatalog {
     private final List<RegionInfo> regions;
     private final Map<String, RegionInfo> regionById;
     private final List<Entry> entries;
+    private final List<Entry> mainPathEntries;
     private final Map<String, Entry> entryById;
     private final Map<String, Integer> indexById;
     private final Map<String, List<Entry>> entriesByRegion;
     private final Map<String, List<String>> childrenById;
+    private final Map<String, Entry> finaleByRegion;
 
     private ChronicleCatalog(MasterTitle masterTitle, List<RegionInfo> regions, List<Entry> entries) {
         this.masterTitle = masterTitle;
@@ -111,10 +155,12 @@ public final class ChronicleCatalog {
         this.regionById = Collections.unmodifiableMap(rMap);
 
         this.entries = List.copyOf(entries);
+        List<Entry> mainList = new ArrayList<>(EXPECTED_MAIN_PATH);
         Map<String, Entry> eMap = new LinkedHashMap<>();
         Map<String, Integer> iMap = new LinkedHashMap<>();
         Map<String, List<Entry>> byReg = new LinkedHashMap<>();
         Map<String, List<String>> kids = new LinkedHashMap<>();
+        Map<String, Entry> finReg = new LinkedHashMap<>();
         for (RegionInfo r : regions) byReg.put(r.id(), new ArrayList<>());
 
         for (int i = 0; i < entries.size(); i++) {
@@ -123,6 +169,8 @@ public final class ChronicleCatalog {
             iMap.put(e.id(), i);
             byReg.computeIfAbsent(e.region(), k -> new ArrayList<>()).add(e);
             kids.putIfAbsent(e.id(), new ArrayList<>());
+            if (e.isMainPath()) mainList.add(e);
+            if (e.isFinale()) finReg.put(e.region(), e);
         }
         for (Entry e : entries) {
             for (String req : e.safeRequires()) {
@@ -134,10 +182,12 @@ public final class ChronicleCatalog {
         Map<String, List<String>> frozenKids = new LinkedHashMap<>();
         kids.forEach((k, v) -> frozenKids.put(k, List.copyOf(v)));
 
+        this.mainPathEntries = List.copyOf(mainList);
         this.entryById = Collections.unmodifiableMap(eMap);
         this.indexById = Collections.unmodifiableMap(iMap);
         this.entriesByRegion = Collections.unmodifiableMap(frozenReg);
         this.childrenById = Collections.unmodifiableMap(frozenKids);
+        this.finaleByRegion = Collections.unmodifiableMap(finReg);
     }
 
     public static ChronicleCatalog loadBundled() throws IOException {
@@ -217,9 +267,27 @@ public final class ChronicleCatalog {
     public List<RegionInfo> regions() { return regions; }
     public RegionInfo region(String id) { return regionById.get(id); }
     public List<Entry> entries() { return entries; }
+    public List<Entry> mainPathEntries() { return mainPathEntries; }
     public Entry entry(String id) { return entryById.get(id); }
+    public Entry finaleForRegion(String regionId) { return finaleByRegion.get(regionId); }
     public int indexOf(String id) { return indexById.getOrDefault(id, -1); }
     public List<Entry> entriesForRegion(String regionId) { return entriesByRegion.getOrDefault(regionId, List.of()); }
     public List<String> childrenOf(String id) { return childrenById.getOrDefault(id, List.of()); }
     public int size() { return entries.size(); }
+
+    public int mainStepNumber(String id) {
+        int idx = 0;
+        for (Entry e : mainPathEntries) {
+            idx++;
+            if (e.id().equals(id)) return idx;
+        }
+        return -1;
+    }
+
+    public Entry firstMainEntry(String regionId) {
+        for (Entry e : entriesForRegion(regionId)) {
+            if (e.isMainPath()) return e;
+        }
+        return null;
+    }
 }

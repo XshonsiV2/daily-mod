@@ -56,7 +56,7 @@ public final class ChallengeManager {
     private static final Pattern CHALLENGE_ID = Pattern.compile("[a-z0-9][a-z0-9_-]{0,63}");
     private static final Pattern ATLAS_ID = Pattern.compile("cv52_[a-f0-9]{16}");
     private static final Pattern CHRONICLE_ID = Pattern.compile("chr_[a-z0-9_]{3,64}");
-    private static final Pattern TITLE_ID = Pattern.compile("title_[a-z0-9_]{3,40}");
+    private static final Pattern TITLE_ID = Pattern.compile("(?:title|dist)_[a-z0-9_]{3,44}");
     private static final Set<String> DIFFICULTIES = Set.of("easy", "normal", "hard", "elite");
     private static final Set<String> ACTIONS = Set.of(
         "catch", "defeat", "evolve", "breed", "trade", "fish", "mine", "craft", "explore", "heal", "battle",
@@ -664,6 +664,9 @@ public final class ChallengeManager {
         } else {
             state.atlas.normalize();
         }
+        if (this.atlas.chronicles() != null) {
+            changed |= this.atlas.chronicles().migrateIfNeeded(state.atlas.chronicles);
+        }
         if (state.dailyProgress == null) {
             state.dailyProgress = new HashMap<String, Integer>();
         }
@@ -1131,6 +1134,50 @@ public final class ChallengeManager {
         runAtlasEvent(player, state -> this.atlas.onTrainerVictory(player, state.atlas));
     }
 
+    void recordAtlasRichBattleVictory(ServerPlayerEntity player, String defeatedSpecies, Set<String> types,
+                                      int opponentLevel, int playerActiveLevel, String finisherUuid,
+                                      String finishingMoveType, boolean superEffective, boolean switched,
+                                      boolean anyFainted, Set<String> participated, Set<String> fainted) {
+        runAtlasEvent(player, state -> this.atlas.onRichBattleVictory(player, state.atlas, defeatedSpecies, types,
+            opponentLevel, playerActiveLevel, finisherUuid, finishingMoveType, superEffective, switched,
+            anyFainted, participated, fainted));
+    }
+
+    void recordAtlasPlayerFaint(ServerPlayerEntity player, String faintedUuid) {
+        runAtlasEvent(player, state -> this.atlas.onPlayerFaint(player, state.atlas, faintedUuid));
+    }
+
+    void recordAtlasBattleDefeat(ServerPlayerEntity player) {
+        runAtlasEvent(player, state -> this.atlas.onBattleDefeat(player, state.atlas));
+    }
+
+    public boolean handleChronicleAction(ServerPlayerEntity player, String payload) {
+        if (player == null || payload == null || this.server == null || !this.server.isOnThread()
+                || !this.atlas.isLoaded() || this.atlas.chronicles() == null) {
+            return false;
+        }
+        String[] parts = payload.split(":", 3);
+        if (parts.length < 2) return false;
+        String cid = parts[0];
+        String action = parts[1];
+        String arg = parts.length >= 3 ? parts[2] : "";
+        if (!cid.isEmpty() && !CHRONICLE_ID.matcher(cid).matches()) return false;
+        if (!action.matches("[a-z0-9_]{2,28}")) return false;
+        if (arg.length() > 64) return false;
+        if (this.reconcile(player)) this.saveProgress();
+        PlayerState state = this.players.get(player.getUuid());
+        if (state == null) return false;
+        state.atlas.normalize();
+        var party = CobblemonBridge.readChronicleParty(player);
+        var res = this.atlas.chronicles().handleAction(state.atlas.chronicles, cid, action, arg, party);
+        if (res.changed()) {
+            this.dirty = true;
+            this.saveProgress();
+            this.sync(player);
+        }
+        return res.ok();
+    }
+
     public boolean claimChronicle(ServerPlayerEntity player, String chronicleId) {
         if (player == null || chronicleId == null || this.server == null || !this.server.isOnThread()
                 || !this.atlas.isLoaded() || this.atlas.chronicles() == null) {
@@ -1443,6 +1490,8 @@ public final class ChallengeManager {
         } else if (request.startsWith("chronicle:title:")) {
             String tid = request.substring("chronicle:title:".length());
             if (TITLE_ID.matcher(tid).matches()) this.selectChronicleTitle(player, tid);
+        } else if (request.startsWith("chronicle:action:")) {
+            this.handleChronicleAction(player, request.substring("chronicle:action:".length()));
         } else if (request.startsWith("echoes:")) {
             this.handleEchoesRequest(player, request.substring("echoes:".length()));
         }
