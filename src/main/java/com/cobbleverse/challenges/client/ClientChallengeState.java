@@ -85,7 +85,16 @@ final class ClientChallengeState {
     }
 
     static void requestChronicleTitle(String titleId) {
-        if (titleId != null && titleId.matches("title_[a-z0-9_]{3,40}")) sendRequest("chronicle:title:" + titleId);
+        if (titleId != null && titleId.matches("(?:title|dist)_[a-z0-9_]{3,44}")) sendRequest("chronicle:title:" + titleId);
+    }
+
+    static void requestChronicleAction(String chronicleId, String action, String arg) {
+        if (action == null || !action.matches("[a-z0-9_]{2,28}")) return;
+        String cid = chronicleId == null ? "" : chronicleId;
+        if (!cid.isEmpty() && !cid.matches("chr_[a-z0-9_]{3,64}")) return;
+        String safeArg = arg == null ? "" : arg;
+        String payload = safeArg.isEmpty() ? (cid + ":" + action) : (cid + ":" + action + ":" + safeArg);
+        if (payload.length() <= 110) sendRequest("chronicle:action:" + payload);
     }
 
     static void requestEchoes(String subcommand) {

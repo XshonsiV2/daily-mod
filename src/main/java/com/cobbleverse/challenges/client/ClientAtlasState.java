@@ -63,10 +63,14 @@ final class ClientAtlasState {
         Set<String> badges,
         Set<String> trophies,
         Set<String> titles,
-        String selectedTitle
+        String selectedTitle,
+        Set<String> distinctions,
+        String pinnedChronicleId,
+        Map<String, ChronicleManager.TrialView> activeTrials
     ) {
         static final ChronicleClientData EMPTY = new ChronicleClientData(
-            Set.of(), Set.of(), Set.of(), Map.of(), Map.of(), Map.of(), Set.of(), Set.of(), Set.of(), "");
+            Set.of(), Set.of(), Set.of(), Map.of(), Map.of(), Map.of(), Set.of(), Set.of(), Set.of(), "",
+            Set.of(), "", Map.of());
     }
 
     private final boolean loaded;
@@ -322,9 +326,21 @@ final class ClientAtlasState {
         Set<String> trophies = readStringSet(obj, "trophies");
         Set<String> titles = readStringSet(obj, "titles");
         String selTitle = string(obj, "selectedTitle");
+        Set<String> distinctions = readStringSet(obj, "distinctions");
+        String pinnedId = string(obj, "pinnedChronicleId");
+        Map<String, ChronicleManager.TrialView> trials = new LinkedHashMap<>();
+        if (obj.has("activeTrials") && obj.get("activeTrials").isJsonObject()) {
+            for (var e : obj.getAsJsonObject("activeTrials").entrySet()) {
+                try {
+                    ChronicleManager.TrialView tv = ECHOES_GSON.fromJson(e.getValue(), ChronicleManager.TrialView.class);
+                    if (tv != null) trials.put(e.getKey(), tv);
+                } catch (RuntimeException ignored) {}
+            }
+        }
         return new ChronicleClientData(Set.copyOf(comp), Set.copyOf(claim), Set.copyOf(unlk),
             Map.copyOf(sIdx), Map.copyOf(sProg), Collections.unmodifiableMap(hist),
-            Set.copyOf(badges), Set.copyOf(trophies), Set.copyOf(titles), selTitle);
+            Set.copyOf(badges), Set.copyOf(trophies), Set.copyOf(titles), selTitle,
+            Set.copyOf(distinctions), pinnedId, Map.copyOf(trials));
     }
 
     private static byte[] decodeRaw(String s) {
@@ -351,6 +367,27 @@ final class ClientAtlasState {
     boolean isChronicleReady(String id) { return isChronicleCompleted(id) && !isChronicleClaimed(id); }
     int chronicleStageIndex(String id) { return chronicles.stageIndex().getOrDefault(id, 0); }
     int chronicleStageProgress(String id) { return chronicles.stageProgress().getOrDefault(id, 0); }
+    boolean hasChronicleDistinction(String id) { return id != null && chronicles.distinctions().contains(id); }
+    String pinnedChronicleId() { return chronicles.pinnedChronicleId(); }
+    ChronicleManager.TrialView chronicleTrial(String id) { return chronicles.activeTrials().get(id); }
+
+    int chronicleMainCompletedCount() {
+        ChronicleCatalog ccat = chroniclesCatalog();
+        if (ccat == null) return 0;
+        int n = 0;
+        for (ChronicleCatalog.Entry e : ccat.mainPathEntries()) {
+            if (isChronicleCompleted(e.id())) n++;
+        }
+        return n;
+    }
+
+    String chronicleBlockingRequirement(ChronicleCatalog.Entry e) {
+        if (e == null || isChronicleUnlocked(e.id())) return "";
+        for (String req : e.safeRequires()) {
+            if (!isChronicleCompleted(req)) return req;
+        }
+        return "";
+    }
 
     private static String string(JsonObject obj, String key) {
         JsonElement e = obj.get(key);

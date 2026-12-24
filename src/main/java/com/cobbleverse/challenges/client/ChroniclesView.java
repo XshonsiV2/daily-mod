@@ -80,9 +80,12 @@ final class ChroniclesView {
     private List<Entry> cachedFiltered = List.of();
     private String cachedFilterKey = "";
 
-    // Clickable archive title hits populated cleanly during render
+    // Clickable archive title hits & finale interactive hits populated cleanly during render
     private final List<TitleHit> archiveTitleHits = new ArrayList<>();
+    private final List<ActionHit> detailActionHits = new ArrayList<>();
+    private final Map<String, Integer> sinnohTypeCursor = new HashMap<>();
     private record TitleHit(Rect rect, String titleId) {}
+    private record ActionHit(Rect rect, String chronicleId, String action, String arg) {}
 
     interface Callback {
         void openCodexQuest(String codexId);
@@ -278,7 +281,7 @@ final class ChroniclesView {
                 shortLabel, (c, ax, ay, asz) -> drawChronicleMedallionArt(c, e, visible, ax, ay, asz, host), reducedMotion);
         }
 
-        // 3. Optional floating Search overlay at top of map when toggled
+        // 3. Optional floating Search overlay OR locked-region banner at top of map
         if (showMapSearch) {
             Rect sb = overlaySearchRect(mc);
             plate(ctx, sb.left(), sb.top(), sb.right(), sb.bottom(), searchFocused ? AQUA : HEADER_LINE, 0xEE153542);
@@ -287,6 +290,17 @@ final class ChroniclesView {
             ctx.drawText(font, trim(font, txt, sb.width() - 18), sb.left() + 5, sb.top() + 4,
                 searchQuery.isEmpty() ? DISPLAY_MUTED : WHITE, false);
             if (!searchQuery.isEmpty()) ctx.drawText(font, "×", sb.right() - 10, sb.top() + 4, AQUA, false);
+        } else {
+            Entry firstMain = cat.firstMainEntry(reg.id());
+            if (firstMain != null && !atlas.isChronicleUnlocked(firstMain.id())) {
+                String blockId = atlas.chronicleBlockingRequirement(firstMain);
+                Entry blocker = blockId.isEmpty() ? null : cat.entry(blockId);
+                String blockTitle = blocker == null ? blockId : blocker.text(es).title();
+                Rect banner = new Rect(mc.left() + 6, mc.top() + 5, mc.right() - 6, mc.top() + 21);
+                plate(ctx, banner.left(), banner.top(), banner.right(), banner.bottom(), MILESTONE_GOLD, 0xEE183C45);
+                String msg = translate("chronicle_region_locked", blockTitle);
+                ctx.drawText(font, trim(font, msg, banner.width() - 10), banner.left() + 5, banner.top() + 4, MILESTONE_GOLD_BACKGROUND, false);
+            }
         }
 
         // 4. Floating on-map controls [+][-] bottom-left + [⊞][◎][↺][M] bottom-right + optional Minimap
@@ -424,41 +438,67 @@ final class ChroniclesView {
             if (!vis) {
                 curY = drawCenteredWrapped(ctx, font, translate("chronicle_secret_hint"), padX, curY, innerW, DISPLAY_MUTED);
             } else {
-                // Category & Difficulty
-                String catLine = reg.displayName(es) + " · " + "★".repeat(Math.max(1, Math.min(5, e.difficulty())));
+                // Category, Main-Path Step Number & Difficulty
+                int stepNum = cat.mainStepNumber(e.id());
+                String stepTag = stepNum > 0 ? ("#" + stepNum + "/130 · ") : (es ? "Secreto · " : "Secret · ");
+                String catLine = stepTag + reg.displayName(es) + " · " + "★".repeat(Math.max(1, Math.min(5, e.difficulty())));
                 curY = drawCenteredWrapped(ctx, font, catLine, padX, curY, innerW, AQUA);
                 curY += 2;
 
                 // Stage Progress Bar
                 int stages = Math.max(1, e.safeStages().size());
-                int done = comp ? stages : atlas.chronicleStageIndex(e.id());
+                var trial = atlas.chronicleTrial(e.id());
+                boolean retryingOpt = comp && trial != null && trial.optionalRetryMode();
+                int done = (comp && !retryingOpt) ? stages : atlas.chronicleStageIndex(e.id());
                 ctx.fill(padX, curY, padX + innerW, curY + 5, OUTLINE);
                 ctx.fill(padX + 1, curY + 1, padX + 1 + ((innerW - 2) * done / stages), curY + 4,
-                    clm ? COMPLETE_BACKGROUND : ready ? MILESTONE_GOLD_BACKGROUND : AQUA);
+                    clm && !retryingOpt ? COMPLETE_BACKGROUND : ready || retryingOpt ? MILESTONE_GOLD_BACKGROUND : AQUA);
                 curY += 8;
-                String progTxt = translate("chronicle_stages_label", done, stages);
-                ctx.drawText(font, trim(font, progTxt, innerW), padX, curY, DISPLAY_MUTED, false);
+                String progTxt = retryingOpt ? translate("chronicle_retry_active")
+                    : translate("chronicle_stages_label", done, stages);
+                ctx.drawText(font, trim(font, progTxt, innerW), padX, curY, retryingOpt ? MILESTONE_GOLD_BACKGROUND : DISPLAY_MUTED, false);
                 curY += 11;
 
-                // Prerequisites if locked
+                // Blocking requirement if locked
                 if (!unlk && !e.safeRequires().isEmpty()) {
-                    ctx.drawText(font, translate("atlas135_requirement"), padX, curY, AQUA, false);
+                    ctx.drawText(font, translate("atlas135_requirement"), padX, curY, MILESTONE_GOLD_BACKGROUND, false);
                     curY += 10;
                     for (String reqId : e.safeRequires()) {
                         Entry req = cat.entry(reqId);
                         String rName = req == null ? reqId : (atlas.isChronicleVisible(req) ? req.text(es).title() : "???");
                         boolean rDone = atlas.isChronicleCompleted(reqId);
-                        curY = drawLeftWrapped(ctx, font, (rDone ? "✓ " : "• ") + rName, padX, curY, innerW,
+                        curY = drawLeftWrapped(ctx, font, (rDone ? "✓ " : "✖ ") + rName, padX, curY, innerW,
                             rDone ? COMPLETE_BACKGROUND : WHITE);
                     }
                     curY += 3;
                 }
 
-                // Objective / Next action
+                // Active Stage Objective / Next concrete action
                 var txt = e.text(es);
-                String guidance = comp ? txt.epilogue() : txt.nextAction();
+                String guidance;
+                if (comp && !retryingOpt) {
+                    guidance = txt.epilogue();
+                } else {
+                    int sIdx = Math.min(done, stages - 1);
+                    Stage curSt = e.safeStages().get(sIdx);
+                    String lbl = curSt.label(es);
+                    int sProg = atlas.chronicleStageProgress(e.id());
+                    guidance = (lbl.isBlank() ? txt.nextAction() : lbl) + " (" + sProg + "/" + curSt.safeCount() + ")";
+                }
+                ctx.drawText(font, translate("chronicle_next_action"), padX, curY, AQUA, false);
+                curY += 10;
                 curY = drawLeftWrapped(ctx, font, guidance, padX, curY, innerW, WHITE);
                 curY += 3;
+
+                // Finale cosmetic distinction preview
+                if (e.isFinale() && e.finale() != null) {
+                    boolean hasDist = atlas.hasChronicleDistinction(e.finale().distinctionId());
+                    String dLine = translate(hasDist ? "chronicle_distinction_earned" : "chronicle_distinction_locked",
+                        e.finale().distinctionName(es));
+                    curY = drawLeftWrapped(ctx, font, dLine, padX, curY, innerW,
+                        hasDist ? MILESTONE_GOLD_BACKGROUND : DISPLAY_MUTED);
+                    curY += 3;
+                }
 
                 // Narrative story
                 curY = drawLeftWrapped(ctx, font, txt.story(), padX, curY, innerW, DISPLAY_MUTED);
@@ -578,10 +618,18 @@ final class ChroniclesView {
         boolean clm = atlas.isChronicleClaimed(e.id());
         boolean ready = atlas.isChronicleReady(e.id());
 
+        detailActionHits.clear();
         Rect back = new Rect(area.left(), area.top(), area.left() + 52, area.top() + 17);
         drawTealActionBtn(ctx, font, back, "‹ " + translate("back"), true, false, mouseX, mouseY);
+        boolean isPinned = e.id().equals(atlas.pinnedChronicleId());
+        Rect pinBtn = new Rect(area.right() - 74, area.top(), area.right(), area.top() + 17);
+        if (vis) {
+            drawTealActionBtn(ctx, font, pinBtn, isPinned ? translate("chronicle_unpin") : translate("chronicle_pin"),
+                true, isPinned, mouseX, mouseY);
+            detailActionHits.add(new ActionHit(pinBtn, e.id(), "pin", ""));
+        }
         String heading = vis ? e.text(es).title() : "???";
-        ctx.drawText(font, trim(font, heading, area.width() - 60), area.left() + 58, area.top() + 5, AQUA, false);
+        ctx.drawText(font, trim(font, heading, Math.max(40, area.width() - 138)), area.left() + 58, area.top() + 5, AQUA, false);
 
         Rect body = new Rect(area.left(), area.top() + 20, area.right(), area.bottom() - 24);
         plate(ctx, body.left(), body.top(), body.right(), body.bottom(), OUTLINE, CARD);
@@ -590,6 +638,7 @@ final class ChroniclesView {
         int y = body.top() + 6 - detailScroll;
         int left = body.left() + 8;
         int right = body.right() - 8;
+        int bodyW = Math.max(80, right - left);
 
         String scenePath = resolveScenePath(e, atlas);
         int artSz = 68;
@@ -612,23 +661,55 @@ final class ChroniclesView {
             ctx.drawText(font, trim(font, translate("chronicle_secret_hint"), infoW), infoX, y + 20, CARD_MUTED, false);
         } else {
             var txt = e.text(es);
-            String catBadge = e.category().toUpperCase(Locale.ROOT) + " · " + "★".repeat(Math.max(1, Math.min(5, e.difficulty())));
+            int stepNo = cat.mainStepNumber(e.id());
+            String stepTag = stepNo > 0 ? ("#" + stepNo + "/130 · ") : "";
+            String catBadge = stepTag + (e.isFinale() && e.finale() != null ? e.finale().theme(es) : e.category().toUpperCase(Locale.ROOT))
+                + " · " + "★".repeat(Math.max(1, Math.min(5, e.difficulty())));
             ctx.drawText(font, trim(font, catBadge, infoW), infoX, y + 2, GOLD_INK, false);
             int ty = y + 14;
             for (OrderedText line : font.wrapLines(Text.literal(txt.story()), infoW)) {
                 ctx.drawText(font, line, infoX, ty, CARD_TEXT, false);
                 ty += 10;
             }
-            ty += 4;
-            ctx.drawText(font, translate("chronicle_clue_label"), infoX, ty, CLAIM_BUTTON, false);
-            ty += 10;
-            for (OrderedText line : font.wrapLines(Text.literal(txt.clue()), infoW)) {
-                ctx.drawText(font, line, infoX, ty, CARD_MUTED, false);
-                ty += 10;
+            if (!atlas.isChronicleUnlocked(e.id())) {
+                String blockId = atlas.chronicleBlockingRequirement(e);
+                Entry blocker = blockId.isEmpty() ? null : cat.entry(blockId);
+                String bName = blocker == null ? blockId : blocker.text(es).title();
+                ty += 3;
+                for (OrderedText line : font.wrapLines(Text.literal(translate("chronicle_blocking_req", bName)), infoW)) {
+                    ctx.drawText(font, line, infoX, ty, GOLD_INK, false);
+                    ty += 10;
+                }
             }
             y = Math.max(y + artSz + 10, ty + 6);
 
-            int curStage = comp ? e.safeStages().size() : atlas.chronicleStageIndex(e.id());
+            // Finale pre-start briefing: what counts, fail rule, optional trial & cosmetic distinction
+            var trial = atlas.chronicleTrial(e.id());
+            boolean retryingOpt = comp && trial != null && trial.optionalRetryMode();
+            if (e.isFinale() && e.finale() != null) {
+                var fin = e.finale();
+                ctx.drawText(font, translate("chronicle_finale_rules"), left, y, CLAIM_BUTTON, false);
+                y += 11;
+                y = drawLeftWrapped(ctx, font, fin.rules(es), left + 4, y, bodyW - 4, CARD_TEXT);
+                y = drawLeftWrapped(ctx, font, fin.failRule(es), left + 4, y, bodyW - 4, GOLD_INK);
+                y += 3;
+
+                boolean hasDist = atlas.hasChronicleDistinction(fin.distinctionId());
+                plate(ctx, left, y, right, y + 28, hasDist ? MILESTONE_GOLD : OUTLINE, HEADER);
+                drawChronicleTex(ctx, fin.distinctionIcon(), left + 4, y + 4, 20);
+                ctx.drawText(font, trim(font, translate(hasDist ? "chronicle_distinction_earned" : "chronicle_distinction_locked",
+                    fin.distinctionName(es)), bodyW - 30), left + 28, y + 4, hasDist ? MILESTONE_GOLD_BACKGROUND : AQUA, false);
+                ctx.drawText(font, trim(font, fin.optional(es), bodyW - 30), left + 28, y + 15, WHITE, false);
+                y += 32;
+            } else {
+                ctx.drawText(font, translate("chronicle_clue_label"), left, y, CLAIM_BUTTON, false);
+                y += 10;
+                y = drawLeftWrapped(ctx, font, txt.clue(), left + 4, y, bodyW - 4, CARD_MUTED);
+                y += 4;
+            }
+
+            // Human-readable stages list
+            int curStage = (comp && !retryingOpt) ? e.safeStages().size() : atlas.chronicleStageIndex(e.id());
             int curProg = atlas.chronicleStageProgress(e.id());
             ctx.drawText(font, translate("chronicle_stages_label", curStage, e.safeStages().size()), left, y, CLAIM_BUTTON, false);
             y += 12;
@@ -638,28 +719,34 @@ final class ChroniclesView {
                 String mark = stDone ? "✓ " : (i == curStage ? "▶ " : "• ");
                 String progStr = stDone ? (st.safeCount() + "/" + st.safeCount())
                     : (i == curStage ? (curProg + "/" + st.safeCount()) : ("0/" + st.safeCount()));
-                String desc = mark + st.kind() + " (" + st.target() + ") [" + progStr + "]";
-                ctx.drawText(font, trim(font, desc, right - left), left + 4, y, stDone ? COMPLETE : CARD_TEXT, false);
-                y += 11;
+                String lbl = st.label(es);
+                String desc = mark + (lbl.isBlank() ? (st.kind() + " (" + st.target() + ")") : lbl) + " [" + progStr + "]";
+                y = drawLeftWrapped(ctx, font, desc, left + 4, y, bodyW - 4, stDone ? COMPLETE : CARD_TEXT);
+                y += 2;
             }
 
-            if (comp) {
+            // Interactive Finale controls (party lock, Sinnoh move validation, Kalos dual picker, Paldea clues/deduction, optional retry)
+            if (e.isFinale() && e.finale() != null && atlas.isChronicleUnlocked(e.id())) {
+                y = renderFinaleControls(ctx, font, e, trial, curStage, comp, retryingOpt, left, y, bodyW, body, mouseX, mouseY, es, atlas);
+            }
+
+            if (comp && !retryingOpt) {
                 y += 4;
                 ctx.drawText(font, translate("chronicle_epilogue_label"), left, y, COMPLETE, false);
                 y += 11;
-                for (OrderedText line : font.wrapLines(Text.literal(txt.epilogue()), right - left)) {
-                    ctx.drawText(font, line, left + 4, y, CARD_TEXT, false);
-                    y += 10;
-                }
+                y = drawLeftWrapped(ctx, font, txt.epilogue(), left + 4, y, bodyW - 4, CARD_TEXT);
             }
 
             y += 6;
             if (e.reward() != null) {
                 String rew = translate("chronicle_reward_label", host.money().format(e.reward().cobbleDollars()));
-                ctx.drawText(font, trim(font, rew, right - left), left, y, GOLD_INK, false);
+                ctx.drawText(font, trim(font, rew, bodyW), left, y, GOLD_INK, false);
                 y += 12;
             }
         }
+        int detailContentH = (y + detailScroll) - body.top() + 8;
+        int maxDet = Math.max(0, detailContentH - body.height());
+        detailScroll = Math.max(0, Math.min(maxDet, detailScroll));
         ctx.disableScissor();
 
         Rect footer = new Rect(area.left(), area.bottom() - 21, area.right(), area.bottom());
@@ -675,6 +762,152 @@ final class ChroniclesView {
             Rect linkBtn = new Rect(footer.left() + footer.width() / 2 + 2, footer.top(), footer.right(), footer.bottom());
             drawTealActionBtn(ctx, font, linkBtn, translate("chronicle_open_codex_link"), true, true, mouseX, mouseY);
         }
+    }
+
+    private int renderFinaleControls(DrawContext ctx, TextRenderer font, Entry e, ChronicleManager.TrialView trial,
+                                     int curStage, boolean comp, boolean retryingOpt, int left, int y, int bodyW,
+                                     Rect clip, int mouseX, int mouseY, boolean es, ClientAtlasState atlas) {
+        var fin = e.finale();
+        String tid = fin.trialId();
+        y += 4;
+        if (trial != null && trial.feedbackCode() != null && !trial.feedbackCode().isBlank()) {
+            String fbKey = "chronicle_fb_" + trial.feedbackCode();
+            String fb = translate(fbKey);
+            y = drawLeftWrapped(ctx, font, "• " + (fb.equals(fbKey) ? trial.feedbackCode() : fb), left + 4, y, bodyW - 4, GOLD_INK);
+            y += 2;
+        }
+        // Post-completion optional retry button (grants cosmetic distinction ONLY, never double-pays!)
+        if (comp && !retryingOpt && !atlas.hasChronicleDistinction(fin.distinctionId())) {
+            Rect rBtn = new Rect(left, y, left + Math.min(180, bodyW), y + 18);
+            drawGoldenActionBtn(ctx, font, rBtn, null, "↻ " + translate("chronicle_retry_optional"), rBtn.contains(mouseX, mouseY));
+            if (rBtn.bottom() > clip.top() && rBtn.top() < clip.bottom()) {
+                detailActionHits.add(new ActionHit(rBtn, e.id(), "retry_optional", ""));
+            }
+            return y + 22;
+        }
+        if (comp && !retryingOpt) return y;
+
+        // Team / Pair lock button for team-based finales
+        boolean needsLock = ("kanto".equals(tid) && curStage == 0)
+            || ("hoenn".equals(tid) && curStage == 0)
+            || ("unova".equals(tid) && curStage == 0)
+            || ("alola".equals(tid) && curStage == 1)
+            || ("galar".equals(tid) && curStage == 0)
+            || ("paradox".equals(tid) && curStage == 0);
+        if (needsLock) {
+            Rect lBtn = new Rect(left, y, left + Math.min(168, bodyW), y + 18);
+            drawTealActionBtn(ctx, font, lBtn, translate("chronicle_lock_team"), true, true, mouseX, mouseY);
+            if (lBtn.bottom() > clip.top() && lBtn.top() < clip.bottom()) {
+                detailActionHits.add(new ActionHit(lBtn, e.id(), "lock_team", ""));
+            }
+            y += 22;
+        }
+
+        // Sinnoh Stage 2: Move-type effectiveness validator per recorded habitat
+        if ("sinnoh".equals(tid) && curStage == 1 && trial != null && !trial.slotRecords().isEmpty()) {
+            for (String slot : List.of("river", "cave", "mountain")) {
+                String sp = trial.slotRecords().get(slot);
+                if (sp == null) continue;
+                String validated = trial.selections().getOrDefault(slot, "");
+                List<String> defTypes = trial.recordedTypes().getOrDefault(sp, List.of());
+                String rowLabel = slot.toUpperCase(Locale.ROOT) + ": " + shortSpecies(sp) + " (" + String.join("/", defTypes) + ")";
+                if (!validated.isEmpty()) {
+                    ctx.drawText(font, trim(font, "✓ " + rowLabel + " ← " + validated, bodyW), left + 4, y, COMPLETE, false);
+                    y += 12;
+                } else {
+                    int cursor = sinnohTypeCursor.getOrDefault(slot, 0);
+                    String pickedType = com.cobbleverse.challenges.atlas134.TypeChart.ALL_TYPES.get(
+                        Math.floorMod(cursor, com.cobbleverse.challenges.atlas134.TypeChart.ALL_TYPES.size()));
+                    ctx.drawText(font, trim(font, rowLabel, bodyW), left + 4, y, CARD_TEXT, false);
+                    y += 10;
+                    Rect cyc = new Rect(left + 4, y, left + 92, y + 16);
+                    Rect val = new Rect(left + 96, y, left + 164, y + 16);
+                    drawTealActionBtn(ctx, font, cyc, "< " + pickedType + " >", true, false, mouseX, mouseY);
+                    drawGoldenActionBtn(ctx, font, val, null, es ? "Validar" : "Validate", val.contains(mouseX, mouseY));
+                    if (cyc.bottom() > clip.top() && cyc.top() < clip.bottom()) {
+                        detailActionHits.add(new ActionHit(cyc, e.id(), "_cycle_sinnoh_type", slot));
+                        detailActionHits.add(new ActionHit(val, e.id(), "pick_move_type", slot + ":" + pickedType));
+                    }
+                    y += 20;
+                }
+            }
+        }
+
+        // Kalos Stage 2: Dual-type species picker (choose 3 species summing 6 unique types)
+        if ("kalos".equals(tid) && curStage == 1 && trial != null && !trial.recordedTypes().isEmpty()) {
+            int bx = left + 4;
+            for (var en : trial.recordedTypes().entrySet()) {
+                String sp = en.getKey();
+                boolean sel = trial.selections().containsKey(sp);
+                String lbl = (sel ? "★ " : "") + shortSpecies(sp) + " [" + String.join("/", en.getValue()) + "]";
+                int bw = Math.min(bodyW - 8, Math.max(76, font.getWidth(lbl) + 12));
+                if (bx + bw > left + bodyW) { bx = left + 4; y += 19; }
+                Rect btn = new Rect(bx, y, bx + bw, y + 16);
+                drawTealActionBtn(ctx, font, btn, trim(font, lbl, bw - 6), true, sel, mouseX, mouseY);
+                if (btn.bottom() > clip.top() && btn.top() < clip.bottom()) {
+                    detailActionHits.add(new ActionHit(btn, e.id(), "toggle_dual", sp));
+                }
+                bx += bw + 4;
+            }
+            y += 21;
+        }
+
+        // Paldea Stage 1: Confirm clues; Stage 3: Deduce target among the 4 logged species
+        if ("paldea".equals(tid) && curStage == 0) {
+            String clues = es
+                ? "A: Planta/Bicho (bosque·día) · B: Hielo/Agua (nieve/río·noche) · C: Tierra/Roca (cueva/árido·día) · D: Fuego/Siniestro (montaña/árido·noche)"
+                : "A: Grass/Bug (forest·day) · B: Ice/Water (snow/river·night) · C: Ground/Rock (cave/arid·day) · D: Fire/Dark (mountain/arid·night)";
+            y = drawLeftWrapped(ctx, font, clues, left + 4, y, bodyW - 4, CARD_MUTED);
+            y += 3;
+            Rect cBtn = new Rect(left, y, left + Math.min(156, bodyW), y + 18);
+            drawTealActionBtn(ctx, font, cBtn, translate("chronicle_confirm_clues"), true, true, mouseX, mouseY);
+            if (cBtn.bottom() > clip.top() && cBtn.top() < clip.bottom()) {
+                detailActionHits.add(new ActionHit(cBtn, e.id(), "confirm_clues", ""));
+            }
+            y += 22;
+        } else if ("paldea".equals(tid) && curStage == 2 && trial != null && !trial.slotRecords().isEmpty()) {
+            String deduced = trial.selections().getOrDefault("deduced", "");
+            if (deduced.isEmpty()) {
+                String clue5 = es
+                    ? "Pista 5: elige la especie registrada con tipo doble prioritario (o pista fría nocturna B)."
+                    : "Clue 5: pick the logged species with priority dual-typing (or cold night clue B).";
+                if (trial.usedExtraHint() && trial.deductionTargetHint() != null && !trial.deductionTargetHint().isEmpty()) {
+                    clue5 += " [" + trial.deductionTargetHint() + "]";
+                }
+                y = drawLeftWrapped(ctx, font, clue5, left + 4, y, bodyW - 4, GOLD_INK);
+                y += 3;
+                int bx = left + 4;
+                for (var en : trial.slotRecords().entrySet()) {
+                    String sp = en.getValue();
+                    int bw = Math.min(bodyW - 8, Math.max(70, font.getWidth(shortSpecies(sp)) + 16));
+                    if (bx + bw > left + bodyW) { bx = left + 4; y += 19; }
+                    Rect dBtn = new Rect(bx, y, bx + bw, y + 16);
+                    drawTealActionBtn(ctx, font, dBtn, shortSpecies(sp), true, false, mouseX, mouseY);
+                    if (dBtn.bottom() > clip.top() && dBtn.top() < clip.bottom()) {
+                        detailActionHits.add(new ActionHit(dBtn, e.id(), "deduce", sp));
+                    }
+                    bx += bw + 4;
+                }
+                y += 21;
+            }
+        }
+
+        // Optional hint button for Sinnoh / Paldea (explicitly notes voiding optional trial)
+        if (("sinnoh".equals(tid) || "paldea".equals(tid)) && curStage >= 1 && (trial == null || !trial.usedExtraHint())) {
+            Rect hBtn = new Rect(left, y, left + Math.min(200, bodyW), y + 16);
+            drawTealActionBtn(ctx, font, hBtn, translate("chronicle_reveal_hint"), true, false, mouseX, mouseY);
+            if (hBtn.bottom() > clip.top() && hBtn.top() < clip.bottom()) {
+                detailActionHits.add(new ActionHit(hBtn, e.id(), "reveal_hint", ""));
+            }
+            y += 20;
+        }
+        return y;
+    }
+
+    private static String shortSpecies(String speciesId) {
+        if (speciesId == null) return "";
+        int idx = speciesId.indexOf(':');
+        return idx >= 0 ? speciesId.substring(idx + 1) : speciesId;
     }
 
     private static String resolveScenePath(Entry e, ClientAtlasState atlas) {
@@ -821,6 +1054,26 @@ final class ChroniclesView {
         }
         y += 38;
 
+        // 4b. 1.4.1 Regional Finale Cosmetic Distinctions Shelf (10 unique 32x32 emblems!)
+        ctx.drawText(font, translate("chronicle_distinctions_heading"), x, y, MILESTONE_GOLD_BACKGROUND, false);
+        y += 12;
+        plate(ctx, x, y, x + w, y + 36, MILESTONE_GOLD, HEADER);
+        int distSpan = Math.max(20, (w - 8) / Math.max(1, regions.size()));
+        for (int i = 0; i < regions.size(); i++) {
+            Entry fin = cat.finaleForRegion(regions.get(i).id());
+            if (fin == null || fin.finale() == null) continue;
+            int dx = x + 4 + i * distSpan + (distSpan - 24) / 2;
+            boolean earned = atlas.hasChronicleDistinction(fin.finale().distinctionId());
+            Rect dRect = new Rect(dx, y + 5, dx + 26, y + 31);
+            plate(ctx, dRect.left(), dRect.top(), dRect.right(), dRect.bottom(), earned ? MILESTONE_GOLD : OUTLINE, OUTLINE);
+            drawChronicleTex(ctx, fin.finale().distinctionIcon(), dx + 3, y + 8, 20);
+            if (!earned) ctx.fill(dx + 3, y + 8, dx + 23, y + 28, 0x99153542);
+            if (earned && "title".equals(fin.finale().distinctionKind())) {
+                archiveTitleHits.add(new TitleHit(dRect, fin.finale().distinctionId()));
+            }
+        }
+        y += 42;
+
         // 5. Completion History with Dates
         ctx.drawText(font, translate("chronicle_history_heading"), x, y, AQUA, false);
         y += 12;
@@ -866,6 +1119,17 @@ final class ChroniclesView {
             Entry e = cat.entry(detailId);
             Rect back = new Rect(mainArea.left(), mainArea.top(), mainArea.left() + 52, mainArea.top() + 17);
             if (back.contains(mx, my)) { detailId = null; host.playClick(); return true; }
+            for (ActionHit hit : detailActionHits) {
+                if (hit.rect.contains(mx, my)) {
+                    if ("_cycle_sinnoh_type".equals(hit.action)) {
+                        sinnohTypeCursor.merge(hit.arg, 1, Integer::sum);
+                    } else {
+                        ClientChallengeState.requestChronicleAction(hit.chronicleId, hit.action, hit.arg);
+                    }
+                    host.playClick();
+                    return true;
+                }
+            }
             if (e != null) {
                 Rect footer = new Rect(mainArea.left(), mainArea.bottom() - 21, mainArea.right(), mainArea.bottom());
                 boolean vis = host.atlas().isChronicleVisible(e);

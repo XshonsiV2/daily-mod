@@ -159,8 +159,76 @@ final class QuestHud {
             drawPinnedMission(context, client, sw, sh, width);
             return;
         }
-        // Fallback: track active 1.4.0 Expedition or pinned Echo/Mystery seamlessly
+        // Fallback 1: Pinned 1.4.1 Regional Chronicle (shows stage, progress, next action)
+        if (drawChronicleTracker(context, client, sw, sh, width)) {
+            return;
+        }
+        // Fallback 2: track active 1.4.0 Expedition or pinned Echo/Mystery seamlessly
         drawEchoesTracker(context, client, sw, sh, width);
+    }
+
+    private static boolean drawChronicleTracker(DrawContext context, MinecraftClient client, int sw, int sh, int width) {
+        ClientAtlasState atlas = ClientChallengeState.snapshot().atlas();
+        var cat = ClientAtlasState.chroniclesCatalog();
+        if (atlas == null || cat == null) return false;
+        String pinId = atlas.pinnedChronicleId();
+        if (pinId == null || pinId.isBlank()) return false;
+        var entry = cat.entry(pinId);
+        if (entry == null || !atlas.isChronicleVisible(entry)) return false;
+
+        String langCode = client.getLanguageManager().getLanguage();
+        boolean spanish = langCode != null && langCode.toLowerCase(Locale.ROOT).startsWith("es");
+        boolean ready = atlas.isChronicleReady(entry.id());
+        boolean comp = atlas.isChronicleCompleted(entry.id());
+        var trial = atlas.chronicleTrial(entry.id());
+        boolean retrying = comp && trial != null && trial.optionalRetryMode();
+        if (atlas.isChronicleClaimed(entry.id()) && !retrying) return false;
+
+        String title = entry.text(spanish).title();
+        String objective;
+        String counter;
+        float ratio;
+        int accent = AQUA;
+        if (ready && !retrying) {
+            objective = translate("pin_ready");
+            counter = "★";
+            ratio = 1f;
+            accent = MILESTONE_GOLD_BACKGROUND;
+        } else {
+            int idx = Math.min(atlas.chronicleStageIndex(entry.id()), Math.max(0, entry.safeStages().size() - 1));
+            var st = entry.safeStages().get(idx);
+            int prog = atlas.chronicleStageProgress(entry.id());
+            String lbl = st.label(spanish);
+            objective = lbl.isBlank() ? entry.text(spanish).nextAction() : lbl;
+            counter = (idx + 1) + "/" + entry.safeStages().size() + " · " + prog + "/" + st.safeCount();
+            ratio = (float) prog / Math.max(1, st.safeCount());
+            if (retrying) accent = MILESTONE_GOLD_BACKGROUND;
+        }
+
+        Identifier iconTex = Identifier.of("cobbleverse_challenges", "textures/gui/chronicles/" + entry.icon() + ".png");
+        var font = client.textRenderer;
+        List<OrderedText> lines = font.wrapLines(Text.literal(objective), width - 16);
+        int shownLines = Math.min(3, lines.size());
+        int height = 26 + 10 * shownLines;
+        int ox = originX(sw, width);
+        int oy = originY(sh, height);
+        int right = ox + width - 6;
+
+        context.fill(ox, oy, ox + width, oy + height, SHADOW);
+        context.fill(ox, oy, ox + 2, oy + height, accent);
+        context.drawTexture(iconTex, ox + 5, oy + 3, 14, 14, 0f, 0f, 16, 16, 16, 16);
+        String trimTitle = font.trimToWidth(title, Math.max(12, width - 34 - font.getWidth(counter)));
+        context.drawText(font, trimTitle, ox + 22, oy + 6, WHITE, false);
+        context.drawText(font, counter, right - font.getWidth(counter), oy + 6, accent, false);
+        int top = oy + 19;
+        for (int i = 0; i < shownLines; i++) {
+            context.drawText(font, lines.get(i), ox + 7, top, DISPLAY_MUTED, false);
+            top += 10;
+        }
+        context.fill(ox + 7, top + 1, right, top + 3, DISPLAY);
+        int fill = Math.round((right - (ox + 7)) * Math.max(0f, Math.min(1f, ratio)));
+        if (fill > 0) context.fill(ox + 7, top + 1, ox + 7 + fill, top + 3, accent);
+        return true;
     }
 
     private static int originX(int sw, int width) {
