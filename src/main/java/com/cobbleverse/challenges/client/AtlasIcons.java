@@ -472,6 +472,12 @@ final class AtlasIcons {
     boolean drawSized(DrawContext ctx, String quest, int x, int y, int size, boolean drawShinyCorner) {
         Entry e = byQuest.get(quest);
         if (e == null || size <= 0) return false;
+        if (size >= 18 && e.pokemon != null && !liveRenderDisabled) {
+            if (drawLive3DModel(ctx, e, x, y, size, 1, Math.max(8, size - 2), 0.0F, CodexGuide.portrait(300L, true))) {
+                if (drawShinyCorner && e.shiny) drawShinyEmblem(ctx, x + size - 6, y + 1);
+                return true;
+            }
+        }
         Identifier tex = pickBest2DTexture(e);
         if (tex != null) {
             ctx.drawTexture(tex, x, y, size, size, 0f, 0f, 16, 16, 16, 16);
@@ -603,7 +609,7 @@ final class AtlasIcons {
             // draws the model downward from the origin using PROFILE profileTranslation/scale!
             double topOffset = pad + Math.max(2.0, inner * 0.08);
             matrices.translate(x + size * 0.5, y + topOffset + pose.offsetY(), 50.0);
-            float scale = Math.max(12.0F, inner * 0.44F * pose.scale());
+            float scale = Math.max(5.0F, inner * 0.44F * pose.scale());
             Quaternionf rotation = new Quaternionf().rotationXYZ(
                 (float) Math.toRadians(13.0),
                 (float) Math.toRadians(35.0 + pose.yawDegrees()),

@@ -330,7 +330,7 @@ final class ChroniclesView {
             drawChronicleTex(ctx, "indicators/ind_secret", x + 2, y + 2, Math.max(8, sz - 4));
             return;
         }
-        if (e.linkedCodexId() != null && !e.linkedCodexId().isBlank() && host.icons().hasIndividualSpeciesSprite(e.linkedCodexId())) {
+        if (e.linkedCodexId() != null && !e.linkedCodexId().isBlank() && (host.icons().hasLive3DModel(e.linkedCodexId()) || host.icons().hasIndividualSpeciesSprite(e.linkedCodexId()))) {
             host.icons().drawSized(ctx, e.linkedCodexId(), x, y, sz, false);
             return;
         }
