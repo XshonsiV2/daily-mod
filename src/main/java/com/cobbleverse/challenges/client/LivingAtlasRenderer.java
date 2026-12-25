@@ -139,10 +139,10 @@ final class LivingAtlasRenderer {
             float normX = Math.max(0f, Math.min(1f, cam.panX / maxPanX));
             float normY = Math.max(0f, Math.min(1f, cam.panY / maxPanY));
 
-            float u = (MAP_TEX_W - cropW) * (0.25f + 0.50f * normX);
-            float v = (MAP_TEX_H - cropH) * (0.25f + 0.50f * normY);
+            int u = Math.round((MAP_TEX_W - cropW) * (0.25f + 0.50f * normX));
+            int v = Math.round((MAP_TEX_H - cropH) * (0.25f + 0.50f * normY));
             ctx.drawTexture(mapTex, innerX, innerY, innerW, innerH,
-                u, v, Math.round(cropW), Math.round(cropH), MAP_TEX_W, MAP_TEX_H);
+                (float) u, (float) v, Math.round(cropW), Math.round(cropH), MAP_TEX_W, MAP_TEX_H);
 
             // Soft atmospheric teal contrast film so aqua connections & medallions stay razor-sharp
             ctx.fill(innerX, innerY, innerX + innerW, innerY + innerH, 0x22153542);

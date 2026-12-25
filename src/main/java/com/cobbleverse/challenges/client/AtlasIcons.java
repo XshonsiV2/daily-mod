@@ -461,7 +461,7 @@ final class AtlasIcons {
     boolean drawSized(DrawContext ctx, String quest, int x, int y, int size, boolean drawShinyCorner) {
         Entry e = byQuest.get(quest);
         if (e == null || size <= 0) return false;
-        if (size >= 18 && e.pokemon != null) {
+        if (size >= 18 && e.sprite == null && e.pokemon != null) {
             if (drawLive3DModel(ctx, e, x, y, size, 1, Math.max(8, size - 2), 0.0F, CodexGuide.portrait(300L, true), false)) {
                 if (drawShinyCorner && e.shiny) drawShinyEmblem(ctx, x + size - 6, y + 1);
                 return true;
@@ -470,13 +470,13 @@ final class AtlasIcons {
         return draw2DSized(ctx, quest, x, y, size, drawShinyCorner);
     }
 
-    /** Draws only the crisp 2D asset (sprite/structure/item/fallback) without invoking 3D rendering. */
+    /** Draws only the crisp device-pixel-aligned 2D asset (sprite/structure/item/fallback) without invoking 3D rendering. */
     boolean draw2DSized(DrawContext ctx, String quest, int x, int y, int size, boolean drawShinyCorner) {
         Entry e = byQuest.get(quest);
         if (e == null || size <= 0) return false;
         Identifier tex = pickBest2DTexture(e);
         if (tex != null) {
-            ctx.drawTexture(tex, x, y, size, size, 0f, 0f, 16, 16, 16, 16);
+            drawPixelAligned(ctx, tex, x, y, size, size, 0.0F);
         } else if (!e.stack.isEmpty()) {
             if (size == 16) {
                 ctx.drawItemWithoutEntity(e.stack, x, y);
@@ -494,6 +494,38 @@ final class AtlasIcons {
         }
         if (drawShinyCorner && e.shiny) drawShinyEmblem(ctx, x + size - 6, y + 1);
         return true;
+    }
+
+    static int nativeTexSide(Identifier tex) {
+        if (tex == null) return 16;
+        String p = tex.getPath();
+        if (p.contains("/illustrations/")) return 128;
+        if (p.contains("/portraits/")) return 96;
+        if (p.contains("/species/") || p.contains("/structures/") || p.contains("/atlas/icons/")) return 64;
+        if (p.contains("/relics/")) return 48;
+        if (p.contains("/items/") || p.contains("/gates/") || p.contains("/badges/")
+            || p.contains("/awards/") || p.contains("/echoes/")) return 32;
+        return 16;
+    }
+
+    static void drawPixelAligned(DrawContext ctx, Identifier tex, int x, int y, int boxSize, int inner, float offsetY) {
+        int texSide = nativeTexSide(tex);
+        MinecraftClient mc = MinecraftClient.getInstance();
+        double scale = (mc != null && mc.getWindow() != null) ? mc.getWindow().getScaleFactor() : 1.0;
+        if (scale <= 0.0) scale = 1.0;
+        int pixels = AtlasPixelGrid.side(inner, scale, texSide);
+        double left = AtlasPixelGrid.origin(x, boxSize, scale, pixels, 0.0F);
+        double top = AtlasPixelGrid.origin(y, boxSize, scale, pixels, offsetY);
+        var matrices = ctx.getMatrices();
+        matrices.push();
+        try {
+            matrices.translate(left, top, 0.0);
+            float unit = (float) (1.0 / scale);
+            matrices.scale(unit, unit, 1.0F);
+            ctx.drawTexture(tex, 0, 0, pixels, pixels, 0f, 0f, texSide, texSide, texSide, texSide);
+        } finally {
+            matrices.pop();
+        }
     }
 
     private static Identifier pickBest2DTexture(Entry e) {
@@ -538,41 +570,26 @@ final class AtlasIcons {
 
         int pad = drawFrame ? 3 : 2;
         int inner = size - pad * 2;
-        boolean drawn = drawLive3DModel(ctx, e, x, y, size, pad, inner, delta, pose, true);
+        boolean drawn = (e.sprite == null) && drawLive3DModel(ctx, e, x, y, size, pad, inner, delta, pose, true);
 
-        // Use the same artwork as the selected map node.
+        // Use the same crisp pixel-aligned artwork as the selected map node.
         if (!drawn) {
             Identifier tex = pickBest2DTexture(e);
-            var matrices = ctx.getMatrices();
-            matrices.push();
-            try {
-                if (tex != null && tex.equals(e.sprite) && tex.getPath().contains("/species/")) {
-                    // Keep each texel the same width, even at GUI scale 3. A continuously
-                    // changing zoom would shimmer along the eyes, claws and flight feathers.
-                    double scale = MinecraftClient.getInstance().getWindow().getScaleFactor();
-                    int pixels = AtlasPixelGrid.side(inner, scale);
-                    double left = AtlasPixelGrid.origin(x, size, scale, pixels, 0);
-                    double top = AtlasPixelGrid.origin(y, size, scale, pixels, pose.offsetY());
-                    matrices.translate(left, top, 0);
-                    float unit = (float) (1.0 / scale);
-                    matrices.scale(unit, unit, 1.0F);
-                    ctx.drawTexture(tex, 0, 0, pixels, pixels, 0f, 0f, 64, 64, 64, 64);
-                    drawn = true;
-                } else {
+            if (tex != null) {
+                drawPixelAligned(ctx, tex, x, y, size, inner, pose.offsetY());
+                drawn = true;
+            } else if (!e.stack.isEmpty()) {
+                var matrices = ctx.getMatrices();
+                matrices.push();
+                try {
                     matrices.translate(x + size / 2.0, y + size / 2.0 + pose.offsetY(), 0.0);
-                    matrices.scale(pose.scale(), pose.scale(), 1.0F);
-                    if (tex != null) {
-                        ctx.drawTexture(tex, -inner / 2, -inner / 2, inner, inner, 0f, 0f, 16, 16, 16, 16);
-                        drawn = true;
-                    } else if (!e.stack.isEmpty()) {
-                        float scale = inner / 16.0F;
-                        matrices.scale(scale, scale, 1.0F);
-                        ctx.drawItemWithoutEntity(e.stack, -8, -8);
-                        drawn = true;
-                    }
+                    float scale = inner / 16.0F;
+                    matrices.scale(scale, scale, 1.0F);
+                    ctx.drawItemWithoutEntity(e.stack, -8, -8);
+                    drawn = true;
+                } finally {
+                    matrices.pop();
                 }
-            } finally {
-                matrices.pop();
             }
         }
         if (drawn && e.shiny) {
@@ -583,12 +600,13 @@ final class AtlasIcons {
 
     /**
      * Renders ONLY the live 3D Cobblemon model transparently over an existing 128x128 scene backdrop.
-     * Returns false when the species is unimplemented or has no registered poser, leaving the caller's scene intact.
+     * Never overrides an indexed 2D species sprite; returns false when a bundled sprite exists or
+     * when the species is unimplemented / has no registered poser.
      */
     boolean drawLive3DOverlay(DrawContext ctx, String quest, int x, int y, int size, float delta,
                               long elapsedMs, boolean reducedMotion) {
         Entry e = byQuest.get(quest);
-        if (e == null || e.pokemon == null || size < 16) return false;
+        if (e == null || e.sprite != null || e.pokemon == null || size < 16) return false;
         CodexGuide.Pose pose = CodexGuide.portrait(elapsedMs, reducedMotion);
         boolean drawn = drawLive3DModel(ctx, e, x, y, size, 2, size - 4, delta, pose, true);
         if (drawn && e.shiny) {

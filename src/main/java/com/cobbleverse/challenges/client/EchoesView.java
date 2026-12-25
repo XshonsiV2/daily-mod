@@ -76,7 +76,7 @@ final class EchoesView {
 
     private static void drawTex(DrawContext ctx, String relGuiPath, int x, int y, int size) {
         if (relGuiPath == null || relGuiPath.isBlank() || size <= 0) return;
-        ctx.drawTexture(tex(relGuiPath), x, y, size, size, 0f, 0f, 16, 16, 16, 16);
+        AtlasIcons.drawPixelAligned(ctx, tex(relGuiPath), x, y, size, size, 0.0F);
     }
 
     // -------------------------------------------------------------------------

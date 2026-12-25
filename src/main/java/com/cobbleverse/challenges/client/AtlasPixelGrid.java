@@ -1,12 +1,17 @@
 package com.cobbleverse.challenges.client;
 
-/** Device-pixel placement for the 64 px atlas specimens. */
+/** Device-pixel placement for square pixel-art atlas assets (16..128 px). */
 final class AtlasPixelGrid {
     private AtlasPixelGrid() {}
 
     static int side(int available, double scale) {
+        return side(available, scale, 64);
+    }
+
+    static int side(int available, double scale, int texSide) {
         int pixels = (int) Math.floor(available * scale);
-        int aligned = pixels / 64 * 64;
+        if (texSide <= 0 || pixels <= 0) return Math.max(1, pixels);
+        int aligned = (pixels / texSide) * texSide;
         // On small panels, filling the slot matters more than integer scaling.
         return aligned * 5 >= pixels * 4 ? aligned : pixels;
     }

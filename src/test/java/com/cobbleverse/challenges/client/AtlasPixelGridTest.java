@@ -2,6 +2,7 @@ package com.cobbleverse.challenges.client;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import net.minecraft.util.Identifier;
 import org.junit.jupiter.api.Test;
 
 class AtlasPixelGridTest {
@@ -27,5 +28,26 @@ class AtlasPixelGridTest {
                 }
             }
         }
+    }
+
+    @Test
+    void supportsNativeAlignmentForAllPixelArtSizes() {
+        assertEquals(64, AtlasPixelGrid.side(24, 3, 32));
+        assertEquals(96, AtlasPixelGrid.side(34, 3, 32));
+        assertEquals(144, AtlasPixelGrid.side(48, 3, 48));
+        assertEquals(128, AtlasPixelGrid.side(68, 2, 128));
+        assertEquals(192, AtlasPixelGrid.side(68, 3, 96));
+    }
+
+    @Test
+    void nativeTexSideDetectsEveryBundledAssetBucket() {
+        assertEquals(64, AtlasIcons.nativeTexSide(Identifier.of("cobbleverse_challenges", "textures/gui/atlas135/species/zacian.png")));
+        assertEquals(64, AtlasIcons.nativeTexSide(Identifier.of("cobbleverse_challenges", "textures/gui/atlas135/structures/struct_sol_henge.png")));
+        assertEquals(64, AtlasIcons.nativeTexSide(Identifier.of("cobbleverse_challenges", "textures/atlas/icons/capture.png")));
+        assertEquals(32, AtlasIcons.nativeTexSide(Identifier.of("cobbleverse_challenges", "textures/gui/atlas135/gates/boulder_badge.png")));
+        assertEquals(32, AtlasIcons.nativeTexSide(Identifier.of("cobbleverse_challenges", "textures/gui/atlas135/items/item_gs_ball.png")));
+        assertEquals(48, AtlasIcons.nativeTexSide(Identifier.of("cobbleverse_challenges", "textures/gui/chronicles/relics/relic_hoenn_meteor.png")));
+        assertEquals(96, AtlasIcons.nativeTexSide(Identifier.of("cobbleverse_challenges", "textures/gui/chronicles/portraits/portrait_hoenn_rayquaza.png")));
+        assertEquals(128, AtlasIcons.nativeTexSide(Identifier.of("cobbleverse_challenges", "textures/gui/chronicles/illustrations/scene_kanto_storm.png")));
     }
 }

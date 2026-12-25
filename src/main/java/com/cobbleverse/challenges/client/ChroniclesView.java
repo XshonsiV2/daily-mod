@@ -122,7 +122,7 @@ final class ChroniclesView {
 
     private static void drawChronicleTex(DrawContext ctx, String relPath, int x, int y, int size) {
         if (relPath == null || relPath.isEmpty() || size <= 0) return;
-        ctx.drawTexture(tex(relPath), x, y, size, size, 0f, 0f, 16, 16, 16, 16);
+        AtlasIcons.drawPixelAligned(ctx, tex(relPath), x, y, size, size, 0.0F);
     }
 
     private static RegionPlan planFor(ChronicleCatalog cat, String regionId) {
@@ -404,12 +404,7 @@ final class ChroniclesView {
                     drawChronicleTex(ctx, e.icon(), bx, by, badgeSz);
                 } else {
                     CodexGuide.Pose pose = CodexGuide.portrait(elapsed, reducedMotion);
-                    var m = ctx.getMatrices();
-                    m.push();
-                    m.translate(artX + artSz / 2.0, y + artSz / 2.0 + pose.offsetY(), 0.0);
-                    m.scale(pose.scale(), pose.scale(), 1.0F);
-                    drawChronicleTex(ctx, e.icon(), -artSz / 2 + 4, -artSz / 2 + 4, artSz - 8);
-                    m.pop();
+                    AtlasIcons.drawPixelAligned(ctx, tex(e.icon()), artX, y + 1, artSz, artSz - 8, pose.offsetY());
                 }
             }
         }
