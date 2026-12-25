@@ -908,4 +908,34 @@ final class Chronicles142Test {
         assertEquals(256, klImg.getWidth());
         assertEquals(256, klImg.getHeight());
     }
+
+    @Test
+    void allChronicleUiAndFinaleFeedbackKeysExistInBothEsAndEn() throws Exception {
+        var gson = new com.google.gson.Gson();
+        com.google.gson.JsonObject es;
+        com.google.gson.JsonObject en;
+        try (var r1 = new java.io.InputStreamReader(
+                Chronicles142Test.class.getResourceAsStream("/assets/cobbleverse_challenges/lang/es_es.json"),
+                java.nio.charset.StandardCharsets.UTF_8);
+             var r2 = new java.io.InputStreamReader(
+                Chronicles142Test.class.getResourceAsStream("/assets/cobbleverse_challenges/lang/en_us.json"),
+                java.nio.charset.StandardCharsets.UTF_8)) {
+            es = gson.fromJson(r1, com.google.gson.JsonObject.class);
+            en = gson.fromJson(r2, com.google.gson.JsonObject.class);
+        }
+        assertEquals(es.keySet(), en.keySet(), "es_es.json and en_us.json must have identical key sets");
+        String[] required = {
+            "chronicle_blocking_req", "chronicle_confirm_clues", "chronicle_distinctions_heading",
+            "chronicle_finale_rules", "chronicle_lock_team", "chronicle_next_action", "chronicle_pin",
+            "chronicle_unpin", "chronicle_region_locked", "chronicle_retry_active", "chronicle_retry_optional",
+            "chronicle_reveal_hint", "chronicle_distinction_earned", "chronicle_distinction_locked",
+            "chronicle_fb_team_locked", "chronicle_fb_need_ice_electric_fire", "chronicle_fb_galar_streak_broken",
+            "chronicle_fb_paldea_deduction_correct", "chronicle_fb_paradox_wrong_era_order", "chronicle_fb_distinction_unlocked"
+        };
+        for (String shortKey : required) {
+            String full = "screen.cobbleverse_challenges." + shortKey;
+            assertTrue(es.has(full) && !es.get(full).getAsString().isBlank(), "Missing ES key: " + full);
+            assertTrue(en.has(full) && !en.get(full).getAsString().isBlank(), "Missing EN key: " + full);
+        }
+    }
 }
