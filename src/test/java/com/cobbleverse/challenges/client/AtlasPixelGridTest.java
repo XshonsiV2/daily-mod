@@ -2,6 +2,14 @@ package com.cobbleverse.challenges.client;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
+import javax.imageio.ImageIO;
 import net.minecraft.util.Identifier;
 import org.junit.jupiter.api.Test;
 
@@ -49,5 +57,22 @@ class AtlasPixelGridTest {
         assertEquals(48, AtlasIcons.nativeTexSide(Identifier.of("cobbleverse_challenges", "textures/gui/chronicles/relics/relic_hoenn_meteor.png")));
         assertEquals(96, AtlasIcons.nativeTexSide(Identifier.of("cobbleverse_challenges", "textures/gui/chronicles/portraits/portrait_hoenn_rayquaza.png")));
         assertEquals(128, AtlasIcons.nativeTexSide(Identifier.of("cobbleverse_challenges", "textures/gui/chronicles/illustrations/scene_kanto_storm.png")));
+    }
+
+    @Test
+    void nativeTexSideMatchesEveryBundledSquareTexture() throws IOException {
+        Path root = Path.of("src/main/resources/assets/cobbleverse_challenges");
+        List<String> wrong = new ArrayList<>();
+        try (Stream<Path> files = Files.walk(root.resolve("textures"))) {
+            for (Path file : files.filter(f -> f.toString().endsWith(".png")).toList()) {
+                String path = root.relativize(file).toString().replace('\\', '/');
+                BufferedImage image = ImageIO.read(file.toFile());
+                // Sheets, frames and maps are not square and use their own draw calls.
+                if (image.getWidth() != image.getHeight() || path.endsWith("/quest_icons.png")) continue;
+                int side = AtlasIcons.nativeTexSide(Identifier.of("cobbleverse_challenges", path));
+                if (side != image.getWidth()) wrong.add(path + " is " + image.getWidth() + ", got " + side);
+            }
+        }
+        assertEquals(List.of(), wrong);
     }
 }

@@ -499,12 +499,15 @@ final class AtlasIcons {
     static int nativeTexSide(Identifier tex) {
         if (tex == null) return 16;
         String p = tex.getPath();
+        if (p.contains("/landscapes/")) return 256;
         if (p.contains("/illustrations/")) return 128;
         if (p.contains("/portraits/")) return 96;
-        if (p.contains("/species/") || p.contains("/structures/") || p.contains("/atlas/icons/")) return 64;
+        if (p.contains("/species/") || p.contains("/structures/") || p.contains("/atlas/icons/")
+            || p.endsWith("/trophy_atlas_master.png")) return 64;
         if (p.contains("/relics/")) return 48;
         if (p.contains("/items/") || p.contains("/gates/") || p.contains("/badges/")
-            || p.contains("/awards/") || p.contains("/echoes/")) return 32;
+            || p.contains("/awards/") || p.contains("/echoes/") || p.contains("/distinctions/")
+            || p.contains("/trophies/") || p.contains("/ranks/") || p.contains("/specialties/")) return 32;
         return 16;
     }
 
