@@ -245,21 +245,55 @@ final class LegendsCodexView {
         return new Rect(r1.right() - 19, r1.top() + 1, r1.right(), r1.bottom() - 1);
     }
 
-    private Rect topSectionTab(Rect area, int idx) {
+    static int[] computeTopTabWidths(int maxTabsW, int[] labelWidths) {
+        int n = labelWidths.length;
+        int gaps = Math.max(0, n - 1) * 2;
+        int avail = Math.max(n * 24, maxTabsW - gaps);
+        int[] widths = new int[n];
+        for (int pad : new int[]{10, 8, 6, 4}) {
+            int sum = 0;
+            for (int i = 0; i < n; i++) {
+                widths[i] = labelWidths[i] + pad;
+                sum += widths[i];
+            }
+            if (sum <= avail) return widths;
+        }
+        int sum = 0;
+        for (int w : widths) sum += w;
+        int used = 0;
+        for (int i = 0; i < n; i++) {
+            widths[i] = (i == n - 1)
+                ? Math.max(18, avail - used)
+                : Math.max(18, widths[i] * avail / Math.max(1, sum));
+            used += widths[i];
+        }
+        return widths;
+    }
+
+    private Rect[] topSectionTabs(Rect area, TextRenderer font) {
         Rect r1 = row1Rect(area);
         int closeL = closeXBtn(area).left() - 4;
-        int tabsTotalW = Math.min(266, Math.max(176, area.width() * 58 / 100));
-        int startX = closeL - tabsTotalW;
-        int w0 = tabsTotalW * 28 / 100;
-        int w1 = tabsTotalW * 30 / 100;
-        int w2 = tabsTotalW * 19 / 100;
-        int w3 = tabsTotalW - w0 - w1 - w2 - 6;
-        return switch (idx) {
-            case 0 -> new Rect(startX, r1.top() + 1, startX + w0, r1.bottom() - 1);
-            case 1 -> new Rect(startX + w0 + 2, r1.top() + 1, startX + w0 + 2 + w1, r1.bottom() - 1);
-            case 2 -> new Rect(startX + w0 + w1 + 4, r1.top() + 1, startX + w0 + w1 + 4 + w2, r1.bottom() - 1);
-            default -> new Rect(startX + w0 + w1 + w2 + 6, r1.top() + 1, startX + w0 + w1 + w2 + 6 + w3, r1.bottom() - 1);
+        String[] labels = {
+            translate("chronicle_tab_codex"),
+            translate("chronicle_tab_chronicles"),
+            translate("echoes140_tab_echoes"),
+            translate("chronicle_tab_archive")
         };
+        int[] labelW = new int[4];
+        for (int i = 0; i < 4; i++) {
+            labelW[i] = font == null ? 64 : font.getWidth(labels[i]);
+        }
+        int minLeftReserve = r1.left() + 26;
+        int maxTabsW = Math.max(140, closeL - minLeftReserve);
+        int[] w = computeTopTabWidths(maxTabsW, labelW);
+        int totalW = w[0] + w[1] + w[2] + w[3] + 6;
+        int x = closeL - totalW;
+        Rect[] tabs = new Rect[4];
+        for (int i = 0; i < 4; i++) {
+            tabs[i] = new Rect(x, r1.top() + 1, x + w[i], r1.bottom() - 1);
+            x += w[i] + 2;
+        }
+        return tabs;
     }
 
     private Rect hudToggleBtn(Rect area) {
@@ -468,13 +502,16 @@ final class LegendsCodexView {
         ctx.fill(r1.left() + 2, r1.bottom() - 2, r1.right() - 2, r1.bottom() - 1, HEADER_LINE);
 
         host.drawBookIcon(ctx, r1.left() + 4, r1.top() + 2);
-        int titleMaxW = Math.max(20, topSectionTab(area, 0).left() - (r1.left() + 25));
-        ctx.drawText(font, trim(font, translate("legends_codex"), titleMaxW), r1.left() + 24, r1.top() + 6, WHITE, false);
+        Rect[] sectionTabs = topSectionTabs(area, font);
+        int titleMaxW = sectionTabs[0].left() - (r1.left() + 26);
+        if (titleMaxW >= 24) {
+            ctx.drawText(font, trim(font, translate("legends_codex"), titleMaxW), r1.left() + 24, r1.top() + 6, WHITE, false);
+        }
 
-        drawSectionTab(ctx, font, topSectionTab(area, 0), translate("chronicle_tab_codex"), section == Section.CODEX, mouseX, mouseY);
-        drawSectionTab(ctx, font, topSectionTab(area, 1), translate("chronicle_tab_chronicles"), section == Section.CHRONICLES, mouseX, mouseY);
-        drawSectionTab(ctx, font, topSectionTab(area, 2), translate("echoes140_tab_echoes"), section == Section.ECHOES, mouseX, mouseY);
-        drawSectionTab(ctx, font, topSectionTab(area, 3), translate("chronicle_tab_archive"), section == Section.ARCHIVE, mouseX, mouseY);
+        drawSectionTab(ctx, font, sectionTabs[0], translate("chronicle_tab_codex"), section == Section.CODEX, mouseX, mouseY);
+        drawSectionTab(ctx, font, sectionTabs[1], translate("chronicle_tab_chronicles"), section == Section.CHRONICLES, mouseX, mouseY);
+        drawSectionTab(ctx, font, sectionTabs[2], translate("echoes140_tab_echoes"), section == Section.ECHOES, mouseX, mouseY);
+        drawSectionTab(ctx, font, sectionTabs[3], translate("chronicle_tab_archive"), section == Section.ARCHIVE, mouseX, mouseY);
 
         Rect xBtn = closeXBtn(area);
         drawTealActionBtn(ctx, font, xBtn, "×", true, false, mouseX, mouseY);
@@ -817,6 +854,7 @@ final class LegendsCodexView {
         // 4. Independent Scrollable Middle Details
         Rect btn = inspectorPrimaryBtn(sc);
         Rect body = new Rect(sc.left() + 4, y, sc.right() - 4, btn.top() - 4);
+        int textW = Math.max(20, innerW - 5);
         if (body.height() > 16) {
             ctx.enableScissor(body.left(), body.top(), body.right(), body.bottom());
             int curY = body.top() + 1 - inspectorScroll;
@@ -824,13 +862,18 @@ final class LegendsCodexView {
             // Requirement Section ("Requisito" in AQUA, matching Galar mockup!)
             if (sealAction || !row.requires().isEmpty()) {
                 String reqTitle = translate("atlas135_requirement");
-                ctx.drawText(font, reqTitle, sc.left() + (sc.width() - font.getWidth(reqTitle)) / 2, curY, AQUA, false);
+                if (lineFitsVertically(curY, 9, body.top(), body.bottom())) {
+                    ctx.drawText(font, reqTitle, sc.left() + (sc.width() - 5 - font.getWidth(reqTitle)) / 2, curY, AQUA, false);
+                }
                 curY += 11;
 
                 if (sealAction) {
                     String sealName = translate("atlas135_seal_required");
-                    ctx.drawText(font, trim(font, sealName, innerW),
-                        sc.left() + (sc.width() - Math.min(innerW, font.getWidth(sealName))) / 2, curY, WHITE, false);
+                    String sealTrim = trim(font, sealName, textW);
+                    if (lineFitsVertically(curY, 9, body.top(), body.bottom())) {
+                        ctx.drawText(font, sealTrim,
+                            sc.left() + (sc.width() - 5 - font.getWidth(sealTrim)) / 2, curY, WHITE, false);
+                    }
                     curY += 12;
                 }
                 for (String reqId : row.requires()) {
@@ -838,12 +881,14 @@ final class LegendsCodexView {
                     Row parent = catalog.row(reqId);
                     boolean pDone = atlas.isCompleted(reqId);
                     String pLabel = (pDone ? "✓ " : "→ ") + (parent == null ? reqId : ClientAtlasState.localizedTitle(parent, es));
-                    String trimmed = trim(font, pLabel, innerW);
-                    Rect hit = new Rect(padX, curY, padX + innerW, curY + 10);
-                    boolean hovReq = body.contains(mouseX, mouseY) && hit.contains(mouseX, mouseY);
-                    if (hovReq) ctx.fill(padX - 1, curY - 1, padX + innerW + 1, curY + 9, TAB_HOVER);
-                    ctx.drawText(font, trimmed, padX, curY, pDone ? COMPLETE_BACKGROUND : (hovReq ? AQUA : WHITE), false);
-                    if (parent != null) inspectorReqHits.add(new ReqHit(hit, reqId));
+                    String trimmed = trim(font, pLabel, textW);
+                    Rect hit = new Rect(padX, curY, padX + textW, curY + 10);
+                    if (lineFitsVertically(curY, 9, body.top(), body.bottom())) {
+                        boolean hovReq = body.contains(mouseX, mouseY) && hit.contains(mouseX, mouseY);
+                        if (hovReq) ctx.fill(padX - 1, curY - 1, padX + textW + 1, curY + 9, TAB_HOVER);
+                        ctx.drawText(font, trimmed, padX, curY, pDone ? COMPLETE_BACKGROUND : (hovReq ? AQUA : WHITE), false);
+                        if (parent != null) inspectorReqHits.add(new ReqHit(hit, reqId));
+                    }
                     curY += 11;
                 }
                 curY += 3;
@@ -853,7 +898,7 @@ final class LegendsCodexView {
             if (nst == NodeStatus.MISSING_ADDON || nst == NodeStatus.UNVERIFIED_SPAWN) {
                 String reason = atlas.localizedReason(row.id());
                 if (!reason.isBlank()) {
-                    curY = drawWrapped(ctx, font, reason, padX, curY, innerW, MILESTONE_GOLD_BACKGROUND);
+                    curY = drawWrappedClipped(ctx, font, reason, padX, curY, textW, MILESTONE_GOLD_BACKGROUND, body.top(), body.bottom());
                     curY += 3;
                 }
             }
@@ -861,17 +906,21 @@ final class LegendsCodexView {
             // Objective / Alternative Route + progress bar
             String obj = field ? atlas.localizedRouteObjective(row, es) : ClientAtlasState.localizedObjective(row, es);
             if (!obj.isBlank()) {
-                curY = drawWrapped(ctx, font, obj, padX, curY, innerW, WHITE);
+                curY = drawWrappedClipped(ctx, font, obj, padX, curY, textW, WHITE, body.top(), body.bottom());
                 curY += 2;
             }
             if (field) {
                 Entry re = atlas.routeEntry(row.id());
                 if (re != null && re.count() > 1) {
                     int cur = atlas.isCompleted(row.id()) ? re.count() : atlas.partialAmount(row.id());
-                    ctx.fill(padX, curY, padX + innerW, curY + 5, OUTLINE);
-                    ctx.fill(padX + 1, curY + 1, padX + 1 + ((innerW - 2) * cur / re.count()), curY + 4, AQUA);
+                    if (lineFitsVertically(curY, 5, body.top(), body.bottom())) {
+                        ctx.fill(padX, curY, padX + textW, curY + 5, OUTLINE);
+                        ctx.fill(padX + 1, curY + 1, padX + 1 + ((textW - 2) * cur / re.count()), curY + 4, AQUA);
+                    }
                     curY += 8;
-                    ctx.drawText(font, cur + "/" + re.count(), padX, curY, AQUA, false);
+                    if (lineFitsVertically(curY, 9, body.top(), body.bottom())) {
+                        ctx.drawText(font, cur + "/" + re.count(), padX, curY, AQUA, false);
+                    }
                     curY += 10;
                 }
             }
@@ -879,35 +928,41 @@ final class LegendsCodexView {
             // Field Hint / Narrative clue
             String hint = ClientAtlasState.localizedHint(row, es);
             if (!hint.isBlank()) {
-                curY = drawWrapped(ctx, font, hint, padX, curY, innerW, DISPLAY_MUTED);
+                curY = drawWrappedClipped(ctx, font, hint, padX, curY, textW, DISPLAY_MUTED, body.top(), body.bottom());
                 curY += 3;
             }
 
             // Rewards preview with currency & live item icons
             if (row.reward() != null && row.node().separatePayout()) {
-                ctx.drawText(font, translate("prizes"), padX, curY, MILESTONE_GOLD_BACKGROUND, false);
+                if (lineFitsVertically(curY, 9, body.top(), body.bottom())) {
+                    ctx.drawText(font, translate("prizes"), padX, curY, MILESTONE_GOLD_BACKGROUND, false);
+                }
                 curY += 10;
                 if (row.reward().cobbleDollars() > 0) {
                     String cur = translate("reward_currency", host.money().format(row.reward().cobbleDollars()));
-                    ctx.drawText(font, trim(font, cur, innerW), padX, curY, MILESTONE_GOLD_BACKGROUND, false);
+                    if (lineFitsVertically(curY, 9, body.top(), body.bottom())) {
+                        ctx.drawText(font, trim(font, cur, textW), padX, curY, MILESTONE_GOLD_BACKGROUND, false);
+                    }
                     curY += 10;
                 }
                 int ix = padX;
+                boolean itemVis = lineFitsVertically(curY, 16, body.top(), body.bottom());
                 for (var stItem : row.reward().items()) {
                     Identifier iid = Identifier.tryParse(stItem.item());
                     Item item = iid == null ? null : Registries.ITEM.getOrEmpty(iid).orElse(null);
-                    if (item != null && ix + 18 <= padX + innerW) {
-                        ctx.drawItemWithoutEntity(new ItemStack(item, stItem.count()), ix, curY);
+                    if (item != null && ix + 18 <= padX + textW) {
+                        if (itemVis) ctx.drawItemWithoutEntity(new ItemStack(item, stItem.count()), ix, curY);
                         ix += 18;
                     }
                 }
                 if (ix > padX) curY += 18;
             }
 
-            int contentH = (curY + inspectorScroll) - body.top() + 6;
-            int maxSc = Math.max(0, contentH - body.height());
+            int contentH = (curY + inspectorScroll) - body.top() + 2;
+            int maxSc = computeInspectorMaxScroll(contentH, body.height());
             inspectorScroll = Math.max(0, Math.min(maxSc, inspectorScroll));
             ctx.disableScissor();
+            drawMiniScrollbar(ctx, body, inspectorScroll, maxSc);
         }
 
         // 5. Primary CTA Button (Golden "[🪶 Firmar sello]" or "[★ Reclamar]" or Teal "[Abrir ficha completa]")
@@ -1269,10 +1324,11 @@ final class LegendsCodexView {
 
         // Row 1 clicks: [Códice] [Crónicas] [Ecos] [Archivo] [×]
         if (closeXBtn(area).contains(mx, my)) { host.closeScreen(); return true; }
-        if (topSectionTab(area, 0).contains(mx, my)) { section = Section.CODEX; detailStack.clear(); host.playClick(); return true; }
-        if (topSectionTab(area, 1).contains(mx, my)) { section = Section.CHRONICLES; chroniclesView.reset(); host.playClick(); return true; }
-        if (topSectionTab(area, 2).contains(mx, my)) { section = Section.ECHOES; host.playClick(); return true; }
-        if (topSectionTab(area, 3).contains(mx, my)) { section = Section.ARCHIVE; host.playClick(); return true; }
+        Rect[] sectionTabs = topSectionTabs(area, host.font());
+        if (sectionTabs[0].contains(mx, my)) { section = Section.CODEX; detailStack.clear(); host.playClick(); return true; }
+        if (sectionTabs[1].contains(mx, my)) { section = Section.CHRONICLES; chroniclesView.reset(); host.playClick(); return true; }
+        if (sectionTabs[2].contains(mx, my)) { section = Section.ECHOES; host.playClick(); return true; }
+        if (sectionTabs[3].contains(mx, my)) { section = Section.ARCHIVE; host.playClick(); return true; }
 
         // Row 2 shared clicks: [‹ Volver], [HUD], [‹ Región ›], [?], [Lista/Mapa]
         if (backBtn(area).contains(mx, my)) {
@@ -1749,9 +1805,30 @@ final class LegendsCodexView {
         ctx.fill(track.left(), thumbTop, track.right(), thumbTop + thumbH, AQUA);
     }
 
-    private static int drawWrapped(DrawContext ctx, TextRenderer font, String text, int left, int y, int width, int color) {
+    static boolean lineFitsVertically(int lineY, int lineH, int viewTop, int viewBottom) {
+        return lineY >= viewTop && lineY + lineH <= viewBottom;
+    }
+
+    static int computeInspectorMaxScroll(int contentHeight, int viewHeight) {
+        return Math.max(0, contentHeight - Math.max(0, viewHeight));
+    }
+
+    static void drawMiniScrollbar(DrawContext ctx, Rect view, int scroll, int maxScroll) {
+        if (maxScroll <= 0 || view.height() < 12) return;
+        int trackLeft = view.right() - 3;
+        int trackRight = view.right() - 1;
+        int h = view.height();
+        int thumbH = Math.min(h, Math.max(10, h * h / Math.max(1, h + maxScroll)));
+        int thumbTop = view.top() + (h - thumbH) * Math.max(0, Math.min(scroll, maxScroll)) / Math.max(1, maxScroll);
+        ctx.fill(trackLeft, view.top(), trackRight, view.bottom(), OUTLINE);
+        ctx.fill(trackLeft, thumbTop, trackRight, thumbTop + thumbH, AQUA);
+    }
+
+    private static int drawWrappedClipped(DrawContext ctx, TextRenderer font, String text, int left, int y, int width, int color, int viewTop, int viewBottom) {
         for (OrderedText line : font.wrapLines(Text.literal(text), Math.max(16, width))) {
-            ctx.drawText(font, line, left, y, color, false);
+            if (lineFitsVertically(y, 9, viewTop, viewBottom)) {
+                ctx.drawText(font, line, left, y, color, false);
+            }
             y += 10;
         }
         return y;

@@ -589,7 +589,7 @@ public final class AtlasManager {
             perChapter.append(chapter.id()).append('=').append(orig).append("orig/").append(field).append("alt/").append(unv + unav).append("pend");
         }
         CobbleverseChallenges.LOGGER.info(
-            "Legendary Codex 1.4.1 — Regional Chronicles loaded (+ 160 Chronicles [130 main + 30 secrets], 20 Echoes, 15 Expeditions, 10 Mysteries, alternatives={}): {}/294 accessible [original={}, field={}, unverified={}, unavailable={}]. Regions: [{}]",
+            "Legendary Codex — Regional Chronicles loaded (+ 160 Chronicles [130 main + 30 secrets], 20 Echoes, 15 Expeditions, 10 Mysteries, alternatives={}): {}/294 accessible [original={}, field={}, unverified={}, unavailable={}]. Regions: [{}]",
             altEnabled, origTotal + fieldTotal, origTotal, fieldTotal, unverifiedTotal, unavailTotal, perChapter);
     }
 

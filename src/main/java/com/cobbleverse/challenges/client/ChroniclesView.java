@@ -444,17 +444,18 @@ final class ChroniclesView {
         // 4. Scrollable Details Body
         Rect btn = inspectorPrimaryBtn(sc);
         Rect body = new Rect(sc.left() + 4, y, sc.right() - 4, btn.top() - 4);
+        int textW = Math.max(20, innerW - 5);
         if (body.height() > 16) {
             ctx.enableScissor(body.left(), body.top(), body.right(), body.bottom());
             int curY = body.top() + 2 - inspectorScroll;
             if (!vis) {
-                curY = drawCenteredWrapped(ctx, font, translate("chronicle_secret_hint"), padX, curY, innerW, DISPLAY_MUTED);
+                curY = drawCenteredWrappedClipped(ctx, font, translate("chronicle_secret_hint"), padX, curY, textW, DISPLAY_MUTED, body.top(), body.bottom());
             } else {
                 // Category, Main-Path Step Number & Difficulty
                 int stepNum = cat.mainStepNumber(e.id());
                 String stepTag = stepNum > 0 ? ("#" + stepNum + "/130 · ") : (es ? "Secreto · " : "Secret · ");
                 String catLine = stepTag + reg.displayName(es) + " · " + "★".repeat(Math.max(1, Math.min(5, e.difficulty())));
-                curY = drawCenteredWrapped(ctx, font, catLine, padX, curY, innerW, AQUA);
+                curY = drawCenteredWrappedClipped(ctx, font, catLine, padX, curY, textW, AQUA, body.top(), body.bottom());
                 curY += 2;
 
                 // Stage Progress Bar
@@ -462,25 +463,31 @@ final class ChroniclesView {
                 var trial = atlas.chronicleTrial(e.id());
                 boolean retryingOpt = comp && trial != null && trial.optionalRetryMode();
                 int done = (comp && !retryingOpt) ? stages : atlas.chronicleStageIndex(e.id());
-                ctx.fill(padX, curY, padX + innerW, curY + 5, OUTLINE);
-                ctx.fill(padX + 1, curY + 1, padX + 1 + ((innerW - 2) * done / stages), curY + 4,
-                    clm && !retryingOpt ? COMPLETE_BACKGROUND : ready || retryingOpt ? MILESTONE_GOLD_BACKGROUND : AQUA);
+                if (LegendsCodexView.lineFitsVertically(curY, 5, body.top(), body.bottom())) {
+                    ctx.fill(padX, curY, padX + textW, curY + 5, OUTLINE);
+                    ctx.fill(padX + 1, curY + 1, padX + 1 + ((textW - 2) * done / stages), curY + 4,
+                        clm && !retryingOpt ? COMPLETE_BACKGROUND : ready || retryingOpt ? MILESTONE_GOLD_BACKGROUND : AQUA);
+                }
                 curY += 8;
                 String progTxt = retryingOpt ? translate("chronicle_retry_active")
                     : translate("chronicle_stages_label", done, stages);
-                ctx.drawText(font, trim(font, progTxt, innerW), padX, curY, retryingOpt ? MILESTONE_GOLD_BACKGROUND : DISPLAY_MUTED, false);
+                if (LegendsCodexView.lineFitsVertically(curY, 9, body.top(), body.bottom())) {
+                    ctx.drawText(font, trim(font, progTxt, textW), padX, curY, retryingOpt ? MILESTONE_GOLD_BACKGROUND : DISPLAY_MUTED, false);
+                }
                 curY += 11;
 
                 // Blocking requirement if locked
                 if (!unlk && !e.safeRequires().isEmpty()) {
-                    ctx.drawText(font, translate("atlas135_requirement"), padX, curY, MILESTONE_GOLD_BACKGROUND, false);
+                    if (LegendsCodexView.lineFitsVertically(curY, 9, body.top(), body.bottom())) {
+                        ctx.drawText(font, translate("atlas135_requirement"), padX, curY, MILESTONE_GOLD_BACKGROUND, false);
+                    }
                     curY += 10;
                     for (String reqId : e.safeRequires()) {
                         Entry req = cat.entry(reqId);
                         String rName = req == null ? reqId : (atlas.isChronicleVisible(req) ? req.text(es).title() : "???");
                         boolean rDone = atlas.isChronicleCompleted(reqId);
-                        curY = drawLeftWrapped(ctx, font, (rDone ? "✓ " : "✖ ") + rName, padX, curY, innerW,
-                            rDone ? COMPLETE_BACKGROUND : WHITE);
+                        curY = drawLeftWrappedClipped(ctx, font, (rDone ? "✓ " : "✖ ") + rName, padX, curY, textW,
+                            rDone ? COMPLETE_BACKGROUND : WHITE, body.top(), body.bottom());
                     }
                     curY += 3;
                 }
@@ -497,9 +504,11 @@ final class ChroniclesView {
                     int sProg = atlas.chronicleStageProgress(e.id());
                     guidance = (lbl.isBlank() ? txt.nextAction() : lbl) + " (" + sProg + "/" + curSt.safeCount() + ")";
                 }
-                ctx.drawText(font, translate("chronicle_next_action"), padX, curY, AQUA, false);
+                if (LegendsCodexView.lineFitsVertically(curY, 9, body.top(), body.bottom())) {
+                    ctx.drawText(font, translate("chronicle_next_action"), padX, curY, AQUA, false);
+                }
                 curY += 10;
-                curY = drawLeftWrapped(ctx, font, guidance, padX, curY, innerW, WHITE);
+                curY = drawLeftWrappedClipped(ctx, font, guidance, padX, curY, textW, WHITE, body.top(), body.bottom());
                 curY += 3;
 
                 // Finale cosmetic distinction preview
@@ -507,40 +516,46 @@ final class ChroniclesView {
                     boolean hasDist = atlas.hasChronicleDistinction(e.finale().distinctionId());
                     String dLine = translate(hasDist ? "chronicle_distinction_earned" : "chronicle_distinction_locked",
                         e.finale().distinctionName(es));
-                    curY = drawLeftWrapped(ctx, font, dLine, padX, curY, innerW,
-                        hasDist ? MILESTONE_GOLD_BACKGROUND : DISPLAY_MUTED);
+                    curY = drawLeftWrappedClipped(ctx, font, dLine, padX, curY, textW,
+                        hasDist ? MILESTONE_GOLD_BACKGROUND : DISPLAY_MUTED, body.top(), body.bottom());
                     curY += 3;
                 }
 
                 // Narrative story
-                curY = drawLeftWrapped(ctx, font, txt.story(), padX, curY, innerW, DISPLAY_MUTED);
+                curY = drawLeftWrappedClipped(ctx, font, txt.story(), padX, curY, textW, DISPLAY_MUTED, body.top(), body.bottom());
                 curY += 3;
 
                 // Rewards preview with currency + item icons
                 if (e.reward() != null) {
-                    ctx.drawText(font, translate("prizes"), padX, curY, MILESTONE_GOLD_BACKGROUND, false);
+                    if (LegendsCodexView.lineFitsVertically(curY, 9, body.top(), body.bottom())) {
+                        ctx.drawText(font, translate("prizes"), padX, curY, MILESTONE_GOLD_BACKGROUND, false);
+                    }
                     curY += 10;
                     if (e.reward().cobbleDollars() > 0) {
                         String curStr = translate("reward_currency", host.money().format(e.reward().cobbleDollars()));
-                        ctx.drawText(font, trim(font, curStr, innerW), padX, curY, MILESTONE_GOLD_BACKGROUND, false);
+                        if (LegendsCodexView.lineFitsVertically(curY, 9, body.top(), body.bottom())) {
+                            ctx.drawText(font, trim(font, curStr, textW), padX, curY, MILESTONE_GOLD_BACKGROUND, false);
+                        }
                         curY += 10;
                     }
                     int ix = padX;
+                    boolean itemVis = LegendsCodexView.lineFitsVertically(curY, 16, body.top(), body.bottom());
                     for (var ri : e.reward().safeItems()) {
                         Identifier iid = Identifier.tryParse(ri.id());
                         Item item = iid == null ? null : Registries.ITEM.getOrEmpty(iid).orElse(null);
-                        if (item != null && ix + 18 <= padX + innerW) {
-                            ctx.drawItemWithoutEntity(new ItemStack(item, ri.count()), ix, curY);
+                        if (item != null && ix + 18 <= padX + textW) {
+                            if (itemVis) ctx.drawItemWithoutEntity(new ItemStack(item, ri.count()), ix, curY);
                             ix += 18;
                         }
                     }
                     if (ix > padX) curY += 18;
                 }
             }
-            int contentH = (curY + inspectorScroll) - body.top() + 4;
-            int maxSc = Math.max(0, contentH - body.height());
+            int contentH = (curY + inspectorScroll) - body.top() + 2;
+            int maxSc = LegendsCodexView.computeInspectorMaxScroll(contentH, body.height());
             inspectorScroll = Math.max(0, Math.min(maxSc, inspectorScroll));
             ctx.disableScissor();
+            LegendsCodexView.drawMiniScrollbar(ctx, body, inspectorScroll, maxSc);
         }
 
         // 5. Primary CTA Button
@@ -1436,10 +1451,12 @@ final class ChroniclesView {
         }
     }
 
-    private static int drawCenteredWrapped(DrawContext ctx, TextRenderer font, String text, int left, int y, int width, int color) {
+    private static int drawCenteredWrappedClipped(DrawContext ctx, TextRenderer font, String text, int left, int y, int width, int color, int viewTop, int viewBottom) {
         for (OrderedText line : font.wrapLines(Text.literal(text), Math.max(16, width))) {
-            int lw = font.getWidth(line);
-            ctx.drawText(font, line, left + Math.max(0, (width - lw) / 2), y, color, false);
+            if (LegendsCodexView.lineFitsVertically(y, 9, viewTop, viewBottom)) {
+                int lw = font.getWidth(line);
+                ctx.drawText(font, line, left + Math.max(0, (width - lw) / 2), y, color, false);
+            }
             y += 10;
         }
         return y;
@@ -1448,6 +1465,16 @@ final class ChroniclesView {
     private static int drawLeftWrapped(DrawContext ctx, TextRenderer font, String text, int left, int y, int width, int color) {
         for (OrderedText line : font.wrapLines(Text.literal(text), Math.max(16, width))) {
             ctx.drawText(font, line, left, y, color, false);
+            y += 10;
+        }
+        return y;
+    }
+
+    private static int drawLeftWrappedClipped(DrawContext ctx, TextRenderer font, String text, int left, int y, int width, int color, int viewTop, int viewBottom) {
+        for (OrderedText line : font.wrapLines(Text.literal(text), Math.max(16, width))) {
+            if (LegendsCodexView.lineFitsVertically(y, 9, viewTop, viewBottom)) {
+                ctx.drawText(font, line, left, y, color, false);
+            }
             y += 10;
         }
         return y;

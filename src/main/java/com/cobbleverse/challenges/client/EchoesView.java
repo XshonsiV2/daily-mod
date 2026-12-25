@@ -128,15 +128,21 @@ final class EchoesView {
 
         // Optional brief skippable Field Guide intro banner
         if (showIntroForce || !snap.introDismissed()) {
-            Rect intro = new Rect(mainArea.left(), contentTop, mainArea.right(), contentTop + 34);
+            String dismissText = translate("echoes140_intro_dismiss");
+            int btnW = Math.max(52, font.getWidth(dismissText) + 14);
+            int tw = Math.max(60, mainArea.width() - btnW - 18);
+            List<OrderedText> lines = font.wrapLines(Text.literal(translate("echoes140_intro_body")), tw);
+            IntroBannerLayout bl = computeIntroBanner(mainArea.width(), font.getWidth(dismissText), lines.size());
+            Rect intro = new Rect(mainArea.left(), contentTop, mainArea.right(), contentTop + bl.height());
             plate(ctx, intro.left(), intro.top(), intro.right(), intro.bottom(), MILESTONE_GOLD, HEADER);
-            Rect okBtn = new Rect(intro.right() - 56, intro.top() + 8, intro.right() - 5, intro.bottom() - 8);
-            int tw = okBtn.left() - intro.left() - 10;
-            ctx.drawText(font, trim(font, translate("echoes140_intro_title"), tw), intro.left() + 6, intro.top() + 4, MILESTONE_GOLD_BACKGROUND, false);
-            List<OrderedText> lines = font.wrapLines(Text.literal(translate("echoes140_intro_body")), Math.max(40, tw));
-            if (!lines.isEmpty()) ctx.drawText(font, lines.get(0), intro.left() + 6, intro.top() + 15, DISPLAY_MUTED, false);
-            if (lines.size() > 1) ctx.drawText(font, lines.get(1), intro.left() + 6, intro.top() + 24, DISPLAY_MUTED, false);
-            drawGoldenActionBtn(ctx, font, okBtn, null, translate("echoes140_intro_dismiss"), okBtn.contains(mouseX, mouseY));
+            int btnH = 18;
+            int btnTop = intro.top() + Math.max(4, (bl.height() - btnH) / 2);
+            Rect okBtn = new Rect(intro.right() - bl.btnWidth() - 5, btnTop, intro.right() - 5, btnTop + btnH);
+            ctx.drawText(font, trim(font, translate("echoes140_intro_title"), bl.textWidth()), intro.left() + 6, intro.top() + 4, MILESTONE_GOLD_BACKGROUND, false);
+            for (int i = 0; i < lines.size(); i++) {
+                ctx.drawText(font, lines.get(i), intro.left() + 6, intro.top() + 15 + i * 9, DISPLAY_MUTED, false);
+            }
+            drawGoldenActionBtn(ctx, font, okBtn, null, dismissText, okBtn.contains(mouseX, mouseY));
             clickHits.add(new ClickHit(okBtn, () -> {
                 showIntroForce = false;
                 ClientChallengeState.requestEchoes("intro:dismiss");
@@ -291,7 +297,7 @@ final class EchoesView {
                                         MysteryDef m, boolean es, int mouseX, int mouseY, LegendsCodexView.Host host) {
         TextRenderer font = host.font();
         int px = sc.left() + 7;
-        int w = sc.width() - 14;
+        int w = sc.width() - 19;
         boolean comp = snap.completedMysteries().contains(m.id());
         boolean clm = snap.claimedMysteries().contains(m.id());
         boolean ready = comp && !clm;
@@ -302,12 +308,16 @@ final class EchoesView {
         ctx.enableScissor(view.left(), view.top(), view.right(), view.bottom());
 
         int y = view.top() + 2 - rightScroll;
-        drawTex(ctx, m.icon(), sc.left() + (sc.width() - 36) / 2, y, 36);
+        if (y + 36 > view.top() && y < view.bottom()) {
+            drawTex(ctx, m.icon(), sc.left() + (sc.width() - 36) / 2, y, 36);
+        }
         y += 39;
-        drawNameBanner(ctx, font, px - 1, y, w + 2, m.title().get(es), ready);
+        if (y + 18 <= view.bottom() && y >= view.top()) {
+            drawNameBanner(ctx, font, px - 1, y, w + 2, m.title().get(es), ready);
+        }
         y += 21;
 
-        y = drawWrapped(ctx, font, comp ? m.revelation().get(es) : m.premise().get(es), px, y, w, comp ? COMPLETE_BACKGROUND : DISPLAY_MUTED);
+        y = drawWrappedClipped(ctx, font, comp ? m.revelation().get(es) : m.premise().get(es), px, y, w, comp ? COMPLETE_BACKGROUND : DISPLAY_MUTED, view.top(), view.bottom());
         y += 4;
 
         // Stages checklist
@@ -317,7 +327,7 @@ final class EchoesView {
             Stage st = m.safeStages().get(i);
             boolean done = i < sIdx;
             String p = done ? "✓ " : (i == sIdx ? "▶ [" + sProg + "/" + st.safeCount() + "] " : "• ");
-            y = drawWrapped(ctx, font, p + st.desc().get(es), px, y, w, done ? COMPLETE_BACKGROUND : WHITE);
+            y = drawWrappedClipped(ctx, font, p + st.desc().get(es), px, y, w, done ? COMPLETE_BACKGROUND : WHITE, view.top(), view.bottom());
         }
         y += 4;
 
@@ -330,30 +340,36 @@ final class EchoesView {
                 puzzleFeedback = "";
             }
             boolean solved = snap.solvedPuzzles().contains(puz.id());
-            ctx.drawText(font, translate("echoes140_puzzle_heading"), px, y, AQUA, false);
+            if (LegendsCodexView.lineFitsVertically(y, 9, view.top(), view.bottom())) {
+                ctx.drawText(font, translate("echoes140_puzzle_heading"), px, y, AQUA, false);
+            }
             y += 11;
             if (solved) {
-                ctx.drawText(font, translate("echoes140_puzzle_solved"), px, y, COMPLETE_BACKGROUND, false);
+                if (LegendsCodexView.lineFitsVertically(y, 9, view.top(), view.bottom())) {
+                    ctx.drawText(font, translate("echoes140_puzzle_solved"), px, y, COMPLETE_BACKGROUND, false);
+                }
                 y += 13;
             } else {
-                y = drawWrapped(ctx, font, puz.prompt().get(es), px, y, w, WHITE);
+                y = drawWrappedClipped(ctx, font, puz.prompt().get(es), px, y, w, WHITE, view.top(), view.bottom());
                 y += 3;
                 // Progressive hints revealed so far
                 int hintsUsed = snap.puzzleHintsUsed().getOrDefault(puz.id(), 0);
                 for (int h = 0; h < Math.min(hintsUsed, puz.safeHints().size()); h++) {
-                    y = drawWrapped(ctx, font, puz.safeHints().get(h).get(es), px, y, w, MILESTONE_GOLD_BACKGROUND);
+                    y = drawWrappedClipped(ctx, font, puz.safeHints().get(h).get(es), px, y, w, MILESTONE_GOLD_BACKGROUND, view.top(), view.bottom());
                 }
                 y += 2;
                 // 3-slot chosen sequence bar
                 int slotW = 22;
                 int seqStartX = px + Math.max(0, (w - (slotW * 3 + 8)) / 2);
-                for (int s = 0; s < 3; s++) {
-                    int sx = seqStartX + s * (slotW + 4);
-                    plate(ctx, sx, y, sx + slotW, y + 20, s < puzzleInput.size() ? AQUA : HEADER_LINE, OUTLINE);
-                    if (s < puzzleInput.size()) {
-                        drawTex(ctx, "echoes140/glyphs/" + puzzleInput.get(s), sx + 3, y + 2, 16);
-                    } else {
-                        ctx.drawText(font, Integer.toString(s + 1), sx + 8, y + 6, DISPLAY_MUTED, false);
+                if (y >= view.top() && y + 20 <= view.bottom()) {
+                    for (int s = 0; s < 3; s++) {
+                        int sx = seqStartX + s * (slotW + 4);
+                        plate(ctx, sx, y, sx + slotW, y + 20, s < puzzleInput.size() ? AQUA : HEADER_LINE, OUTLINE);
+                        if (s < puzzleInput.size()) {
+                            drawTex(ctx, "echoes140/glyphs/" + puzzleInput.get(s), sx + 3, y + 2, 16);
+                        } else {
+                            ctx.drawText(font, Integer.toString(s + 1), sx + 8, y + 6, DISPLAY_MUTED, false);
+                        }
                     }
                 }
                 y += 24;
@@ -362,58 +378,64 @@ final class EchoesView {
                 List<String> opts = puz.safeOptions();
                 int optW = Math.min(26, (w - (opts.size() - 1) * 3) / Math.max(1, opts.size()));
                 int optStartX = px + Math.max(0, (w - (opts.size() * optW + (opts.size() - 1) * 3)) / 2);
-                for (int o = 0; o < opts.size(); o++) {
-                    String g = opts.get(o);
-                    Rect gb = new Rect(optStartX + o * (optW + 3), y, optStartX + o * (optW + 3) + optW, y + 22);
-                    boolean hov = view.contains(mouseX, mouseY) && gb.contains(mouseX, mouseY);
-                    plate(ctx, gb.left(), gb.top(), gb.right(), gb.bottom(), hov ? AQUA : HEADER_LINE, hov ? TAB_HOVER : TAB_IDLE);
-                    drawTex(ctx, "echoes140/glyphs/" + g, gb.left() + (gb.width() - 16) / 2, gb.top() + 3, 16);
-                    if (view.contains(mouseX, mouseY)) {
-                        clickHits.add(new ClickHit(gb, () -> {
-                            if (puzzleInput.size() < 3) {
-                                puzzleInput.add(g);
-                                puzzleFeedback = "";
-                                host.playClick();
-                            }
-                        }));
+                if (y >= view.top() && y + 22 <= view.bottom()) {
+                    for (int o = 0; o < opts.size(); o++) {
+                        String g = opts.get(o);
+                        Rect gb = new Rect(optStartX + o * (optW + 3), y, optStartX + o * (optW + 3) + optW, y + 22);
+                        boolean hov = view.contains(mouseX, mouseY) && gb.contains(mouseX, mouseY);
+                        plate(ctx, gb.left(), gb.top(), gb.right(), gb.bottom(), hov ? AQUA : HEADER_LINE, hov ? TAB_HOVER : TAB_IDLE);
+                        drawTex(ctx, "echoes140/glyphs/" + g, gb.left() + (gb.width() - 16) / 2, gb.top() + 3, 16);
+                        if (view.contains(mouseX, mouseY)) {
+                            clickHits.add(new ClickHit(gb, () -> {
+                                if (puzzleInput.size() < 3) {
+                                    puzzleInput.add(g);
+                                    puzzleFeedback = "";
+                                    host.playClick();
+                                }
+                            }));
+                        }
                     }
                 }
                 y += 25;
 
                 // [Hint] [Clear] [Verify] buttons
                 int bw = (w - 6) / 3;
-                Rect hintB = new Rect(px, y, px + bw, y + 16);
-                Rect clrB = new Rect(px + bw + 3, y, px + bw * 2 + 3, y + 16);
-                Rect subB = new Rect(px + bw * 2 + 6, y, px + w, y + 16);
-                drawTealActionBtn(ctx, font, hintB, translate("echoes140_puzzle_hint"), hintsUsed < puz.safeHints().size(), false, mouseX, mouseY);
-                drawTealActionBtn(ctx, font, clrB, translate("echoes140_puzzle_clear"), !puzzleInput.isEmpty(), false, mouseX, mouseY);
-                drawGoldenActionBtn(ctx, font, subB, null, translate("echoes140_puzzle_submit"), subB.contains(mouseX, mouseY));
-                if (view.contains(mouseX, mouseY)) {
-                    if (hintsUsed < puz.safeHints().size()) {
-                        clickHits.add(new ClickHit(hintB, () -> { ClientChallengeState.requestEchoes("puz:hint:" + puz.id()); host.playClick(); }));
-                    }
-                    clickHits.add(new ClickHit(clrB, () -> { puzzleInput.clear(); puzzleFeedback = ""; host.playClick(); }));
-                    clickHits.add(new ClickHit(subB, () -> {
-                        if (puzzleInput.size() == 3) {
-                            boolean localMatch = puzzleInput.equals(puz.safeSolution());
-                            ClientChallengeState.requestEchoes("puz:solve:" + puz.id() + ":" + String.join(",", puzzleInput));
-                            puzzleFeedback = localMatch ? translate("echoes140_puzzle_solved")
-                                : (es ? "Secuencia incorrecta — revisa las pistas." : "Wrong sequence — check the hints.");
-                            if (!localMatch) puzzleInput.clear();
-                            host.playClick();
+                if (y >= view.top() && y + 16 <= view.bottom()) {
+                    Rect hintB = new Rect(px, y, px + bw, y + 16);
+                    Rect clrB = new Rect(px + bw + 3, y, px + bw * 2 + 3, y + 16);
+                    Rect subB = new Rect(px + bw * 2 + 6, y, px + w, y + 16);
+                    drawTealActionBtn(ctx, font, hintB, translate("echoes140_puzzle_hint"), hintsUsed < puz.safeHints().size(), false, mouseX, mouseY);
+                    drawTealActionBtn(ctx, font, clrB, translate("echoes140_puzzle_clear"), !puzzleInput.isEmpty(), false, mouseX, mouseY);
+                    drawGoldenActionBtn(ctx, font, subB, null, translate("echoes140_puzzle_submit"), subB.contains(mouseX, mouseY));
+                    if (view.contains(mouseX, mouseY)) {
+                        if (hintsUsed < puz.safeHints().size()) {
+                            clickHits.add(new ClickHit(hintB, () -> { ClientChallengeState.requestEchoes("puz:hint:" + puz.id()); host.playClick(); }));
                         }
-                    }));
+                        clickHits.add(new ClickHit(clrB, () -> { puzzleInput.clear(); puzzleFeedback = ""; host.playClick(); }));
+                        clickHits.add(new ClickHit(subB, () -> {
+                            if (puzzleInput.size() == 3) {
+                                boolean localMatch = puzzleInput.equals(puz.safeSolution());
+                                ClientChallengeState.requestEchoes("puz:solve:" + puz.id() + ":" + String.join(",", puzzleInput));
+                                puzzleFeedback = localMatch ? translate("echoes140_puzzle_solved")
+                                    : (es ? "Secuencia incorrecta — revisa las pistas." : "Wrong sequence — check the hints.");
+                                if (!localMatch) puzzleInput.clear();
+                                host.playClick();
+                            }
+                        }));
+                    }
                 }
                 y += 20;
                 if (!puzzleFeedback.isEmpty()) {
-                    y = drawWrapped(ctx, font, puzzleFeedback, px, y, w, MILESTONE_GOLD_BACKGROUND);
+                    y = drawWrappedClipped(ctx, font, puzzleFeedback, px, y, w, MILESTONE_GOLD_BACKGROUND, view.top(), view.bottom());
                 }
             }
         }
 
-        int contentH = (y + rightScroll) - view.top() + 8;
-        rightScroll = Math.max(0, Math.min(Math.max(0, contentH - view.height()), rightScroll));
+        int contentH = (y + rightScroll) - view.top() + 2;
+        int maxSc = LegendsCodexView.computeInspectorMaxScroll(contentH, view.height());
+        rightScroll = Math.max(0, Math.min(maxSc, rightScroll));
         ctx.disableScissor();
+        LegendsCodexView.drawMiniScrollbar(ctx, view, rightScroll, maxSc);
 
         if (ready) {
             drawGoldenActionBtn(ctx, font, bottomBtn, null, "★ " + translate("claim"), bottomBtn.contains(mouseX, mouseY));
@@ -430,7 +452,7 @@ final class EchoesView {
                                      boolean es, int mouseX, int mouseY, LegendsCodexView.Host host) {
         TextRenderer font = host.font();
         int px = sc.left() + 7;
-        int w = sc.width() - 14;
+        int w = sc.width() - 19;
         boolean comp = snap.completedEchoes().contains(e.id());
         boolean clm = snap.claimedEchoes().contains(e.id());
         boolean ready = comp && !clm;
@@ -441,15 +463,21 @@ final class EchoesView {
         ctx.enableScissor(view.left(), view.top(), view.right(), view.bottom());
 
         int y = view.top() + 4 - rightScroll;
-        drawTex(ctx, e.icon(), sc.left() + (sc.width() - 36) / 2, y, 36);
+        if (y + 36 > view.top() && y < view.bottom()) {
+            drawTex(ctx, e.icon(), sc.left() + (sc.width() - 36) / 2, y, 36);
+        }
         y += 40;
-        drawNameBanner(ctx, font, px - 1, y, w + 2, e.title().get(es), "mythic".equals(e.rarity()) || "anomaly".equals(e.rarity()));
+        if (y + 18 <= view.bottom() && y >= view.top()) {
+            drawNameBanner(ctx, font, px - 1, y, w + 2, e.title().get(es), "mythic".equals(e.rarity()) || "anomaly".equals(e.rarity()));
+        }
         y += 22;
-        ctx.drawText(font, e.rarity().toUpperCase(Locale.ROOT), px, y, AQUA, false);
+        if (LegendsCodexView.lineFitsVertically(y, 9, view.top(), view.bottom())) {
+            ctx.drawText(font, e.rarity().toUpperCase(Locale.ROOT), px, y, AQUA, false);
+        }
         y += 12;
-        y = drawWrapped(ctx, font, e.discoveryText().get(es), px, y, w, WHITE);
+        y = drawWrappedClipped(ctx, font, e.discoveryText().get(es), px, y, w, WHITE, view.top(), view.bottom());
         y += 4;
-        y = drawWrapped(ctx, font, e.lore().get(es), px, y, w, DISPLAY_MUTED);
+        y = drawWrappedClipped(ctx, font, e.lore().get(es), px, y, w, DISPLAY_MUTED, view.top(), view.bottom());
         y += 5;
 
         int sIdx = comp ? e.safeStages().size() : snap.echoStageIndex().getOrDefault(e.id(), 0);
@@ -458,11 +486,13 @@ final class EchoesView {
             Stage st = e.safeStages().get(i);
             boolean done = i < sIdx;
             String p = done ? "✓ " : "▶ [" + sProg + "/" + st.safeCount() + "] ";
-            y = drawWrapped(ctx, font, p + st.desc().get(es), px, y, w, done ? COMPLETE_BACKGROUND : AQUA);
+            y = drawWrappedClipped(ctx, font, p + st.desc().get(es), px, y, w, done ? COMPLETE_BACKGROUND : AQUA, view.top(), view.bottom());
         }
-        int contentH = (y + rightScroll) - view.top() + 8;
-        rightScroll = Math.max(0, Math.min(Math.max(0, contentH - view.height()), rightScroll));
+        int contentH = (y + rightScroll) - view.top() + 2;
+        int maxSc = LegendsCodexView.computeInspectorMaxScroll(contentH, view.height());
+        rightScroll = Math.max(0, Math.min(maxSc, rightScroll));
         ctx.disableScissor();
+        LegendsCodexView.drawMiniScrollbar(ctx, view, rightScroll, maxSc);
 
         if (ready) {
             drawGoldenActionBtn(ctx, font, bottomBtn, null, "★ " + translate("claim"), bottomBtn.contains(mouseX, mouseY));
@@ -1077,9 +1107,29 @@ final class EchoesView {
         return true;
     }
 
+    record IntroBannerLayout(int height, int btnWidth, int textWidth) {}
+
+    static IntroBannerLayout computeIntroBanner(int areaWidth, int btnTextWidth, int wrappedLines) {
+        int btnW = Math.max(52, btnTextWidth + 14);
+        int tw = Math.max(60, areaWidth - btnW - 18);
+        int lines = Math.max(1, wrappedLines);
+        int h = 15 + lines * 9 + 6;
+        return new IntroBannerLayout(h, btnW, tw);
+    }
+
     private static int drawWrapped(DrawContext ctx, TextRenderer font, String text, int left, int y, int width, int color) {
         for (OrderedText line : font.wrapLines(Text.literal(text == null ? "" : text), Math.max(20, width))) {
             ctx.drawText(font, line, left, y, color, false);
+            y += 10;
+        }
+        return y;
+    }
+
+    private static int drawWrappedClipped(DrawContext ctx, TextRenderer font, String text, int left, int y, int width, int color, int viewTop, int viewBottom) {
+        for (OrderedText line : font.wrapLines(Text.literal(text == null ? "" : text), Math.max(20, width))) {
+            if (LegendsCodexView.lineFitsVertically(y, 9, viewTop, viewBottom)) {
+                ctx.drawText(font, line, left, y, color, false);
+            }
             y += 10;
         }
         return y;
