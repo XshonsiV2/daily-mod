@@ -796,7 +796,7 @@ final class Chronicles142Test {
                 }
             }
         }
-        assertEquals(27, checkedScenes.size(), "Expected all 27 distinct 128x128 scenes actively used");
+        assertEquals(29, checkedScenes.size(), "Expected all 29 distinct 128x128 scenes actively used");
     }
 
     // -------------------------------------------------------------------------

@@ -4337,7 +4337,7 @@
   },
   "cv52_28f67872ee4defae": {
     "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
-    "sprite": "cobbleverse_challenges:textures/atlas/species/arceus-normal.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/arceus-normal-shiny.png",
     "shinyBadge": true,
     "species": "cobblemon:arceus"
   },
@@ -4351,13 +4351,13 @@
   },
   "cv52_0ff9cee462b95685": {
     "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
-    "sprite": "cobbleverse_challenges:textures/atlas/species/darkrai.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/darkrai-shiny.png",
     "shinyBadge": true,
     "species": "cobblemon:darkrai"
   },
   "cv52_4b73c72157d99977": {
     "fallback": "cobbleverse_challenges:textures/atlas/icons/orb.png",
-    "sprite": "cobbleverse_challenges:textures/atlas/species/shaymin-land.png",
+    "sprite": "cobbleverse_challenges:textures/atlas/species/shaymin-land-shiny.png",
     "shinyBadge": true,
     "species": "cobblemon:shaymin"
   },

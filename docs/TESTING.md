@@ -1,5 +1,13 @@
 # Pruebas de Daily Quest
 
+## 1.4.2 · Arte y previsualización del Códice
+
+Con Java 21 y Gradle 8.14.3, `gradle --offline test build` pasó 103 de 103 pruebas JUnit. Se excluyeron los GameTests. `AtlasArtTest` verifica las rutas y transparencias del índice de 1.458 entradas, las variantes, los vínculos de Crónicas y las 36 nuevas texturas de acceso. Para cada una de las 35 parejas variocolor se exige la misma silueta y al menos un cambio de color visible. Los 539 PNG y el índice son idénticos en el JAR y en el ZIP. Los 16 JSON restantes comprobados conservan el contenido de `2d648b0`. El SHA-256 del JAR es `873c36c7bab81f6e745035c7c1eb0a7a77246c64174899015e435aaf51dfd3ad`.
+
+En Modrinth App, Minecraft 1.21.1 a 1920 × 1080 y escala 3, un auxiliar de prueba temporal llamó a `drawSized` y `drawShowcase` para los 361 nodos. Las ocho hojas obtenidas del framebuffer tienen píxeles visibles en las 722 celdas. Se abrieron mapa y ficha para Articuno variocolor, Darkrai variocolor, Articuno de Galar, Rayquaza, Mewtwo, Suicune, Giratina en forma modificada y Kyogre variocolor. El auxiliar usó `ClientAtlasState.EMPTY` desde el menú. No se cargaron mundos ni se verificaron conexiones, progreso o recarga en caliente de paquetes externos. El auxiliar queda fuera del artefacto y del perfil.
+
+Las dos pruebas de `AtlasPixelGridTest` cubren el ajuste al píxel. Se compararon los 154 sprites de las hojas del cliente con sus PNG de 64 × 64 ampliados a 128 × 128 por vecino más próximo sobre el mismo fondo. Hubo cero diferencias RGB en la superficie comparada. En las 35 variantes se excluyeron 18 × 11 píxeles de la esquina superior derecha que contiene el emblema. La captura adicional de nueve escenas comprueba la carga directa de texturas, sin simular el avance de las Crónicas.
+
 ## 1.3.1 · Diario y campaña
 
 La base `a51928f` pasó 51 pruebas. Con Java 21 y Gradle 8.14.3, `gradle --offline clean test build` pasó 58 de 58, sin omisiones. El JAR remapeado de `d635b88` tiene SHA-256 `9133e92c5551fffd0f198ff3870c1b02f2f7fe03dd8b5ef3a1256cbea91b75fc`. No contiene las clases de GameTest.

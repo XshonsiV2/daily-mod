@@ -271,7 +271,7 @@
       ],
       "linkedCodexId": "cv52_2d3bf583b8b93eda",
       "icon": "items/item_thunder_feather",
-      "scene": "illustrations/scene_kanto_frost_2",
+      "scene": "illustrations/scene_kanto_storm",
       "difficulty": 2,
       "stages": [
         {
@@ -326,7 +326,7 @@
       ],
       "linkedCodexId": "cv52_2d3bf583b8b93eda",
       "icon": "items/item_thunder_feather",
-      "scene": "illustrations/scene_kanto_glacier",
+      "scene": "illustrations/scene_kanto_storm",
       "difficulty": 3,
       "stages": [
         {
@@ -383,7 +383,7 @@
       ],
       "linkedCodexId": "cv52_2d3bf583b8b93eda",
       "icon": "items/item_ember_feather",
-      "scene": "illustrations/scene_kanto_glacier",
+      "scene": "illustrations/scene_kanto_magma",
       "difficulty": 2,
       "stages": [
         {
@@ -440,7 +440,7 @@
       ],
       "linkedCodexId": "cv52_2d3bf583b8b93eda",
       "icon": "items/item_ember_feather",
-      "scene": "illustrations/scene_kanto_glacier",
+      "scene": "illustrations/scene_kanto_magma",
       "difficulty": 3,
       "stages": [
         {
@@ -611,7 +611,7 @@
       ],
       "linkedCodexId": "cv52_319866cde3c64773",
       "icon": "items/item_dna_helix",
-      "scene": "illustrations/scene_kanto_glacier",
+      "scene": "illustrations/scene_kanto_lab",
       "difficulty": 3,
       "stages": [
         {

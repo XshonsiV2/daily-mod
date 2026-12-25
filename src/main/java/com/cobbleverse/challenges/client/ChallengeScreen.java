@@ -444,7 +444,7 @@ public final class ChallengeScreen extends Screen {
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         super.render(context, mouseX, mouseY, delta);
-        if (language != Language.getInstance()) prepareLanguage();
+        if (language != Language.getInstance() || atlasIcons.stale()) prepareLanguage();
         Rect shell = layout.shell;
         stepFill(context, shell.left + 2, shell.top + 3, shell.right + 2, shell.bottom + 3, SHADOW);
         context.fill(shell.left + 5, shell.top + 5, shell.right - 5, shell.bottom - 5, DISPLAY);

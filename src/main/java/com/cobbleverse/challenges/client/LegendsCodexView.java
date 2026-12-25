@@ -782,7 +782,7 @@ final class LegendsCodexView {
         int innerW = sc.width() - 14;
         int y = sc.top() + 6;
 
-        // 1. Large Specimen Showcase (live 3D Cobblemon model when implemented, else crisp individual sprite!)
+        // 1. Showcase the selected variant using the same asset as its map node.
         int artSz = Math.min(72, Math.max(48, sc.width() - 26));
         int artX = sc.left() + (sc.width() - artSz) / 2;
         long elapsed = Math.max(0L, System.currentTimeMillis() - focusChangedAtMs);

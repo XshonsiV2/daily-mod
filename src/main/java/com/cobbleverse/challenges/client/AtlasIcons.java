@@ -18,13 +18,12 @@ import com.cobbleverse.challenges.atlas133.CodexGuide;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
-import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
@@ -34,8 +33,8 @@ import org.joml.Quaternionf;
 
 /**
  * Client-only icon, 3D Cobblemon specimen showcase, and regional map texture resolver (Daily Quest 1.4.2).
- * Zero dependency on external third-party quest packs: species use Cobblemon's native 3D models,
- * while icons, relics, structures, maps, and emblems use original assets under cobbleverse_challenges.
+ * Map, inspector and detail use the same indexed sprite. A model is only needed
+ * when a pack or a new species has no individual sprite.
  * Resolved once on screen init or resource reload; zero JSON parsing or disk reads per frame.
  */
 final class AtlasIcons {
@@ -61,13 +60,15 @@ final class AtlasIcons {
     private final Map<String, FloatingState> poseStates = new HashMap<>();
     private final boolean hasSealQuill;
     private final boolean hasLeagueHall;
-    private boolean liveRenderDisabled;
+    private static volatile int generation;
+    private final int loadedGeneration = generation;
+
+    static void invalidate() { generation++; }
+    boolean stale() { return loadedGeneration != generation; }
 
     record ModelTransform(double tx, double ty, double tz, float scale, boolean useSummaryTransform, float yawBaseDeg) {}
 
     private record Entry(
-        Identifier speciesSprite,
-        Identifier bundledSpecies,
         Identifier structureArt,
         Identifier itemArt,
         ItemStack stack,
@@ -94,20 +95,23 @@ final class AtlasIcons {
         var existsCache = new HashMap<Identifier, Boolean>();
         var speciesCache = new HashMap<String, RenderablePokemon>();
 
-        // 1. Parse icons.json entries
-        var file = resources.getResource(INDEX);
-        if (file.isPresent()) {
-            try (var reader = file.get().getReader()) {
+        // Load low priority first. A partial pack can replace one row without
+        // losing the rest of the bundled index, including form-specific paths.
+        for (var file : resources.getAllResources(INDEX)) {
+            try (var reader = file.getReader()) {
                 var root = JsonParser.parseReader(reader).getAsJsonObject();
                 for (var entry : root.entrySet()) {
                     if (!entry.getValue().isJsonObject()) continue;
                     String questId = entry.getKey();
-                    JsonObject v = entry.getValue().getAsJsonObject();
                     Row row = catalog == null ? null : catalog.row(questId);
-                    buildEntry(resources, existsCache, speciesCache, questId, row, v);
+                    try {
+                        buildEntry(resources, existsCache, speciesCache, questId, row, entry.getValue().getAsJsonObject());
+                    } catch (RuntimeException invalid) {
+                        CobbleverseChallenges.LOGGER.warn("Invalid atlas icon {}", questId, invalid);
+                    }
                 }
             } catch (IOException | RuntimeException badPack) {
-                byQuest.clear();
+                CobbleverseChallenges.LOGGER.warn("Could not read {}", INDEX, badPack);
             }
         }
 
@@ -124,6 +128,8 @@ final class AtlasIcons {
     private void buildEntry(ResourceManager resources, Map<Identifier, Boolean> existsCache,
                             Map<String, RenderablePokemon> speciesCache, String questId, Row row, JsonObject v) {
         Identifier sprite = textureField(resources, existsCache, v, "sprite");
+        Entry previous = byQuest.get(questId);
+        if (sprite == null && previous != null) sprite = previous.sprite;
         Identifier fallback = textureField(resources, existsCache, v, "fallback");
         // Suppress generic purple orb fallback when better distinct art is available
         boolean fallbackIsGenericOrb = fallback != null && fallback.getPath().endsWith("/orb.png");
@@ -165,7 +171,7 @@ final class AtlasIcons {
 
         RenderablePokemon pokemon = null;
         String poseKey = "";
-        if (!speciesId.isEmpty() && !"cobblemon:armored_mewtwo".equals(speciesId)) {
+        if (sprite == null && !speciesId.isEmpty() && !"cobblemon:armored_mewtwo".equals(speciesId)) {
             poseKey = speciesId + "|" + form + "|" + shiny;
             if (!speciesCache.containsKey(poseKey)) {
                 speciesCache.put(poseKey, resolvePokemon(speciesId, form, shiny));
@@ -175,14 +181,17 @@ final class AtlasIcons {
 
         Identifier structureArt = resolveStructureArt(resources, existsCache, questId, row);
         Identifier itemArt = resolveItemArt(resources, existsCache, questId, itemRaw, row);
-        Identifier pixelArt = resolveFallbackPixelArt(resources, existsCache, speciesId, questId, row);
+        Identifier pixelArt = null;
+        if (speciesId.isEmpty() && sprite == null && row != null && row.chapter() != null && fallback == null) {
+            pixelArt = pickTex(resources, existsCache, "chronicles/badges/badge_" + regionSlug(row.chapter()));
+        }
 
         boolean individual = pokemon != null || structureArt != null || itemArt != null || !stack.isEmpty() || sprite != null;
         Identifier safeFallback = (fallbackIsGenericOrb && (individual || pixelArt != null)) ? null : fallback;
 
         if (structureArt != null || itemArt != null
             || !stack.isEmpty() || sprite != null || pixelArt != null || safeFallback != null || pokemon != null) {
-            byQuest.put(questId, new Entry(null, null, structureArt, itemArt,
+            byQuest.put(questId, new Entry(structureArt, itemArt,
                 stack, sprite, pixelArt, safeFallback, pokemon, poseKey, shiny, individual));
         }
     }
@@ -216,10 +225,11 @@ final class AtlasIcons {
             }
         }
         if ("cv52_2d3bf583b8b93eda".equals(questId)) return pickTex(resources, cache, "atlas135/structures/struct_moltres_tower");
+        if (questId.startsWith("gate52_") && (title.contains("gym") || title.contains("elite")
+            || title.contains("champion") || title.contains("league"))) {
+            return pickTex(resources, cache, "atlas135/structures/struct_league_hall");
+        }
         if (target.isEmpty()) {
-            if (questId.startsWith("gate52_") && (title.contains("gym") || title.contains("elite") || title.contains("champion") || title.contains("league"))) {
-                return pickTex(resources, cache, "atlas135/structures/struct_league_hall");
-            }
             if ("cv52_3ed45e727496b99e".equals(questId)) return pickTex(resources, cache, "chronicles/structures/struct_sunne_altar");
             return null;
         }
@@ -265,9 +275,24 @@ final class AtlasIcons {
         if ("cv52_4a8275a9d57fa697".equals(questId)) return pickTex(resources, cache, "chronicles/items/item_azure_flute");
         if ("cv52_69c28be0445f9d7f".equals(questId)) return pickTex(resources, cache, "atlas135/items/item_manaphy_egg");
         if ("cv52_4d71af808a9fe779".equals(questId)) return pickTex(resources, cache, "atlas135/items/item_oak_letter");
+        if (row != null && "team_galactic".equals(row.chapter())) {
+            for (Task task : row.tasks()) {
+                if (!"advancement".equals(task.kind())) continue;
+                String target = task.target();
+                String name = target.substring(target.lastIndexOf('_') + 1);
+                if (name.matches("[a-z]+")) {
+                    Identifier art = pickTex(resources, cache, "atlas135/gates/" + name);
+                    if (art != null) return art;
+                }
+            }
+        }
         if (itemRaw == null || itemRaw.isEmpty()) return null;
 
         String name = stripNamespace(itemRaw).toLowerCase(Locale.ROOT);
+        if (itemRaw.startsWith("cobbleversebadges:") && name.matches("[a-z_]+_badge")) {
+            Identifier badge = pickTex(resources, cache, "atlas135/gates/" + name);
+            if (badge != null) return badge;
+        }
         // 17 Silvally Memory Discs
         if (name.endsWith("_memory")) {
             String type = name.substring(0, name.length() - "_memory".length());
@@ -328,8 +353,8 @@ final class AtlasIcons {
             case "emerald_emblem", "sky_core", "aether_gem" -> "chronicles/items/item_jade_orb";
             case "meteorite_crystal", "deoxys_meteorite" -> "chronicles/items/item_meteorite";
             case "griseous_core", "corrupted_shard", "shadow_heart", "shadow_soul_stone", "nightmare_weaver" -> "chronicles/items/item_griseous_orb";
-            case "adamant_crystal" -> "atlas135/items/item_adamant_crystal";
-            case "lustrous_globe" -> "atlas135/items/item_lustrous_globe";
+            case "adamant_crystal", "adamant_orb" -> "atlas135/items/item_adamant_crystal";
+            case "lustrous_globe", "lustrous_orb" -> "atlas135/items/item_lustrous_globe";
             case "prof_oak_letter" -> "atlas135/items/item_oak_letter";
             case "dream_catcher", "moonlight_amulet" -> "atlas135/items/item_dream_catcher";
             case "star_core" -> "atlas135/items/item_star_core";
@@ -351,45 +376,6 @@ final class AtlasIcons {
             default -> null;
         };
         return path == null ? null : pickTex(resources, cache, path);
-    }
-
-    /** Fallback distinct regional portrait/emblem ONLY if neither runtime RP nor bundled species sprite exists. */
-    private static Identifier resolveFallbackPixelArt(ResourceManager resources, Map<Identifier, Boolean> cache,
-                                                      String speciesId, String questId, Row row) {
-        String s = speciesId == null ? "" : speciesId.toLowerCase(Locale.ROOT);
-        String rel = null;
-        if (s.contains("articuno")) rel = "chronicles/portraits/portrait_kanto_articuno";
-        else if (s.contains("hooh") || s.contains("ho_oh") || s.contains("lugia") || s.contains("celebi")) rel = "chronicles/portraits/portrait_johto_hooh";
-        else if (s.contains("rayquaza") || s.contains("kyogre") || s.contains("groudon") || s.contains("deoxys") || s.contains("jirachi")) rel = "chronicles/portraits/portrait_hoenn_rayquaza";
-        else if (s.contains("arceus") || s.contains("dialga") || s.contains("palkia") || s.contains("giratina")) rel = "chronicles/portraits/portrait_sinnoh_arceus";
-        else if (s.contains("kyurem") || s.contains("reshiram") || s.contains("zekrom")) rel = "chronicles/portraits/portrait_unova_kyurem";
-        else if (s.contains("zygarde") || s.contains("xerneas") || s.contains("yveltal")) rel = "chronicles/portraits/portrait_kalos_zygarde";
-        else if (s.contains("necrozma") || s.contains("solgaleo") || s.contains("lunala")) rel = "chronicles/portraits/portrait_alola_necrozma";
-        else if (s.contains("zacian") || s.contains("zamazenta") || s.contains("calyrex") || s.contains("eternatus")) rel = "chronicles/portraits/portrait_galar_calyrex";
-        else if (s.contains("terapagos") || s.contains("koraidon") || s.contains("miraidon") || s.contains("ogerpon")) rel = "chronicles/portraits/portrait_paldea_terapagos";
-        else if (s.contains("iron") || s.contains("roaring") || s.contains("walking") || s.contains("raging") || s.contains("gouging") || s.contains("flutter") || s.contains("great") || s.contains("scream") || s.contains("brute") || s.contains("slither") || s.contains("sandy")) rel = "chronicles/portraits/portrait_paradox_chrono";
-        else if (s.contains("zapdos")) rel = "chronicles/items/item_thunder_feather";
-        else if (s.contains("moltres")) rel = "chronicles/items/item_ember_feather";
-        else if (s.contains("mewtwo")) rel = "chronicles/relics/relic_mewtwo_vial";
-        else if (s.contains("mew")) rel = "chronicles/items/item_dna_helix";
-        else if (s.contains("raikou") || s.contains("regieleki")) rel = "chronicles/items/item_thunder_feather";
-        else if (s.contains("entei") || s.contains("heatran") || s.contains("victini") || s.contains("volcanion") || s.contains("chi_yu") || s.contains("chiyu")) rel = "chronicles/items/item_ember_feather";
-        else if (s.contains("suicune") || s.contains("manaphy") || s.contains("phione")) rel = "chronicles/items/item_blue_orb";
-        else if (s.contains("latias") || s.contains("latios")) rel = "chronicles/items/item_jade_orb";
-        else if (s.contains("regi")) rel = "chronicles/items/item_amber_fossil";
-        else if (s.contains("darkrai") || s.contains("spectrier")) rel = "chronicles/items/item_griseous_orb";
-        else if (s.contains("cresselia")) rel = "chronicles/items/item_moon_flute";
-        else if (s.contains("uxie") || s.contains("mesprit") || s.contains("azelf") || s.contains("pecharunt") || s.contains("okidogi") || s.contains("munkidori") || s.contains("fezandipiti")) rel = "chronicles/items/item_red_chain";
-        else if (s.contains("cobalion") || s.contains("terrakion") || s.contains("virizion") || s.contains("keldeo") || s.contains("kubfu") || s.contains("urshifu")) rel = "chronicles/items/item_rusted_sword";
-        else if (s.contains("shaymin") || s.contains("zarude") || s.contains("wochien") || s.contains("wo_chien")) rel = "chronicles/items/item_teal_mask";
-        else if (s.contains("tinglu") || s.contains("ting_lu")) rel = "chronicles/items/item_red_orb";
-        else if (s.contains("chienpao") || s.contains("chien_pao") || s.contains("glastrier")) rel = "chronicles/relics/relic_frost_feather";
-        else if (!s.isEmpty()) rel = "chronicles/items/item_paradox_disk";
-        else if (row != null && row.chapter() != null) {
-            String slug = regionSlug(row.chapter());
-            rel = "chronicles/badges/badge_" + slug;
-        }
-        return rel == null ? null : pickTex(resources, cache, rel);
     }
 
     private static Identifier pickTex(ResourceManager resources, Map<Identifier, Boolean> cache, String relGuiPath) {
@@ -450,13 +436,12 @@ final class AtlasIcons {
 
     boolean hasIndividualSpeciesSprite(String questId) {
         Entry e = byQuest.get(questId);
-        return e != null && (e.speciesSprite != null || e.bundledSpecies != null
-            || (e.sprite != null && e.sprite.getPath().contains("/species/")));
+        return e != null && e.sprite != null && e.sprite.getPath().contains("/species/");
     }
 
     boolean hasLive3DModel(String questId) {
         Entry e = byQuest.get(questId);
-        return e != null && e.pokemon != null && !liveRenderDisabled;
+        return e != null && e.pokemon != null;
     }
 
     /** Draws a 16x16 icon for list rows and history cards. */
@@ -466,7 +451,7 @@ final class AtlasIcons {
 
     /**
      * Draws a crisp nearest-neighbor medallion icon at any size (14..64px).
-     * Never spawns 3D entities per frame on the map; prioritizes individual Pokémon sprites,
+     * Prioritizes individual Pokémon sprites,
      * bespoke structure mini-scenes, and dedicated item art.
      */
     boolean drawSized(DrawContext ctx, String quest, int x, int y, int size) {
@@ -476,23 +461,19 @@ final class AtlasIcons {
     boolean drawSized(DrawContext ctx, String quest, int x, int y, int size, boolean drawShinyCorner) {
         Entry e = byQuest.get(quest);
         if (e == null || size <= 0) return false;
-        if (size >= 18 && e.pokemon != null && !liveRenderDisabled) {
+        if (size >= 18 && e.pokemon != null) {
             if (drawLive3DModel(ctx, e, x, y, size, 1, Math.max(8, size - 2), 0.0F, CodexGuide.portrait(300L, true), false)) {
                 if (drawShinyCorner && e.shiny) drawShinyEmblem(ctx, x + size - 6, y + 1);
                 return true;
             }
         }
-        return draw2DEntry(ctx, e, x, y, size, drawShinyCorner);
+        return draw2DSized(ctx, quest, x, y, size, drawShinyCorner);
     }
 
-    /** Draws ONLY the crisp 2D fallback art (used when a 3D overlay already failed or is disabled). */
+    /** Draws only the crisp 2D asset (sprite/structure/item/fallback) without invoking 3D rendering. */
     boolean draw2DSized(DrawContext ctx, String quest, int x, int y, int size, boolean drawShinyCorner) {
         Entry e = byQuest.get(quest);
         if (e == null || size <= 0) return false;
-        return draw2DEntry(ctx, e, x, y, size, drawShinyCorner);
-    }
-
-    private boolean draw2DEntry(DrawContext ctx, Entry e, int x, int y, int size, boolean drawShinyCorner) {
         Identifier tex = pickBest2DTexture(e);
         if (tex != null) {
             ctx.drawTexture(tex, x, y, size, size, 0f, 0f, 16, 16, 16, 16);
@@ -516,15 +497,10 @@ final class AtlasIcons {
     }
 
     private static Identifier pickBest2DTexture(Entry e) {
-        if (e.speciesSprite != null) return e.speciesSprite;
-        if (e.bundledSpecies != null) return e.bundledSpecies;
-        if (e.sprite != null && e.sprite.getPath().contains("/species/")) return e.sprite;
-        if (e.structureArt != null) return e.structureArt;
-        // Prefer registered live Minecraft/Cobblemon ItemStack over generic icon, but use our bespoke addon item art when unregistered
-        if (e.stack.isEmpty() && e.itemArt != null) return e.itemArt;
         if (e.sprite != null) return e.sprite;
-        if (!e.stack.isEmpty()) return null;
+        if (e.structureArt != null) return e.structureArt;
         if (e.itemArt != null) return e.itemArt;
+        if (!e.stack.isEmpty()) return null;
         if (e.pixelArt != null) return e.pixelArt;
         return e.fallback;
     }
@@ -535,9 +511,7 @@ final class AtlasIcons {
 
     /**
      * Draws a large Pokédex specimen showcase inside the Inspector or Detail view.
-     * Supports smooth entrance + subtle motion via CodexGuide.portrait(), live 3D Cobblemon models
-     * when implemented (limited strictly to the single active Inspector slot), and crisp 2D individual
-     * Pokémon / structure / item art otherwise.
+     * Uses the same sprite as the map and animates its entrance via CodexGuide.portrait().
      */
     boolean drawPortrait(DrawContext ctx, String quest, int x, int y, int size, float delta,
                          long elapsedMs, boolean reducedMotion) {
@@ -564,28 +538,42 @@ final class AtlasIcons {
 
         int pad = drawFrame ? 3 : 2;
         int inner = size - pad * 2;
-        boolean drawn = false;
+        boolean drawn = drawLive3DModel(ctx, e, x, y, size, pad, inner, delta, pose, true);
 
-        // 1. Live 3D Cobblemon profile portrait positioned matching Cobblemon's Summary ModelWidget
-        drawn = drawLive3DModel(ctx, e, x, y, size, pad, inner, delta, pose, true);
-
-        // 2. Crisp original 2D fallback (structure / item / regional emblem — NEVER leave box empty!)
+        // Use the same artwork as the selected map node.
         if (!drawn) {
             Identifier tex = pickBest2DTexture(e);
             var matrices = ctx.getMatrices();
             matrices.push();
-            matrices.translate(x + size / 2.0, y + size / 2.0 + pose.offsetY(), 0.0);
-            matrices.scale(pose.scale(), pose.scale(), 1.0F);
-            if (tex != null) {
-                ctx.drawTexture(tex, -inner / 2, -inner / 2, inner, inner, 0f, 0f, 16, 16, 16, 16);
-                drawn = true;
-            } else if (!e.stack.isEmpty()) {
-                float scale = inner / 16.0F;
-                matrices.scale(scale, scale, 1.0F);
-                ctx.drawItemWithoutEntity(e.stack, -8, -8);
-                drawn = true;
+            try {
+                if (tex != null && tex.equals(e.sprite) && tex.getPath().contains("/species/")) {
+                    // Keep each texel the same width, even at GUI scale 3. A continuously
+                    // changing zoom would shimmer along the eyes, claws and flight feathers.
+                    double scale = MinecraftClient.getInstance().getWindow().getScaleFactor();
+                    int pixels = AtlasPixelGrid.side(inner, scale);
+                    double left = AtlasPixelGrid.origin(x, size, scale, pixels, 0);
+                    double top = AtlasPixelGrid.origin(y, size, scale, pixels, pose.offsetY());
+                    matrices.translate(left, top, 0);
+                    float unit = (float) (1.0 / scale);
+                    matrices.scale(unit, unit, 1.0F);
+                    ctx.drawTexture(tex, 0, 0, pixels, pixels, 0f, 0f, 64, 64, 64, 64);
+                    drawn = true;
+                } else {
+                    matrices.translate(x + size / 2.0, y + size / 2.0 + pose.offsetY(), 0.0);
+                    matrices.scale(pose.scale(), pose.scale(), 1.0F);
+                    if (tex != null) {
+                        ctx.drawTexture(tex, -inner / 2, -inner / 2, inner, inner, 0f, 0f, 16, 16, 16, 16);
+                        drawn = true;
+                    } else if (!e.stack.isEmpty()) {
+                        float scale = inner / 16.0F;
+                        matrices.scale(scale, scale, 1.0F);
+                        ctx.drawItemWithoutEntity(e.stack, -8, -8);
+                        drawn = true;
+                    }
+                }
+            } finally {
+                matrices.pop();
             }
-            matrices.pop();
         }
         if (drawn && e.shiny) {
             drawShinyEmblem(ctx, x + size - 9, y + 3);
@@ -600,7 +588,7 @@ final class AtlasIcons {
     boolean drawLive3DOverlay(DrawContext ctx, String quest, int x, int y, int size, float delta,
                               long elapsedMs, boolean reducedMotion) {
         Entry e = byQuest.get(quest);
-        if (e == null || e.pokemon == null || liveRenderDisabled || size < 16) return false;
+        if (e == null || e.pokemon == null || size < 16) return false;
         CodexGuide.Pose pose = CodexGuide.portrait(elapsedMs, reducedMotion);
         boolean drawn = drawLive3DModel(ctx, e, x, y, size, 2, size - 4, delta, pose, true);
         if (drawn && e.shiny) {
@@ -637,34 +625,38 @@ final class AtlasIcons {
 
     private boolean drawLive3DModel(DrawContext ctx, Entry e, int x, int y, int size, int pad, int inner,
                                     float delta, CodexGuide.Pose pose, boolean showcase) {
-        if (e.pokemon == null || liveRenderDisabled) return false;
+        if (e.pokemon == null) return false;
+        var matrices = ctx.getMatrices();
         try {
             Identifier spId = e.pokemon.getSpecies().getResourceIdentifier();
             FloatingState state = stateFor(e);
             state.setCurrentAspects(e.pokemon.getAspects());
-            boolean modelPresent = VaryingModelRepository.INSTANCE.getPoser(spId, state) != null;
-            if (!modelPresent) return false;
+            if (VaryingModelRepository.INSTANCE.getPoser(spId, state) == null) return false;
             ctx.enableScissor(x + 1, y + 1, x + size - 1, y + size - 1);
-            var matrices = ctx.getMatrices();
-            matrices.push();
-            ModelTransform tf = computeModelTransform(x, y, size, pad, pose.scale(), pose.offsetY(), showcase);
-            matrices.translate(tf.tx(), tf.ty(), tf.tz());
-            Quaternionf rotation = new Quaternionf().rotationXYZ(
-                (float) Math.toRadians(13.0),
-                (float) Math.toRadians(tf.yawBaseDeg() + pose.yawDegrees()),
-                0.0F
-            );
-            ProfileTransformType transformType = tf.useSummaryTransform()
-                ? ProfileTransformType.SUMMARY : ProfileTransformType.PROFILE;
-            PokemonGuiUtilsKt.drawProfilePokemon(
-                e.pokemon, matrices, rotation, PoseType.PROFILE, state,
-                delta, tf.scale(), transformType, true,
-                1.0F, 1.0F, 1.0F, 1.0F, 0.0F, 0.0F, 15728880);
-            matrices.pop();
-            ctx.disableScissor();
-            return true;
-        } catch (Throwable failed) {
-            try { ctx.disableScissor(); } catch (Throwable ignored) {}
+            try {
+                matrices.push();
+                try {
+                    ModelTransform tf = computeModelTransform(x, y, size, pad, pose.scale(), pose.offsetY(), showcase);
+                    matrices.translate(tf.tx(), tf.ty(), tf.tz());
+                    Quaternionf rotation = new Quaternionf().rotationXYZ(
+                        (float) Math.toRadians(13.0),
+                        (float) Math.toRadians(tf.yawBaseDeg() + pose.yawDegrees()),
+                        0.0F
+                    );
+                    ProfileTransformType transformType = tf.useSummaryTransform()
+                        ? ProfileTransformType.SUMMARY : ProfileTransformType.PROFILE;
+                    PokemonGuiUtilsKt.drawProfilePokemon(
+                        e.pokemon, matrices, rotation, PoseType.PROFILE, state,
+                        delta, tf.scale(), transformType, true,
+                        1.0F, 1.0F, 1.0F, 1.0F, 0.0F, 0.0F, 15728880);
+                    return true;
+                } finally {
+                    matrices.pop();
+                }
+            } finally {
+                ctx.disableScissor();
+            }
+        } catch (RuntimeException | LinkageError failed) {
             return false;
         }
     }

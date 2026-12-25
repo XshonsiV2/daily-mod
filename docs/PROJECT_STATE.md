@@ -1,4 +1,12 @@
-# Estado de Daily Quest 1.3
+# Estado de Daily Quest
+
+## 1.4.2 · Revisión artística del Atlas
+
+La rama `development/v1.4.2-art-overhaul` parte de `2d648b0`. Sus 498 texturas originales coinciden con el paquete entregado como base. El conjunto revisado suma 539 PNG con tres variantes variocolor, 32 medallas y cuatro retratos nuevos. El cambio afecta a los recursos y al cliente. El catálogo v7 de esta base contiene 774 encargos diarios y 262 semanales. Conserva 160 Crónicas, 294 entradas de Códice y 67 requisitos de acceso.
+
+La revisión técnica pasó [las comprobaciones de cliente y JUnit](TESTING.md). La revisión artística sigue abierta. Quedan por contrastar la anatomía, los acabados de objetos y la posición de rutas secundarias de los mapas. La rama paralela de correcciones avanzó hasta `4c20487` durante este trabajo. Revisa [el traspaso](HANDOFF.md) antes de integrar.
+
+Desde la primera entrega se revisaron 172 imágenes y se añadieron dos paisajes. Cambiaron las siluetas de 18 especies y 17 variantes, las paletas de otros 119 sprites y 11 retratos y nueve ilustraciones en total.
 
 ## 1.3.1 · Diario y campaña
 

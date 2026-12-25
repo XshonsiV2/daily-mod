@@ -1,5 +1,13 @@
 # Decisiones de trabajo
 
+## 1.4.2 · Identidad visual
+
+- Se mantiene `cobbleverse_challenges` porque es el identificador Fabric de Daily Quest. Todos los PNG del paquete viven en ese espacio. No hace falta instalar otro mod de misiones para cargarlos.
+- El dibujo de un modelo 3D puede terminar sin excepción aunque quede fuera del encuadre. Para especies con sprite local el mapa y el inspector usan el mismo archivo, incluso en formas regionales y variocolor. Se eliminan las sustituciones por Pokémon distintos.
+- El índice de misiones mantiene sus 1.458 claves. Los requisitos de acceso usan el catálogo del Atlas para resolver su ilustración.
+- La visibilidad en el cliente y la corrección de las rutas se comprueban por separado de la fidelidad artística. Los mapas regionales son esquemáticos.
+- Se elimina el zoom continuo de los sprites de especie para evitar que las líneas finas cambien de grosor durante la animación. El umbral de ocupación evita encoger demasiado las vistas pequeñas.
+
 ## 1.3.1 · Compatibilidad
 
 - La referencia cromática es el código de `0fa045b`. Para comparar colores, se usan capturas F2 del juego. Una lectura del escritorio con rojo y azul intercambiados alteraba la comparación.

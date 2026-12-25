@@ -1,4 +1,12 @@
-# El atlas perdido · 1.3
+# El atlas perdido · Traspaso
+
+## 1.4.2 · Entrega del Atlas
+
+Usa Java 21 y Gradle 8.14.3. El JAR remapeado en `build/libs/daily-quest-1.4.2.jar` incluye el arte. El paquete independiente de formato 34 reproduce las texturas y el índice para Minecraft 1.21.1. El cambio de selección de retratos requiere el cliente actualizado. Si se carga otro pack por encima, revisa sus sustituciones de `atlas/icons.json`.
+
+Esta rama preserva la campaña de `2d648b0`. Antes de integrarla con `development/v1.4.2-fixes-and-art`, concilia los cambios de encuadre de `AtlasIcons` y las siete escenas modificadas en paralelo. Repite las pruebas del cliente y comprueba una partida aislada con servidor. El control actual se ejecutó desde el menú sin datos de progreso. Revisa el ajuste de los textos estrechos y distingue los requisitos de Liga que aún comparten edificio.
+
+Mantén el JAR de esta revisión para comprobar la escala y la elección de escenas de Kanto. Al tocar el visor, revisa la estrella sobre alas y crestas y las vistas de 48 unidades a escala 3. Para otras escalas verifica la legibilidad en paneles pequeños.
 
 ## Actualización a 1.3.1
 
