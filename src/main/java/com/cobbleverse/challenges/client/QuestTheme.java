@@ -1,6 +1,6 @@
 package com.cobbleverse.challenges.client;
 
-/** Trainer's Journey (0fa045b), packed ARGB. The device texture comes from Cobblemon. */
+/** Trainer's Journey (0fa045b), packed ARGB. The device frame is bundled with Daily Quest. */
 final class QuestTheme {
     private QuestTheme() {}
 

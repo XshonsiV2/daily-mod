@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.2 · Atlas artwork in progress
+
+- Use the same variant sprite on the map, in the inspector and on the detail page. Refresh cached icons when resources reload.
+- Add shiny Arceus, Darkrai and Shaymin, 32 gym badges and four Team Galactic portraits. Update regional maps and journal artwork.
+- Keep the mission catalog, Chronicles and rewards unchanged from the artwork baseline.
+
 ## 1.3.1 · The Lost Atlas
 
 - Restored the shared 1.2 journal palette, added keyboard navigation, session tab memory, chapter endings and pending mission reward indicators.

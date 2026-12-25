@@ -1,5 +1,11 @@
 # Pruebas de Daily Quest
 
+## 1.4.2 · Arte y previsualización del Códice
+
+Con Java 21 y Gradle 8.14.3, `gradle --offline test build` pasó 99 de 99 pruebas JUnit. Se excluyeron los GameTests. `AtlasArtTest` verifica las rutas y transparencias del índice de 1.458 entradas, las variantes, los vínculos de Crónicas y las 36 nuevas texturas de acceso. Los 537 PNG y el índice son idénticos en el JAR y en el ZIP. Los 16 JSON restantes comprobados conservan el contenido de `2d648b0`. El SHA-256 del JAR es `881eb873172cda4843b7a6e430c1750d1053e28c79abdb038fb75f63226845cb`.
+
+En Modrinth App, Minecraft 1.21.1 a 1920 × 1080 y escala 3, un auxiliar de prueba temporal llamó a `drawSized` y `drawShowcase` para los 361 nodos. Las ocho hojas obtenidas del framebuffer tienen píxeles visibles en las 722 celdas. Se abrieron mapa y ficha para Articuno variocolor, Darkrai variocolor, Articuno de Galar, Lunala, Kyurem, Ferropalmas, Heatran variocolor y Terapagos. El auxiliar usó `ClientAtlasState.EMPTY` desde el menú. No se cargaron mundos ni se verificaron conexiones, progreso o recarga en caliente de paquetes externos. El auxiliar queda fuera del artefacto y del perfil.
+
 ## 1.3.1 · Diario y campaña
 
 La base `a51928f` pasó 51 pruebas. Con Java 21 y Gradle 8.14.3, `gradle --offline clean test build` pasó 58 de 58, sin omisiones. El JAR remapeado de `d635b88` tiene SHA-256 `9133e92c5551fffd0f198ff3870c1b02f2f7fe03dd8b5ef3a1256cbea91b75fc`. No contiene las clases de GameTest.

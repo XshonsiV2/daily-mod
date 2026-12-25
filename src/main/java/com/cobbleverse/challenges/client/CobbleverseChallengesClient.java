@@ -26,6 +26,7 @@ public final class CobbleverseChallengesClient implements ClientModInitializer {
 
             @Override
             public void reload(ResourceManager manager) {
+                AtlasIcons.invalidate();
                 LegendsCodexView.clearCaches();
             }
         });
