@@ -1,6 +1,27 @@
 # Pruebas de Daily Quest
 
-## 1.4.2 · Arte y previsualización del Códice
+## 1.4.2 · Verificación en `main` (`4f1b9e5`)
+
+- **Compilación y JUnit puro (`4f1b9e5`)**: con Java 21 y Gradle 8.14.3 en copia aislada (`gradle --offline clean test build`, verificado con `--dry-run` sin GameTests), pasaron **111 de 111 pruebas JUnit** (`0` fallos, `0` errores, `0` omitidas), incluyendo `AtlasPixelGridTest.nativeTexSideMatchesEveryBundledSquareTexture()`, `AtlasArtTest`, `AtlasIconsTransformTest` y `Chronicles142Test`.
+- **JAR probado**: `build/libs/daily-quest-1.4.2.jar` — SHA-256 `4beedf4260271f9e43a337433364662f482092b7ffbda3b9a191595063c49d19`.
+- **Entorno de servidor dedicado aislado (`2026-12-25`, `20:13–20:36 UTC`, fuera de la rotación de las `17:00 UTC`)**: Minecraft `1.21.1`, Java 21, Fabric Loader `0.20.1`, `fabric-api-0.116.18+1.21.1.jar`, `Cobblemon-fabric-1.8.4+1.21.1.jar` y `CobbleDollars-fabric-2.0.0+Beta-6.1+1.21.1.jar`, descargados de fuentes oficiales, sin resource packs externos.
+
+### Resultados del informe de pruebas (`informe.md`)
+
+- **Preparación**: **PASÓ** — SHA-256 del JAR `1.4.2` verificado, JAR oficial `daily-quest-1.2.0.jar` descargado de GitHub Releases y verificado contra `daily-quest-1.2.0.jar.sha256` (`0ef8315a474fe131...`), y EULA aceptado por el usuario.
+- **Prueba A (mundo nuevo `world_test_a_142` con `1.4.2`)**: **PASÓ** — Primer arranque (`Done (5.244s)`), `/challenges status`, `/challenges reload` (`Challenge catalog reloaded.`), apagado limpio y segundo arranque (`Done (1.288s)`) con `0` errores y `0` advertencias de `cobbleverse_challenges` (`1.036` rotativas, `128` principales, `82/294` Códice, `160` Crónicas, `20` Ecos, ciclo diario `2026-12-25` con `10` misiones y semanal `2026-12-21` con `5`). *(Observación informativa sin fallo: el log `INFO` imprime `Legendary Codex 1.4.1 — Regional Chronicles loaded` aunque Fabric carga `1.4.2`.)*
+- **Prueba B (actualización `1.2.0` → `1.4.2`)**: **PASÓ** — En un mundo nuevo `world_test_b_120` con servidor y cliente `1.2.0`, el jugador de prueba `DailyQuestQA` completó capturas reales, reclamó `tj12_catch_roggenrola` (`+$750`, `1 cobblemon:poke_ball`) y dejó `tj12_type_dragon_catch` (`2/2`) sin reclamar (`xp=28`, `missions=2`, `streak=1`, `bestStreak=1`, `lastStreakDay=2026-12-25`, `history=1`, `weeklyProgress: tj12_week_growing/0=3`). Al copiar el mundo a `world_test_b_142_upgraded` y arrancar `1.4.2`:
+  - `0` errores/advertencias de `cobbleverse_challenges`.
+  - Se creó el respaldo `catalog.pre-v7.json` con SHA-256 `8f2d47b6ad1e9b1aef2892c001b19e91e9821ed7265aefce456e7cb4f400114e` (idéntico al `catalog.json` de `1.2.0`).
+  - Se conservaron exactamente ciclos, `10` diarias activas, `5` semanales activas, XP (`28`), racha (`1`), historial (`1`) y progreso/pendientes.
+  - Al reclamar `tj12_type_dragon_catch` en el cliente `1.4.2`, el saldo pasó de `$ 750` a `$ 2.5K` (`+1.750 CD`) y el inventario recibió `1 cobblemon:great_ball` y `1 cobblemon:rare_candy` una sola vez; un intento duplicado inmediato, una desconexión + reconexión y un tercer intento tras reconectar mantuvieron exactamente `$ 2.5K` y el mismo inventario.
+- **Prueba C (revisión visual en `1920×1080` a escalas GUI 2, 3 y 4 — 27 capturas en cliente `1.4.2`)**: **PASÓ (con observaciones menores)** — Arte pixel art nítido sin desenfoque ni recuadros vacíos y sin sustitución 3D en pestañas (`Diarias`, `Entrenador`), mapa del Códice (`Galar`, `Sinnoh`), ficha (`Rayquaza variocolor`), Crónicas (`Kanto`, `Sinnoh`), Ecos y Archivo. Observaciones menores de maquetación detectadas sin modificar código: truncado de `Crónicas (16...` en escalas 2–3 y `Códice (29...` en escala 4; banner de bienvenida de Ecos con texto `(1.4.0)`, botón `Enten...` y corte vertical en la 2.ª línea; recorte parcial de la última línea visible del panel lateral desplazable justo sobre el botón inferior y textos abreviados con `...` en escala 4.
+- **NO PROBADO**:
+  - Pulsación física de la tecla **K** por el usuario en su cliente real (las pantallas de la Prueba C se abrieron instanciando `ChallengeScreen` en un cliente aislado conectado al servidor dedicado).
+  - Subpestañas internas de Ecos y Archivo (`Expediciones`, `Investigador`, `Compañero`, `Reliquias`, `Personalizar`).
+  - Revisión visual manual directa por el usuario en su entorno habitual.
+
+## 1.4.2 · Arte y previsualización del Códice (rama `development/v1.4.2-art-overhaul`)
 
 Con Java 21 y Gradle 8.14.3, `gradle --offline test build` pasó 103 de 103 pruebas JUnit. Se excluyeron los GameTests. `AtlasArtTest` verifica las rutas y transparencias del índice de 1.458 entradas, las variantes, los vínculos de Crónicas y las 36 nuevas texturas de acceso. Para cada una de las 35 parejas variocolor se exige la misma silueta y al menos un cambio de color visible. Los 539 PNG y el índice son idénticos en el JAR y en el ZIP. Los 16 JSON restantes comprobados conservan el contenido de `2d648b0`. El SHA-256 del JAR es `873c36c7bab81f6e745035c7c1eb0a7a77246c64174899015e435aaf51dfd3ad`.
 
