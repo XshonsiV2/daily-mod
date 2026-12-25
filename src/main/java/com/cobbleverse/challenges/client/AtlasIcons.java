@@ -23,6 +23,7 @@ import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
@@ -533,18 +534,35 @@ final class AtlasIcons {
             Identifier tex = pickBest2DTexture(e);
             var matrices = ctx.getMatrices();
             matrices.push();
-            matrices.translate(x + size / 2.0, y + size / 2.0 + pose.offsetY(), 0.0);
-            matrices.scale(pose.scale(), pose.scale(), 1.0F);
-            if (tex != null) {
-                ctx.drawTexture(tex, -inner / 2, -inner / 2, inner, inner, 0f, 0f, 16, 16, 16, 16);
-                drawn = true;
-            } else if (!e.stack.isEmpty()) {
-                float scale = inner / 16.0F;
-                matrices.scale(scale, scale, 1.0F);
-                ctx.drawItemWithoutEntity(e.stack, -8, -8);
-                drawn = true;
+            try {
+                if (tex != null && tex.equals(e.sprite) && tex.getPath().contains("/species/")) {
+                    // Keep each texel the same width, even at GUI scale 3. A continuously
+                    // changing zoom would shimmer along the eyes, claws and flight feathers.
+                    double scale = MinecraftClient.getInstance().getWindow().getScaleFactor();
+                    int pixels = AtlasPixelGrid.side(inner, scale);
+                    double left = AtlasPixelGrid.origin(x, size, scale, pixels, 0);
+                    double top = AtlasPixelGrid.origin(y, size, scale, pixels, pose.offsetY());
+                    matrices.translate(left, top, 0);
+                    float unit = (float) (1.0 / scale);
+                    matrices.scale(unit, unit, 1.0F);
+                    ctx.drawTexture(tex, 0, 0, pixels, pixels, 0f, 0f, 64, 64, 64, 64);
+                    drawn = true;
+                } else {
+                    matrices.translate(x + size / 2.0, y + size / 2.0 + pose.offsetY(), 0.0);
+                    matrices.scale(pose.scale(), pose.scale(), 1.0F);
+                    if (tex != null) {
+                        ctx.drawTexture(tex, -inner / 2, -inner / 2, inner, inner, 0f, 0f, 16, 16, 16, 16);
+                        drawn = true;
+                    } else if (!e.stack.isEmpty()) {
+                        float scale = inner / 16.0F;
+                        matrices.scale(scale, scale, 1.0F);
+                        ctx.drawItemWithoutEntity(e.stack, -8, -8);
+                        drawn = true;
+                    }
+                }
+            } finally {
+                matrices.pop();
             }
-            matrices.pop();
         }
         if (drawn && e.shiny) {
             drawShinyEmblem(ctx, x + size - 9, y + 3);

@@ -136,4 +136,17 @@ class AtlasArtTest {
         }
         assertEquals(35, checked.size());
     }
+
+    @Test
+    void kantoIllustrationsLoadAtNativeSize() throws IOException {
+        for (var scene : new String[]{"frost_1", "frost_2", "frost_3", "storm", "magma", "lab"}) {
+            var file = ROOT + "textures/gui/chronicles/illustrations/scene_kanto_" + scene + ".png";
+            try (var stream = getClass().getResourceAsStream(file)) {
+                assertNotNull(stream, file);
+                var image = ImageIO.read(stream);
+                assertEquals(128, image.getWidth(), file);
+                assertEquals(128, image.getHeight(), file);
+            }
+        }
+    }
 }

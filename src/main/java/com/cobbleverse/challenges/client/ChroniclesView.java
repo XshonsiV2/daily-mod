@@ -949,6 +949,15 @@ final class ChroniclesView {
             int st = atlas.isChronicleCompleted(e.id()) ? 3 : Math.min(3, atlas.chronicleStageIndex(e.id()) + 1);
             return "illustrations/scene_kanto_frost_" + st;
         }
+        // Only redirect the shared stock placeholder. Honour custom scene paths.
+        if ("illustrations/scene_kanto_glacier".equals(e.scene())) {
+            return switch (e.id()) {
+                case "chr_kanto_thunder_static", "chr_kanto_storm_relay" -> "illustrations/scene_kanto_storm";
+                case "chr_kanto_cinder_plume", "chr_kanto_magma_updraft" -> "illustrations/scene_kanto_magma";
+                case "chr_kanto_helix_resonance" -> "illustrations/scene_kanto_lab";
+                default -> e.scene();
+            };
+        }
         return e.scene() == null ? "" : e.scene();
     }
 

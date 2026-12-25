@@ -6,6 +6,8 @@
 
 Las medallas se resuelven por el identificador de objeto y los retratos del Equipo Galaxia por el objetivo del avance. Los archivos se encuentran en `textures/gui/atlas135/gates`. `QuestScreenTextures` recorta las celdas de 16 × 16 del atlas local de 64 × 64. El fondo y las esquinas del marco conservan sus dimensiones de origen.
 
+Para sprites de especie, `AtlasPixelGrid` centra el dibujo y redondea el movimiento vertical a píxeles físicos. Escoge el mayor múltiplo de 64 que cabe en la vista si ocupa al menos el 80 % del lado disponible. En los demás casos conserva el espacio completo. `ChroniclesView` sustituye el fondo genérico del glaciar por tormenta, magma o laboratorio en cinco historias de Kanto, respetando otras rutas personalizadas.
+
 ## 1.3.1 · Estado y presentación
 
 `QuestTheme` centraliza el color del diario y del HUD. La textura de la carcasa procede de Cobblemon. La selección de pestaña dura una sesión. El cliente interpreta el indicador `pending` de la instantánea enviada por el servidor. La clave para una misión permanente incluye su ID y para una rotativa incluye también periodo y ciclo.

@@ -5,6 +5,7 @@
 - Use the same variant sprite on the map, in the inspector and on the detail page. Refresh cached icons when resources reload. Draw the shiny marker in the UI so it does not obscure wing tips in sprite files.
 - Add shiny Arceus, Darkrai and Shaymin, 32 gym badges and four Team Galactic portraits. Update regional maps and journal artwork.
 - Keep the mission catalog, Chronicles and rewards unchanged from the artwork baseline.
+- Redraw 18 species and 17 shiny counterparts, simplify shading on 119 more sprites and 11 portraits, and revise nine story illustrations. Align specimen previews to physical pixels to keep thin outlines stable.
 
 ## 1.3.1 · The Lost Atlas
 

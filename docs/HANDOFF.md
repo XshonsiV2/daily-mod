@@ -6,6 +6,8 @@ Usa Java 21 y Gradle 8.14.3. El JAR remapeado en `build/libs/daily-quest-1.4.2.j
 
 Esta rama preserva la campaña de `2d648b0`. Antes de integrarla con `development/v1.4.2-fixes-and-art`, concilia los cambios de encuadre de `AtlasIcons` y las siete escenas modificadas en paralelo. Repite las pruebas del cliente y comprueba una partida aislada con servidor. El control actual se ejecutó desde el menú sin datos de progreso. Revisa el ajuste de los textos estrechos y distingue los requisitos de Liga que aún comparten edificio.
 
+Mantén el JAR de esta revisión para comprobar la escala y la elección de escenas de Kanto. Al tocar el visor, revisa la estrella sobre alas y crestas y las vistas de 48 unidades a escala 3. Para otras escalas verifica la legibilidad en paneles pequeños.
+
 ## Actualización a 1.3.1
 
 Usa Java 21 y Gradle 8.14.3 con `gradle clean test build`. Guarda el mundo con el cliente y el servidor cerrados. Instala el JAR remapeado en ambos lados. Al abrir un mundo con la campaña original de 1.3.0, comprueba que `config/cobbleverse_challenges/campaign.pre-1.3.1.json` conserva la definición anterior. Las campañas personalizadas mantienen sus objetivos. Para revertir todos los cambios, restaura la copia completa junto con el JAR anterior.
