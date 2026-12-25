@@ -147,26 +147,33 @@ final class Chronicles142Test {
     }
 
     // -------------------------------------------------------------------------
-    // Bug 5: structure_or_field must NOT grant free completion when structure exists on server!
+    // Bug 5: structure_or_field accepts EITHER visiting the structure OR walking 48 blocks in its fallback biome
     // -------------------------------------------------------------------------
     @Test
-    void bug5StructureOrFieldRequiresActualVisitWhenStructureExistsOnServer() throws Exception {
+    void bug5StructureOrFieldAcceptsStructureVisitOrFallbackBiome48Blocks() throws Exception {
         ChronicleCatalog cat = ChronicleCatalog.loadBundled();
         ChronicleManager mgr = new ChronicleManager(cat);
-        ChronicleState st = new ChronicleState();
-
         Entry frost = cat.entry("chr_kanto_frost_feather");
-        st.stageIndex.put(frost.id(), 2); // Stage 3: structure_or_field cobbleverse:legendary/articuno
-
-        // Structure EXISTS on server, player only walked 60 blocks elsewhere -> MUST NOT complete!
         Set<String> presentNotVisited = Set.of("cobbleverse:legendary/articuno");
-        assertTrue(mgr.applyEvent(st, Event.ofSurvey("plains", "clear", "day", 60.0, presentNotVisited, 1000L)).isEmpty());
-        assertFalse(st.completedAt.containsKey(frost.id()));
 
-        // Structure EXISTS and player ACTUALLY VISITED it -> completes!
+        // 1. Structure EXISTS on server, player walks 60 blocks in WRONG biome (plains != snowy) -> MUST NOT complete!
+        ChronicleState stWrong = new ChronicleState();
+        stWrong.stageIndex.put(frost.id(), 2);
+        assertTrue(mgr.applyEvent(stWrong, Event.ofSurvey("plains", "clear", "day", 60.0, presentNotVisited, 1000L)).isEmpty());
+        assertFalse(stWrong.completedAt.containsKey(frost.id()));
+
+        // 2. Structure EXISTS on server, player walks 48 blocks in FALLBACK biome (snowy) -> COMPLETES!
+        ChronicleState stFallback = new ChronicleState();
+        stFallback.stageIndex.put(frost.id(), 2);
+        List<String> doneFallback = mgr.applyEvent(stFallback, Event.ofSurvey("snowy_plains", "clear", "day", 48.0, presentNotVisited, 1500L));
+        assertTrue(doneFallback.contains(frost.id()), "48 blocks in fallback biome must complete structure_or_field even when structure exists");
+
+        // 3. Structure EXISTS and player ACTUALLY VISITED it (even < 48 blocks) -> COMPLETES!
+        ChronicleState stVisited = new ChronicleState();
+        stVisited.stageIndex.put(frost.id(), 2);
         Set<String> presentAndVisited = Set.of("cobbleverse:legendary/articuno", "visited:cobbleverse:legendary/articuno");
-        List<String> done = mgr.applyEvent(st, Event.ofSurvey("snowy_plains", "clear", "day", 10.0, presentAndVisited, 2000L));
-        assertTrue(done.contains(frost.id()));
+        List<String> doneVisit = mgr.applyEvent(stVisited, Event.ofSurvey("snowy_plains", "clear", "day", 10.0, presentAndVisited, 2000L));
+        assertTrue(doneVisit.contains(frost.id()), "Visiting the target structure must complete structure_or_field");
     }
 
     // -------------------------------------------------------------------------
@@ -208,33 +215,415 @@ final class Chronicles142Test {
     }
 
     // -------------------------------------------------------------------------
-    // Bug 7: Clues, stage labels, and stage counts must match across ALL 160 Chronicles
+    // Bug 7: Clues are 1 guiding sentence (never verbatim copies of stage labels), exact 342 stages & 96,200 CD
     // -------------------------------------------------------------------------
     @Test
-    void bug7All160ChroniclesHaveConsistentCluesStageLabelsAndCounts() throws Exception {
+    void bug7All160ChroniclesHaveGuidingCluesExact342StagesAndIntactEconomy() throws Exception {
         ChronicleCatalog cat = ChronicleCatalog.loadBundled();
+        assertEquals(160, cat.entries().size());
+        int totalStages = 0;
+        int totalCd = 0;
         for (Entry e : cat.entries()) {
+            totalCd += e.reward() == null ? 0 : e.reward().cobbleDollars();
             String esClue = e.es_es().clue();
             String enClue = e.en_us().clue();
             assertFalse(esClue.isBlank(), "Empty ES clue on " + e.id());
             assertFalse(enClue.isBlank(), "Empty EN clue on " + e.id());
-            if (!e.isFinale()) {
-                for (var s : e.safeStages()) {
-                    assertTrue(esClue.contains(s.label(true)),
-                        "ES clue contradicts/omits stage label on " + e.id() + ": clue='" + esClue + "' stage='" + s.label(true) + "'");
-                    assertTrue(enClue.contains(s.label(false)),
-                        "EN clue contradicts/omits stage label on " + e.id() + ": clue='" + enClue + "' stage='" + s.label(false) + "'");
-                    // Exact count number appears in both stage label and clue (except biome_survey/structure_or_field where count=1 means 48 blocks/1 shrine)
-                    if (!"biome_survey".equals(s.kind()) && !"structure_or_field".equals(s.kind())) {
-                        String cntStr = Integer.toString(s.safeCount());
-                        assertTrue(s.label(true).contains(cntStr),
-                            "ES stage label missing count " + cntStr + " on " + e.id() + ": " + s.label(true));
-                        assertTrue(s.label(false).contains(cntStr),
-                            "EN stage label missing count " + cntStr + " on " + e.id() + ": " + s.label(false));
-                    }
+            assertTrue(esClue.endsWith(".") && esClue.indexOf('.') == esClue.length() - 1,
+                "ES clue must be a single guiding sentence on " + e.id() + ": " + esClue);
+            assertTrue(enClue.endsWith(".") && enClue.indexOf('.') == enClue.length() - 1,
+                "EN clue must be a single guiding sentence on " + e.id() + ": " + enClue);
+
+            for (var s : e.safeStages()) {
+                totalStages++;
+                assertFalse(esClue.toLowerCase(Locale.ROOT).contains(s.label(true).toLowerCase(Locale.ROOT)),
+                    "ES clue must NOT copy stage label verbatim on " + e.id() + ": " + esClue);
+                assertFalse(enClue.toLowerCase(Locale.ROOT).contains(s.label(false).toLowerCase(Locale.ROOT)),
+                    "EN clue must NOT copy stage label verbatim on " + e.id() + ": " + enClue);
+                if (!"biome_survey".equals(s.kind()) && !"structure_or_field".equals(s.kind()) && !"finale_trial".equals(s.kind())) {
+                    String cntStr = Integer.toString(s.safeCount());
+                    assertTrue(s.label(true).contains(cntStr),
+                        "ES stage label missing count " + cntStr + " on " + e.id() + ": " + s.label(true));
+                    assertTrue(s.label(false).contains(cntStr),
+                        "EN stage label missing count " + cntStr + " on " + e.id() + ": " + s.label(false));
                 }
             }
         }
+        assertEquals(342, totalStages, "Must preserve exact 342 stages from 1.4.1 (removing the 61 added stages)");
+        assertEquals(96200, totalCd, "Total Chronicles economy must remain exactly 96,200 CD");
+    }
+
+    // -------------------------------------------------------------------------
+    // Exhaustive per-stage verification: execute EVERY SINGLE ONE of the 312 regular stages + 30 finale stages
+    // doing literally what each stage's label states (and confirming wrong biome/type/ally-vs-foe fails).
+    // -------------------------------------------------------------------------
+    @Test
+    void everySingleStageOfAll160ChroniclesWorksExactlyAsItsLabelStates() throws Exception {
+        ChronicleCatalog cat = ChronicleCatalog.loadBundled();
+        ChronicleManager mgr = new ChronicleManager(cat);
+        int testedRegular = 0;
+
+        for (Entry e : cat.entries()) {
+            if (e.isFinale()) continue;
+            ChronicleState st = new ChronicleState();
+            for (String req : e.safeRequires()) st.completedAt.put(req, 1L);
+            assertTrue(mgr.isUnlocked(st, e), "Entry should unlock once prereqs met: " + e.id());
+
+            List<ChronicleCatalog.Stage> stages = e.safeStages();
+            for (int idx = 0; idx < stages.size(); idx++) {
+                assertEquals(idx, mgr.currentStageIndex(st, e), "Unexpected stage index before " + e.id() + "[" + idx + "]");
+                ChronicleCatalog.Stage s = stages.get(idx);
+                exerciseRegularStage(mgr, st, e, idx, s);
+                testedRegular++;
+            }
+            assertTrue(st.completedAt.containsKey(e.id()), "Chronicle did not complete after executing all stages: " + e.id());
+        }
+        assertEquals(312, testedRegular, "All 312 regular stages must be individually verified");
+    }
+
+    @Test
+    void remainingFourFinalesJohtoHoennUnovaAlolaWorkExactlyAsLabelsState() throws Exception {
+        ChronicleCatalog cat = ChronicleCatalog.loadBundled();
+        ChronicleManager mgr = new ChronicleManager(cat);
+
+        // 1. Johto Finale (3 stages): 3 forest day species -> forest night noted + distinct Ghost -> dawn 2 Flying + 1 capture
+        ChronicleState jSt = new ChronicleState();
+        Entry johto = cat.entry("chr_johto_finale_johto");
+        for (String req : johto.safeRequires()) jSt.completedAt.put(req, 1L);
+        mgr.applyEvent(jSt, Event.ofScan("cobblemon:pidgey", Set.of("normal", "flying"), "forest", "clear", "day", 1L, List.of(), 10L));
+        mgr.applyEvent(jSt, Event.ofScan("cobblemon:caterpie", Set.of("bug"), "forest", "clear", "day", 1L, List.of(), 11L));
+        mgr.applyEvent(jSt, Event.ofScan("cobblemon:oddish", Set.of("grass", "poison"), "forest", "clear", "day", 1L, List.of(), 12L));
+        assertEquals(1, mgr.currentStageIndex(jSt, johto));
+        mgr.applyEvent(jSt, Event.ofScan("cobblemon:oddish", Set.of("grass", "poison"), "forest", "clear", "night", 1L, List.of(), 20L));
+        mgr.applyEvent(jSt, Event.ofScan("cobblemon:gastly", Set.of("ghost", "poison"), "forest", "clear", "night", 1L, List.of(), 21L));
+        assertEquals(2, mgr.currentStageIndex(jSt, johto));
+        mgr.applyEvent(jSt, Event.ofScan("cobblemon:pidgeotto", Set.of("normal", "flying"), "forest", "clear", "dawn", 2L, List.of(), 30L));
+        mgr.applyEvent(jSt, Event.ofRichCapture("cobblemon:hoothoot", Set.of("normal", "flying"), "forest", "clear", "dawn", 2L, List.of(), 31L));
+        assertTrue(jSt.completedAt.containsKey(johto.id()));
+
+        // 2. Hoenn Finale (3 stages): 2 Water coast + 2 Ground arid + lock pair -> cross-habitat obs -> mountain catch Flying + Rock
+        ChronicleState hSt = new ChronicleState();
+        Entry hoenn = cat.entry("chr_hoenn_finale_hoenn");
+        for (String req : hoenn.safeRequires()) hSt.completedAt.put(req, 1L);
+        List<PartyMember> hParty = List.of(
+            new PartyMember("hw", "cobblemon:mudkip", "Mudkip", Set.of("water"), 40),
+            new PartyMember("hg", "cobblemon:trapinch", "Trapinch", Set.of("ground"), 40)
+        );
+        mgr.applyEvent(hSt, Event.ofScan("cobblemon:wingull", Set.of("water", "flying"), "beach", "clear", "day", 1L, hParty, 10L));
+        mgr.applyEvent(hSt, Event.ofScan("cobblemon:tentacool", Set.of("water", "poison"), "ocean", "clear", "day", 1L, hParty, 11L));
+        mgr.applyEvent(hSt, Event.ofScan("cobblemon:sandshrew", Set.of("ground"), "badlands", "clear", "day", 1L, hParty, 12L));
+        mgr.applyEvent(hSt, Event.ofScan("cobblemon:numel", Set.of("fire", "ground"), "badlands", "clear", "day", 1L, hParty, 13L));
+        assertEquals(1, mgr.currentStageIndex(hSt, hoenn));
+        mgr.applyEvent(hSt, Event.ofScan("cobblemon:wailmer", Set.of("water"), "beach", "clear", "day", 1L, hParty, 20L));
+        mgr.applyEvent(hSt, Event.ofScan("cobblemon:cacnea", Set.of("grass"), "badlands", "clear", "day", 1L, hParty, 21L));
+        assertEquals(2, mgr.currentStageIndex(hSt, hoenn));
+        mgr.applyEvent(hSt, Event.ofRichCapture("cobblemon:swablu", Set.of("normal", "flying"), "stony_peaks", "clear", "day", 1L, hParty, 30L));
+        mgr.applyEvent(hSt, Event.ofRichCapture("cobblemon:aron", Set.of("steel", "rock"), "stony_peaks", "clear", "day", 1L, hParty, 31L));
+        assertTrue(hSt.completedAt.containsKey(hoenn.id()));
+
+        // 3. Unova Finale (3 stages): lock Fighting/Steel/Grass trio -> 1 SE hit each vs distinct species -> 3 equal/higher-level wins with distinct move types
+        ChronicleState uSt = new ChronicleState();
+        Entry unova = cat.entry("chr_unova_finale_unova");
+        for (String req : unova.safeRequires()) uSt.completedAt.put(req, 1L);
+        List<PartyMember> uParty = List.of(
+            new PartyMember("u1", "cobblemon:lucario", "Lucario", Set.of("fighting", "steel"), 50),
+            new PartyMember("u2", "cobblemon:bisharp", "Bisharp", Set.of("dark", "steel"), 50),
+            new PartyMember("u3", "cobblemon:serperior", "Serperior", Set.of("grass"), 50)
+        );
+        assertTrue(mgr.handleAction(uSt, unova.id(), "lock_team", "", uParty).ok());
+        assertEquals(1, mgr.currentStageIndex(uSt, unova));
+        mgr.applyEvent(uSt, Event.ofSuperEffective("cobblemon:foe1", Set.of("ice"), "fighting", "u1", "plains", "clear", "day", 1L, uParty, 20L));
+        mgr.applyEvent(uSt, Event.ofSuperEffective("cobblemon:foe2", Set.of("fairy"), "steel", "u2", "plains", "clear", "day", 1L, uParty, 21L));
+        mgr.applyEvent(uSt, Event.ofSuperEffective("cobblemon:foe3", Set.of("water"), "grass", "u3", "plains", "clear", "day", 1L, uParty, 22L));
+        assertEquals(2, mgr.currentStageIndex(uSt, unova));
+        mgr.applyEvent(uSt, Event.ofRichBattleVictory("cobblemon:uf1", Set.of("normal"), "plains", "clear", "day", 1L, 50, 50, "u1", "fighting", false, false, false, Set.of("u1"), Set.of(), uParty, "ub1", true, 30L));
+        mgr.applyEvent(uSt, Event.ofRichBattleVictory("cobblemon:uf2", Set.of("normal"), "plains", "clear", "day", 1L, 50, 50, "u2", "steel", false, false, false, Set.of("u2"), Set.of(), uParty, "ub2", true, 31L));
+        mgr.applyEvent(uSt, Event.ofRichBattleVictory("cobblemon:uf3", Set.of("normal"), "plains", "clear", "day", 1L, 50, 50, "u3", "grass", false, false, false, Set.of("u3"), Set.of(), uParty, "ub3", true, 32L));
+        assertTrue(uSt.completedAt.containsKey(unova.id()));
+
+        // 4. Alola Finale (3 stages): 2 coast (day/night) + 2 other (day/night) -> lock 4 in party -> 1 duel each in opposite time slot
+        ChronicleState aSt = new ChronicleState();
+        Entry alola = cat.entry("chr_alola_finale_alola");
+        for (String req : alola.safeRequires()) aSt.completedAt.put(req, 1L);
+        mgr.applyEvent(aSt, Event.ofScan("cobblemon:pyukumuku", Set.of("water"), "beach", "clear", "day", 1L, List.of(), 10L));
+        mgr.applyEvent(aSt, Event.ofScan("cobblemon:mareanie", Set.of("poison", "water"), "beach", "clear", "night", 1L, List.of(), 11L));
+        mgr.applyEvent(aSt, Event.ofScan("cobblemon:pikipek", Set.of("normal", "flying"), "jungle", "clear", "day", 1L, List.of(), 12L));
+        mgr.applyEvent(aSt, Event.ofScan("cobblemon:morelull", Set.of("grass", "fairy"), "jungle", "clear", "night", 1L, List.of(), 13L));
+        assertEquals(1, mgr.currentStageIndex(aSt, alola));
+        List<PartyMember> aParty = List.of(
+            new PartyMember("a1", "cobblemon:pyukumuku", "Pyukumuku", Set.of("water"), 40),
+            new PartyMember("a2", "cobblemon:mareanie", "Mareanie", Set.of("poison", "water"), 40),
+            new PartyMember("a3", "cobblemon:pikipek", "Pikipek", Set.of("normal", "flying"), 40),
+            new PartyMember("a4", "cobblemon:morelull", "Morelull", Set.of("grass", "fairy"), 40)
+        );
+        assertTrue(mgr.handleAction(aSt, alola.id(), "lock_team", "", aParty).ok());
+        assertEquals(2, mgr.currentStageIndex(aSt, alola));
+        mgr.applyEvent(aSt, Event.ofRichBattleVictory("cobblemon:af1", Set.of("normal"), "plains", "clear", "night", 1L, 40, 40, "a1", "water", false, false, false, Set.of("a1"), Set.of(), aParty, "ab1", true, 30L));
+        mgr.applyEvent(aSt, Event.ofRichBattleVictory("cobblemon:af2", Set.of("normal"), "plains", "clear", "day", 2L, 40, 40, "a2", "water", false, false, false, Set.of("a2"), Set.of(), aParty, "ab2", true, 31L));
+        mgr.applyEvent(aSt, Event.ofRichBattleVictory("cobblemon:af3", Set.of("normal"), "plains", "clear", "night", 2L, 40, 40, "a3", "flying", false, false, false, Set.of("a3"), Set.of(), aParty, "ab3", true, 32L));
+        mgr.applyEvent(aSt, Event.ofRichBattleVictory("cobblemon:af4", Set.of("normal"), "plains", "clear", "day", 2L, 40, 40, "a4", "fairy", false, false, false, Set.of("a4"), Set.of(), aParty, "ab4", true, 33L));
+        assertTrue(aSt.completedAt.containsKey(alola.id()));
+    }
+
+    private static void exerciseRegularStage(ChronicleManager mgr, ChronicleState st, Entry e, int idx, ChronicleCatalog.Stage s) {
+        String kind = s.kind();
+        String tgt = s.target() == null ? "any" : s.target();
+        int cnt = s.safeCount();
+        String flt = s.safeFilter();
+        String biome = extractBiomeFromFilter(flt);
+        String weather = extractWeatherFromFilter(flt);
+        String time = extractTimeFromFilter(flt);
+        String[] movePool = {"fire", "water", "grass", "electric", "ice", "fighting", "poison", "ground", "flying", "psychic"};
+
+        switch (kind) {
+            case "biome_survey" -> {
+                // Negative: < 48 blocks fails
+                mgr.applyEvent(st, Event.ofSurvey(sampleBiome(tgt), weather, time, 20.0, Set.of(), 10L));
+                assertEquals(idx, mgr.currentStageIndex(st, e), e.id() + " <48 blocks must not advance");
+                // Positive: 48 blocks in target biome & filter condition
+                mgr.applyEvent(st, Event.ofSurvey(sampleBiome(tgt), weather, time, 48.0, Set.of(), 20L));
+            }
+            case "structure_or_field" -> {
+                String fb = s.safeFallback().isBlank() ? "any" : s.safeFallback();
+                Set<String> present = Set.of(tgt);
+                // Negative: wrong biome fails even when 60 blocks walked
+                String wrongBiome = "snowy".equals(fb) ? "desert" : "snowy_plains";
+                mgr.applyEvent(st, Event.ofSurvey(wrongBiome, "clear", "day", 60.0, present, 10L));
+                assertEquals(idx, mgr.currentStageIndex(st, e), e.id() + " wrong fallback biome must not advance");
+                // Positive path A (isolated copy): visiting the structure completes
+                ChronicleState visitCopy = copyUnlockedAt(e, idx);
+                mgr.applyEvent(visitCopy, Event.ofSurvey("plains", "clear", "day", 5.0, Set.of(tgt, "visited:" + tgt), 15L));
+                assertNotEquals(idx, mgr.currentStageIndex(visitCopy, e), e.id() + " structure visit must advance");
+                // Positive path B (main state): walking 48 blocks in fallback biome completes even with structure present
+                mgr.applyEvent(st, Event.ofSurvey(sampleBiome(fb), "clear", "day", 48.0, present, 20L));
+            }
+            case "species_type", "scan_habitat" -> {
+                Set<String> types = sampleTypes(tgt, false);
+                // Negative: wrong type fails (when specific type required)
+                if (!"any".equalsIgnoreCase(tgt)) {
+                    mgr.applyEvent(st, Event.ofScan("cobblemon:wrong_sp", wrongTypes(tgt), biome, weather, time, 1L, List.of(), 10L));
+                    assertEquals(idx, mgr.currentStageIndex(st, e), e.id() + " wrong type must not advance");
+                }
+                for (int i = 0; i < cnt; i++) {
+                    mgr.applyEvent(st, Event.ofScan("cobblemon:sp_" + idx + "_" + i, types, biome, weather, time, 1L, List.of(), 20L + i));
+                }
+            }
+            case "dual_type_survey" -> {
+                // Negative: single-type species fails
+                mgr.applyEvent(st, Event.ofScan("cobblemon:single_sp", sampleTypes(tgt, false), biome, weather, time, 1L, List.of(), 10L));
+                assertEquals(idx, mgr.currentStageIndex(st, e), e.id() + " single-type must not advance dual_type_survey");
+                Set<String> dual = sampleTypes(tgt, true);
+                for (int i = 0; i < cnt; i++) {
+                    mgr.applyEvent(st, Event.ofScan("cobblemon:dual_" + idx + "_" + i, dual, biome, weather, time, 1L, List.of(), 20L + i));
+                }
+            }
+            case "capture_condition" -> {
+                Set<String> types = sampleTypes(tgt, false);
+                for (int i = 0; i < cnt; i++) {
+                    mgr.applyEvent(st, Event.ofRichCapture("cobblemon:cap_" + idx + "_" + i, types, biome, weather, time, 1L, List.of(), 20L + i));
+                }
+            }
+            case "battle_victory" -> {
+                Set<String> foeTypes = sampleTypes(tgt, false);
+                // Negative: wrong opponent type fails (proves target checks FOE, not ally!)
+                if (!"any".equalsIgnoreCase(tgt)) {
+                    List<PartyMember> allyWithTargetType = List.of(new PartyMember("a1", "cobblemon:ally", "Ally", foeTypes, 40));
+                    mgr.applyEvent(st, Event.ofRichBattleVictory("cobblemon:wrong_foe", wrongTypes(tgt), biome, weather, time, 1L,
+                        40, 40, "a1", "normal", false, false, false, Set.of("a1"), Set.of(), allyWithTargetType, "b_neg", true, 10L));
+                    assertEquals(idx, mgr.currentStageIndex(st, e), e.id() + " battle_victory must require FOE type, not ally");
+                }
+                for (int i = 0; i < cnt; i++) {
+                    mgr.applyEvent(st, Event.ofRichBattleVictory("cobblemon:foe_" + idx + "_" + i, foeTypes, biome, weather, time, 1L,
+                        40, 40, "a1", "normal", false, false, false, Set.of("a1"), Set.of(), List.of(), "b_" + i, true, 20L + i));
+                }
+            }
+            case "super_effective_hit" -> {
+                String moveType = "any".equalsIgnoreCase(tgt) ? "electric" : firstToken(tgt);
+                for (int i = 0; i < cnt; i++) {
+                    mgr.applyEvent(st, Event.ofSuperEffective("cobblemon:se_" + idx + "_" + i, Set.of("normal"), moveType, "a1",
+                        biome, weather, time, 1L, List.of(), 20L + i));
+                }
+            }
+            case "distinct_move_finisher" -> {
+                Set<String> foeTypes = sampleTypes(tgt, false);
+                // Negative: repeating same finishing move type only counts once
+                if (cnt >= 2) {
+                    mgr.applyEvent(st, Event.ofRichBattleVictory("cobblemon:dm_a", foeTypes, biome, weather, time, 1L,
+                        40, 40, "a1", "fire", false, false, false, Set.of("a1"), Set.of(), List.of(), "bdm0", true, 10L));
+                    mgr.applyEvent(st, Event.ofRichBattleVictory("cobblemon:dm_b", foeTypes, biome, weather, time, 1L,
+                        40, 40, "a1", "fire", false, false, false, Set.of("a1"), Set.of(), List.of(), "bdm1", true, 11L));
+                    assertEquals(1, mgr.currentStageProgress(st, e), e.id() + " repeated move type must not increment");
+                }
+                for (int i = 0; i < cnt; i++) {
+                    mgr.applyEvent(st, Event.ofRichBattleVictory("cobblemon:dm_" + idx + "_" + i, foeTypes, biome, weather, time, 1L,
+                        40, 40, "a1", movePool[i % movePool.length], false, false, false, Set.of("a1"), Set.of(), List.of(), "bd_" + i, true, 20L + i));
+                }
+            }
+            case "level_matched_duel" -> {
+                Set<String> foeTypes = sampleTypes(tgt, false);
+                // Negative: lower-level opponent fails
+                mgr.applyEvent(st, Event.ofRichBattleVictory("cobblemon:low_foe", foeTypes, biome, weather, time, 1L,
+                    30, 40, "a1", "normal", false, false, false, Set.of("a1"), Set.of(), List.of(), "bl0", true, 10L));
+                assertEquals(idx, mgr.currentStageIndex(st, e), e.id() + " lower-level foe must not advance");
+                for (int i = 0; i < cnt; i++) {
+                    mgr.applyEvent(st, Event.ofRichBattleVictory("cobblemon:lm_" + idx + "_" + i, foeTypes, biome, weather, time, 1L,
+                        45, 40, "a1", "normal", false, false, false, Set.of("a1"), Set.of(), List.of(), "bl_" + i, true, 20L + i));
+                }
+            }
+            case "party_synergy_victory" -> {
+                List<PartyMember> party = new ArrayList<>();
+                int u = 0;
+                for (String t : tgt.split("\\+")) {
+                    party.add(new PartyMember("p" + (u++), "cobblemon:ally_" + u, "Ally" + u, Set.of(t.trim()), 40));
+                }
+                // Negative: empty party fails (proves target checks ALLY party!)
+                mgr.applyEvent(st, Event.ofRichBattleVictory("cobblemon:syn_neg", Set.of("normal"), biome, weather, time, 1L,
+                    40, 40, "p0", "normal", false, false, false, Set.of("p0"), Set.of(), List.of(), "bs0", true, 10L));
+                assertEquals(idx, mgr.currentStageIndex(st, e), e.id() + " party_synergy_victory must require ally party types");
+                for (int i = 0; i < cnt; i++) {
+                    mgr.applyEvent(st, Event.ofRichBattleVictory("cobblemon:syn_" + idx + "_" + i, Set.of("normal"), biome, weather, time, 1L,
+                        40, 40, "p0", "normal", false, false, false, Set.of("p0"), Set.of(), party, "bs_" + i, true, 20L + i));
+                }
+            }
+            case "habitat_contrast" -> {
+                String[] biomes = tgt.split("\\|");
+                Set<String> types = sampleTypes(flt.isBlank() ? "any" : flt, false);
+                for (int i = 0; i < cnt; i++) {
+                    mgr.applyEvent(st, Event.ofScan("cobblemon:hc_a_" + i, types, sampleBiome(biomes[0]), "clear", "day", 1L, List.of(), 20L + i));
+                }
+                assertEquals(idx, mgr.currentStageIndex(st, e), e.id() + " only biome A must not finish habitat_contrast");
+                for (int i = 0; i < cnt; i++) {
+                    mgr.applyEvent(st, Event.ofScan("cobblemon:hc_b_" + i, types, sampleBiome(biomes[1]), "clear", "day", 1L, List.of(), 40L + i));
+                }
+            }
+            case "weather_time_study" -> {
+                String[] parts = tgt.split("\\|");
+                Set<String> types = sampleTypes(flt.isBlank() ? "any" : flt, false);
+                boolean w0 = Set.of("clear", "rain", "thunder").contains(parts[0]);
+                boolean w1 = Set.of("clear", "rain", "thunder").contains(parts[1]);
+                if (w0 != w1) {
+                    String wTok = w0 ? parts[0] : parts[1];
+                    String tTok = w0 ? parts[1] : parts[0];
+                    for (int i = 0; i < cnt; i++) {
+                        mgr.applyEvent(st, Event.ofScan("cobblemon:wt_" + i, types, "plains", wTok, tTok, 1L, List.of(), 20L + i));
+                    }
+                } else {
+                    String wA = w0 ? parts[0] : "clear", tA = w0 ? "day" : parts[0];
+                    String wB = w1 ? parts[1] : "clear", tB = w1 ? "day" : parts[1];
+                    for (int i = 0; i < cnt; i++) {
+                        mgr.applyEvent(st, Event.ofScan("cobblemon:wta_" + i, types, "plains", wA, tA, 1L, List.of(), 20L + i));
+                    }
+                    for (int i = 0; i < cnt; i++) {
+                        mgr.applyEvent(st, Event.ofScan("cobblemon:wtb_" + i, types, "plains", wB, tB, 1L, List.of(), 40L + i));
+                    }
+                }
+            }
+            case "multi_era_compare" -> {
+                String[] parts = tgt.split("\\|");
+                for (int i = 0; i < cnt; i++) {
+                    mgr.applyEvent(st, Event.ofScan("cobblemon:me_a_" + i, sampleTypes(parts[0], false), "plains", "clear", "day", 1L, List.of(), 20L + i));
+                }
+                assertEquals(idx, mgr.currentStageIndex(st, e), e.id() + " only type A must not finish multi_era_compare");
+                for (int i = 0; i < cnt; i++) {
+                    mgr.applyEvent(st, Event.ofScan("cobblemon:me_b_" + i, sampleTypes(parts[1], false), "plains", "clear", "day", 1L, List.of(), 40L + i));
+                }
+            }
+            case "evolve_species" -> {
+                for (int i = 0; i < cnt; i++) {
+                    mgr.applyEvent(st, Event.ofEvolve("cobblemon:ev_" + i, sampleTypes(tgt, false), 20L + i));
+                }
+            }
+            case "hatch_egg" -> {
+                for (int i = 0; i < cnt; i++) {
+                    mgr.applyEvent(st, Event.ofHatch("cobblemon:ha_" + i, sampleTypes(tgt, false), 20L + i));
+                }
+            }
+            case "revive_fossil" -> {
+                for (int i = 0; i < cnt; i++) {
+                    mgr.applyEvent(st, Event.ofFossil("cobblemon:fo_" + i, Set.of("rock"), 20L + i));
+                }
+            }
+            default -> fail("Unhandled stage kind: " + kind);
+        }
+        assertNotEquals(idx, mgr.currentStageIndex(st, e), "Stage did not complete when executing its label: " + e.id() + "[" + idx + "] " + s.label(true));
+    }
+
+    private static ChronicleState copyUnlockedAt(Entry e, int stageIdx) {
+        ChronicleState s = new ChronicleState();
+        for (String req : e.safeRequires()) s.completedAt.put(req, 1L);
+        s.stageIndex.put(e.id(), stageIdx);
+        return s;
+    }
+
+    private static String sampleBiome(String tok) {
+        return switch (tok == null ? "any" : tok.toLowerCase(Locale.ROOT)) {
+            case "snowy" -> "snowy_plains";
+            case "mountain" -> "stony_peaks";
+            case "forest" -> "forest";
+            case "birch" -> "birch_forest";
+            case "meadow" -> "meadow";
+            case "cherry" -> "cherry_grove";
+            case "cave" -> "dripstone_caves";
+            case "deep_dark" -> "deep_dark";
+            case "ocean" -> "ocean";
+            case "beach", "coast" -> "beach";
+            case "river" -> "river";
+            case "badlands", "arid" -> "badlands";
+            case "jungle" -> "jungle";
+            case "nether" -> "nether_wastes";
+            case "end" -> "the_end";
+            default -> "plains";
+        };
+    }
+
+    private static String extractBiomeFromFilter(String flt) {
+        if (flt == null || flt.isBlank()) return "plains";
+        for (String raw : flt.split("\\|")) {
+            String t = raw.trim().toLowerCase(Locale.ROOT);
+            if (!t.isEmpty() && !Set.of("any", "clear", "rain", "thunder", "day", "night", "dawn", "dusk", "no_faint", "no_switch").contains(t)) {
+                return sampleBiome(t);
+            }
+        }
+        return "plains";
+    }
+
+    private static String extractWeatherFromFilter(String flt) {
+        if (flt == null) return "clear";
+        for (String raw : flt.split("\\|")) {
+            String t = raw.trim().toLowerCase(Locale.ROOT);
+            if (Set.of("clear", "rain", "thunder").contains(t)) return t;
+        }
+        return "clear";
+    }
+
+    private static String extractTimeFromFilter(String flt) {
+        if (flt == null) return "day";
+        for (String raw : flt.split("\\|")) {
+            String t = raw.trim().toLowerCase(Locale.ROOT);
+            if (Set.of("day", "night", "dawn", "dusk").contains(t)) return t;
+        }
+        return "day";
+    }
+
+    private static String firstToken(String tgt) {
+        String t = tgt.split("/")[0].trim().toLowerCase(Locale.ROOT);
+        return "any".equals(t) || t.isBlank() ? "normal" : t;
+    }
+
+    private static Set<String> sampleTypes(String tgt, boolean dual) {
+        String primary = firstToken(tgt == null ? "any" : tgt);
+        if (!dual) return Set.of(primary);
+        String second = "normal".equals(primary) ? "flying" : "normal";
+        return Set.of(primary, second);
+    }
+
+    private static Set<String> wrongTypes(String tgt) {
+        Set<String> banned = new HashSet<>();
+        for (String t : tgt.split("/")) banned.add(t.trim().toLowerCase(Locale.ROOT));
+        for (String cand : List.of("normal", "bug", "fairy", "steel")) {
+            if (!banned.contains(cand)) return Set.of(cand);
+        }
+        return Set.of("poison");
     }
 
     // -------------------------------------------------------------------------
@@ -296,10 +685,10 @@ final class Chronicles142Test {
     }
 
     // -------------------------------------------------------------------------
-    // Phase 2 Art Pack & Dimensions: original frame, 160/160 128x128 scenes, 32x32 icons, 48x48 relics
+    // Phase 2 Art Pack & Dimensions: original frame, 27 unique 128x128 scenes (0 duplicates!), 32x32 icons, 48x48 relics
     // -------------------------------------------------------------------------
     @Test
-    void phase2OwnArtAssetsHaveExactDimensionsAndFull160SceneCoverage() throws Exception {
+    void phase2OwnArtAssetsHaveExactDimensionsAnd27Unique128Scenes() throws Exception {
         // 1. Original Atlas Pokédex frame (replaces cobblemon:textures/gui/pokedex/pokedex_base_red.png)
         var frameUrl = Chronicles142Test.class.getResource("/assets/cobbleverse_challenges/textures/gui/atlas_frame.png");
         assertNotNull(frameUrl, "Missing original atlas_frame.png");
@@ -307,11 +696,13 @@ final class Chronicles142Test {
         assertEquals(345, frameImg.getWidth());
         assertEquals(207, frameImg.getHeight());
 
-        // 2. All 160 Chronicles have an assigned 128x128 scene PNG AND a valid icon PNG
+        // 2. All 160 Chronicles have an assigned 128x128 scene PNG, all 27 scenes have unique content hashes, and valid icons
         ChronicleCatalog cat = ChronicleCatalog.loadBundled();
         assertEquals(160, cat.entries().size());
         java.util.Set<String> checkedScenes = new java.util.HashSet<>();
+        java.util.Set<String> sceneHashes = new java.util.HashSet<>();
         java.util.Set<String> checkedIcons = new java.util.HashSet<>();
+        var md = java.security.MessageDigest.getInstance("SHA-256");
         for (Entry e : cat.entries()) {
             assertNotNull(e.scene(), "Null scene on " + e.id());
             assertFalse(e.scene().isBlank(), "Empty scene on " + e.id());
@@ -319,7 +710,11 @@ final class Chronicles142Test {
                 String res = "/assets/cobbleverse_challenges/textures/gui/chronicles/" + e.scene() + ".png";
                 var url = Chronicles142Test.class.getResource(res);
                 assertNotNull(url, "Missing scene PNG for " + e.id() + ": " + res);
-                var img = javax.imageio.ImageIO.read(url);
+                byte[] raw;
+                try (var in = url.openStream()) { raw = in.readAllBytes(); }
+                String hex = java.util.HexFormat.of().formatHex(md.digest(raw));
+                assertTrue(sceneHashes.add(hex), "Duplicate scene bytes detected for " + res);
+                var img = javax.imageio.ImageIO.read(new java.io.ByteArrayInputStream(raw));
                 assertEquals(128, img.getWidth(), "Scene width must be 128: " + res);
                 assertEquals(128, img.getHeight(), "Scene height must be 128: " + res);
             }
@@ -337,35 +732,7 @@ final class Chronicles142Test {
                 }
             }
         }
-        assertTrue(checkedScenes.size() >= 20, "Expected at least 20 distinct 128x128 scenes, got " + checkedScenes.size());
-    }
-
-    // -------------------------------------------------------------------------
-    // Phase 3 Variety: >= 75 three-stage chronicles, 0 (biome_survey + capture_condition) 2-stage clones, 96,200 CD intact
-    // -------------------------------------------------------------------------
-    @Test
-    void phase3ChronicleVarietyEliminatesRepeatedTwoStageBoilerplateAndPreservesEconomy() throws Exception {
-        ChronicleCatalog cat = ChronicleCatalog.loadBundled();
-        int threeStage = 0;
-        int biomeCaptureTwoStage = 0;
-        int totalCd = 0;
-        java.util.Set<String> stageSigs = new java.util.HashSet<>();
-        for (Entry e : cat.entries()) {
-            totalCd += e.reward() == null ? 0 : e.reward().cobbleDollars();
-            var stages = e.safeStages();
-            if (stages.size() >= 3) threeStage++;
-            if (stages.size() == 2
-                && "biome_survey".equals(stages.get(0).kind())
-                && "capture_condition".equals(stages.get(1).kind())) {
-                biomeCaptureTwoStage++;
-            }
-            StringBuilder sig = new StringBuilder();
-            for (var s : stages) sig.append(s.kind()).append('|').append(s.target()).append('|').append(s.safeCount()).append(';');
-            assertTrue(stageSigs.add(sig.toString()), "Duplicate stage signature on " + e.id() + ": " + sig);
-        }
-        assertTrue(threeStage >= 75, "Expected >= 75 three-stage Chronicles, got " + threeStage);
-        assertEquals(0, biomeCaptureTwoStage, "All 11 biome_survey+capture_condition boilerplate pairs must be reworked");
-        assertEquals(96200, totalCd, "Total Chronicles economy must remain exactly 96,200 CD");
+        assertEquals(27, checkedScenes.size(), "Expected all 27 distinct 128x128 scenes actively used");
     }
 
     // -------------------------------------------------------------------------

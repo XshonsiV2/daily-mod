@@ -548,16 +548,10 @@ public final class ChronicleManager {
             }
             case "structure_or_field" -> {
                 if (!"survey".equals(ev.kind())) yield false;
-                boolean structAvailable = ev.verifiedStructures().contains(stage.target());
-                if (structAvailable) {
-                    // 1.4.2 fix: when the structure exists on this server, strictly require having visited it!
-                    if (ev.verifiedStructures().contains("visited:" + stage.target())) {
-                        increment(progMap, cid, 1);
-                        yield true;
-                    }
-                    yield false;
+                if (ev.verifiedStructures().contains("visited:" + stage.target())) {
+                    increment(progMap, cid, 1);
+                    yield true;
                 }
-                // Field report fallback ONLY when structure is absent on this server: never grants capture/shiny!
                 String fallbackBiome = stage.safeFallback().isBlank() ? "any" : stage.safeFallback();
                 if (ev.movedBlocks() >= SURVEY_BLOCKS_REQUIRED && matchesBiome(fallbackBiome, ev.biomeCategory())) {
                     increment(progMap, cid, 1);
