@@ -323,7 +323,7 @@ public final class CobblemonBridge {
                     manager.record(player, "defeat", 1, targets, pokemon.getUuid().toString());
                     manager.record(player, "defeat_unique", 1, targets, species);
                 }
-                BattleSnapshot snap = inspectBattleForPlayer(event.getBattle(), player, defTypes, actor.getSide());
+                BattleSnapshot snap = inspectBattleForPlayer(event.getBattle(), player, defTypes, actor.getSide(), defeated);
                 manager.recordAtlasRichBattleVictory(player, species, defTypes, oppLevel, snap.activeLevel,
                     snap.finisherUuid, snap.finishingMoveType, snap.superEffective, snap.switched,
                     snap.anyFainted, snap.participated, snap.fainted,
@@ -338,7 +338,8 @@ public final class CobblemonBridge {
 
     private static BattleSnapshot inspectBattleForPlayer(com.cobblemon.mod.common.api.battles.model.PokemonBattle battle,
                                                          ServerPlayerEntity player, Set<String> defenderTypes,
-                                                         com.cobblemon.mod.common.battles.BattleSide defeatedSide) {
+                                                         com.cobblemon.mod.common.battles.BattleSide defeatedSide,
+                                                         com.cobblemon.mod.common.battles.pokemon.BattlePokemon defeated) {
         int activeLevel = 1;
         String finisherUuid = "";
         String finishingMoveType = "";
@@ -352,7 +353,7 @@ public final class CobblemonBridge {
             if (defeatedSide != null) {
                 for (var oppActor : defeatedSide.getActors()) {
                     for (var obp : oppActor.getPokemonList()) {
-                        if (obp != null && obp.getHealth() > 0 && obp.getFaintedAt() == null) {
+                        if (obp != null && obp != defeated && obp.getHealth() > 0 && obp.getFaintedAt() == null) {
                             battleWon = false;
                             break;
                         }

@@ -58,10 +58,12 @@ final class AtlasIcons {
 
     private final Map<String, Entry> byQuest = new HashMap<>();
     private final Map<String, Identifier> regionMaps = new HashMap<>();
-    private final FloatingState poseState = new FloatingState();
+    private final Map<String, FloatingState> poseStates = new HashMap<>();
     private final boolean hasSealQuill;
     private final boolean hasLeagueHall;
     private boolean liveRenderDisabled;
+
+    record ModelTransform(double tx, double ty, double tz, float scale, boolean useSummaryTransform, float yawBaseDeg) {}
 
     private record Entry(
         Identifier speciesSprite,
@@ -73,6 +75,7 @@ final class AtlasIcons {
         Identifier pixelArt,
         Identifier fallback,
         RenderablePokemon pokemon,
+        String poseKey,
         boolean shiny,
         boolean hasIndividualArt
     ) {}
@@ -161,12 +164,13 @@ final class AtlasIcons {
         }
 
         RenderablePokemon pokemon = null;
+        String poseKey = "";
         if (!speciesId.isEmpty() && !"cobblemon:armored_mewtwo".equals(speciesId)) {
-            String cacheKey = speciesId + "|" + form + "|" + shiny;
-            if (!speciesCache.containsKey(cacheKey)) {
-                speciesCache.put(cacheKey, resolvePokemon(speciesId, form, shiny));
+            poseKey = speciesId + "|" + form + "|" + shiny;
+            if (!speciesCache.containsKey(poseKey)) {
+                speciesCache.put(poseKey, resolvePokemon(speciesId, form, shiny));
             }
-            pokemon = speciesCache.get(cacheKey);
+            pokemon = speciesCache.get(poseKey);
         }
 
         Identifier structureArt = resolveStructureArt(resources, existsCache, questId, row);
@@ -179,7 +183,7 @@ final class AtlasIcons {
         if (structureArt != null || itemArt != null
             || !stack.isEmpty() || sprite != null || pixelArt != null || safeFallback != null || pokemon != null) {
             byQuest.put(questId, new Entry(null, null, structureArt, itemArt,
-                stack, sprite, pixelArt, safeFallback, pokemon, shiny, individual));
+                stack, sprite, pixelArt, safeFallback, pokemon, poseKey, shiny, individual));
         }
     }
 
@@ -473,11 +477,22 @@ final class AtlasIcons {
         Entry e = byQuest.get(quest);
         if (e == null || size <= 0) return false;
         if (size >= 18 && e.pokemon != null && !liveRenderDisabled) {
-            if (drawLive3DModel(ctx, e, x, y, size, 1, Math.max(8, size - 2), 0.0F, CodexGuide.portrait(300L, true))) {
+            if (drawLive3DModel(ctx, e, x, y, size, 1, Math.max(8, size - 2), 0.0F, CodexGuide.portrait(300L, true), false)) {
                 if (drawShinyCorner && e.shiny) drawShinyEmblem(ctx, x + size - 6, y + 1);
                 return true;
             }
         }
+        return draw2DEntry(ctx, e, x, y, size, drawShinyCorner);
+    }
+
+    /** Draws ONLY the crisp 2D fallback art (used when a 3D overlay already failed or is disabled). */
+    boolean draw2DSized(DrawContext ctx, String quest, int x, int y, int size, boolean drawShinyCorner) {
+        Entry e = byQuest.get(quest);
+        if (e == null || size <= 0) return false;
+        return draw2DEntry(ctx, e, x, y, size, drawShinyCorner);
+    }
+
+    private boolean draw2DEntry(DrawContext ctx, Entry e, int x, int y, int size, boolean drawShinyCorner) {
         Identifier tex = pickBest2DTexture(e);
         if (tex != null) {
             ctx.drawTexture(tex, x, y, size, size, 0f, 0f, 16, 16, 16, 16);
@@ -551,8 +566,8 @@ final class AtlasIcons {
         int inner = size - pad * 2;
         boolean drawn = false;
 
-        // 1. Live 3D Cobblemon profile portrait positioned matching Cobblemon's ModelWidget (top-centered!)
-        drawn = drawLive3DModel(ctx, e, x, y, size, pad, inner, delta, pose);
+        // 1. Live 3D Cobblemon profile portrait positioned matching Cobblemon's Summary ModelWidget
+        drawn = drawLive3DModel(ctx, e, x, y, size, pad, inner, delta, pose, true);
 
         // 2. Crisp original 2D fallback (structure / item / regional emblem — NEVER leave box empty!)
         if (!drawn) {
@@ -587,37 +602,63 @@ final class AtlasIcons {
         Entry e = byQuest.get(quest);
         if (e == null || e.pokemon == null || liveRenderDisabled || size < 16) return false;
         CodexGuide.Pose pose = CodexGuide.portrait(elapsedMs, reducedMotion);
-        boolean drawn = drawLive3DModel(ctx, e, x, y, size, 2, size - 4, delta, pose);
+        boolean drawn = drawLive3DModel(ctx, e, x, y, size, 2, size - 4, delta, pose, true);
         if (drawn && e.shiny) {
             drawShinyEmblem(ctx, x + size - 9, y + 3);
         }
         return drawn;
     }
 
+    /**
+     * Pure framing math derived directly from Cobblemon 1.8.4's Summary ModelWidget (66x66: offsetY=-10,
+     * baseScale=2.0*20=40, z=0, yaw=325°, SUMMARY transform) and PartySlotWidget (25x25: offsetY=-3,
+     * scale=2.5*4.5=11.25, z=0, yaw=35°, PROFILE transform).
+     * Negative Y offset is essential because drawProfilePokemon translates downward by +1.5 * profileScale * scale.
+     */
+    static ModelTransform computeModelTransform(int x, int y, int size, int pad, float poseScale, float poseOffsetY, boolean showcase) {
+        int inner = Math.max(8, size - pad * 2);
+        boolean useSummary = showcase && size >= 44;
+        double tx = x + size * 0.5;
+        double ty = useSummary
+            ? y - (inner * 0.14) + poseOffsetY
+            : y - (inner * 0.12) + poseOffsetY;
+        float scale = useSummary
+            ? Math.max(12.0F, inner * 0.56F * poseScale)
+            : Math.max(5.0F, inner * 0.45F * poseScale);
+        float yawBase = useSummary ? 325.0F : 35.0F;
+        return new ModelTransform(tx, ty, 0.0, scale, useSummary, yawBase);
+    }
+
+    private FloatingState stateFor(Entry e) {
+        String key = e.poseKey == null || e.poseKey.isEmpty()
+            ? e.pokemon.getSpecies().getResourceIdentifier().toString() : e.poseKey;
+        return poseStates.computeIfAbsent(key, k -> new FloatingState());
+    }
+
     private boolean drawLive3DModel(DrawContext ctx, Entry e, int x, int y, int size, int pad, int inner,
-                                    float delta, CodexGuide.Pose pose) {
+                                    float delta, CodexGuide.Pose pose, boolean showcase) {
         if (e.pokemon == null || liveRenderDisabled) return false;
         try {
             Identifier spId = e.pokemon.getSpecies().getResourceIdentifier();
-            poseState.setCurrentAspects(e.pokemon.getAspects());
-            boolean modelPresent = VaryingModelRepository.INSTANCE.getPoser(spId, poseState) != null;
+            FloatingState state = stateFor(e);
+            state.setCurrentAspects(e.pokemon.getAspects());
+            boolean modelPresent = VaryingModelRepository.INSTANCE.getPoser(spId, state) != null;
             if (!modelPresent) return false;
             ctx.enableScissor(x + 1, y + 1, x + size - 1, y + size - 1);
             var matrices = ctx.getMatrices();
             matrices.push();
-            // Cobblemon's ModelWidget translates to (centerX, topY + offsetY) because drawProfilePokemon
-            // draws the model downward from the origin using PROFILE profileTranslation/scale!
-            double topOffset = pad + Math.max(2.0, inner * 0.08);
-            matrices.translate(x + size * 0.5, y + topOffset + pose.offsetY(), 50.0);
-            float scale = Math.max(5.0F, inner * 0.44F * pose.scale());
+            ModelTransform tf = computeModelTransform(x, y, size, pad, pose.scale(), pose.offsetY(), showcase);
+            matrices.translate(tf.tx(), tf.ty(), tf.tz());
             Quaternionf rotation = new Quaternionf().rotationXYZ(
                 (float) Math.toRadians(13.0),
-                (float) Math.toRadians(35.0 + pose.yawDegrees()),
+                (float) Math.toRadians(tf.yawBaseDeg() + pose.yawDegrees()),
                 0.0F
             );
+            ProfileTransformType transformType = tf.useSummaryTransform()
+                ? ProfileTransformType.SUMMARY : ProfileTransformType.PROFILE;
             PokemonGuiUtilsKt.drawProfilePokemon(
-                e.pokemon, matrices, rotation, PoseType.PROFILE, poseState,
-                delta, scale, ProfileTransformType.PROFILE, true,
+                e.pokemon, matrices, rotation, PoseType.PROFILE, state,
+                delta, tf.scale(), transformType, true,
                 1.0F, 1.0F, 1.0F, 1.0F, 0.0F, 0.0F, 15728880);
             matrices.pop();
             ctx.disableScissor();

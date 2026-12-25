@@ -395,7 +395,7 @@ final class ChroniclesView {
                     && host.icons().hasIndividualSpeciesSprite(e.linkedCodexId());
                 if (hasSpecies) {
                     int spSz = Math.max(36, (artSz * 3) / 4);
-                    host.icons().drawSized(ctx, e.linkedCodexId(), artX + (artSz - spSz) / 2, y + 1 + (artSz - spSz) / 2, spSz, true);
+                    host.icons().draw2DSized(ctx, e.linkedCodexId(), artX + (artSz - spSz) / 2, y + 1 + (artSz - spSz) / 2, spSz, true);
                 } else if (hasScene) {
                     int badgeSz = Math.max(18, Math.min(24, artSz / 3));
                     int bx = artX + artSz - badgeSz - 2;
@@ -675,7 +675,7 @@ final class ChroniclesView {
                     && host.icons().hasIndividualSpeciesSprite(e.linkedCodexId());
                 if (hasSpecies) {
                     int spSz = Math.max(38, (artSz * 3) / 4);
-                    host.icons().drawSized(ctx, e.linkedCodexId(), left + 2 + (artSz - spSz) / 2, y + 2 + (artSz - spSz) / 2, spSz, true);
+                    host.icons().draw2DSized(ctx, e.linkedCodexId(), left + 2 + (artSz - spSz) / 2, y + 2 + (artSz - spSz) / 2, spSz, true);
                 } else if (hasScene) {
                     int badgeSz = 22;
                     int bx = left + 2 + artSz - badgeSz - 2;

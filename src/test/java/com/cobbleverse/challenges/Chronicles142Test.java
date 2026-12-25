@@ -144,6 +144,70 @@ final class Chronicles142Test {
         assertEquals("electric", resDirect.finishingMoveType());
         assertTrue(resDirect.superEffectiveKo());
         assertFalse(resDirect.passiveKo());
+
+        // Case E: Turn 1 SE KO followed by Turn 2 opponent self-KO (Explosion / Perish Song |faint| with no |-damage|0 fnt)
+        List<String> logSelfKo = List.of(
+            "|turn|1",
+            "|move|p1a: Pikachu|Thunderbolt|p2a: Gyarados",
+            "|-supereffective|p2a: Gyarados",
+            "|-damage|p2a: Gyarados|0 fnt",
+            "|faint|p2a: Gyarados",
+            "|turn|2",
+            "|move|p2a: Electrode|Explosion|p1a: Pikachu",
+            "|faint|p2a: Electrode"
+        );
+        var resSelfKo = CobblemonBattleTranslator.analyzeLatestKo(logSelfKo, "p1", Set.of("electric"), 1, resolver);
+        assertEquals("", resSelfKo.finishingMoveType(), "Opponent self-KO must clear earlier KO finishingMoveType");
+        assertFalse(resSelfKo.superEffectiveKo(), "Opponent self-KO must NOT inherit earlier SE flag");
+        assertTrue(resSelfKo.passiveKo());
+
+        // Case F: Tera-resisted move (|-resisted|) must NEVER fall back to base defenderTypes TypeChart SE!
+        List<String> logTeraResisted = List.of(
+            "|turn|1",
+            "|move|p1a: Pikachu|Thunderbolt|p2a: Gyarados",
+            "|-resisted|p2a: Gyarados",
+            "|-damage|p2a: Gyarados|0 fnt",
+            "|faint|p2a: Gyarados"
+        );
+        var resTera = CobblemonBattleTranslator.analyzeLatestKo(logTeraResisted, "p1", Set.of("water", "flying"), 1, resolver);
+        assertEquals("electric", resTera.finishingMoveType());
+        assertFalse(resTera.superEffectiveKo(), "Resisted move (e.g. Tera Grass/Dragon) must NOT count as super-effective");
+        assertFalse(resTera.passiveKo());
+    }
+
+    // -------------------------------------------------------------------------
+    // Partial Chronicle progress & stage transitions MUST mark state changed for disk save + live client sync
+    // -------------------------------------------------------------------------
+    @Test
+    void partialChronicleProgressStageTransitionsAndFinaleResetsReportChanged() throws Exception {
+        ChronicleCatalog cat = ChronicleCatalog.loadBundled();
+        ChronicleManager mgr = new ChronicleManager(cat);
+        ChronicleState st = new ChronicleState();
+
+        // 1. Irrelevant event reports changed=false
+        var noop = mgr.applyEventDetailed(st, Event.ofSurvey("plains", "clear", "day", 10.0, Set.of(), 100L));
+        assertFalse(noop.changed());
+        assertTrue(noop.newlyCompleted().isEmpty());
+
+        // 2. Completing ONLY Stage 0 of chr_kanto_frost_feather (0 -> 1, not yet complete!) MUST report changed=true
+        var stage0 = mgr.applyEventDetailed(st, Event.ofSurvey("snowy_plains", "clear", "day", 48.0, Set.of(), 200L));
+        assertTrue(stage0.changed(), "Stage 0 -> Stage 1 transition must mark state dirty for save & client sync");
+        assertTrue(stage0.newlyCompleted().isEmpty());
+
+        // 3. Partial progress on Stage 1 (0/2 -> 1/2 Ice species) MUST report changed=true
+        var partial = mgr.applyEventDetailed(st, Event.ofScan("cobblemon:spheal", Set.of("ice", "water"), "snowy_plains", "clear", "day", 1L, List.of(), 300L));
+        assertTrue(partial.changed(), "Partial 1/2 stage progress must mark state dirty for save & client sync");
+        assertTrue(partial.newlyCompleted().isEmpty());
+
+        // 4. Duplicate same species on Stage 1 MUST report changed=false
+        var dup = mgr.applyEventDetailed(st, Event.ofScan("cobblemon:spheal", Set.of("ice", "water"), "snowy_plains", "clear", "day", 1L, List.of(), 310L));
+        assertFalse(dup.changed(), "Duplicate species with no state mutation should not trigger redundant sync");
+
+        // 5. Alternative route partial progress on chr_kanto_amber_sequence (0/3 -> 1/3) MUST report changed=true
+        Entry amber = cat.entry("chr_kanto_amber_sequence");
+        for (String req : amber.safeRequires()) st.completedAt.put(req, 1L);
+        var altPartial = mgr.applyEventDetailed(st, Event.ofScan("cobblemon:geodude", Set.of("rock", "ground"), "cave", "clear", "day", 1L, List.of(), 400L));
+        assertTrue(altPartial.changed(), "Alternative route 1/3 progress must mark state dirty for save & client sync");
     }
 
     // -------------------------------------------------------------------------

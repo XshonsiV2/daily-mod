@@ -444,15 +444,27 @@ public final class ChronicleManager {
         return new ActionResult(false, false, "unsupported");
     }
 
+    public record EventOutcome(boolean changed, List<String> newlyCompleted) {}
+
     /**
      * Evaluate a verified server event across all currently unlocked, incomplete Chronicles
      * (plus any completed Finale currently in optional-only retry mode).
      * Returns list of chronicle IDs newly completed by this event.
      */
     public List<String> applyEvent(ChronicleState state, Event event) {
-        if (state == null || event == null) return List.of();
+        return applyEventDetailed(state, event).newlyCompleted();
+    }
+
+    /**
+     * Same evaluation as {@link #applyEvent}, additionally reporting whether ANY partial stage progress,
+     * alternative-route progress, stage transition, Finale observation, or Finale reset mutated state.
+     * Callers MUST use {@code changed()} (not {@code !newlyCompleted().isEmpty()}) to mark state dirty and sync clients!
+     */
+    public EventOutcome applyEventDetailed(ChronicleState state, Event event) {
+        if (state == null || event == null) return new EventOutcome(false, List.of());
         state.normalize();
         List<String> newlyCompleted = new ArrayList<>();
+        boolean anyChanged = false;
         // Snapshot eligible entries before updating so one event never cascades into a newly unlocked child.
         List<Entry> eligible = new ArrayList<>();
         for (Entry e : catalog.entries()) {
@@ -466,14 +478,48 @@ public final class ChronicleManager {
         }
         for (Entry e : eligible) {
             if (e.isFinale() && e.finale() != null) {
-                if (ChronicleFinaleEngine.evaluateEvent(state, e, event)) {
-                    newlyCompleted.add(e.id());
-                }
-            } else if (advanceEntry(state, e, event)) {
-                newlyCompleted.add(e.id());
+                long before = finaleStateDigest(state, e.id());
+                boolean done = ChronicleFinaleEngine.evaluateEvent(state, e, event);
+                if (done) newlyCompleted.add(e.id());
+                if (done || finaleStateDigest(state, e.id()) != before) anyChanged = true;
+            } else {
+                long before = regularStateDigest(state, e.id());
+                boolean done = advanceEntry(state, e, event);
+                if (done) newlyCompleted.add(e.id());
+                if (done || regularStateDigest(state, e.id()) != before) anyChanged = true;
             }
         }
-        return newlyCompleted;
+        return new EventOutcome(anyChanged, newlyCompleted);
+    }
+
+    private static long regularStateDigest(ChronicleState st, String id) {
+        long h = 17L;
+        h = 31L * h + st.stageIndex.getOrDefault(id, -1);
+        h = 31L * h + st.stageProgress.getOrDefault(id, -1);
+        h = 31L * h + st.stageAltProgress.getOrDefault(id, -1);
+        var d1 = st.stageDistinct.get(id);
+        h = 31L * h + (d1 == null ? 0 : d1.size());
+        var d2 = st.stageAltDistinct.get(id);
+        h = 31L * h + (d2 == null ? 0 : d2.size());
+        h = 31L * h + (st.completedAt.containsKey(id) ? 1 : 0);
+        return h;
+    }
+
+    private static long finaleStateDigest(ChronicleState st, String id) {
+        long h = regularStateDigest(st, id);
+        h = 31L * h + st.distinctions.size();
+        TrialState ts = st.finaleTrials.get(id);
+        if (ts != null) {
+            h = 31L * h + ts.stageHits.size();
+            h = 31L * h + ts.sequence.size();
+            h = 31L * h + ts.slotRecords.size();
+            h = 31L * h + ts.recordedSpeciesTypes.size();
+            h = 31L * h + ts.optionalMarks.size();
+            h = 31L * h + (ts.optionalFailed ? 1 : 0);
+            h = 31L * h + (ts.optionalRetryMode ? 1 : 0);
+            h = 31L * h + (ts.lastFeedbackCode == null ? 0 : ts.lastFeedbackCode.hashCode());
+        }
+        return h;
     }
 
     private boolean advanceEntry(ChronicleState state, Entry entry, Event event) {

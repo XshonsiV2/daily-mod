@@ -81,6 +81,8 @@ final class CobblemonBattleTranslator {
         boolean currentMoveByPlayer = false;
         boolean currentMoveDamaging = false;
         boolean currentMoveSuperEffective = false;
+        boolean currentMoveResisted = false;
+        boolean koRecordedForCurrentMove = false;
         boolean passiveKo = false;
         String koMoveType = "";
         boolean koSuperEffective = false;
@@ -96,6 +98,8 @@ final class CobblemonBattleTranslator {
                 currentMoveDamaging = false;
                 currentMoveType = "";
                 currentMoveSuperEffective = false;
+                currentMoveResisted = false;
+                koRecordedForCurrentMove = false;
                 continue;
             }
             if (line.startsWith("|move|")) {
@@ -103,6 +107,8 @@ final class CobblemonBattleTranslator {
                 boolean byPlayer = parts.length >= 3 && parts[2].startsWith(playerSidePrefix);
                 currentMoveByPlayer = byPlayer;
                 currentMoveSuperEffective = false;
+                currentMoveResisted = false;
+                koRecordedForCurrentMove = false;
                 currentMoveType = "";
                 currentMoveDamaging = false;
                 if (byPlayer && parts.length >= 4) {
@@ -123,9 +129,19 @@ final class CobblemonBattleTranslator {
                 }
                 continue;
             }
+            if (line.startsWith("|-resisted|") || line.startsWith("|-immune|")) {
+                String[] parts = line.split("\\|");
+                boolean targetIsOpponent = parts.length >= 3 && !parts[2].startsWith(playerSidePrefix);
+                if (targetIsOpponent && currentMoveByPlayer) {
+                    currentMoveResisted = true;
+                    currentMoveSuperEffective = false;
+                }
+                continue;
+            }
             if (line.startsWith("|-damage|")) {
                 String[] parts = line.split("\\|");
                 if (parts.length >= 4 && !parts[2].startsWith(playerSidePrefix) && parts[3].contains("0 fnt")) {
+                    koRecordedForCurrentMove = true;
                     boolean hasFromClause = line.contains("|[from]");
                     if (hasFromClause || !currentMoveByPlayer || !currentMoveDamaging) {
                         // Passive KO (poison, burn, weather, recoil, item, ability, self-KO)
@@ -136,7 +152,8 @@ final class CobblemonBattleTranslator {
                         passiveKo = false;
                         koMoveType = currentMoveType;
                         boolean se = currentMoveSuperEffective;
-                        if (!se && !currentMoveType.isEmpty() && defenderTypes != null && !defenderTypes.isEmpty()) {
+                        if (!se && !currentMoveResisted && !currentMoveType.isEmpty()
+                                && defenderTypes != null && !defenderTypes.isEmpty()) {
                             se = TypeChart.isSuperEffective(currentMoveType, defenderTypes);
                         }
                         koSuperEffective = se;
@@ -148,11 +165,19 @@ final class CobblemonBattleTranslator {
                 String[] parts = line.split("\\|");
                 boolean oppFainted = parts.length >= 3 && !parts[2].startsWith(playerSidePrefix);
                 if (oppFainted) {
-                    // Reset current move state after recording this KO so earlier hits never bleed into a later KO!
+                    // If opponent fainted without a |-damage|0 fnt (e.g. Explosion, Self-Destruct, Perish Song,
+                    // Memento, Destiny Bond), clear any prior KO's move/SE so earlier KOs never bleed forward!
+                    if (!koRecordedForCurrentMove) {
+                        passiveKo = true;
+                        koMoveType = "";
+                        koSuperEffective = false;
+                    }
                     currentMoveByPlayer = false;
                     currentMoveDamaging = false;
                     currentMoveType = "";
                     currentMoveSuperEffective = false;
+                    currentMoveResisted = false;
+                    koRecordedForCurrentMove = false;
                 }
             }
         }

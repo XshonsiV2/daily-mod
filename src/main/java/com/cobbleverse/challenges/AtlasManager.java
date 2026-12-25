@@ -620,10 +620,10 @@ public final class AtlasManager {
         // 3. 1.4.1 Regional Chronicles (isolated state & counters; never grants Codex captures)
         if (chronicleManager != null && state != null && player != null) {
             state.normalize();
-            var completedNow = chronicleManager.applyEvent(state.chronicles, ChronicleManager.Event.ofRichCapture(
+            var outcome = chronicleManager.applyEventDetailed(state.chronicles, ChronicleManager.Event.ofRichCapture(
                 species, types, worldBiomePath(player), worldWeather(player), worldTimeOfDay(player),
                 worldDay(player), CobblemonBridge.readChronicleParty(player), System.currentTimeMillis()));
-            changed |= !completedNow.isEmpty();
+            changed |= outcome.changed();
         }
         // 4. 1.4.0 Echoes of the Atlas
         changed |= applyEchoesEvent(player, state, FieldEvent.ofCapture(
@@ -641,10 +641,10 @@ public final class AtlasManager {
         boolean changed = false;
         if (chronicleManager != null && player != null) {
             state.normalize();
-            changed |= !chronicleManager.applyEvent(state.chronicles, ChronicleManager.Event.ofScan(
+            changed |= chronicleManager.applyEventDetailed(state.chronicles, ChronicleManager.Event.ofScan(
                 species, types, biomePath.isEmpty() ? worldBiomePath(player) : biomePath,
                 worldWeather(player), worldTimeOfDay(player), worldDay(player),
-                CobblemonBridge.readChronicleParty(player), System.currentTimeMillis())).isEmpty();
+                CobblemonBridge.readChronicleParty(player), System.currentTimeMillis())).changed();
         }
         changed |= applyEchoesEvent(player, state, FieldEvent.ofScan(
             species, types, biomePath, worldWeather(player), worldTimeOfDay(player), System.currentTimeMillis()));
@@ -660,17 +660,15 @@ public final class AtlasManager {
     boolean onPlayerFaint(ServerPlayerEntity player, AtlasState state, String faintedUuid) {
         if (!isLoaded() || player == null || state == null || chronicleManager == null) return false;
         state.normalize();
-        chronicleManager.applyEvent(state.chronicles, ChronicleManager.Event.ofPlayerFaint(
-            faintedUuid, worldDay(player), System.currentTimeMillis()));
-        return true;
+        return chronicleManager.applyEventDetailed(state.chronicles, ChronicleManager.Event.ofPlayerFaint(
+            faintedUuid, worldDay(player), System.currentTimeMillis())).changed();
     }
 
     boolean onBattleDefeat(ServerPlayerEntity player, AtlasState state) {
         if (!isLoaded() || player == null || state == null || chronicleManager == null) return false;
         state.normalize();
-        chronicleManager.applyEvent(state.chronicles, ChronicleManager.Event.ofBattleDefeat(
-            worldDay(player), System.currentTimeMillis()));
-        return true;
+        return chronicleManager.applyEventDetailed(state.chronicles, ChronicleManager.Event.ofBattleDefeat(
+            worldDay(player), System.currentTimeMillis())).changed();
     }
 
     boolean onRichBattleVictory(ServerPlayerEntity player, AtlasState state, String defeatedSpecies, Set<String> types,
@@ -681,12 +679,12 @@ public final class AtlasManager {
         boolean changed = applyFieldEvent(state, new CodexRoutes.Event("species", "wild_victory", false, "", defeatedSpecies, null, true));
         if (chronicleManager != null && player != null) {
             state.normalize();
-            var done = chronicleManager.applyEvent(state.chronicles, ChronicleManager.Event.ofRichBattleVictory(
+            var outcome = chronicleManager.applyEventDetailed(state.chronicles, ChronicleManager.Event.ofRichBattleVictory(
                 defeatedSpecies, types, worldBiomePath(player), worldWeather(player), worldTimeOfDay(player),
                 worldDay(player), opponentLevel, playerActiveLevel, finisherUuid, finishingMoveType,
                 superEffective, switched, anyFainted, participated, fainted,
                 CobblemonBridge.readChronicleParty(player), battleId, battleWon, System.currentTimeMillis()));
-            changed |= !done.isEmpty();
+            changed |= outcome.changed();
         }
         changed |= applyEchoesEvent(player, state, FieldEvent.ofVictory(
             defeatedSpecies, types, false, worldWeather(player), worldTimeOfDay(player), System.currentTimeMillis()));
@@ -733,8 +731,8 @@ public final class AtlasManager {
         changed |= applyFieldEvent(state, new CodexRoutes.Event("revive_fossil", species, shiny, "", null, null, false));
         if (chronicleManager != null && state != null) {
             state.normalize();
-            changed |= !chronicleManager.applyEvent(state.chronicles,
-                ChronicleManager.Event.ofFossil(species, types, System.currentTimeMillis())).isEmpty();
+            changed |= chronicleManager.applyEventDetailed(state.chronicles,
+                ChronicleManager.Event.ofFossil(species, types, System.currentTimeMillis())).changed();
         }
         changed |= applyEchoesEvent(player, state, FieldEvent.ofSimple("fossil", species, types, shiny, System.currentTimeMillis()));
         if (changed && player != null) {
@@ -755,7 +753,7 @@ public final class AtlasManager {
             var ev = player == null
                 ? ChronicleManager.Event.ofEvolve(species, types, System.currentTimeMillis())
                 : ChronicleManager.Event.ofRichEvolve(species, types, CobblemonBridge.readChronicleParty(player), System.currentTimeMillis());
-            changed |= !chronicleManager.applyEvent(state.chronicles, ev).isEmpty();
+            changed |= chronicleManager.applyEventDetailed(state.chronicles, ev).changed();
         }
         changed |= applyEchoesEvent(player, state, FieldEvent.ofSimple("evolve", species, types, shiny, System.currentTimeMillis()));
         if (changed && player != null) {
@@ -772,8 +770,8 @@ public final class AtlasManager {
         }
         if (chronicleManager != null && state != null) {
             state.normalize();
-            changed |= !chronicleManager.applyEvent(state.chronicles,
-                ChronicleManager.Event.ofHatch(species, types, System.currentTimeMillis())).isEmpty();
+            changed |= chronicleManager.applyEventDetailed(state.chronicles,
+                ChronicleManager.Event.ofHatch(species, types, System.currentTimeMillis())).changed();
         }
         changed |= applyEchoesEvent(player, state, FieldEvent.ofSimple("hatch", species, types, shiny, System.currentTimeMillis()));
         if (changed && player != null) {
@@ -792,8 +790,8 @@ public final class AtlasManager {
         boolean changed = applyFieldEvent(state, new CodexRoutes.Event("species", "wild_victory", false, "", defeatedSpecies, null, true));
         if (chronicleManager != null && player != null) {
             state.normalize();
-            changed |= !chronicleManager.applyEvent(state.chronicles, ChronicleManager.Event.ofVictory(
-                defeatedSpecies, types, worldWeather(player), worldTimeOfDay(player), System.currentTimeMillis())).isEmpty();
+            changed |= chronicleManager.applyEventDetailed(state.chronicles, ChronicleManager.Event.ofVictory(
+                defeatedSpecies, types, worldWeather(player), worldTimeOfDay(player), System.currentTimeMillis())).changed();
         }
         changed |= applyEchoesEvent(player, state, FieldEvent.ofVictory(
             defeatedSpecies, types, false, worldWeather(player), worldTimeOfDay(player), System.currentTimeMillis()));
@@ -852,9 +850,9 @@ public final class AtlasManager {
                 if (visitedNewStruct) {
                     state.normalize();
                     String biomePath = biome.contains(":") ? biome.substring(biome.indexOf(':') + 1) : biome;
-                    changed |= !chronicleManager.applyEvent(state.chronicles, ChronicleManager.Event.ofSurvey(
+                    changed |= chronicleManager.applyEventDetailed(state.chronicles, ChronicleManager.Event.ofSurvey(
                         biomePath, worldWeather(player), worldTimeOfDay(player), 0.0, structFacts,
-                        worldDay(player), CobblemonBridge.readChronicleParty(player), System.currentTimeMillis())).isEmpty();
+                        worldDay(player), CobblemonBridge.readChronicleParty(player), System.currentTimeMillis())).changed();
                 }
             } else {
                 double dist = Math.hypot((double) pos.getX() - chrAnchor.x, (double) pos.getZ() - chrAnchor.z);
@@ -864,9 +862,9 @@ public final class AtlasManager {
                     }
                     state.normalize();
                     String biomePath = biome.contains(":") ? biome.substring(biome.indexOf(':') + 1) : biome;
-                    changed |= !chronicleManager.applyEvent(state.chronicles, ChronicleManager.Event.ofSurvey(
+                    changed |= chronicleManager.applyEventDetailed(state.chronicles, ChronicleManager.Event.ofSurvey(
                         biomePath, worldWeather(player), worldTimeOfDay(player), dist, structFacts,
-                        worldDay(player), CobblemonBridge.readChronicleParty(player), System.currentTimeMillis())).isEmpty();
+                        worldDay(player), CobblemonBridge.readChronicleParty(player), System.currentTimeMillis())).changed();
                     if (dist >= ChronicleManager.SURVEY_BLOCKS_REQUIRED) {
                         changed |= applyEchoesEvent(player, state, FieldEvent.ofSurvey(
                             dim, biomePath, worldWeather(player), worldTimeOfDay(player), pos.getY(), dist, System.currentTimeMillis()));
