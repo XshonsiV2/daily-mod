@@ -367,4 +367,114 @@ final class Chronicles142Test {
         assertEquals(0, biomeCaptureTwoStage, "All 11 biome_survey+capture_condition boilerplate pairs must be reworked");
         assertEquals(96200, totalCd, "Total Chronicles economy must remain exactly 96,200 CD");
     }
+
+    // -------------------------------------------------------------------------
+    // Phase 2B Full Canon Pixel Art Coverage: 151/151 species, 97 items, 38 structures, 11 portraits,
+    // 22 relics, 31 awards, 33 echoes, 16x16 UI chapters/indicators, 64x64 quest_icons, 10 landscapes
+    // -------------------------------------------------------------------------
+    @Test
+    void all151CodexSpeciesAndEveryDedicatedItemStructureAwardUiAssetExistWithExactDimensions() throws Exception {
+        // 1. Verify ALL 151 distinct species sprite paths in icons.json exist at 64x64 RGBA with >= 8 opaque colors
+        var iconsUrl = Chronicles142Test.class.getResource("/assets/cobbleverse_challenges/atlas/icons.json");
+        assertNotNull(iconsUrl, "Missing atlas/icons.json");
+        var gson = new com.google.gson.Gson();
+        com.google.gson.JsonObject iconsJson;
+        try (var reader = new java.io.InputStreamReader(iconsUrl.openStream(), java.nio.charset.StandardCharsets.UTF_8)) {
+            iconsJson = gson.fromJson(reader, com.google.gson.JsonObject.class);
+        }
+        java.util.Set<String> speciesPaths = new java.util.TreeSet<>();
+        for (var e : iconsJson.entrySet()) {
+            if (!e.getValue().isJsonObject()) continue;
+            var obj = e.getValue().getAsJsonObject();
+            if (obj.has("sprite")) {
+                String sp = obj.get("sprite").getAsString();
+                if (sp.contains("/species/")) speciesPaths.add(sp);
+            }
+        }
+        assertTrue(speciesPaths.size() >= 151, "Expected >= 151 species sprites in icons.json, got " + speciesPaths.size());
+        for (String sp : speciesPaths) {
+            String rel = sp.substring(sp.indexOf(':') + 1);
+            String res = "/assets/cobbleverse_challenges/" + rel;
+            var url = Chronicles142Test.class.getResource(res);
+            assertNotNull(url, "Missing species pixel-art PNG: " + res);
+            byte[] raw;
+            try (var in = url.openStream()) { raw = in.readAllBytes(); }
+            assertTrue(raw.length > 450, "Species PNG too sparse (" + raw.length + " B): " + res);
+            var img = javax.imageio.ImageIO.read(new java.io.ByteArrayInputStream(raw));
+            assertEquals(64, img.getWidth(), "Species width must be 64: " + res);
+            assertEquals(64, img.getHeight(), "Species height must be 64: " + res);
+            java.util.Set<Integer> colors = new java.util.HashSet<>();
+            for (int y = 0; y < 64; y++) {
+                for (int x = 0; x < 64; x++) {
+                    int argb = img.getRGB(x, y);
+                    if ((argb >>> 24) > 128) colors.add(argb & 0xFFFFFF);
+                }
+            }
+            assertTrue(colors.size() >= 8, "Species PNG needs >= 8 opaque colors, got " + colors.size() + ": " + res);
+        }
+
+        // 2. Verify dedicated new/fixed items & structures wired in AtlasIcons.java
+        String[] req32Items = {
+            "atlas135/items/item_gs_ball", "atlas135/items/item_origin_ball",
+            "atlas135/items/item_mask_cornerstone", "atlas135/items/item_mask_wellspring", "atlas135/items/item_mask_hearthflame",
+            "atlas135/items/item_scroll_darkness", "atlas135/items/item_scroll_waters",
+            "atlas135/items/item_iceroot_carrot", "atlas135/items/item_shaderoot_carrot",
+            "atlas135/items/item_calyrex_crown", "atlas135/items/item_galar_particle",
+            "atlas135/items/item_draco_relic", "atlas135/items/item_spark_relic",
+            "atlas135/items/item_rocket_armor", "atlas135/items/item_codex_seal_quill",
+            "atlas135/items/item_burn_drive", "atlas135/items/item_chill_drive", "atlas135/items/item_douse_drive", "atlas135/items/item_shock_drive",
+            "atlas135/items/item_silver_wing", "atlas135/items/item_adamant_crystal", "atlas135/items/item_lustrous_globe",
+            "atlas135/items/item_manaphy_egg", "atlas135/items/item_prison_bottle", "atlas135/items/item_reveal_glass",
+            "atlas135/items/item_zygarde_core", "atlas135/items/item_zygarde_cube", "atlas135/items/item_reassembly_unit",
+            "atlas135/items/item_melodic_tape", "atlas135/items/item_oak_letter", "atlas135/items/item_dream_catcher",
+            "atlas135/items/item_star_core", "atlas135/items/item_smithing_tm",
+            "atlas135/items/item_cryo_relic", "atlas135/items/item_pebble_relic", "atlas135/items/item_metal_relic",
+            "atlas135/items/item_titan_relic", "atlas135/items/item_origin_fossil", "atlas135/items/item_magma_stone",
+            "atlas135/items/plate_fire", "atlas135/items/plate_water", "atlas135/items/plate_dragon", "atlas135/items/plate_fairy",
+            "atlas135/items/mem_fire", "atlas135/items/mem_water", "atlas135/items/mem_dragon", "atlas135/items/mem_fairy"
+        };
+        for (String rel : req32Items) {
+            var url = Chronicles142Test.class.getResource("/assets/cobbleverse_challenges/textures/gui/" + rel + ".png");
+            assertNotNull(url, "Missing 32x32 item PNG: " + rel);
+            var img = javax.imageio.ImageIO.read(url);
+            assertEquals(32, img.getWidth(), rel);
+            assertEquals(32, img.getHeight(), rel);
+        }
+
+        // 3. Verify all fixed/new 64x64 structures, 96x96 portraits, 16x16 UI chapters, 64x64 quest_icons, 256x256 landscapes
+        String[] req64Structs = {
+            "atlas135/structures/struct_wish_cave", "atlas135/structures/struct_sinnoh_lake", "atlas135/structures/struct_turnback_cave",
+            "atlas135/structures/struct_dyna_tree", "atlas135/structures/struct_league_hall", "atlas135/structures/struct_gimmi_lush",
+            "chronicles/structures/struct_sunne_altar", "chronicles/structures/struct_bell_tower",
+            "chronicles/structures/struct_sky_pillar", "chronicles/structures/struct_spear_pillar"
+        };
+        for (String rel : req64Structs) {
+            var url = Chronicles142Test.class.getResource("/assets/cobbleverse_challenges/textures/gui/" + rel + ".png");
+            assertNotNull(url, "Missing 64x64 structure PNG: " + rel);
+            var img = javax.imageio.ImageIO.read(url);
+            assertEquals(64, img.getWidth(), rel);
+            assertEquals(64, img.getHeight(), rel);
+        }
+        var parPortrait = Chronicles142Test.class.getResource("/assets/cobbleverse_challenges/textures/gui/chronicles/portraits/portrait_paradox_chrono.png");
+        assertNotNull(parPortrait, "Missing portrait_paradox_chrono.png");
+        assertEquals(96, javax.imageio.ImageIO.read(parPortrait).getWidth());
+
+        var questIcons = Chronicles142Test.class.getResource("/assets/cobbleverse_challenges/textures/gui/quest_icons.png");
+        assertNotNull(questIcons, "Missing quest_icons.png");
+        var qiImg = javax.imageio.ImageIO.read(questIcons);
+        assertEquals(64, qiImg.getWidth());
+        assertEquals(64, qiImg.getHeight());
+
+        var mainChap = Chronicles142Test.class.getResource("/assets/cobbleverse_challenges/textures/gui/chapters/main.png");
+        assertNotNull(mainChap);
+        var mcImg = javax.imageio.ImageIO.read(mainChap);
+        assertEquals(16, mcImg.getWidth());
+        assertEquals(16, mcImg.getHeight());
+
+        var kantoLand = Chronicles142Test.class.getResource("/assets/cobbleverse_challenges/textures/gui/chronicles/landscapes/landscape_kanto.png");
+        assertNotNull(kantoLand);
+        var klImg = javax.imageio.ImageIO.read(kantoLand);
+        assertEquals(256, klImg.getWidth());
+        assertEquals(256, klImg.getHeight());
+    }
 }

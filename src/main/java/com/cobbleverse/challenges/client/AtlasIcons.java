@@ -216,7 +216,7 @@ final class AtlasIcons {
             if (questId.startsWith("gate52_") && (title.contains("gym") || title.contains("elite") || title.contains("champion") || title.contains("league"))) {
                 return pickTex(resources, cache, "atlas135/structures/struct_league_hall");
             }
-            if ("cv52_3ed45e727496b99e".equals(questId)) return pickTex(resources, cache, "chronicles/structures/struct_alola_altar");
+            if ("cv52_3ed45e727496b99e".equals(questId)) return pickTex(resources, cache, "chronicles/structures/struct_sunne_altar");
             return null;
         }
         String path = null;
@@ -230,15 +230,16 @@ final class AtlasIcons {
         else if (target.contains("celebi_shrine") || target.contains("secret_garden")) path = "atlas135/structures/struct_celebi_shrine";
         else if (target.contains("whirl_island")) path = "atlas135/structures/struct_whirl_island";
         else if (target.contains("burned_tower")) path = "atlas135/structures/struct_burned_tower";
-        else if (target.contains("bell_tower")) path = "chronicles/structures/struct_johto_tower";
-        else if (target.contains("mythical/jirachi")) path = "chronicles/structures/struct_kanto_sanctuary";
+        else if (target.contains("bell_tower")) path = "chronicles/structures/struct_bell_tower";
+        else if (target.contains("mythical/jirachi")) path = "atlas135/structures/struct_wish_cave";
         else if (target.contains("mythical/deoxys")) path = "chronicles/relics/relic_hoenn_meteor";
         else if (target.contains("regice") || target.contains("regirock") || target.contains("registeel") || target.contains("snowpoint_temple")) path = "atlas135/structures/struct_regi_vault";
         else if (target.contains("legendary/kyogre")) path = "atlas135/structures/struct_kyogre_trench";
         else if (target.contains("legendary/groudon") || target.contains("stark_mountain")) path = "atlas135/structures/struct_groudon_caldera";
-        else if (target.contains("sky_pillar")) path = "chronicles/structures/struct_hoenn_pillar";
-        else if (target.contains("lake_") || target.contains("spear_pillar")) path = "chronicles/structures/struct_sinnoh_ruins";
-        else if (target.contains("turnback_cave")) path = "chronicles/structures/struct_paradox_gate";
+        else if (target.contains("sky_pillar")) path = "chronicles/structures/struct_sky_pillar";
+        else if (target.contains("spear_pillar")) path = "chronicles/structures/struct_spear_pillar";
+        else if (target.contains("lake_")) path = "atlas135/structures/struct_sinnoh_lake";
+        else if (target.contains("turnback_cave")) path = "atlas135/structures/struct_turnback_cave";
         else if (target.contains("flower_paradise")) path = "atlas135/structures/struct_flower_paradise";
         else if (target.contains("fullmoon_island")) path = "atlas135/structures/struct_fullmoon_isle";
         else if (target.contains("crescent_isle")) path = "atlas135/structures/struct_newmoon_isle";
@@ -258,7 +259,8 @@ final class AtlasIcons {
                                              String questId, String itemRaw, Row row) {
         if (ClientAtlasState.CHARTER_GATE_ID.equals(questId)) return pickTex(resources, cache, "atlas135/items/item_codex_seal_quill");
         if ("cv52_4a8275a9d57fa697".equals(questId)) return pickTex(resources, cache, "chronicles/items/item_azure_flute");
-        if ("cv52_69c28be0445f9d7f".equals(questId)) return pickTex(resources, cache, "chronicles/items/item_blue_orb");
+        if ("cv52_69c28be0445f9d7f".equals(questId)) return pickTex(resources, cache, "atlas135/items/item_manaphy_egg");
+        if ("cv52_4d71af808a9fe779".equals(questId)) return pickTex(resources, cache, "atlas135/items/item_oak_letter");
         if (itemRaw == null || itemRaw.isEmpty()) return null;
 
         String name = stripNamespace(itemRaw).toLowerCase(Locale.ROOT);
@@ -268,7 +270,7 @@ final class AtlasIcons {
             Identifier mem = pickTex(resources, cache, "atlas135/items/mem_" + type);
             if (mem != null) return mem;
         }
-        // 17 Arceus Elemental Plates -> distinct elemental type medallions
+        // 17 Arceus Elemental Plates -> dedicated carved elemental stone tablets
         if (name.endsWith("_plate")) {
             String type = switch (name) {
                 case "zap_plate" -> "electric";
@@ -290,7 +292,7 @@ final class AtlasIcons {
                 case "pixie_plate" -> "fairy";
                 default -> "";
             };
-            if (!type.isEmpty()) return pickTex(resources, cache, "atlas135/items/mem_" + type);
+            if (!type.isEmpty()) return pickTex(resources, cache, "atlas135/items/plate_" + type);
         }
 
         String path = switch (name) {
@@ -312,30 +314,36 @@ final class AtlasIcons {
             case "rocket_armor" -> "atlas135/items/item_rocket_armor";
             case "ancient_dna", "synthetic_matrix" -> "chronicles/items/item_dna_helix";
             case "cloning_catalyst" -> "chronicles/relics/relic_mewtwo_vial";
-            case "origin_fossil", "titan_relic" -> "chronicles/items/item_amber_fossil";
-            case "silver_wing" -> "chronicles/items/item_tidal_bell";
+            case "origin_fossil" -> "atlas135/items/item_origin_fossil";
+            case "titan_relic" -> "atlas135/items/item_titan_relic";
+            case "silver_wing" -> "atlas135/items/item_silver_wing";
             case "rainbow_wing" -> "chronicles/items/item_rainbow_wing";
             case "blue_orb", "ocean_core", "sapphire_dew", "primordial_gem" -> "chronicles/items/item_blue_orb";
-            case "red_orb", "earth_core", "ruby_dew", "desolate_gem", "magma_stone", "magmatic_cluster" -> "chronicles/items/item_red_orb";
+            case "red_orb", "earth_core", "ruby_dew", "desolate_gem" -> "chronicles/items/item_red_orb";
+            case "magma_stone", "magmatic_cluster", "heat_fragment", "heat_splinter" -> "atlas135/items/item_magma_stone";
             case "emerald_emblem", "sky_core", "aether_gem" -> "chronicles/items/item_jade_orb";
-            case "meteorite_crystal", "deoxys_meteorite" -> "chronicles/relics/relic_hoenn_meteor";
+            case "meteorite_crystal", "deoxys_meteorite" -> "chronicles/items/item_meteorite";
             case "griseous_core", "corrupted_shard", "shadow_heart", "shadow_soul_stone", "nightmare_weaver" -> "chronicles/items/item_griseous_orb";
-            case "adamant_crystal", "lustrous_globe" -> "chronicles/items/item_azure_flute";
-            case "prof_oak_letter" -> "atlas135/items/item_codex_seal_quill";
-            case "dream_catcher", "moonlight_amulet" -> "chronicles/items/item_moon_flute";
-            case "star_core" -> "chronicles/items/item_sun_flute";
-            case "reveal_glass" -> "chronicles/relics/relic_unova_stone";
-            case "melodic_tape_vol_1" -> "chronicles/relics/relic_sinnoh_flute";
-            case "burn_drive" -> "atlas135/items/mem_fire";
-            case "chill_drive" -> "atlas135/items/mem_ice";
-            case "douse_drive" -> "atlas135/items/mem_water";
-            case "shock_drive" -> "atlas135/items/mem_electric";
-            case "cryo_relic" -> "atlas135/items/mem_ice";
-            case "pebble_relic" -> "atlas135/items/mem_rock";
-            case "metal_relic" -> "atlas135/items/mem_steel";
-            case "zygarde_cell", "zygarde_core", "zygarde_cube", "reassembly_unit" -> "chronicles/items/item_zygarde_cell";
-            case "prison_bottle" -> "chronicles/relics/relic_kalos_prism";
-            case "move_upgrade_smithing_template" -> "chronicles/items/item_paradox_disk";
+            case "adamant_crystal" -> "atlas135/items/item_adamant_crystal";
+            case "lustrous_globe" -> "atlas135/items/item_lustrous_globe";
+            case "prof_oak_letter" -> "atlas135/items/item_oak_letter";
+            case "dream_catcher", "moonlight_amulet" -> "atlas135/items/item_dream_catcher";
+            case "star_core" -> "atlas135/items/item_star_core";
+            case "reveal_glass" -> "atlas135/items/item_reveal_glass";
+            case "melodic_tape_vol_1" -> "atlas135/items/item_melodic_tape";
+            case "burn_drive" -> "atlas135/items/item_burn_drive";
+            case "chill_drive" -> "atlas135/items/item_chill_drive";
+            case "douse_drive" -> "atlas135/items/item_douse_drive";
+            case "shock_drive" -> "atlas135/items/item_shock_drive";
+            case "cryo_relic" -> "atlas135/items/item_cryo_relic";
+            case "pebble_relic" -> "atlas135/items/item_pebble_relic";
+            case "metal_relic" -> "atlas135/items/item_metal_relic";
+            case "zygarde_cell" -> "chronicles/items/item_zygarde_cell";
+            case "zygarde_core" -> "atlas135/items/item_zygarde_core";
+            case "zygarde_cube" -> "atlas135/items/item_zygarde_cube";
+            case "reassembly_unit" -> "atlas135/items/item_reassembly_unit";
+            case "prison_bottle" -> "atlas135/items/item_prison_bottle";
+            case "move_upgrade_smithing_template" -> "atlas135/items/item_smithing_tm";
             default -> null;
         };
         return path == null ? null : pickTex(resources, cache, path);
@@ -355,7 +363,7 @@ final class AtlasIcons {
         else if (s.contains("necrozma") || s.contains("solgaleo") || s.contains("lunala")) rel = "chronicles/portraits/portrait_alola_necrozma";
         else if (s.contains("zacian") || s.contains("zamazenta") || s.contains("calyrex") || s.contains("eternatus")) rel = "chronicles/portraits/portrait_galar_calyrex";
         else if (s.contains("terapagos") || s.contains("koraidon") || s.contains("miraidon") || s.contains("ogerpon")) rel = "chronicles/portraits/portrait_paldea_terapagos";
-        else if (s.contains("iron") || s.contains("roaring") || s.contains("walking") || s.contains("raging") || s.contains("gouging") || s.contains("flutter") || s.contains("great") || s.contains("scream") || s.contains("brute") || s.contains("slither") || s.contains("sandy")) rel = "chronicles/portraits/portrait_paradox_twin";
+        else if (s.contains("iron") || s.contains("roaring") || s.contains("walking") || s.contains("raging") || s.contains("gouging") || s.contains("flutter") || s.contains("great") || s.contains("scream") || s.contains("brute") || s.contains("slither") || s.contains("sandy")) rel = "chronicles/portraits/portrait_paradox_chrono";
         else if (s.contains("zapdos")) rel = "chronicles/items/item_thunder_feather";
         else if (s.contains("moltres")) rel = "chronicles/items/item_ember_feather";
         else if (s.contains("mewtwo")) rel = "chronicles/relics/relic_mewtwo_vial";
@@ -438,7 +446,8 @@ final class AtlasIcons {
 
     boolean hasIndividualSpeciesSprite(String questId) {
         Entry e = byQuest.get(questId);
-        return e != null && (e.speciesSprite != null || e.bundledSpecies != null);
+        return e != null && (e.speciesSprite != null || e.bundledSpecies != null
+            || (e.sprite != null && e.sprite.getPath().contains("/species/")));
     }
 
     boolean hasLive3DModel(String questId) {
@@ -488,6 +497,7 @@ final class AtlasIcons {
     private static Identifier pickBest2DTexture(Entry e) {
         if (e.speciesSprite != null) return e.speciesSprite;
         if (e.bundledSpecies != null) return e.bundledSpecies;
+        if (e.sprite != null && e.sprite.getPath().contains("/species/")) return e.sprite;
         if (e.structureArt != null) return e.structureArt;
         // Prefer registered live Minecraft/Cobblemon ItemStack over generic icon, but use our bespoke addon item art when unregistered
         if (e.stack.isEmpty() && e.itemArt != null) return e.itemArt;
