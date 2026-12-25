@@ -2,7 +2,7 @@
 
 ## 1.4.2 · Atlas artwork in progress
 
-- Use the same variant sprite on the map, in the inspector and on the detail page. Refresh cached icons when resources reload.
+- Use the same variant sprite on the map, in the inspector and on the detail page. Refresh cached icons when resources reload. Draw the shiny marker in the UI so it does not obscure wing tips in sprite files.
 - Add shiny Arceus, Darkrai and Shaymin, 32 gym badges and four Team Galactic portraits. Update regional maps and journal artwork.
 - Keep the mission catalog, Chronicles and rewards unchanged from the artwork baseline.
 

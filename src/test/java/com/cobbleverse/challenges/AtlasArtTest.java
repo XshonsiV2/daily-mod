@@ -105,4 +105,35 @@ class AtlasArtTest {
         }
         assertEquals(36, paths.size());
     }
+
+    @Test
+    void shinyFormsShareTheBaseSilhouetteAndLeaveTheStarToTheUi() throws IOException {
+        var checked = new HashSet<String>();
+        for (var entry : read(ROOT + "atlas/icons.json").entrySet()) {
+            var row = entry.getValue().getAsJsonObject();
+            if (!row.has("sprite") || !row.has("shinyBadge") || !row.get("shinyBadge").getAsBoolean()) continue;
+            String sprite = row.get("sprite").getAsString();
+            if (!checked.add(sprite)) continue;
+            String shiny = ROOT + sprite.substring(sprite.indexOf(':') + 1);
+            String base = shiny.replace("shiny-", "").replace("-shiny", "");
+            try (var a = getClass().getResourceAsStream(base);
+                 var b = getClass().getResourceAsStream(shiny)) {
+                assertNotNull(a, base);
+                assertNotNull(b, shiny);
+                var normal = ImageIO.read(a);
+                var variant = ImageIO.read(b);
+                boolean changed = false;
+                for (int y = 0; y < normal.getHeight(); y++) {
+                    for (int x = 0; x < normal.getWidth(); x++) {
+                        int color = normal.getRGB(x, y);
+                        int other = variant.getRGB(x, y);
+                        assertEquals(color >>> 24, other >>> 24, shiny);
+                        if ((color >>> 24) != 0 && color != other) changed = true;
+                    }
+                }
+                assertTrue(changed, shiny);
+            }
+        }
+        assertEquals(35, checked.size());
+    }
 }
