@@ -10,7 +10,8 @@
 - **Cofre del Día** (`Diarias → Diarias`): se desbloquea al reclamar `5` diarias del ciclo actual (configurable de `1` a `10`), con premios modestos ponderados y reintento seguro con inventario lleno sin volver a sortear.
 - **Pokémon del Día** (`Diarias → Pokémon del Día`): 1 especie natural diaria del pool real de Cobblemon (sin legendarios ni míticos), con pistas reales de bioma y horario, `500 CD` por captura, medallas de IV (**Plata 110+**: `+250 CD`; **Oro 135+**: `+1.000 CD`, pagando solo la diferencia al mejorar) y racha diaria (`+100 CD` por día consecutivo, máx. `+500 CD`). Solo cuenta capturar y se anota en el Diario.
 - **Retos Voluntarios** (`Semanales → Retos`): 1 reto activo a la vez (**Cazador Clásico**, **Victoria Limpia** y **Monotipo**), `2.500 CD` semanal por reto, solo salvajes y NPC (nunca PvP), rival `>= máx. equipo - 5`, con rotura de racha al perder, huir, rendirse o salir del mundo en pleno combate (salir fuera de combate la conserva).
-- **Diario del Entrenador** (`Entrenador → Diario del Entrenador`): primera captura, primer variocolor, primer legendario, totales, mejor racha e historial de Pokémon del Día sin inventar fechas pasadas.
+- **Circuito Maestro** (`Semanales → Circuito`): cuadrícula semanal **3×3** con `3` plantillas (`classic`, `precision`, `expedition`), modo opcional de bioma único, `8` líneas que desbloquean `4` finales de especialidad (**Pareja de hábitat**, **Tras la pista**, **Relevo**, **De desconocido a campeón**), seguimiento en el HUD con **P**, postales permanentes en el Diario (con **borde dorado** al completar las 9 casillas antes o después de ganar), `4` cintas de especialidad en pixel art propio, título **Maestro del Circuito** y **0 CD / 0 XP** en 1.3.0.
+- **Diario del Entrenador y Álbum del Circuito** (`Entrenador → Diario del Entrenador`): primera captura, primer variocolor, primer legendario, totales, mejor racha, historial de Pokémon del Día y álbum de postales/cintas sin inventar fechas pasadas.
 - **HUD configurable**: visibilidad y esquina persistentes por instancia.
 - **Correcciones y seguridad**: pagos duraderos con `MilestonePayout` (resistentes a cierres forzados `SIGKILL`), aislamiento completo al cambiar entre mundos locales, iluminación corregida para retratos 3D (`blockLight = 13`), mensajes localizados y soporte completo en `en_us` y `es_es` a escalas GUI 2, 3 y 4.
 
@@ -42,6 +43,7 @@ Todos los archivos de configuración inválidos muestran un aviso en el log, usa
 | `progression.json` | **Por mundo** | `<mundo>/config/cobbleverse_challenges/` | XP, rangos y 10 hitos de entrenador. |
 | `daily_chest.json` | **Por mundo** | `<mundo>/config/cobbleverse_challenges/` | `required_claims` (`1..10`, defecto `5`) y tabla ponderada del Cofre del Día. |
 | `retos.json` | **Por mundo** | `<mundo>/config/cobbleverse_challenges/` | Activación, objetivos y premios (`2.500 CD`) de Retos Voluntarios. |
+| `circuito.json` | **Por mundo** | `<mundo>/config/cobbleverse_challenges/` | Activación, plantillas habilitadas y variante de bioma único del Circuito Maestro. |
 | `pokemon_del_dia.json` | **Por mundo** | `<mundo>/config/cobbleverse_challenges/` | Activación, base (`500 CD`), umbrales/bonos Plata (`110`/`250`) y Oro (`135`/`1.000`) y racha (`100`/día, máx. `500`). |
 | `legends.json` | **Por mundo** | `<mundo>/config/cobbleverse_challenges/` | Ajustes y rutas alternativas del Códice Legendario. |
 | `echoes.json` | **Por mundo** | `<mundo>/config/cobbleverse_challenges/` | Ajustes de Ecos del Atlas. |
@@ -58,5 +60,5 @@ Todos los archivos de configuración inválidos muestran un aviso en el log, usa
 ## Artefacto y verificación
 
 - **JAR final**: `build/libs/daily-quest-1.3.0.jar`
-- **SHA-256**: `ca2d12e53d32814e87e78a21cef2b28c8e5aa5a3c17d0ec5104b8820e1411c18`
-- **Pruebas automatizadas**: `145 / 145` JUnit puras en verde (sin GameTests). Ver detalles en [TESTING.md](TESTING.md).
+- **SHA-256**: `bd638e45a2b03e4ce32094c4b79220c7fefd8cc7fb837d1cc0c8c56e56b0e9a4`
+- **Pruebas automatizadas**: `153 / 153` JUnit puras en verde (sin GameTests). Ver detalles en [TESTING.md](TESTING.md).

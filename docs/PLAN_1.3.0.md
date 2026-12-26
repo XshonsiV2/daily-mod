@@ -45,5 +45,14 @@ Nota: El Tablón de Encargos fue eliminado del alcance de 1.3.0 (no existía có
 - [x] `hecha` — Reescribir `CHANGELOG.md` con una sola entrada `1.3.0` respecto a `1.2.0` (indicando que `1.3.x` y `1.4.x` fueron números internos).
 - [x] `hecha` — Actualizar `README.md`, `docs/GUIA.md`, `docs/PROJECT_STATE.md` y `docs/TESTING.md`.
 - [x] `hecha` — Redactar `docs/RELEASE_1.3.0.md` con novedades, requisitos, guía de actualización con respaldo, configuración (indicando por mundo vs por instancia), limitaciones conocidas y SHA-256 final.
-- [x] `hecha` — Compilar `build/libs/daily-quest-1.3.0.jar`, re-ejecutar pruebas (`145 / 145` JUnit), commit, push y confirmar CI en verde.
+- [x] `hecha` — Compilar `build/libs/daily-quest-1.3.0.jar`, re-ejecutar pruebas (`153 / 153` JUnit), commit, push y confirmar CI en verde.
 - [x] `hecha` — Detenerse y entregar informe final (sin fusionar en `main` ni publicar hasta confirmación exacta `PUBLICA`).
+
+---
+
+## Extensión 1.3.0: Circuito Maestro
+- [x] `hecha` — **Fase 0**: base `fc92f0c` en `development/v1.3.0` verificada, 145 JUnit de referencia, catálogos protegidos verificados (`1.036` rotativas, `128` campaña, `294` Códice, `160` Crónicas, `20` Ecos, `539` PNG base, sin Tablón); perfil Cobbleverse no encontrado inequívocamente en Modrinth App (dejado pendiente).
+- [x] `hecha` — **Fase 1**: 8 iconos pixel art 16×16 creados con PixelArt MCP (`textures/gui/circuit/`), `CobblemonBattleTranslator.KoAnalysis.finisherPnx` verificado (individuales, dobles, cambios y rechazo de KO pasivo), identidad real UUID verificada en Cobblemon 1.8.4 (escaneo → captura → evolución `pikachu`→`raichu` → rematador), final mixta jugable y persistente.
+- [x] `hecha` — **Fase 2**: motor `MasterCircuit.java` completo con las 8 líneas, 4 finales (`Pareja de hábitat`, `Tras la pista`, `Relevo`, `De desconocido a campeón`), borde dorado 9/9 (antes y después de ganar), 3 plantillas revisadas sin repetición consecutiva, variante de bioma único y 0 CD / 0 XP.
+- [x] `hecha` — **Fase 3**: `MasterCircuitView.java` en `Semanales → Circuito`, línea fijada en `QuestHud` con **P**, **Álbum del Circuito Maestro** en `TrainerJournalView` (4 cintas, título, filtros y postal destacada dinámica), `circuito.json` por mundo, traducciones completas `es_es`/`en_us` y persistencia atómica integrada.
+- [x] `hecha` — **Fase 4**: `153 / 153` pruebas JUnit (`MasterCircuitTest` + `AtlasPixelGridTest`), `28/28` comprobaciones en vivo en cliente normal + `24` capturas `1920×1080` a escalas 2, 3 y 4 (`es_es` y `en_us`) + regresión `31/31` + migraciones `Copy120` y `Copy142`, documentación actualizada y push a `development/v1.3.0` con CI en verde.

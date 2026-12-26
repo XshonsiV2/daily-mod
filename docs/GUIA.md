@@ -6,7 +6,7 @@ Abre el diario con la tecla **K** (reasignable en Controles). Pulsa **1–5** o 
 
 - En **Principales**, **Espacio** alterna entre **Historia** y **Especiales**, y el botón **★ Códice Legendario** abre la vista dedicada del Atlas (**Códice**, **Crónicas**, **Ecos** y **Archivo**).
 - En **Diarias**, **Espacio** alterna entre **Diarias** (con la barra del **Cofre del Día**) y **Pokémon del Día**.
-- En **Semanales**, **Espacio** alterna entre **Semanales** y **Retos**.
+- En **Semanales**, **Espacio** alterna entre **Semanales**, **Retos** y **Circuito** (en **Circuito**, pulsa **P** para fijar o quitar la línea seleccionada del HUD).
 - En **Entrenador**, **Espacio** alterna entre **Progresión** y **Diario del Entrenador**.
 - Con **Tab** o **Mayús + Tab** seleccionas una ficha, con **Intro** la abres y con **P** fijas o quitas una misión del HUD. Vuelve con **Esc** o clic derecho.
 - La visibilidad y esquina del HUD se guardan por instancia en `<minecraft>/config/cobbleverse_challenges/client.json`.
@@ -42,6 +42,15 @@ Solo puedes tener **un reto activo** a la vez y puedes abandonarlo cuando quiera
 
 **Reglas de combate**: solo combates salvajes o contra NPC (nunca PvP). El nivel máximo del bando rival debe ser al menos el nivel máximo de tu equipo menos `5`; de lo contrario, el combate no cuenta. **Perder, huir, rendirse o salir del mundo en pleno combate rompe la racha**; salir del mundo fuera de combate la conserva.
 
+## Circuito Maestro (`Semanales → Circuito`)
+
+Cada semana (lunes a las **17:00 UTC**) aparece una cuadrícula **3×3** con tres filas temáticas (**Captura**, **Exploración** y **Combate**). Las 9 casillas cuentan desde el inicio del ciclo sin consumir tu hueco de Reto Voluntario y con **0 CD y 0 XP** en esta entrega:
+
+- **Ocho líneas válidas**: completar una fila desbloquea la final de su especialidad (**Pareja de hábitat**, **Tras la pista** o **Relevo**); completar cualquier columna o diagonal desbloquea la final mixta (**De desconocido a campeón**).
+- **HUD con P**: selecciona cualquiera de las 8 líneas y pulsa **P** para seguir sus 3 casillas en el HUD.
+- **Tres plantillas semanales** (`classic`, `precision`, `expedition`) que nunca repiten dos semanas seguidas, más variante opcional de **bioma único** en `circuito.json`.
+- **Postales, borde dorado y cintas**: ganar una final guarda una postal permanente en **Entrenador → Diario del Entrenador** (con retratos dinámicos aunque el Pokémon ya no esté en el equipo). Completar las 9 casillas en esa misma semana —antes o después de ganar— añade el **borde dorado**. Reunir las 4 cintas de especialidad desbloquea el título **Maestro del Circuito**.
+
 ## Diario del Entrenador (`Entrenador → Diario del Entrenador`)
 
 Registra por mundo y jugador:
@@ -49,6 +58,7 @@ Registra por mundo y jugador:
 - Totales de capturas, capturas variocolor, misiones completadas y mejor racha.
 - Hitos de **Primera captura**, **Primer variocolor** y **Primer legendario** (especie, nivel y fecha).
 - Resumen e historial reciente del **Pokémon del Día** (especie, suma de IV y medalla).
+- **Álbum del Circuito Maestro**: 4 cintas de especialidad, título **Maestro del Circuito**, filtros por final y postal destacada con retrato dinámico.
 
 ## Códice Legendario, Crónicas, Ecos y Archivo (`Principales → ★ Códice Legendario`)
 
@@ -57,7 +67,7 @@ Registra por mundo y jugador:
 - **Ecos**: `20` ecos, `15` expediciones, `10` misterios regionales, `10` puzles, especialidades, rangos y compañero Pokémon.
 - **Archivo**: progreso regional, diario personal, `20` reliquias y `10` personalizaciones.
 
-Todos los **539 PNG** están integrados en el JAR; no necesitas instalar ningún resource pack externo.
+Todos los **547 PNG** están integrados en el JAR; no necesitas instalar ningún resource pack externo.
 
 ## Instalación y actualización
 
