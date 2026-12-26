@@ -1,50 +1,25 @@
 # Changelog
 
-## 1.4.2 · Atlas artwork in progress
+## 1.3.0 · The Living Atlas
 
-- Fixed Chronicle gameplay logic (`ChronicleManager`, `CobblemonBridge`, `CobblemonBattleTranslator`): prevented `weather_time_study` overlap and dawn/day tick gaps, recorded player battle defeats so streaks reset properly, evaluated super-effective hits per KO without status-move false positives, filtered passive/self-KO finishing moves and resisted/immune lines, fixed `structure_or_field` to accept structure visit or 48 blocks in the fallback biome, counted won battles rather than individual KOs in Galar streaks, and added alternative routes for fossil-revival and egg-hatching bottlenecks.
-- Restored the exact 342 Chronicle stages (`96,200 CD`), aligned all 342 stage labels with engine rules, rewrote all 160 ES/EN clues, replaced repeated `128×128` scenes (29 unique scenes), fixed partial Chronicle save/sync (`ChronicleManager.applyEventDetailed` + `AtlasManager`), and added 52 missing ES/EN Chronicle UI and Finale feedback translation keys.
-- Removed all external `cobblemon_quests` texture lookups and bundled all 539 PNG textures and `atlas/icons.json` (1,458 entries) directly inside the JAR so no external resource pack is required, including a custom Pokédex frame, 32 gym badges, 4 Team Galactic portraits, shiny Arceus/Darkrai/Shaymin, redrawn silhouettes for 18 species + 17 shiny counterparts, simplified palettes on 119 sprites and 11 portraits, and revised story illustrations.
-- Enforced 2D bundled sprite priority over 3D models whenever a sprite exists while preserving Cobblemon 1.8.4 `Summary`/`PartySlotWidget` 3D fallback framing (`AtlasIcons.computeModelTransform` + per-species `FloatingState`), added device-pixel alignment (`AtlasPixelGrid` + `AtlasIcons.drawPixelAligned`) across Codex, Chronicles, Echoes, maps, and journal cards, refreshed cached icons on resource reload, and fixed `AtlasIcons.nativeTexSide()` for all bundled square texture sizes (`16`–`256` px).
-- Added JUnit suites `Chronicles142Test`, `AtlasArtTest`, `AtlasIconsTransformTest`, and `AtlasPixelGridTest` (111 passing pure JUnit tests on `4f1b9e5`, excluding GameTests).
+> **Version numbering note:** `1.3.1`–`1.3.5` and `1.4.0`–`1.4.2` were internal development build numbers used while building and iterating on this release. **`1.3.0`** is the first public release after **`1.2.0`**, unifying all of those systems together with the single-player quality-of-life, challenge, and daily-encounter updates below.
 
-## 1.4.1 · Regional Chronicles
+### New gameplay systems (since 1.2.0)
+- **The Lost Atlas Campaign (`campaign.json`, v3)**: `128` permanent quests across `24` chapters (`56` Story quests in `8` chapters + `72` optional Special quests in `16` chapters, including four legendary expeditions), with chapter openings/endings, companion detection, individual partner training, and optional LumyMon radar clues.
+- **Expanded Rotating Catalog (`catalog.json`, v7)**: `1,036` rotating quests (`774` daily and `262` weekly), preserving all `800` quests from `1.2.0`, deterministic `10/5` rotation, XP rates, and level milestones (`catalog.pre-v7.json` automatic backup on upgrade).
+- **Legendary Codex (`atlas.json`)**: `294` quests (including `35` shiny variants) across `10` illustrated regional maps (Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, Galar, Paldea, Paradox) and `67` regional access gates, with cursor-centered zoom, panning, filters, side inspector, and localized claim messages.
+- **Regional Chronicles (`chronicles.json`)**: `160` regional chronicles (`100` investigations, `20` expeditions, `10` regional finales, `30` secrets) spanning `342` stages and `96,200 CD`, with interactive finale trials, distinction shelf, alternative routes for fossil/egg bottlenecks, and 29 unique `128×128` scenes.
+- **Echoes of the Atlas (`echoes_catalog.json`)**: `20` echoes, `15` expeditions, `10` regional mysteries, `10` puzzles, `6` story chapters, `7` researcher specialties, `8` ranks, `20` relics across `4` sets, companion adventures, and `10` Atlas customizations.
+- **Daily Chest (`daily_chest.json`)**: Unlocks once per daily cycle after claiming a configurable number of active daily quests (`required_claims`, default `5`, range `1..10`). Weighted CobbleDollars and item table with modest defaults, persisted roll before delivery, full-inventory retry without re-rolling, and invalid-config fallback without overwriting.
+- **Pokémon of the Day (`pokemon_del_dia.json`)**: One naturally spawning, non-legendary, non-mythical species per daily cycle selected from Cobblemon's live world spawn pool, with real biome and time-of-day hints. Grants `500 CD` on wild capture, IV-sum medals (**Silver 110+**: `+250 CD`, **Gold 135+**: `+1,000 CD`, paying only the difference on same-day upgrades), and a consecutive daily streak bonus (`+100 CD/day` after day 1, capped at `+500 CD`). Wild captures only (no trades or eggs), logged in the Trainer Journal.
+- **Voluntary Challenges (`retos.json`)**: One active rule-based challenge at a time inside **Weekly → Challenges** (**Classic Hunter**: 5 distinct species Lv. 20+ with `cobblemon:poke_ball` only; **Clean Victory**: 5 consecutive wild/NPC wins with 0 own faints; **Monotype**: 5 consecutive wild/NPC wins with `>= 3` party Pokémon all sharing the chosen type). Wild and NPC only (never PvP), opponent max level `>= maxPartyLevel - 5`; losing, fleeing, forfeiting, disconnecting, or leaving the world mid-battle breaks the streak (leaving outside battle preserves it). Reward: `2,500 CD` per challenge once per weekly cycle.
+- **Trainer Journal**: New **Trainer → Trainer Journal** sub-tab recording first capture, first shiny, first legendary (species, level, date), totals, best streak, and Pokémon of the Day history without fabricating past dates for pre-existing worlds (`state.pre-v2.json` automatic backup before schema upgrade).
+- **Configurable Adventure HUD (`client.json`)**: Persists HUD visibility and screen corner (`TOP_RIGHT`, `TOP_LEFT`, `BOTTOM_RIGHT`, `BOTTOM_LEFT`) per Minecraft instance.
 
-- Renewed all 160 Regional Chronicles with a 130-step regional progression order, 30 finale emblems, regional progression cues, interactive finale controls, distinctions shelf, and HUD pin.
-- Added the 10-finale state engine (`ChronicleFinaleEngine`), `TypeChart`, rich Cobblemon battle hooks, legacy save migration, and `Chronicles141Test`.
-
-## 1.4.0 · Echoes of the Atlas
-
-- Added Echoes of the Atlas (`echoes_catalog.json`, `EchoesManager`, `EchoesView`): 20 echoes, 15 expeditions, 10 regional mysteries, 10 puzzles, 6 story chapters, 7 researcher specialties, 8 ranks, 20 relics across 4 sets, companion adventures, and 10 Atlas customizations.
-- Expanded the Archive into a personal adventure journal with relics and customization tabs, added a configurable HUD tracker, and added `Echoes140Test`.
-
-## 1.3.5 · The Living Atlas
-
-- Redesigned the Codex and Chronicles workspace with 10 illustrated regional maps, split-pane interactive side inspector, dedicated Codex chrome, visual Archive, and `LivingAtlas135Test`.
-
-## 1.3.4 · Legendary Chronicles
-
-- Added the 160-entry Regional Chronicles catalog, spatial map layout (`CodexMapLayout`) with cursor-centered zoom and minimap, server progression hooks, and direct access from the Main bar.
-
-## 1.3.2 / 1.3.3 · Legendary Codex
-
-- Integrated the 294-quest Legendary Codex (including 35 shiny variants and 67 regional access gates) across 10 regions with verified routes, Pokédex UI (`LegendsCodexView`, `AtlasIcons`), compact sync, and expanded rotating/permanent catalogs (v7 / v3: 1,036 rotating quests and 128 permanent quests).
-
-## 1.3.1 · The Lost Atlas
-
-- Restored the shared 1.2 journal palette, added keyboard navigation, session tab memory, chapter endings and pending mission reward indicators.
-- Revised the eight chapter openings and endings in both languages. Reduced nine targets and retained existing quest IDs and rewards. Back up the world before upgrading.
-- Updated stock campaigns only, with a backup before migration. Recounted progress towards reduced targets.
-- Cached active quests and reduced repeated work in rotation selection and journal synchronization.
-
-## 1.3.0 · The Lost Atlas
-
-- Added 56 story quests, 24 optional quests, legendary expeditions and 20 pixel-art icons.
-- Added 150 daily and 50 weekly quests. Kept every 1.2 mission and enriched 60 existing research assignments.
-- Added bilingual chapter navigation, detailed objectives, field notes, tracking and completion notices.
-- Added optional LumyMon radar clues for twelve legendary captures in Cobbleverse.
-- Preserved rotation quotas, XP rates and level rewards. Corrected the weekly evolution package and improved selection across compound objectives.
-- Added world-specific campaigns with persistent claims, companion detection and individual partner training.
+### Visuals, persistence, and reliability fixes
+- **Embedded pixel-art resource suite**: All `539` PNG textures and `1,458` entries in `atlas/icons.json` bundled directly inside the JAR (no external resource pack or `cobblemon_quests` dependency), with device-pixel alignment (`AtlasPixelGrid`), accurate `AtlasIcons.nativeTexSide()`, custom Pokédex frame, and corrected Cobblemon 3D portrait lighting (`blockLight = 13`).
+- **UI & layout fixes**: Fixed tab-label truncation in Codex/Chronicles across GUI scales 2–4, Echoes welcome banner clipping, scrollable side inspector clearance above bottom buttons, and full `en_us` / `es_es` coverage.
+- **Atomic persistence & world isolation**: Drained full byte buffers in `AtomicStateFile.copyAtomic`, durable `MilestonePayout` receipts across integrated `level.dat` / `playerdata` checkpoints (verified under forced `SIGKILL`), full server/client teardown when switching between local worlds, and `145` passing pure JUnit tests.
 
 ## 1.2.0 · Trainer’s Journey
 

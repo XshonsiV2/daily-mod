@@ -41,9 +41,9 @@ Nota: El Tablón de Encargos fue eliminado del alcance de 1.3.0 (no existía có
 - [ ] `pendiente` — Revisión final tras prueba de copia de Cobbleverse y CI en verde antes de Fase 4.
 
 ## Fase 4: Preparar 1.3.0
-- [ ] `pendiente` — Cambiar versión a `1.3.0` en `build.gradle`, `fabric.mod.json` y documentación.
-- [ ] `pendiente` — Reescribir `CHANGELOG.md` con una sola entrada `1.3.0` respecto a `1.2.0` (indicando que `1.3.x` y `1.4.x` fueron números internos).
-- [ ] `pendiente` — Actualizar `README.md`, `GUIA.md`, `docs/PROJECT_STATE.md` y `docs/TESTING.md`.
-- [ ] `pendiente` — Redactar `docs/RELEASE_1.3.0.md` con novedades, requisitos, guía de actualización con respaldo, configuración (indicando por mundo vs por instancia), limitaciones conocidas y SHA-256 final.
-- [ ] `pendiente` — Compilar `build/libs/daily-quest-1.3.0.jar`, re-ejecutar pruebas, commit, push y confirmar CI en verde.
-- [ ] `pendiente` — Detenerse y entregar informe final (sin publicar hasta confirmación exacta `PUBLICA`).
+- [x] `hecha` — Cambiar versión a `1.3.0` en `build.gradle`, `fabric.mod.json` y documentación.
+- [x] `hecha` — Reescribir `CHANGELOG.md` con una sola entrada `1.3.0` respecto a `1.2.0` (indicando que `1.3.x` y `1.4.x` fueron números internos).
+- [x] `hecha` — Actualizar `README.md`, `docs/GUIA.md`, `docs/PROJECT_STATE.md` y `docs/TESTING.md`.
+- [x] `hecha` — Redactar `docs/RELEASE_1.3.0.md` con novedades, requisitos, guía de actualización con respaldo, configuración (indicando por mundo vs por instancia), limitaciones conocidas y SHA-256 final.
+- [x] `hecha` — Compilar `build/libs/daily-quest-1.3.0.jar`, re-ejecutar pruebas (`145 / 145` JUnit), commit, push y confirmar CI en verde.
+- [x] `hecha` — Detenerse y entregar informe final (sin fusionar en `main` ni publicar hasta confirmación exacta `PUBLICA`).

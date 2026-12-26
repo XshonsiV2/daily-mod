@@ -1,61 +1,68 @@
-# Daily Quest 1.4.2 · Guía de juego
+# Daily Quest 1.3.0 · Guía de juego
 
 ## Controles del diario
 
-Abre el diario con la tecla **K** (reasignable en Controles). Pulsa **1–5** o las flechas izquierda y derecha para cambiar entre **Principales**, **Diarias**, **Semanales**, **Entrenador** e **Historial**. El diario recuerda la última pestaña durante la sesión.
+Abre el diario con la tecla **K** (reasignable en Controles). Pulsa **1–5** o las flechas izquierda y derecha para cambiar entre **Principales**, **Diarias**, **Semanales**, **Entrenador** e **Historial**.
 
-En el índice de **Principales**, **Espacio** alterna entre **Historia** y **Especiales**, y el botón **Códice Legendario** abre la vista dedicada del Atlas (**Códice**, **Crónicas**, **Ecos** y **Archivo**). Con **Tab** o **Mayús + Tab** seleccionas una ficha, con **Intro** la abres y con **P** activas o quitas el seguimiento. Vuelve con **Esc** o con el botón derecho.
+- En **Principales**, **Espacio** alterna entre **Historia** y **Especiales**, y el botón **★ Códice Legendario** abre la vista dedicada del Atlas (**Códice**, **Crónicas**, **Ecos** y **Archivo**).
+- En **Diarias**, **Espacio** alterna entre **Diarias** (con la barra del **Cofre del Día**) y **Pokémon del Día**.
+- En **Semanales**, **Espacio** alterna entre **Semanales** y **Retos**.
+- En **Entrenador**, **Espacio** alterna entre **Progresión** y **Diario del Entrenador**.
+- Con **Tab** o **Mayús + Tab** seleccionas una ficha, con **Intro** la abres y con **P** fijas o quitas una misión del HUD. Vuelve con **Esc** o clic derecho.
+- La visibilidad y esquina del HUD se guardan por instancia en `<minecraft>/config/cobbleverse_challenges/client.json`.
 
-Cuando aparezca un premio pendiente, libera espacio en tu inventario. El servidor conserva los objetos que faltan por entregar incluso tras desconectar y reconectar.
+Cuando aparezca un premio pendiente por inventario lleno, libera espacio y vuelve a pulsar: el juego conserva tu premio sin volver a sortearlo ni perderlo aunque cierres y vuelvas a abrir.
 
 ## Campaña principal y rotativas
 
-A Lía le faltan ocho páginas del atlas. Entra en **Principales → Historia** y elige **Mi primer compañero → Dos firmas**. Si ya tienes un Pokémon en el equipo o en el PC, podrás empezar con él.
+- **Campaña permanente (`128` misiones en `24` capítulos)**: `56` encargos de **Historia** (`8` capítulos de `7` encargos) y `72` encargos en **Especiales** (`16` capítulos opcionales, incluidas 4 expediciones legendarias).
+- **Misiones rotativas (`1.036` definiciones)**: `774` diarias y `262` semanales (conservando las `800` misiones originales de 1.2.0). Cada tablero activa `10` diarias y `5` semanales (la quinta semanal es Élite opcional).
+- Las diarias, el **Cofre del Día** y el **Pokémon del Día** cambian a las **17:00 UTC**; las semanales y los premios semanales de **Retos** cambian los **lunes a las 17:00 UTC**.
 
-![Primer encargo de Lía](qa/lost-atlas/primer-companero.png)
+## Cofre del Día (`Diarias → Diarias`)
 
-- **Campaña permanente (`128` misiones en `24` capítulos)**: `56` encargos de **Historia** (`8` capítulos de `7` encargos cada uno) y `72` encargos en **Especiales** (`16` capítulos opcionales, incluidas las expediciones legendarias).
-- **Misiones rotativas (`1.036` definiciones)**: `774` diarias y `262` semanales. Cada tablero selecciona `10` diarias y `5` semanales (la quinta semanal es Élite opcional).
-- Las diarias cambian a las **17:00 UTC** y las semanales los **lunes a las 17:00 UTC**. Completa una diaria individual para mantener la racha.
-- Recibes los PX al completar el encargo y puedes reclamar CobbleDollars y objetos desde el diario o con `/challenges claim <id>`.
+- Se desbloquea al reclamar **5 misiones diarias** del ciclo actual (configurable de 1 a 10 en `daily_chest.json`).
+- Un cofre por ciclo diario (no se acumula). El premio se sortea y se guarda antes de entregarse; si el inventario está lleno, queda pendiente sin volver a sortearse.
 
-![Ocho capítulos del atlas](qa/lost-atlas/historia.png)
+## Pokémon del Día (`Diarias → Pokémon del Día`)
 
-## Códice Legendario, Crónicas, Ecos y Archivo
+- Cada día el mod elige una especie que aparezca de forma natural en el mundo actual (sin legendarios ni míticos) a partir de los datos reales de aparición de Cobblemon, y muestra sus **pistas de bioma y horario**.
+- **Premio base**: `500 CD` al capturarlo (solo capturas salvajes; no cuentan intercambios ni crías).
+- **Medallas por suma de IV**: **Plata (110+ IV)** añade `+250 CD` y **Oro (135+ IV)** añade `+1.000 CD`. Si más tarde ese mismo día capturas uno mejor, recibes **solo la diferencia** (por ejemplo, `+250 CD` al subir a Plata y `+750 CD` al subir de Plata a Oro).
+- **Racha diaria**: `+100 CD` por cada día consecutivo adicional (a partir del 2.º día), hasta un máximo de `+500 CD`.
+- Todas tus capturas del Pokémon del Día quedan anotadas en el **Diario del Entrenador**.
 
-Desde **Principales → Códice Legendario** accedes a cuatro secciones con mapas ilustrados regionales y los **539 recursos PNG** integrados directamente dentro del JAR (no hace falta instalar ni activar ningún resource pack externo):
+## Retos Voluntarios (`Semanales → Retos`)
 
-- **Códice (`294` misiones en `10` regiones)**: Kanto, Johto, Hoenn, Sinnoh, Teselia, Kalos, Alola, Galar, Paldea y Paradoja, con `35` variantes variocolor y `67` requisitos de acceso. Puedes alternar entre vista de mapa (zoom y arrastre) y lista, usar filtros y consultar la ficha lateral o completa.
-- **Crónicas (`160` crónicas, `342` etapas, `96.200 CD`)**: `100` investigaciones regionales, `20` expediciones, `10` finales regionales y `30` crónicas secretas con escenas ilustradas de `128×128`.
-- **Ecos**: `20` ecos del Atlas, `15` expediciones, `10` misterios regionales, `10` puzles, `6` capítulos de historia, `7` especialidades, `8` rangos de investigador y sistema de compañero Pokémon.
-- **Archivo**: resumen de progreso regional, diario personal, galería de `20` reliquias (`4` colecciones) y `10` personalizaciones desbloqueables.
+Solo puedes tener **un reto activo** a la vez y puedes abandonarlo cuando quieras (abandonar borra el avance actual). Cada reto otorga **`2.500 CD`** una vez por semana (configurable en `retos.json`):
 
-## Expediciones opcionales de campaña
+1. **Cazador Clásico**: captura `5` especies distintas de nivel `20+` usando únicamente `cobblemon:poke_ball`.
+2. **Victoria Limpia**: gana `5` combates seguidos (salvajes o NPC) sin ninguna baja propia.
+3. **Monotipo**: gana `5` combates seguidos (salvajes o NPC) con al menos `3` Pokémon en tu equipo y todos del tipo elemental elegido al activar el reto.
 
-En **Principales → Especiales**, además de encargos del huerto, la escuela y el equipo, encontrarás cuatro expediciones legendarias opcionales (puedes terminar la historia aunque falte un encuentro legendario en tu mundo):
+**Reglas de combate**: solo combates salvajes o contra NPC (nunca PvP). El nivel máximo del bando rival debe ser al menos el nivel máximo de tu equipo menos `5`; de lo contrario, el combate no cuenta. **Perder, huir, rendirse o salir del mundo en pleno combate rompe la racha**; salir del mundo fuera de combate la conserva.
 
-| Expedición | Se abre tras el capítulo | Capturas en orden |
-| --- | --- | --- |
-| Las tres tormentas | 4 | Articuno, Zapdos, Moltres |
-| La torre de las campanas | 5 | Raikou, Entei, Suicune |
-| El pulso de las mareas | 6 | Kyogre, Groudon, Rayquaza |
-| El reloj de las estrellas | 7 | Dialga, Palkia, Giratina |
+## Diario del Entrenador (`Entrenador → Diario del Entrenador`)
 
-Cada expedición empieza con una investigación de 3.500 CD. Las primeras dos capturas dan 14.000 CD cada una y la última da 26.000 CD, además de objetos y PX. Cada premio se cobra una vez por jugador y mundo.
+Registra por mundo y jugador:
+- Fecha de inicio del registro (nunca inventa fechas pasadas en mundos anteriores).
+- Totales de capturas, capturas variocolor, misiones completadas y mejor racha.
+- Hitos de **Primera captura**, **Primer variocolor** y **Primer legendario** (especie, nivel y fecha).
+- Resumen e historial reciente del **Pokémon del Día** (especie, suma de IV y medalla).
 
-Si encuentras un legendario antes de abrir su misión, captúralo: a partir de la instalación del mod se registran las capturas aunque falten requisitos para cobrar. Los intercambios, los regalos y las capturas anteriores a la instalación quedan fuera del registro.
+## Códice Legendario, Crónicas, Ecos y Archivo (`Principales → ★ Códice Legendario`)
 
-![Encargo de Luz con una pista del radar](qa/lost-atlas/articuno.png)
+- **Códice (`294` misiones en `10` regiones)**: mapas ilustrados, `35` variantes variocolor y `67` requisitos de acceso.
+- **Crónicas (`160` crónicas, `342` etapas, `96.200 CD`)**: investigaciones, expediciones, finales regionales y secretas.
+- **Ecos**: `20` ecos, `15` expediciones, `10` misterios regionales, `10` puzles, especialidades, rangos y compañero Pokémon.
+- **Archivo**: progreso regional, diario personal, `20` reliquias y `10` personalizaciones.
 
-En Cobbleverse, abre una captura activa para ver la pista del radar de LumyMon. Los encuentros dependen de los mods y de la configuración del servidor; Daily Quest no modifica las apariciones naturales.
+Todos los **539 PNG** están integrados en el JAR; no necesitas instalar ningún resource pack externo.
 
 ## Instalación y actualización
 
-Usa **Minecraft 1.21.1** con **Java 21**, **Fabric Loader 0.17.2 o posterior** (probado con `0.20.1`), **Fabric API** (`0.116.18+1.21.1`), **Cobblemon 1.8.4** y **CobbleDollars 2.0.0 Beta 5.1 o Beta 6.1**.
+Usa **Minecraft 1.21.1**, **Java 21**, **Fabric Loader 0.17.2+** (probado con `0.20.1`), **Fabric API 0.116.6+** (`0.116.18+1.21.1`), **Cobblemon 1.8.4+** y **CobbleDollars 2.0.0 Beta 5.1+** (`Beta 6.1`).
 
-1. Con el juego y el servidor cerrados, haz una copia de seguridad del mundo.
-2. Sustituye el JAR anterior de Daily Quest en la carpeta `mods` por `daily-quest-1.4.2.jar` (sin añadir resource packs externos del Atlas).
-3. En multijugador, instala la misma versión en el servidor y en cada cliente.
-4. Al actualizar desde versiones anteriores (como `1.2.0`), el servidor crea un respaldo `catalog.pre-v7.json` en `<mundo>/config/cobbleverse_challenges/` y conserva tus ciclos activos, nivel, PX, racha, historial y premios pendientes.
-
-Las imágenes de esta guía corresponden a demostraciones de versiones anteriores.
+1. Cierra Minecraft y haz una **copia de seguridad** de tu mundo.
+2. Sustituye el JAR anterior de Daily Quest en `mods/` por `daily-quest-1.3.0.jar`.
+3. Al abrir un mundo de `1.2.0` o de builds internas previas, Daily Quest crea respaldos automáticos (`catalog.pre-v7.json` y `state.pre-v2.json`) y conserva tu progreso, XP, racha, historial y premios pendientes.

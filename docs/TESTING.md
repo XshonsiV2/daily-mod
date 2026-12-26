@@ -1,5 +1,23 @@
 # Pruebas de Daily Quest
 
+## 1.3.0 · Verificación integral de un solo jugador (`development/v1.3.0`)
+
+- **Compilación y JUnit puro (`gradle --offline clean test build`, Java 21, Gradle 8.14.3, `--dry-run` sin GameTests)**: **145 / 145 pruebas JUnit superadas** (`0` fallos, `0` errores, `0` omitidas), incluyendo `VoluntaryChallengesTest`, `PokemonOfTheDayTest`, `SinglePlayerIsolationAndAuditTest`, `DailyChestTest`, `TrainerJournalTest`, `QuestHudConfigTest`, `AtlasPixelGridTest`, `AtlasArtTest`, `Chronicles142Test` y `Echoes140Test`.
+- **JAR final**: `build/libs/daily-quest-1.3.0.jar` — SHA-256 `ca2d12e53d32814e87e78a21cef2b28c8e5aa5a3c17d0ec5104b8820e1411c18`.
+- **Cliente normal aislado con mundos locales** (Minecraft `1.21.1`, Java 21, Fabric Loader `0.20.1`, Fabric API `0.116.18+1.21.1`, Cobblemon `1.8.4`, CobbleDollars `2.0.0 Beta 6.1`, sin resource packs externos):
+  - **Jugabilidad, pausa y aislamiento entre mundos (`WorldA` → `WorldB`)**: **PASÓ** (31/31 comprobaciones en verde, `0` errores del mod).
+    - Configuraciones por mundo creadas en `<mundo>/config/cobbleverse_challenges/` (`catalog.json`, `campaign.json`, `progression.json`, `daily_chest.json`, `retos.json`, `pokemon_del_dia.json`, `legends.json`, `echoes.json`) y por instancia en `<minecraft>/config/cobbleverse_challenges/client.json`.
+    - **Pokémon del Día**: seleccionó `cobblemon:kecleon` (`#cobblemon:is_jungle`, `any`) desde `CobblemonSpawnPools.WORLD_SPAWN_POOL`; capturas reales IV `90 → 115 → 145 → 160` abonaron exactamente `+500`, `+250`, `+750`, `+0 CD` (`+1.500 CD` total, solo diferencia al subir de medalla) y anotaron `160 IV (Oro)` en el Diario del Entrenador.
+    - **Retos Voluntarios**: Cazador Clásico ignoró Nv. 15 y Great Ball, completó 5 especies Nv. 24 con `cobblemon:poke_ball` y pagó exactamente `+2.500 CD`. Victoria Limpia avanzó a `1/5`, conservó `1/5` tras pausa (`GameMenuScreen`) y salir/reentrar fuera de combate, y reinició a `0/5` al salir del mundo en pleno combate.
+    - **Cofre del Día**: desbloqueado al reclamar 5 diarias y abierto correctamente en `WorldA`.
+    - **Cambio `WorldA` → `WorldB` en la misma sesión**: `WorldB` inició limpio con `0` fugas de HUD fijado, Cofre (`Bloqueado 0/5`), Retos (`sin reto activo`), Diario (`0` capturas) y Pokémon del Día (`sin capturar`).
+  - **Cierre forzado (`SIGKILL` / `kill -9`) durante cobro (`CrashWorld`)**: **PASÓ** (`0` errores del mod) — proceso muerto con `rc=-9` inmediatamente tras `claimVoluntaryChallenge`; al reabrir `CrashWorld`, el saldo fue exactamente `2.500 CD` (`0 → 2.500`) y un reintento duplicado mantuvo `2.500 CD` (`claimed_this_week: true`, `pending_payout: false`).
+  - **Actualización de copias locales `1.2.0` (`Copy120`) y `1.4.2` (`Copy142`)**: **PASÓ** (`0` errores del mod) — ambos mundos cargaron conservando `trainer_xp=38`, `trainer_missions=3`, `trainer_best_streak=1`, crearon respaldos `state.pre-v2.json` y `catalog.pre-v7.json`, generaron `retos.json` y `pokemon_del_dia.json` y seleccionaron `cobblemon:cascoon` como Pokémon del Día.
+  - **Regresión visual (`72` capturas en `1920×1080`, `es_es` y `en_us`, escalas GUI 2, 3 y 4)**: **PASÓ** (`0` errores del mod) — HUD en mundo, Principales, Diarias + Cofre, Pokémon del Día (retrato 3D a todo color tras corregir `blockLight=13`), Semanales, Retos Voluntarios, Progresión, Diario del Entrenador, Historial, Códice, Crónicas y Ecos.
+- **NO PROBADO**:
+  - **Copia aislada de la instancia Cobbleverse del usuario**: pendiente de recibir la ruta de su instalación.
+  - **Combates reales iniciados manualmente contra entidades salvajes/NPC en pantalla y pulsación física de tecla K por el usuario**: en el driver aislado, las capturas se dispararon mediante `CobblemonEvents.POKEMON_CAPTURED` real, los combates de Retos mediante el flujo de `ChallengeManager` y las pantallas instanciando `ChallengeScreen`; los casos de combate completo (`CobblemonBattleTranslator` y `VoluntaryChallenges`) están cubiertos en JUnit y requieren una comprobación manual rápida del usuario en partida.
+
 ## 1.4.2 · Verificación en `main` (`4f1b9e5`)
 
 - **Compilación y JUnit puro (`4f1b9e5`)**: con Java 21 y Gradle 8.14.3 en copia aislada (`gradle --offline clean test build`, verificado con `--dry-run` sin GameTests), pasaron **111 de 111 pruebas JUnit** (`0` fallos, `0` errores, `0` omitidas), incluyendo `AtlasPixelGridTest.nativeTexSideMatchesEveryBundledSquareTexture()`, `AtlasArtTest`, `AtlasIconsTransformTest` y `Chronicles142Test`.
