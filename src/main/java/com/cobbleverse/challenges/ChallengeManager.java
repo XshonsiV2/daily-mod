@@ -1309,12 +1309,36 @@ public final class ChallengeManager {
                 questId, player.getUuid(), prep.missingItems());
         }
         if (!state.atlas.pendingRewards.containsKey(payoutKey)) {
-            player.sendMessage(Text.translatable("message.cobbleverse_challenges.atlas_claimed", row.en_us().title()), true);
+            player.sendMessage(Text.translatable("message.cobbleverse_challenges.atlas_claimed",
+                localizedAtlasTitle(row, playerLanguage(player))), true);
         } else {
             player.sendMessage(Text.translatable("message.cobbleverse_challenges.mission_reward_pending"), false);
         }
         this.sync(player);
         return true;
+    }
+
+    static String localizedAtlasTitle(AtlasCatalog.Row row, String clientLanguage) {
+        if (row == null) return "";
+        boolean spanish = clientLanguage != null && clientLanguage.toLowerCase(Locale.ROOT).startsWith("es");
+        if (row.label() != null) {
+            String primary = spanish ? row.label().es_es() : row.label().en_us();
+            String fallback = spanish ? row.label().en_us() : row.label().es_es();
+            if (primary != null && !primary.isBlank()) return primary;
+            if (fallback != null && !fallback.isBlank()) return fallback;
+            return row.id() == null ? "" : row.id();
+        }
+        AtlasCatalog.Texts primary = spanish ? row.es_es() : row.en_us();
+        AtlasCatalog.Texts fallback = spanish ? row.en_us() : row.es_es();
+        if (primary != null && primary.title() != null && !primary.title().isBlank()) return primary.title();
+        if (fallback != null && fallback.title() != null && !fallback.title().isBlank()) return fallback.title();
+        return row.id() == null ? "" : row.id();
+    }
+
+    private static String playerLanguage(ServerPlayerEntity player) {
+        if (player == null) return "en_us";
+        var options = player.getClientOptions();
+        return options == null || options.language() == null ? "en_us" : options.language();
     }
 
     private void deliverAtlasRewards(ServerPlayerEntity player) {
