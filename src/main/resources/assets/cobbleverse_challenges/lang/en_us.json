@@ -6779,5 +6779,20 @@
   "screen.cobbleverse_challenges.journal_first_shiny": "First shiny",
   "screen.cobbleverse_challenges.journal_first_legendary": "First legendary",
   "screen.cobbleverse_challenges.journal_species_level": "%s · Lv. %s",
-  "screen.cobbleverse_challenges.journal_loading": "Loading trainer journal…"
+  "screen.cobbleverse_challenges.journal_loading": "Loading trainer journal…",
+  "screen.cobbleverse_challenges.daily_chest_title": "Daily Chest",
+  "screen.cobbleverse_challenges.daily_chest_locked": "Locked",
+  "screen.cobbleverse_challenges.daily_chest_open": "Open chest",
+  "screen.cobbleverse_challenges.daily_chest_retry": "Retry",
+  "screen.cobbleverse_challenges.daily_chest_opened": "Opened",
+  "screen.cobbleverse_challenges.daily_chest_ready_tag": "Ready!",
+  "screen.cobbleverse_challenges.daily_chest_pending_tag": "Inventory full",
+  "screen.cobbleverse_challenges.daily_chest_tip_locked": "Claim all daily missions (%s/%s) in this cycle to unlock the Daily Chest.",
+  "screen.cobbleverse_challenges.daily_chest_tip_available": "Click to open today's Daily Chest and receive a random reward.",
+  "screen.cobbleverse_challenges.daily_chest_tip_pending": "Your rolled reward is saved. Free inventory space and click to claim it.",
+  "screen.cobbleverse_challenges.daily_chest_tip_opened": "Already opened for this cycle. A new chest unlocks after the next daily reset.",
+  "message.cobbleverse_challenges.daily_chest_locked": "Claim all active daily challenges first to unlock the Daily Chest.",
+  "message.cobbleverse_challenges.daily_chest_already_opened": "You have already opened today's Daily Chest.",
+  "message.cobbleverse_challenges.daily_chest_opened": "Daily Chest opened: %s",
+  "message.cobbleverse_challenges.daily_chest_pending": "Your Daily Chest reward is saved. Free inventory space to receive it."
 }

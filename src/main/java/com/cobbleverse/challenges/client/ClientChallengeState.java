@@ -2,6 +2,7 @@ package com.cobbleverse.challenges.client;
 
 import com.cobbleverse.challenges.ChallengeNetworking;
 import com.cobbleverse.challenges.CobbleverseChallenges;
+import com.cobbleverse.challenges.DailyChest;
 import com.cobbleverse.challenges.TrainerJournal;
 import com.cobbleverse.challenges.TrainerProgress.View;
 import com.google.gson.Gson;
@@ -73,6 +74,11 @@ final class ClientChallengeState {
         if (level >= 1 && level <= 100) sendRequest("milestone:" + level);
     }
 
+    static void requestDailyChestOpen() {
+        String cycle = snapshot.dailyCycle();
+        if (cycle != null && !cycle.isEmpty()) sendRequest("daily_chest:" + cycle);
+    }
+
     static void requestAtlasAccept() {
         sendRequest("atlas:accept");
     }
@@ -118,18 +124,24 @@ final class ClientChallengeState {
 
     record Snapshot(long dailyReset, long weeklyReset, String dailyCycle, String weeklyCycle,
                     List<Mission> main, List<Mission> daily, List<Mission> weekly, List<Mission> history, View trainer,
-                    ClientAtlasState atlas, TrainerJournal.View journal) {
-        private static final Snapshot EMPTY = new Snapshot(0, 0, "", "", List.of(), List.of(), List.of(), List.of(), null, ClientAtlasState.EMPTY, null);
+                    ClientAtlasState atlas, TrainerJournal.View journal, DailyChest.View dailyChest) {
+        private static final Snapshot EMPTY = new Snapshot(0, 0, "", "", List.of(), List.of(), List.of(), List.of(), null, ClientAtlasState.EMPTY, null, null);
 
         Snapshot(long dailyReset, long weeklyReset, String dailyCycle, String weeklyCycle,
                  List<Mission> main, List<Mission> daily, List<Mission> weekly, List<Mission> history, View trainer) {
-            this(dailyReset, weeklyReset, dailyCycle, weeklyCycle, main, daily, weekly, history, trainer, ClientAtlasState.EMPTY, null);
+            this(dailyReset, weeklyReset, dailyCycle, weeklyCycle, main, daily, weekly, history, trainer, ClientAtlasState.EMPTY, null, null);
         }
 
         Snapshot(long dailyReset, long weeklyReset, String dailyCycle, String weeklyCycle,
                  List<Mission> main, List<Mission> daily, List<Mission> weekly, List<Mission> history, View trainer,
                  ClientAtlasState atlas) {
-            this(dailyReset, weeklyReset, dailyCycle, weeklyCycle, main, daily, weekly, history, trainer, atlas, null);
+            this(dailyReset, weeklyReset, dailyCycle, weeklyCycle, main, daily, weekly, history, trainer, atlas, null, null);
+        }
+
+        Snapshot(long dailyReset, long weeklyReset, String dailyCycle, String weeklyCycle,
+                 List<Mission> main, List<Mission> daily, List<Mission> weekly, List<Mission> history, View trainer,
+                 ClientAtlasState atlas, TrainerJournal.View journal) {
+            this(dailyReset, weeklyReset, dailyCycle, weeklyCycle, main, daily, weekly, history, trainer, atlas, journal, null);
         }
 
         String cycle(String tab) {
@@ -144,11 +156,13 @@ final class ClientChallengeState {
         static Snapshot read(JsonObject json) {
             TrainerJournal.View journal = json.has("journal") && json.get("journal").isJsonObject()
                 ? GSON.fromJson(json.get("journal"), TrainerJournal.View.class) : null;
+            DailyChest.View dailyChest = json.has("dailyChest") && json.get("dailyChest").isJsonObject()
+                ? GSON.fromJson(json.get("dailyChest"), DailyChest.View.class) : null;
             return new Snapshot(number(json.get("dailyReset")), number(json.get("weeklyReset")),
                 string(json, "dailyCycle"), string(json, "weeklyCycle"),
                 readMissions(json.get("main"), false), readMissions(json.get("daily"), false), readMissions(json.get("weekly"), false),
                 readMissions(json.get("history"), true), GSON.fromJson(json.get("trainer"), View.class),
-                ClientAtlasState.read(json.get("atlas")), journal);
+                ClientAtlasState.read(json.get("atlas")), journal, dailyChest);
         }
     }
 

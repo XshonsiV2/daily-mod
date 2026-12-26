@@ -6779,5 +6779,20 @@
   "screen.cobbleverse_challenges.journal_first_shiny": "Primer variocolor",
   "screen.cobbleverse_challenges.journal_first_legendary": "Primer legendario",
   "screen.cobbleverse_challenges.journal_species_level": "%s · Nv. %s",
-  "screen.cobbleverse_challenges.journal_loading": "Cargando diario del entrenador…"
+  "screen.cobbleverse_challenges.journal_loading": "Cargando diario del entrenador…",
+  "screen.cobbleverse_challenges.daily_chest_title": "Cofre del Día",
+  "screen.cobbleverse_challenges.daily_chest_locked": "Bloqueado",
+  "screen.cobbleverse_challenges.daily_chest_open": "Abrir cofre",
+  "screen.cobbleverse_challenges.daily_chest_retry": "Reintentar",
+  "screen.cobbleverse_challenges.daily_chest_opened": "Abierto",
+  "screen.cobbleverse_challenges.daily_chest_ready_tag": "¡Listo!",
+  "screen.cobbleverse_challenges.daily_chest_pending_tag": "Inventario lleno",
+  "screen.cobbleverse_challenges.daily_chest_tip_locked": "Reclama todas las misiones diarias (%s/%s) de este ciclo para desbloquear el Cofre del Día.",
+  "screen.cobbleverse_challenges.daily_chest_tip_available": "Pulsa para abrir el Cofre del Día y recibir un premio al azar.",
+  "screen.cobbleverse_challenges.daily_chest_tip_pending": "Tu premio sorteado está guardado. Libera espacio en tu inventario y pulsa para recibirlo.",
+  "screen.cobbleverse_challenges.daily_chest_tip_opened": "Ya abriste el cofre de este ciclo. Volverá tras el próximo reinicio diario.",
+  "message.cobbleverse_challenges.daily_chest_locked": "Reclama primero todas las misiones diarias activas para desbloquear el Cofre del Día.",
+  "message.cobbleverse_challenges.daily_chest_already_opened": "Ya abriste el Cofre del Día de este ciclo.",
+  "message.cobbleverse_challenges.daily_chest_opened": "Cofre del Día abierto: %s",
+  "message.cobbleverse_challenges.daily_chest_pending": "El premio del Cofre del Día quedó guardado. Libera espacio en tu inventario para recibirlo."
 }

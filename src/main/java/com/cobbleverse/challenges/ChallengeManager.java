@@ -58,6 +58,7 @@ public final class ChallengeManager {
     private static final Pattern ATLAS_ID = Pattern.compile("cv52_[a-f0-9]{16}");
     private static final Pattern CHRONICLE_ID = Pattern.compile("chr_[a-z0-9_]{3,64}");
     private static final Pattern TITLE_ID = Pattern.compile("(?:title|dist)_[a-z0-9_]{3,44}");
+    private static final Pattern CYCLE_KEY = Pattern.compile("[0-9]{4}-[0-9]{2}-[0-9]{2}");
     private static final Set<String> DIFFICULTIES = Set.of("easy", "normal", "hard", "elite");
     private static final Set<String> ACTIONS = Set.of(
         "catch", "defeat", "evolve", "breed", "trade", "fish", "mine", "craft", "explore", "heal", "battle",
@@ -67,6 +68,8 @@ public final class ChallengeManager {
     private final AtlasManager atlas = new AtlasManager();
     private MinecraftServer server;
     private TrainerProgress.Config progressionConfig = new TrainerProgress.Config();
+    private DailyChest.Config dailyChestConfig = DailyChest.Config.defaults();
+    private final java.security.SecureRandom dailyChestRandom = new java.security.SecureRandom();
     private boolean stateWritable;
     private List<Challenge> campaign = List.of();
     private final List<Challenge> catalog = new ArrayList<Challenge>();
@@ -119,8 +122,10 @@ public final class ChallengeManager {
         this.savedDailyDefinitions = List.of();
         this.savedWeeklyDefinitions = List.of();
         this.progressionConfig = new TrainerProgress.Config();
+        this.dailyChestConfig = DailyChest.Config.defaults();
         this.loadState();
         this.reloadProgression();
+        this.reloadDailyChestConfig();
         this.reloadCatalog(false);
         this.atlas.reload(server);
         if (this.refreshActiveCycles()) {
@@ -213,6 +218,7 @@ public final class ChallengeManager {
 
     public boolean reloadCatalog() {
         boolean configLoaded = this.reloadProgression();
+        this.reloadDailyChestConfig();
         boolean atlasLoaded = this.server == null || this.atlas.reload(this.server);
         return this.reloadCatalog(true) && configLoaded && atlasLoaded;
     }
@@ -382,6 +388,13 @@ public final class ChallengeManager {
             CobbleverseChallenges.LOGGER.error("Could not load trainer progression configuration from {}.", path, exception);
             return false;
         }
+    }
+
+    private void reloadDailyChestConfig() {
+        if (this.server == null) return;
+        Path path = this.server.getSavePath(WorldSavePath.ROOT)
+            .resolve("config/cobbleverse_challenges/daily_chest.json");
+        this.dailyChestConfig = DailyChest.Config.loadOrDefault(path, GSON, Registries.ITEM::containsId);
     }
 
     private static JsonObject readCatalog(Path config) throws IOException {
@@ -704,6 +717,11 @@ public final class ChallengeManager {
             changed = true;
         }
         changed |= state.journal.normalize(Instant.now());
+        if (state.dailyChest == null) {
+            state.dailyChest = new DailyChest.State();
+        } else {
+            state.dailyChest.normalize();
+        }
         if (!state.normalized) {
             changed |= state.campaign.recount(campaign, state.trainer, progressionConfig, dailyCycle);
             state.dailyProgress.entrySet().removeIf(entry -> entry.getKey() == null || entry.getValue() == null || entry.getValue() < 0);
@@ -1456,6 +1474,98 @@ public final class ChallengeManager {
         return true;
     }
 
+    public boolean openDailyChest(ServerPlayerEntity player, String requestCycle) {
+        if (player == null || requestCycle == null || this.server == null || !this.server.isOnThread()) {
+            return false;
+        }
+        if (this.reconcile(player)) {
+            this.saveProgress();
+        }
+        PlayerState state = this.players.get(player.getUuid());
+        String prevOpened = state.dailyChest.openedCycle;
+        String prevRolled = state.dailyChest.rolledCycle;
+        Reward prevReward = state.dailyChest.rolledReward;
+        String payoutKey = DailyChest.payoutKey(this.dailyCycle);
+
+        DailyChest.OpenOutcome outcome = DailyChest.prepareOpen(
+            state.dailyChest, this.dailyCycle, requestCycle,
+            this.activeDaily, state.dailyClaimed, state.pendingMissionRewards,
+            this.dailyChestConfig, this.dailyChestRandom);
+
+        switch (outcome) {
+            case STALE_CYCLE -> {
+                this.sync(player);
+                return false;
+            }
+            case LOCKED -> {
+                player.sendMessage(Text.translatable("message.cobbleverse_challenges.daily_chest_locked"), false);
+                this.sync(player);
+                return false;
+            }
+            case ALREADY_OPENED -> {
+                player.sendMessage(Text.translatable("message.cobbleverse_challenges.daily_chest_already_opened"), false);
+                this.sync(player);
+                return false;
+            }
+            case ROLLED_NEW -> {
+                this.dirty = true;
+                // Persist rolled prize BEFORE delivering so retries/restarts never re-roll or duplicate.
+                if (!this.saveProgress()) {
+                    state.dailyChest.openedCycle = prevOpened;
+                    state.dailyChest.rolledCycle = prevRolled;
+                    state.dailyChest.rolledReward = prevReward;
+                    state.pendingMissionRewards.remove(payoutKey);
+                    player.sendMessage(Text.translatable("message.cobbleverse_challenges.save_failed"), false);
+                    return false;
+                }
+                this.deliverMissionRewards(player);
+                if (!state.pendingMissionRewards.containsKey(payoutKey)) {
+                    player.sendMessage(Text.translatable("message.cobbleverse_challenges.daily_chest_opened",
+                        formatChestReward(state.dailyChest.rolledReward)), true);
+                } else {
+                    player.sendMessage(Text.translatable("message.cobbleverse_challenges.daily_chest_pending"), false);
+                }
+                this.sync(player);
+                return true;
+            }
+            case RETRY_PENDING -> {
+                this.deliverMissionRewards(player);
+                if (!state.pendingMissionRewards.containsKey(payoutKey)) {
+                    player.sendMessage(Text.translatable("message.cobbleverse_challenges.daily_chest_opened",
+                        formatChestReward(state.dailyChest.rolledReward)), true);
+                } else {
+                    player.sendMessage(Text.translatable("message.cobbleverse_challenges.daily_chest_pending"), false);
+                }
+                this.sync(player);
+                return !state.pendingMissionRewards.containsKey(payoutKey);
+            }
+        }
+        return false;
+    }
+
+    private static Text formatChestReward(Reward reward) {
+        if (reward == null) return Text.empty();
+        var parts = new ArrayList<Text>();
+        if (reward.cobble_dollars > 0) {
+            parts.add(Text.literal(reward.cobble_dollars + " CD"));
+        }
+        if (reward.items != null) {
+            for (var entry : reward.items.entrySet()) {
+                if (entry.getValue() == null || entry.getValue() <= 0) continue;
+                Identifier id = Identifier.tryParse(entry.getKey());
+                Item item = id == null ? null : Registries.ITEM.getOrEmpty(id).orElse(null);
+                Text itemName = item != null ? item.getName() : Text.literal(entry.getKey());
+                parts.add(Text.literal(entry.getValue() + " × ").append(itemName));
+            }
+        }
+        if (parts.isEmpty()) return Text.empty();
+        var combined = parts.getFirst().copy();
+        for (int i = 1; i < parts.size(); i++) {
+            combined.append(Text.literal(" + ")).append(parts.get(i));
+        }
+        return combined;
+    }
+
     private String payoutKey(Challenge challenge) {
         if (challenge.chapter != null) return "MAIN/" + challenge.id;
         String cycle = challenge.period == ChallengePeriod.DAILY ? dailyCycle : weeklyCycle;
@@ -1532,6 +1642,9 @@ public final class ChallengeManager {
         } else if (request.startsWith("milestone:")) {
             String level = request.substring("milestone:".length());
             if (level.matches("[1-9][0-9]{0,2}")) this.claimMilestone(player, Integer.parseInt(level));
+        } else if (request.startsWith("daily_chest:")) {
+            String cycle = request.substring("daily_chest:".length());
+            if (CYCLE_KEY.matcher(cycle).matches()) this.openDailyChest(player, cycle);
         } else if (request.equals("atlas:accept")) {
             this.acceptAtlasCharter(player);
         } else if (request.startsWith("atlas:claim:")) {
@@ -1780,6 +1893,8 @@ public final class ChallengeManager {
         long completedMissions = state.trainer == null ? 0L : state.trainer.missions;
         int bestStreak = state.trainer == null ? 0 : state.trainer.bestStreak;
         root.add("journal", GSON.toJsonTree(state.journal.view(completedMissions, bestStreak)));
+        root.add("dailyChest", GSON.toJsonTree(DailyChest.view(
+            state.dailyChest, this.dailyCycle, this.activeDaily, state.dailyClaimed, state.pendingMissionRewards)));
         return root.toString();
     }
 
@@ -1946,6 +2061,57 @@ public final class ChallengeManager {
         return state == null || state.history == null ? 0 : state.history.size();
     }
 
+    void configureDailyBoardForTest(String cycle, List<Challenge> dailies, DailyChest.Config chestConfig) {
+        this.dailyCycle = cycle;
+        this.activeDaily.clear();
+        this.activeDaily.addAll(dailies);
+        this.dailyChestConfig = chestConfig == null ? DailyChest.Config.defaults() : chestConfig;
+    }
+
+    void setDailyClaimedForTest(UUID playerId, String cycle, Set<String> claimedIds) {
+        PlayerState state = this.players.computeIfAbsent(playerId, ignored -> new PlayerState());
+        state.dailyCycle = cycle;
+        state.dailyClaimed = new HashSet<>(claimedIds);
+        if (state.dailyChest == null) state.dailyChest = new DailyChest.State();
+    }
+
+    void rolloverDailyCycleForTest(UUID playerId, String nextCycle) {
+        this.dailyCycle = nextCycle;
+        PlayerState state = this.players.computeIfAbsent(playerId, ignored -> new PlayerState());
+        if (!nextCycle.equals(state.dailyCycle)) {
+            state.dailyCycle = nextCycle;
+            state.dailyProgress.clear();
+            state.dailyClaimed.clear();
+            state.dailyVisited.clear();
+            if (state.dailyCredited != null) state.dailyCredited.clear();
+        }
+    }
+
+    DailyChest.OpenOutcome openDailyChestForTest(UUID playerId, String requestCycle, java.util.random.RandomGenerator rng) {
+        PlayerState state = this.players.computeIfAbsent(playerId, ignored -> new PlayerState());
+        if (state.dailyChest == null) state.dailyChest = new DailyChest.State();
+        if (state.pendingMissionRewards == null) state.pendingMissionRewards = new HashMap<>();
+        return DailyChest.prepareOpen(state.dailyChest, this.dailyCycle, requestCycle,
+            this.activeDaily, state.dailyClaimed, state.pendingMissionRewards, this.dailyChestConfig, rng);
+    }
+
+    boolean completePendingChestDeliveryForTest(UUID playerId, String cycle) {
+        PlayerState state = this.players.get(playerId);
+        if (state == null || state.pendingMissionRewards == null) return false;
+        return state.pendingMissionRewards.remove(DailyChest.payoutKey(cycle)) != null;
+    }
+
+    Reward pendingChestRewardForTest(UUID playerId, String cycle) {
+        PlayerState state = this.players.get(playerId);
+        if (state == null || state.pendingMissionRewards == null) return null;
+        return state.pendingMissionRewards.get(DailyChest.payoutKey(cycle));
+    }
+
+    DailyChest.View dailyChestViewForTest(UUID playerId) {
+        PlayerState state = this.players.computeIfAbsent(playerId, ignored -> new PlayerState());
+        return DailyChest.view(state.dailyChest, this.dailyCycle, this.activeDaily, state.dailyClaimed, state.pendingMissionRewards);
+    }
+
     private boolean saveProgress() {
         Path path = this.statePath();
         if (path == null || !this.stateWritable) {
@@ -2065,6 +2231,7 @@ public final class ChallengeManager {
         Set<String> weeklyCredited;
         TrainerProgress trainer;
         TrainerJournal journal;
+        DailyChest.State dailyChest;
         Campaign.Progress campaign = new Campaign.Progress();
         AtlasManager.AtlasState atlas = new AtlasManager.AtlasState();
         Set<UUID> faintedInBattle = new HashSet<>();
@@ -2097,7 +2264,7 @@ public final class ChallengeManager {
         int rare_candy;
         Map<String, Integer> items = new HashMap<String, Integer>();
 
-        private Reward() {
+        Reward() {
         }
 
         List<TrainerProgress.MilestoneItem> payoutItems() {

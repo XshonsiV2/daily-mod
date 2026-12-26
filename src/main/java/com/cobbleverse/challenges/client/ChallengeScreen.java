@@ -6,6 +6,7 @@ import static com.cobbleverse.challenges.client.QuestText.UI;
 import static com.cobbleverse.challenges.client.QuestText.localize;
 import static com.cobbleverse.challenges.client.QuestText.translate;
 
+import com.cobbleverse.challenges.DailyChest;
 import com.cobbleverse.challenges.TrainerProgress.MilestoneView;
 import com.cobbleverse.challenges.TrainerProgress.View;
 import com.cobbleverse.challenges.client.ClientChallengeState.Details;
@@ -47,6 +48,7 @@ public final class ChallengeScreen extends Screen {
     private static final int MILESTONE_ITEM_WIDTH = 34;
     private static final int MILESTONE_ITEM_HEIGHT = 19;
     private static final ItemStack MILESTONE_CURRENCY_ICON = new ItemStack(Items.GOLD_NUGGET);
+    private static final ItemStack DAILY_CHEST_ICON = new ItemStack(Items.CHEST);
     private static final int ROW_HEIGHT = 56;
     private static final int CARD_HEIGHT = 52;
     private static final int BUTTON_TOP = 35;
@@ -211,7 +213,8 @@ public final class ChallengeScreen extends Screen {
 
     private void refreshRows() {
         tabReady[Tab.MAIN.ordinal()] = snapshot.main().stream().anyMatch(Mission::ready) || snapshot.atlas().hasAnyReady();
-        tabReady[Tab.DAILY.ordinal()] = snapshot.daily().stream().anyMatch(Mission::ready);
+        tabReady[Tab.DAILY.ordinal()] = snapshot.daily().stream().anyMatch(Mission::ready)
+            || (snapshot.dailyChest() != null && (snapshot.dailyChest().available() || snapshot.dailyChest().pending()));
         tabReady[Tab.WEEKLY.ordinal()] = snapshot.weekly().stream().anyMatch(Mission::ready);
         tabReady[Tab.TRAINER.ordinal()] = snapshot.trainer() != null && snapshot.trainer().milestones().stream()
             .anyMatch(m -> m.unlocked() && !m.claimed());
@@ -468,7 +471,11 @@ public final class ChallengeScreen extends Screen {
         else if (tab == Tab.MAIN && chapterId == null) drawIndex(context, mouseX, mouseY);
         else {
             if (inChapter()) drawChapterBar(context, mouseX, mouseY);
+            else if (tab == Tab.DAILY) drawDailyChestBar(context, mouseX, mouseY);
             drawCards(context, mouseX, mouseY);
+            if (tab == Tab.DAILY && thumbDragOffset < 0 && dailyChestBar().contains(mouseX, mouseY)) {
+                drawDailyChestTooltip(context, mouseX, mouseY);
+            }
         }
     }
 
@@ -611,7 +618,8 @@ public final class ChallengeScreen extends Screen {
 
     private Rect viewport() {
         Rect r = layout.list;
-        return new Rect(r.left, r.top + (detail != null || tab == Tab.MAIN || tab == Tab.TRAINER ? NAV_HEIGHT : 0),
+        boolean hasTopBar = detail != null || tab == Tab.MAIN || tab == Tab.TRAINER || tab == Tab.DAILY;
+        return new Rect(r.left, r.top + (hasTopBar ? NAV_HEIGHT : 0),
             r.right, r.bottom - (detail != null ? FOOTER_HEIGHT : 0));
     }
 
@@ -794,6 +802,142 @@ public final class ChallengeScreen extends Screen {
 
     private void drawChapterBar(DrawContext c,int x,int y) {
         navigation(c,chapters.get(chapterIndex()).title,x,y);
+    }
+
+    private Rect dailyChestBar() {
+        Rect r = layout.list;
+        return new Rect(r.left, r.top, r.right, r.top + 20);
+    }
+
+    private Rect dailyChestButton() {
+        Rect bar = dailyChestBar();
+        int btnW = Math.min(104, Math.max(76, bar.width() / 4));
+        return new Rect(bar.right - 4 - btnW, bar.top + 3, bar.right - 4, bar.bottom - 3);
+    }
+
+    private DailyChest.View effectiveDailyChest() {
+        DailyChest.View chest = snapshot.dailyChest();
+        if (chest != null) return chest;
+        int total = snapshot.daily().size();
+        int claimed = (int) snapshot.daily().stream().filter(Mission::claimed).count();
+        return new DailyChest.View(snapshot.dailyCycle(), DailyChest.Status.LOCKED.key, claimed, total, 0, java.util.Map.of());
+    }
+
+    private void drawDailyChestBar(DrawContext ctx, int mouseX, int mouseY) {
+        Rect bar = dailyChestBar();
+        Rect btn = dailyChestButton();
+        DailyChest.View chest = effectiveDailyChest();
+        boolean available = chest.available();
+        boolean pending = chest.pending();
+        boolean opened = chest.opened();
+        int border = available || pending ? MILESTONE_GOLD : opened ? COMPLETE : OUTLINE;
+        plate(ctx, bar.left, bar.top, bar.right, bar.bottom, border, HEADER);
+        ctx.drawItemWithoutEntity(DAILY_CHEST_ICON, bar.left + 4, bar.top + 2);
+
+        String title = translate("daily_chest_title");
+        String statusDetail;
+        int detailColor;
+        if (available) {
+            statusDetail = translate("daily_chest_ready_tag");
+            detailColor = MILESTONE_GOLD_BACKGROUND;
+        } else if (pending) {
+            String prize = formatChestReward(chest);
+            statusDetail = prize.isEmpty() ? translate("daily_chest_pending_tag")
+                : translate("daily_chest_pending_tag") + " · " + prize;
+            detailColor = MILESTONE_GOLD_BACKGROUND;
+        } else if (opened) {
+            String prize = formatChestReward(chest);
+            statusDetail = prize.isEmpty() ? translate("daily_chest_opened") : prize;
+            detailColor = COMPLETE_BACKGROUND;
+        } else {
+            statusDetail = chest.claimedDaily() + "/" + chest.totalDaily();
+            detailColor = DISPLAY_MUTED;
+        }
+
+        int textLeft = bar.left + 24;
+        int maxTextWidth = Math.max(20, btn.left - 6 - textLeft);
+        int titleColor = available || pending ? AQUA : WHITE;
+        int titleW = textRenderer.getWidth(title);
+        String sep = " · ";
+        int sepW = textRenderer.getWidth(sep);
+        if (titleW + sepW + 18 <= maxTextWidth) {
+            ctx.drawText(textRenderer, title, textLeft, bar.top + 6, titleColor, false);
+            ctx.drawText(textRenderer, sep, textLeft + titleW, bar.top + 6, DISPLAY_MUTED, false);
+            String trimmedDetail = trim(statusDetail, maxTextWidth - titleW - sepW);
+            ctx.drawText(textRenderer, trimmedDetail, textLeft + titleW + sepW, bar.top + 6, detailColor, false);
+        } else {
+            ctx.drawText(textRenderer, trim(title, maxTextWidth), textLeft, bar.top + 6, titleColor, false);
+        }
+
+        boolean hovered = btn.contains(mouseX, mouseY);
+        String btnText;
+        int btnFill;
+        int btnInk;
+        if (available) {
+            btnText = translate("daily_chest_open");
+            btnFill = hovered ? CLAIM_HOVER : CLAIM_BUTTON;
+            btnInk = WHITE;
+            plate(ctx, btn.left, btn.top, btn.right, btn.bottom, MILESTONE_GOLD, btnFill);
+        } else if (pending) {
+            btnText = translate("daily_chest_retry");
+            btnFill = hovered ? CLAIM_HOVER : MILESTONE_GOLD_BACKGROUND;
+            btnInk = hovered ? WHITE : GOLD_INK;
+            plate(ctx, btn.left, btn.top, btn.right, btn.bottom, MILESTONE_GOLD, btnFill);
+        } else if (opened) {
+            btnText = translate("daily_chest_opened");
+            btnFill = COMPLETE_BACKGROUND;
+            btnInk = COMPLETE;
+            stepFill(ctx, btn.left, btn.top, btn.right, btn.bottom, btnFill);
+        } else {
+            btnText = translate("daily_chest_locked");
+            btnFill = INACTIVE;
+            btnInk = CARD_MUTED;
+            stepFill(ctx, btn.left, btn.top, btn.right, btn.bottom, btnFill);
+        }
+        String caption = trim(btnText, btn.width() - 6);
+        ctx.drawText(textRenderer, caption, btn.left + (btn.width() - textRenderer.getWidth(caption)) / 2,
+            btn.top + 3, btnInk, false);
+    }
+
+    private void drawDailyChestTooltip(DrawContext ctx, int mouseX, int mouseY) {
+        DailyChest.View chest = effectiveDailyChest();
+        String body;
+        if (chest.available()) {
+            body = translate("daily_chest_tip_available");
+        } else if (chest.pending()) {
+            body = translate("daily_chest_tip_pending");
+        } else if (chest.opened()) {
+            body = translate("daily_chest_tip_opened");
+        } else {
+            body = Text.translatable(UI + "daily_chest_tip_locked", chest.claimedDaily(), chest.totalDaily()).getString();
+        }
+        int tipW = Math.min(240, Math.max(80, width - 30));
+        List<OrderedText> lines = new ArrayList<>();
+        lines.addAll(textRenderer.wrapLines(Text.literal(translate("daily_chest_title")).formatted(Formatting.AQUA, Formatting.BOLD), tipW));
+        lines.addAll(textRenderer.wrapLines(Text.literal(body), tipW));
+        String prize = formatChestReward(chest);
+        if ((chest.opened() || chest.pending()) && !prize.isEmpty()) {
+            lines.addAll(textRenderer.wrapLines(Text.literal(prize).formatted(Formatting.GOLD), tipW));
+        }
+        ctx.drawOrderedTooltip(textRenderer, lines, mouseX, mouseY);
+    }
+
+    private String formatChestReward(DailyChest.View chest) {
+        if (chest == null) return "";
+        List<String> parts = new ArrayList<>();
+        if (chest.rewardDollars() > 0) {
+            parts.add(Text.translatable(UI + "reward_currency", moneyFormat.format(chest.rewardDollars())).getString());
+        }
+        if (chest.rewardItems() != null) {
+            for (var entry : chest.rewardItems().entrySet()) {
+                if (entry.getValue() == null || entry.getValue() <= 0) continue;
+                Identifier id = Identifier.tryParse(entry.getKey());
+                Item item = id == null ? null : Registries.ITEM.getOrEmpty(id).orElse(null);
+                String name = item != null ? item.getName().getString() : entry.getKey();
+                parts.add(entry.getValue() + " × " + name);
+            }
+        }
+        return String.join(" + ", parts);
     }
 
     private void drawDetail(DrawContext c, int x, int y, float delta) {
@@ -1109,6 +1253,14 @@ public final class ChallengeScreen extends Screen {
             return true;
         }
         if (tab == Tab.MAIN && clickChapter(mouseX, mouseY)) return true;
+        if (tab == Tab.DAILY && dailyChestBar().contains(mouseX, mouseY)) {
+            DailyChest.View chest = snapshot.dailyChest();
+            if (dailyChestButton().contains(mouseX, mouseY) && chest != null && (chest.available() || chest.pending())) {
+                ClientChallengeState.requestDailyChestOpen();
+                playClick();
+            }
+            return true;
+        }
         if (tab == Tab.TRAINER) {
             if (trainerSubtabButton(false).contains(mouseX, mouseY)) {
                 selectTrainerSubtab(false);
