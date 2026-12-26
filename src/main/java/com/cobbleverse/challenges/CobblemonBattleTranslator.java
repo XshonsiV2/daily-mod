@@ -22,8 +22,13 @@ final class CobblemonBattleTranslator {
         String finishingMoveType,
         boolean superEffectiveKo,
         boolean switchedInBattle,
-        boolean passiveKo
-    ) {}
+        boolean passiveKo,
+        String finisherPnx
+    ) {
+        KoAnalysis(String finishingMoveType, boolean superEffectiveKo, boolean switchedInBattle, boolean passiveKo) {
+            this(finishingMoveType, superEffectiveKo, switchedInBattle, passiveKo, "");
+        }
+    }
 
     enum Outcome {
         NONE,
@@ -78,6 +83,7 @@ final class CobblemonBattleTranslator {
 
         int playerSwitches = 0;
         String currentMoveType = "";
+        String currentMovePnx = "";
         boolean currentMoveByPlayer = false;
         boolean currentMoveDamaging = false;
         boolean currentMoveSuperEffective = false;
@@ -85,6 +91,7 @@ final class CobblemonBattleTranslator {
         boolean koRecordedForCurrentMove = false;
         boolean passiveKo = false;
         String koMoveType = "";
+        String koFinisherPnx = "";
         boolean koSuperEffective = false;
 
         for (String line : lines) {
@@ -97,6 +104,7 @@ final class CobblemonBattleTranslator {
                 currentMoveByPlayer = false;
                 currentMoveDamaging = false;
                 currentMoveType = "";
+                currentMovePnx = "";
                 currentMoveSuperEffective = false;
                 currentMoveResisted = false;
                 koRecordedForCurrentMove = false;
@@ -110,13 +118,17 @@ final class CobblemonBattleTranslator {
                 currentMoveResisted = false;
                 koRecordedForCurrentMove = false;
                 currentMoveType = "";
+                currentMovePnx = "";
                 currentMoveDamaging = false;
                 if (byPlayer && parts.length >= 4) {
+                    int colon = parts[2].indexOf(':');
+                    String pnx = (colon >= 0 ? parts[2].substring(0, colon) : parts[2]).trim();
                     String moveKey = parts[3].toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");
                     MoveInfo info = moveResolver == null ? null : moveResolver.resolve(moveKey);
                     if (info != null && info.damaging() && info.elementalType() != null && !info.elementalType().isBlank()) {
                         currentMoveDamaging = true;
                         currentMoveType = info.elementalType().toLowerCase(Locale.ROOT);
+                        currentMovePnx = pnx;
                     }
                 }
                 continue;
@@ -147,10 +159,12 @@ final class CobblemonBattleTranslator {
                         // Passive KO (poison, burn, weather, recoil, item, ability, self-KO)
                         passiveKo = true;
                         koMoveType = "";
+                        koFinisherPnx = "";
                         koSuperEffective = false;
                     } else {
                         passiveKo = false;
                         koMoveType = currentMoveType;
+                        koFinisherPnx = currentMovePnx;
                         boolean se = currentMoveSuperEffective;
                         if (!se && !currentMoveResisted && !currentMoveType.isEmpty()
                                 && defenderTypes != null && !defenderTypes.isEmpty()) {
@@ -166,15 +180,17 @@ final class CobblemonBattleTranslator {
                 boolean oppFainted = parts.length >= 3 && !parts[2].startsWith(playerSidePrefix);
                 if (oppFainted) {
                     // If opponent fainted without a |-damage|0 fnt (e.g. Explosion, Self-Destruct, Perish Song,
-                    // Memento, Destiny Bond), clear any prior KO's move/SE so earlier KOs never bleed forward!
+                    // Memento, Destiny Bond), clear any prior KO's move/SE/finisher so earlier KOs never bleed forward!
                     if (!koRecordedForCurrentMove) {
                         passiveKo = true;
                         koMoveType = "";
+                        koFinisherPnx = "";
                         koSuperEffective = false;
                     }
                     currentMoveByPlayer = false;
                     currentMoveDamaging = false;
                     currentMoveType = "";
+                    currentMovePnx = "";
                     currentMoveSuperEffective = false;
                     currentMoveResisted = false;
                     koRecordedForCurrentMove = false;
@@ -183,6 +199,6 @@ final class CobblemonBattleTranslator {
         }
 
         boolean switched = playerSwitches > 1 || participatedCount > 1;
-        return new KoAnalysis(koMoveType, koSuperEffective, switched, passiveKo);
+        return new KoAnalysis(koMoveType, koSuperEffective, switched, passiveKo, koFinisherPnx);
     }
 }

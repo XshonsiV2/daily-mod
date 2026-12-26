@@ -67,13 +67,16 @@ public final class ChallengeManager {
     private static final Set<String> OPTIONAL_LEGACY_ACTIONS = Set.of("trade", "battle", "breed", "hatch", "heal");
     private final AtlasManager atlas = new AtlasManager();
     private final VoluntaryChallenges voluntary = new VoluntaryChallenges();
+    private final MasterCircuit circuit = new MasterCircuit();
     private MinecraftServer server;
     private volatile boolean serverStopping;
     private TrainerProgress.Config progressionConfig = new TrainerProgress.Config();
     private DailyChest.Config dailyChestConfig = DailyChest.Config.defaults();
     private VoluntaryChallenges.Config voluntaryConfig = VoluntaryChallenges.Config.defaults();
     private PokemonOfTheDay.Config dailyPokemonConfig = PokemonOfTheDay.Config.defaults();
+    private MasterCircuit.Config circuitConfig = MasterCircuit.Config.defaults();
     private PokemonOfTheDay.DailySelection dailyPokemonSelection;
+    private MasterCircuit.WorldBoard circuitBoard;
     private final java.security.SecureRandom dailyChestRandom = new java.security.SecureRandom();
     private boolean stateWritable;
     private List<Challenge> campaign = List.of();
@@ -106,6 +109,7 @@ public final class ChallengeManager {
         this.server = server;
         this.serverStopping = false;
         this.voluntary.clearTransientBattles();
+        this.circuit.clearTransientBattles();
         this.nextCycleCheckMillis = 0;
         this.campaign = List.of();
         this.catalog.clear();
@@ -132,18 +136,24 @@ public final class ChallengeManager {
         this.dailyChestConfig = DailyChest.Config.defaults();
         this.voluntaryConfig = VoluntaryChallenges.Config.defaults();
         this.dailyPokemonConfig = PokemonOfTheDay.Config.defaults();
+        this.circuitConfig = MasterCircuit.Config.defaults();
         this.dailyPokemonSelection = null;
+        this.circuitBoard = null;
         this.loadState();
         this.reloadProgression();
         this.reloadDailyChestConfig();
         this.reloadVoluntaryConfig();
         this.reloadDailyPokemonConfig();
+        this.reloadCircuitConfig();
         this.reloadCatalog(false);
         this.atlas.reload(server);
         if (this.refreshActiveCycles()) {
             this.dirty = true;
         }
         if (this.ensureDailyPokemonSelection()) {
+            this.dirty = true;
+        }
+        if (this.ensureCircuitBoard()) {
             this.dirty = true;
         }
         boolean changed = false;
@@ -181,14 +191,23 @@ public final class ChallengeManager {
                 }, this.voluntaryConfig, this.weeklyCycle)) {
             this.dirty = true;
         }
+        if (this.circuit.breakActiveBattlesOnWorldStop(
+                id -> {
+                    PlayerState s = this.players.get(id);
+                    return s == null ? null : s.circuit;
+                }, this.circuitConfig, this.weeklyCycle)) {
+            this.dirty = true;
+        }
         // Persist tracking baselines even when no quest changed during the final tick.
         this.saveProgress();
         this.atlas.clearTransientTracking();
         this.voluntary.clearTransientBattles();
+        this.circuit.clearTransientBattles();
         this.server = null;
         this.dailyCycle = "";
         this.weeklyCycle = "";
         this.dailyPokemonSelection = null;
+        this.circuitBoard = null;
         this.activeDaily.clear();
         this.activeWeekly.clear();
         this.campaign = List.of();
@@ -248,8 +267,16 @@ public final class ChallengeManager {
     public void onDisconnect(UUID playerId) {
         this.atlas.onPlayerDisconnect(playerId);
         PlayerState state = this.players.get(playerId);
+        boolean changed = false;
         if (state != null && state.voluntary != null
             && this.voluntary.onPlayerDisconnect(playerId, state.voluntary, this.voluntaryConfig, this.weeklyCycle)) {
+            changed = true;
+        }
+        if (state != null && state.circuit != null
+            && this.circuit.onPlayerDisconnect(playerId, state.circuit, this.circuitConfig, this.weeklyCycle)) {
+            changed = true;
+        }
+        if (changed) {
             this.dirty = true;
             this.saveProgress();
         }
@@ -274,7 +301,9 @@ public final class ChallengeManager {
         this.reloadDailyChestConfig();
         this.reloadVoluntaryConfig();
         this.reloadDailyPokemonConfig();
+        this.reloadCircuitConfig();
         if (this.ensureDailyPokemonSelection()) this.dirty = true;
+        if (this.ensureCircuitBoard()) this.dirty = true;
         boolean atlasLoaded = this.server == null || this.atlas.reload(this.server);
         return this.reloadCatalog(true) && configLoaded && atlasLoaded;
     }
@@ -465,6 +494,29 @@ public final class ChallengeManager {
         Path path = this.server.getSavePath(WorldSavePath.ROOT)
             .resolve("config/cobbleverse_challenges/pokemon_del_dia.json");
         this.dailyPokemonConfig = PokemonOfTheDay.Config.loadOrDefault(path, GSON);
+    }
+
+    private void reloadCircuitConfig() {
+        if (this.server == null) return;
+        Path path = this.server.getSavePath(WorldSavePath.ROOT)
+            .resolve("config/cobbleverse_challenges/circuito.json");
+        this.circuitConfig = MasterCircuit.Config.loadOrDefault(path, GSON);
+    }
+
+    private String worldKey() {
+        return this.server == null || this.server.getSaveProperties() == null
+            ? "world" : this.server.getSaveProperties().getLevelName();
+    }
+
+    private boolean ensureCircuitBoard() {
+        if (this.weeklyCycle == null || this.weeklyCycle.isBlank()) return false;
+        MasterCircuit.WorldBoard next = MasterCircuit.ensureWorldBoard(
+            this.circuitBoard, this.circuitConfig, this.weeklyCycle, this.worldKey());
+        if (next == this.circuitBoard) return false;
+        this.circuitBoard = next;
+        CobbleverseChallenges.LOGGER.info("Circuito Maestro para {}: plantilla={} (bioma único={})",
+            this.weeklyCycle, next.templateId(), next.singleBiomeMode());
+        return true;
     }
 
     private boolean ensureDailyPokemonSelection() {
@@ -667,6 +719,7 @@ public final class ChallengeManager {
             this.activeWeekly.clear();
             this.weeklyDifficultyRotation = this.difficultyRotation;
             this.activeWeekly.addAll(this.selectForCycle(ChallengePeriod.WEEKLY, nextWeekly));
+            this.ensureCircuitBoard();
             CobbleverseChallenges.LOGGER.info("Nuevo ciclo semanal {} con {} misiones.", (Object)this.weeklyCycle, (Object)this.activeWeekly.size());
             changed = true;
         }
@@ -819,6 +872,10 @@ public final class ChallengeManager {
             state.dailyPokemon = new PokemonOfTheDay.State();
         }
         state.dailyPokemon.normalize(this.dailyCycle);
+        if (state.circuit == null) {
+            state.circuit = new MasterCircuit.PlayerState();
+        }
+        changed |= state.circuit.normalize(this.weeklyCycle);
         if (!state.normalized) {
             changed |= state.campaign.recount(campaign, state.trainer, progressionConfig, dailyCycle);
             state.dailyProgress.entrySet().removeIf(entry -> entry.getKey() == null || entry.getValue() == null || entry.getValue() < 0);
@@ -857,6 +914,9 @@ public final class ChallengeManager {
             state.faintedInBattle.clear();
             if (state.voluntary != null) {
                 state.voluntary.normalize(this.weeklyCycle);
+            }
+            if (state.circuit != null) {
+                state.circuit.normalize(this.weeklyCycle);
             }
             changed = true;
         }
@@ -1433,6 +1493,160 @@ public final class ChallengeManager {
         });
     }
 
+    void recordCircuitScan(ServerPlayerEntity player, String pokemonUuid, String species, String form,
+                           boolean shiny, String biome) {
+        runOnServerThread(player, () -> {
+            boolean stateChanged = this.reconcile(player);
+            if (this.ensureCircuitBoard()) stateChanged = true;
+            PlayerState state = this.players.get(player.getUuid());
+            if (state == null || this.circuitBoard == null) {
+                this.dirty |= stateChanged;
+                return;
+            }
+            var out = this.circuit.onScan(state.circuit, this.circuitBoard, this.circuitConfig, this.worldKey(),
+                pokemonUuid, species, form, shiny, biome, Instant.now());
+            this.finishCircuitOutcome(player, stateChanged, out);
+        });
+    }
+
+    void recordCircuitCapture(ServerPlayerEntity player, String pokemonUuid, String species, String form,
+                              boolean shiny, String biome, String pokeBallId) {
+        runOnServerThread(player, () -> {
+            boolean stateChanged = this.reconcile(player);
+            if (this.ensureCircuitBoard()) stateChanged = true;
+            PlayerState state = this.players.get(player.getUuid());
+            if (state == null || this.circuitBoard == null) {
+                this.dirty |= stateChanged;
+                return;
+            }
+            var out = this.circuit.onCapture(state.circuit, this.circuitBoard, this.circuitConfig, this.worldKey(),
+                pokemonUuid, species, form, shiny, biome, pokeBallId, Instant.now());
+            this.finishCircuitOutcome(player, stateChanged, out);
+        });
+    }
+
+    void recordCircuitEvolution(ServerPlayerEntity player, String pokemonUuid, String newSpecies,
+                                String newForm, boolean shiny) {
+        runOnServerThread(player, () -> {
+            boolean stateChanged = this.reconcile(player);
+            PlayerState state = this.players.get(player.getUuid());
+            if (state == null) {
+                this.dirty |= stateChanged;
+                return;
+            }
+            boolean changed = this.circuit.onEvolution(state.circuit, this.weeklyCycle, pokemonUuid, newSpecies, newForm, shiny);
+            if (changed) this.pendingSync.add(player.getUuid());
+            this.dirty |= stateChanged || changed;
+        });
+    }
+
+    void recordCircuitBattleStart(ServerPlayerEntity player, boolean isPvP, MasterCircuit.ActiveBattle battle) {
+        runOnServerThread(player, () -> this.circuit.onBattleStart(player.getUuid(), isPvP, battle));
+    }
+
+    void recordCircuitOwnFaint(ServerPlayerEntity player, String battleId, boolean isPvP) {
+        runOnServerThread(player, () -> {
+            boolean stateChanged = this.reconcile(player);
+            PlayerState state = this.players.get(player.getUuid());
+            if (state == null) {
+                this.dirty |= stateChanged;
+                return;
+            }
+            var out = this.circuit.onOwnFaint(player.getUuid(), state.circuit, this.circuitConfig, this.weeklyCycle, battleId, isPvP);
+            this.finishCircuitOutcome(player, stateChanged, out);
+        });
+    }
+
+    void recordCircuitBattleVictory(ServerPlayerEntity player, String battleId, boolean isPvP, boolean wasWildCapture,
+                                    int playerMaxLevel, int opponentMaxLevel, boolean anyFainted,
+                                    boolean superEffectiveKo, boolean switchedInBattle, boolean passiveKo,
+                                    String verifiedFinisherUuid, String finisherSpecies, String finisherForm,
+                                    boolean finisherShiny) {
+        runOnServerThread(player, () -> {
+            boolean stateChanged = this.reconcile(player);
+            if (this.ensureCircuitBoard()) stateChanged = true;
+            PlayerState state = this.players.get(player.getUuid());
+            if (state == null || this.circuitBoard == null) {
+                this.dirty |= stateChanged;
+                return;
+            }
+            var out = this.circuit.onBattleVictory(player.getUuid(), state.circuit, this.circuitBoard, this.circuitConfig,
+                this.worldKey(), battleId, isPvP, wasWildCapture, playerMaxLevel, opponentMaxLevel,
+                anyFainted, superEffectiveKo, switchedInBattle, passiveKo,
+                verifiedFinisherUuid, finisherSpecies, finisherForm, finisherShiny, Instant.now());
+            this.finishCircuitOutcome(player, stateChanged, out);
+        });
+    }
+
+    void recordCircuitBattleDefeat(ServerPlayerEntity player, boolean isPvP) {
+        runOnServerThread(player, () -> {
+            boolean stateChanged = this.reconcile(player);
+            PlayerState state = this.players.get(player.getUuid());
+            if (state == null) {
+                this.dirty |= stateChanged;
+                return;
+            }
+            var out = this.circuit.onBattleDefeat(player.getUuid(), state.circuit, this.circuitConfig, this.weeklyCycle, isPvP);
+            this.finishCircuitOutcome(player, stateChanged, out);
+        });
+    }
+
+    void recordCircuitBattleFled(ServerPlayerEntity player, boolean isPvP) {
+        runOnServerThread(player, () -> {
+            boolean stateChanged = this.reconcile(player);
+            PlayerState state = this.players.get(player.getUuid());
+            if (state == null) {
+                this.dirty |= stateChanged;
+                return;
+            }
+            var out = this.circuit.onBattleFled(player.getUuid(), state.circuit, this.circuitConfig, this.weeklyCycle, isPvP);
+            this.finishCircuitOutcome(player, stateChanged, out);
+        });
+    }
+
+    void recordCircuitBattleEnded(ServerPlayerEntity player, boolean isPvP, boolean wasVictory, boolean wasCapture,
+                                  boolean wasForfeit, boolean wasFled, boolean wasStopped) {
+        runOnServerThread(player, () -> {
+            boolean stateChanged = this.reconcile(player);
+            PlayerState state = this.players.get(player.getUuid());
+            if (state == null) {
+                this.dirty |= stateChanged;
+                return;
+            }
+            var out = this.circuit.onBattleEnded(player.getUuid(), state.circuit, this.circuitConfig, this.weeklyCycle,
+                isPvP, wasVictory, wasCapture, wasForfeit, wasFled, wasStopped);
+            this.finishCircuitOutcome(player, stateChanged, out);
+        });
+    }
+
+    private void finishCircuitOutcome(ServerPlayerEntity player, boolean stateChanged, MasterCircuit.EventOutcome out) {
+        this.dirty |= stateChanged || out.changed();
+        if (!out.changed()) return;
+        // Persist victory + postcard + ribbon + title (or gold border upgrade) atomically immediately.
+        if (out.wonWeek() || out.goldBorderUpgraded()) {
+            this.saveProgress();
+        }
+        if (out.wonWeek()) {
+            PlayerState st = this.players.get(player.getUuid());
+            String fid = st == null ? "" : st.circuit.wonFinale;
+            player.sendMessage(Text.translatable("message.cobbleverse_challenges.circuit_week_won",
+                Text.translatable("screen.cobbleverse_challenges.circuit_finale_" + fid + "_title")), true);
+        } else if (out.goldBorderUpgraded()) {
+            player.sendMessage(Text.translatable("message.cobbleverse_challenges.circuit_gold_border"), true);
+        }
+        if (out.unlockedMasterTitle()) {
+            player.sendMessage(Text.translatable("message.cobbleverse_challenges.circuit_master_unlocked"), false);
+        }
+        if (!out.feedbackKey().isEmpty()) {
+            if (out.feedbackArg().isEmpty()) {
+                player.sendMessage(Text.translatable("message.cobbleverse_challenges." + out.feedbackKey()), false);
+            } else {
+                player.sendMessage(Text.translatable("message.cobbleverse_challenges." + out.feedbackKey(), out.feedbackArg()), false);
+            }
+        }
+        this.pendingSync.add(player.getUuid());
+    }
+
     private void runOnServerThread(ServerPlayerEntity player, Runnable task) {
         if (player == null) return;
         MinecraftServer currentServer = this.server;
@@ -1944,6 +2158,8 @@ public final class ChallengeManager {
             if (CYCLE_KEY.matcher(cycle).matches()) this.openDailyChest(player, cycle);
         } else if (request.startsWith("voluntary:")) {
             this.handleVoluntaryRequest(player, request.substring("voluntary:".length()));
+        } else if (request.startsWith("circuit:")) {
+            this.handleCircuitRequest(player, request.substring("circuit:".length()));
         } else if (request.equals("atlas:accept")) {
             this.acceptAtlasCharter(player);
         } else if (request.startsWith("atlas:claim:")) {
@@ -2075,6 +2291,63 @@ public final class ChallengeManager {
                 return false;
             }
         }
+    }
+
+    private void handleCircuitRequest(ServerPlayerEntity player, String cmd) {
+        if (player == null || cmd == null || this.server == null || !this.server.isOnThread()) return;
+        if (this.reconcile(player) | this.ensureCircuitBoard()) this.saveProgress();
+        PlayerState state = this.players.get(player.getUuid());
+        if (state == null) return;
+        String[] parts = cmd.split(":", -1);
+        if (parts.length == 0) return;
+        boolean changed = false;
+        switch (parts[0]) {
+            case "pin" -> {
+                if (parts.length != 2) return;
+                int lineIdx;
+                if ("none".equals(parts[1])) {
+                    lineIdx = -1;
+                } else if (parts[1].matches("[0-7]")) {
+                    lineIdx = Integer.parseInt(parts[1]);
+                } else {
+                    return;
+                }
+                changed = this.circuit.setPinnedLine(state.circuit, this.circuitConfig, this.weeklyCycle, lineIdx)
+                    == MasterCircuit.ActionResult.OK;
+            }
+            case "finale" -> {
+                if (parts.length == 3 && "start".equals(parts[1])) {
+                    var res = this.circuit.startOrSwitchFinale(player.getUuid(), state.circuit, this.circuitBoard,
+                        this.circuitConfig, this.weeklyCycle, parts[2]);
+                    if (res == MasterCircuit.ActionResult.OK) {
+                        changed = true;
+                        player.sendMessage(Text.translatable("message.cobbleverse_challenges.circuit_finale_started",
+                            Text.translatable("screen.cobbleverse_challenges.circuit_finale_" + parts[2] + "_title")), true);
+                    } else if (res == MasterCircuit.ActionResult.FINALE_LOCKED) {
+                        player.sendMessage(Text.translatable("message.cobbleverse_challenges.circuit_finale_locked"), false);
+                    } else if (res == MasterCircuit.ActionResult.WEEK_ALREADY_WON) {
+                        player.sendMessage(Text.translatable("message.cobbleverse_challenges.circuit_week_already_won"), false);
+                    }
+                } else if (parts.length == 2 && "restart".equals(parts[1])) {
+                    var res = this.circuit.restartActiveFinale(player.getUuid(), state.circuit, this.circuitConfig, this.weeklyCycle);
+                    if (res == MasterCircuit.ActionResult.OK) {
+                        changed = true;
+                        player.sendMessage(Text.translatable("message.cobbleverse_challenges.circuit_finale_restarted"), true);
+                    }
+                }
+            }
+            case "feature" -> {
+                if (parts.length == 2 && parts[1].length() <= 64) {
+                    changed = this.circuit.setFeaturedPostcard(state.circuit, parts[1]) == MasterCircuit.ActionResult.OK;
+                }
+            }
+            default -> {}
+        }
+        if (changed) {
+            this.dirty = true;
+            this.saveProgress();
+        }
+        this.sync(player);
     }
 
     private void handleEchoesRequest(ServerPlayerEntity player, String cmd) {
@@ -2303,7 +2576,8 @@ public final class ChallengeManager {
         }
         root.add("main", main);
         root.add("history", GSON.toJsonTree(state.history));
-        root.add("atlas", this.atlas.compactView(player.getUuid(), state.atlas, CobblemonBridge.readPartySlots(player)));
+        var partySlots = CobblemonBridge.readPartySlots(player);
+        root.add("atlas", this.atlas.compactView(player.getUuid(), state.atlas, partySlots));
         long completedMissions = state.trainer == null ? 0L : state.trainer.missions;
         int bestStreak = state.trainer == null ? 0 : state.trainer.bestStreak;
         root.add("journal", GSON.toJsonTree(state.journal.view(completedMissions, bestStreak)));
@@ -2313,6 +2587,9 @@ public final class ChallengeManager {
             state.voluntary, this.voluntaryConfig, this.weeklyCycle, state.pendingMissionRewards)));
         root.add("dailyPokemon", GSON.toJsonTree(PokemonOfTheDay.view(
             state.dailyPokemon, this.dailyPokemonSelection, this.dailyPokemonConfig, this.dailyCycle, state.pendingMissionRewards)));
+        int partyMaxLevel = partySlots.stream().mapToInt(com.cobbleverse.challenges.echoes140.EchoesManager.PartySlotView::level).max().orElse(1);
+        root.add("circuit", GSON.toJsonTree(MasterCircuit.view(
+            state.circuit, this.circuitBoard, this.circuitConfig, partyMaxLevel)));
         return root.toString();
     }
 
@@ -2408,6 +2685,7 @@ public final class ChallengeManager {
             this.dailyDifficultyRotation = saved.dailyDifficultyRotation;
             this.weeklyDifficultyRotation = saved.weeklyDifficultyRotation;
             this.dailyPokemonSelection = saved.dailyPokemon;
+            this.circuitBoard = saved.circuitBoard;
             if (saved.activeDailyDefinitions != null && !saved.activeDailyDefinitions.isEmpty()) {
                 this.validateCatalog(saved.activeDailyDefinitions, false);
                 this.savedDailyDefinitions = saved.activeDailyDefinitions;
@@ -2577,6 +2855,7 @@ public final class ChallengeManager {
         state.activeDailyDefinitions = daily;
         state.activeWeeklyDefinitions = weekly;
         state.dailyPokemon = this.dailyPokemonSelection;
+        state.circuitBoard = this.circuitBoard;
         state.updatedAt = Instant.now().toString();
         state.players = new HashMap<>();
         for (Map.Entry<UUID, PlayerState> entry : this.players.entrySet()) {
@@ -2654,6 +2933,7 @@ public final class ChallengeManager {
         DailyChest.State dailyChest;
         VoluntaryChallenges.State voluntary;
         PokemonOfTheDay.State dailyPokemon;
+        MasterCircuit.PlayerState circuit;
         Campaign.Progress campaign = new Campaign.Progress();
         AtlasManager.AtlasState atlas = new AtlasManager.AtlasState();
         Set<UUID> faintedInBattle = new HashSet<>();
@@ -2708,6 +2988,7 @@ public final class ChallengeManager {
         List<Challenge> activeDailyDefinitions;
         List<Challenge> activeWeeklyDefinitions;
         PokemonOfTheDay.DailySelection dailyPokemon;
+        MasterCircuit.WorldBoard circuitBoard;
         String updatedAt;
         Map<String, PlayerState> players;
 
