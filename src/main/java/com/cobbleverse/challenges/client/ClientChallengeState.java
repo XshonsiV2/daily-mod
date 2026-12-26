@@ -35,6 +35,7 @@ final class ClientChallengeState {
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) ->
             client.execute(() -> {
                 QuestHud.clear();
+                ChallengeScreen.resetSessionState();
                 update(client, Snapshot.EMPTY);
             }));
         ClientPlayNetworking.registerGlobalReceiver(ChallengeNetworking.STATE_ID, (payload, context) ->

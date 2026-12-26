@@ -186,6 +186,19 @@ public final class ChallengeManager {
         this.atlas.clearTransientTracking();
         this.voluntary.clearTransientBattles();
         this.server = null;
+        this.dailyCycle = "";
+        this.weeklyCycle = "";
+        this.dailyPokemonSelection = null;
+        this.activeDaily.clear();
+        this.activeWeekly.clear();
+        this.campaign = List.of();
+        this.catalog.clear();
+        this.savedDailyIds = null;
+        this.savedWeeklyIds = null;
+        this.savedDailyDefinitions = List.of();
+        this.savedWeeklyDefinitions = List.of();
+        this.dirty = false;
+        this.needsStateBackup = false;
         players.clear();
         pendingSync.clear();
     }
@@ -1376,6 +1389,12 @@ public final class ChallengeManager {
                 return;
             }
 
+            long prevJournalPotdCount = state.journal.dailyPokemonCaptures;
+            int prevJournalPotdStreak = state.journal.bestDailyPokemonStreak;
+            var prevJournalPotdList = state.journal.recentDailyPokemon == null
+                ? new ArrayList<TrainerJournal.DailyPokemonRecord>()
+                : new ArrayList<>(state.journal.recentDailyPokemon);
+
             state.journal.recordDailyPokemon(
                 this.dailyCycle, this.dailyPokemonSelection.species, outcome.ivSum(),
                 state.dailyPokemon.bestMedal, outcome.currentStreak(), Instant.now());
@@ -1391,6 +1410,9 @@ public final class ChallengeManager {
                     state.dailyPokemon.bestStreak = prevBestStreak;
                     state.dailyPokemon.lastCatchCycle = prevLastCycle;
                     state.dailyPokemon.seenPokemonUuids = prevSeen;
+                    state.journal.dailyPokemonCaptures = prevJournalPotdCount;
+                    state.journal.bestDailyPokemonStreak = prevJournalPotdStreak;
+                    state.journal.recentDailyPokemon = prevJournalPotdList;
                     for (var chunk : outcome.payouts()) {
                         state.pendingMissionRewards.remove(chunk.key());
                     }

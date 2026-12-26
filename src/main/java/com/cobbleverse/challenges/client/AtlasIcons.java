@@ -673,7 +673,7 @@ final class AtlasIcons {
                     PokemonGuiUtilsKt.drawProfilePokemon(
                         e.pokemon, matrices, rotation, PoseType.PROFILE, state,
                         delta, tf.scale(), transformType, true,
-                        1.0F, 1.0F, 1.0F, 1.0F, 0.0F, 0.0F, 15728880);
+                        1.0F, 1.0F, 1.0F, 1.0F, 0.0F, 0.0F, 13);
                     return true;
                 } finally {
                     matrices.pop();
@@ -759,7 +759,7 @@ final class AtlasIcons {
                     PokemonGuiUtilsKt.drawProfilePokemon(
                         model, matrices, rotation, PoseType.PROFILE, state,
                         delta, tf.scale(), transformType, true,
-                        1.0F, 1.0F, 1.0F, 1.0F, 0.0F, 0.0F, 15728880);
+                        1.0F, 1.0F, 1.0F, 1.0F, 0.0F, 0.0F, 13);
                     return true;
                 } finally {
                     matrices.pop();

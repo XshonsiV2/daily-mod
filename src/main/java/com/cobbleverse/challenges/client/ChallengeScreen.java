@@ -62,6 +62,10 @@ public final class ChallengeScreen extends Screen {
     private final int[] scrollPositions = new int[TABS.length];
     private Snapshot snapshot = ClientChallengeState.snapshot();
     private static Tab lastTab = Tab.MAIN;
+
+    static void resetSessionState() {
+        lastTab = Tab.MAIN;
+    }
     private Tab tab = lastTab;
     private int focus = -1;
     private long tabChangedAt;

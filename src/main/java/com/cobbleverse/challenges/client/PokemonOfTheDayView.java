@@ -159,8 +159,8 @@ final class PokemonOfTheDayView {
             plate(ctx, left, y, right, y + STREAK_H, OUTLINE, HEADER);
             ctx.fill(left + 1, y + 4, left + 3, y + STREAK_H - 4, COMPLETE);
             String streakTitle = Text.translatable(UI + "potd_streak_line", potd.streak(), potd.bestStreak()).getString();
-            int effectiveStreak = potd.caughtToday() ? potd.streak() : potd.streak() + 1;
-            int nextBonus = (int) Math.min(potd.maxStreakBonus(), (long) Math.max(0, effectiveStreak - 1) * potd.streakBonusPerDay());
+            int nextStreak = potd.streak() + 1;
+            int nextBonus = (int) Math.min(potd.maxStreakBonus(), (long) Math.max(0, nextStreak - 1) * potd.streakBonusPerDay());
             String bonusLine = Text.translatable(UI + "potd_streak_bonus_line",
                 moneyFormat.format(potd.streakBonusPerDay()),
                 moneyFormat.format(potd.maxStreakBonus()),

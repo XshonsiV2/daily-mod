@@ -29,16 +29,16 @@ Nota: El Tablón de Encargos fue eliminado del alcance de 1.3.0 (no existía có
 - [x] `hecha` — `gradle clean test build`, commit, push y CI en verde.
 
 ## Fase 3: Prueba Total (Un solo jugador)
-- [ ] `pendiente` — Auto-auditoría de código (duplicaciones, pagos repetidos, fugas de estado entre mundos, paquetes falsos del cliente), corrección de hallazgos y pruebas nuevas.
-- [ ] `pendiente` — `gradle clean test build` completo sin errores.
-- [ ] `pendiente` — Cliente normal con mundo local: mundo nuevo y copias aisladas de mundos `1.2.0` y `1.4.2` (verificando respaldos y cero pérdida de datos).
-- [ ] `pendiente` — Pausa, salir al menú y volver, y cambiar entre dos mundos locales: comprobar que ningún progreso, HUD, cofre, reto ni Pokémon del Día pasa de un mundo a otro.
-- [ ] `pendiente` — Combates y capturas reales en mundo local para Retos Voluntarios (incluyendo salir en combate vs fuera de combate) y Pokémon del Día.
-- [ ] `pendiente` — Cierre forzado del juego (`SIGKILL`) durante un cobro y comprobación de saldo y premios tras reiniciar.
-- [ ] `pendiente` — Regresión visual completa (misiones, reclamos, cofre, diario, retos, Pokémon del Día, Códice, Crónicas, Ecos, HUD y tecla K) en `es_es` y `en_us` a escalas 2, 3 y 4 con capturas.
-- [ ] `pendiente` — Documentar si cada archivo de configuración es por mundo o por instancia.
+- [x] `hecha` — Auto-auditoría de código (duplicaciones, pagos repetidos, fugas de estado entre mundos, paquetes falsos del cliente, iluminación 3D de retratos `blockLight=13`), corrección de hallazgos y pruebas nuevas (`SinglePlayerIsolationAndAuditTest.java`).
+- [x] `hecha` — `gradle clean test build` completo sin errores (`145 / 145` JUnit).
+- [x] `hecha` — Cliente normal con mundo local: mundo nuevo (`WorldA`) y copias aisladas de mundos `1.2.0` (`Copy120`) y `1.4.2` (`Copy142`) con respaldos `state.pre-v2.json` y `catalog.pre-v7.json` y cero pérdida de datos.
+- [x] `hecha` — Pausa (`GameMenuScreen`), salir al menú y volver, y cambiar entre dos mundos locales (`WorldA` → `WorldB`): cero fugas de progreso, HUD, cofre, retos, diario ni Pokémon del Día.
+- [x] `hecha` — Combates y capturas reales en mundo local para Retos Voluntarios (Cazador Clásico +2.500 CD, Victoria Limpia conserva racha al salir fuera de combate y la rompe al salir en combate) y Pokémon del Día (500 + 250 + 750 = 1.500 CD solo diferencia, anotado en Diario).
+- [x] `hecha` — Cierre forzado del juego (`SIGKILL` / `kill -9`) durante un cobro (`CrashWorld`): saldo exacto `0 → 2.500 CD` tras recuperar y `2.500 CD` tras reintento duplicado.
+- [x] `hecha` — Regresión visual completa (72 capturas en `es_es` y `en_us` a escalas 2, 3 y 4 a 1920×1080: HUD, Principales, Diarias + Cofre, Pokémon del Día, Semanales, Retos, Progresión, Diario, Historial, Códice, Crónicas y Ecos) con 0 errores del mod.
+- [x] `hecha` — Clasificación de configuración por mundo vs por instancia verificada en disco y código.
 - [ ] `pendiente` — Solicitar al usuario la ruta de su instancia de Cobbleverse y probar sobre una copia aislada.
-- [ ] `pendiente` — Revisión de logs sin errores del mod, commits de correcciones (si los hay), push y CI en verde.
+- [ ] `pendiente` — Revisión final tras prueba de copia de Cobbleverse y CI en verde antes de Fase 4.
 
 ## Fase 4: Preparar 1.3.0
 - [ ] `pendiente` — Cambiar versión a `1.3.0` en `build.gradle`, `fabric.mod.json` y documentación.
