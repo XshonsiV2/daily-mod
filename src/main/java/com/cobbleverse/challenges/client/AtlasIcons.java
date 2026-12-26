@@ -716,27 +716,32 @@ final class AtlasIcons {
      * (cached per species, zero per-frame lookups) for any naturally spawning non-codex species.
      */
     boolean drawSpeciesPortrait(DrawContext ctx, String speciesId, boolean shiny, int x, int y, int size, float delta) {
+        return drawSpeciesPortrait(ctx, speciesId, "", shiny, x, y, size, delta);
+    }
+
+    /**
+     * Draws a species portrait with optional regional/alternate form: bundled 2D sprite first (when default form),
+     * falling back to Cobblemon's live 3D model (cached per species+form+shiny) so postcards and POTD render
+     * even after a Pokémon leaves the player's party.
+     */
+    boolean drawSpeciesPortrait(DrawContext ctx, String speciesId, String form, boolean shiny, int x, int y, int size, float delta) {
         if (speciesId == null || speciesId.isBlank() || size < 16) return false;
-        if (drawSpeciesSprite(ctx, speciesId, shiny, x, y, size)) return true;
-        String key = speciesId.toLowerCase(Locale.ROOT) + (shiny ? "|shiny" : "");
+        String cleanForm = form == null ? "" : form.trim().toLowerCase(Locale.ROOT);
+        if (cleanForm.isEmpty() && drawSpeciesSprite(ctx, speciesId, shiny, x, y, size)) return true;
+        String key = speciesId.toLowerCase(Locale.ROOT) + "|" + cleanForm + (shiny ? "|shiny" : "");
         RenderablePokemon model;
         if (speciesModelCache.containsKey(key)) {
             model = speciesModelCache.get(key);
         } else {
-            model = null;
-            try {
-                Identifier id = Identifier.tryParse(speciesId.contains(":") ? speciesId : "cobblemon:" + speciesId);
-                Species sp = id == null ? null : PokemonSpecies.getByIdentifier(id);
-                if (sp == null) sp = PokemonSpecies.getByName(stripNamespace(speciesId).toLowerCase(Locale.ROOT));
-                if (sp != null && sp.getImplemented()) {
-                    model = new RenderablePokemon(sp, shiny ? Set.of("shiny") : Set.of(), ItemStack.EMPTY);
-                }
-            } catch (RuntimeException | LinkageError ignored) {
-                model = null;
+            model = resolvePokemon(speciesId, cleanForm, shiny);
+            if (model == null && !cleanForm.isEmpty()) {
+                model = resolvePokemon(speciesId, "", shiny);
             }
             speciesModelCache.put(key, model);
         }
-        if (model == null) return false;
+        if (model == null) {
+            return drawSpeciesSprite(ctx, speciesId, shiny, x, y, size);
+        }
         try {
             Identifier spId = model.getSpecies().getResourceIdentifier();
             FloatingState state = poseStates.computeIfAbsent("potd:" + key, k -> new FloatingState());

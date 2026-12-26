@@ -183,12 +183,81 @@ final class QuestHud {
             drawPinnedMission(context, client, sw, sh, width);
             return;
         }
-        // Fallback 1: Pinned 1.4.1 Regional Chronicle (shows stage, progress, next action)
+        // Fallback 1: Pinned 1.3.0 Master Circuit line (or active finale)
+        if (drawCircuitTracker(context, client, sw, sh, width)) {
+            return;
+        }
+        // Fallback 2: Pinned 1.4.1 Regional Chronicle (shows stage, progress, next action)
         if (drawChronicleTracker(context, client, sw, sh, width)) {
             return;
         }
-        // Fallback 2: track active 1.4.0 Expedition or pinned Echo/Mystery seamlessly
+        // Fallback 3: track active 1.4.0 Expedition or pinned Echo/Mystery seamlessly
         drawEchoesTracker(context, client, sw, sh, width);
+    }
+
+    private static boolean drawCircuitTracker(DrawContext context, MinecraftClient client, int sw, int sh, int width) {
+        var circuit = ClientChallengeState.snapshot().circuit();
+        if (circuit == null || !circuit.enabled() || circuit.tiles() == null || circuit.tiles().size() < 9) {
+            return false;
+        }
+        int lineIdx = circuit.pinnedLine();
+        if (lineIdx < 0 || lineIdx >= com.cobbleverse.challenges.MasterCircuit.LINES.length) {
+            return false;
+        }
+        int[] cells = com.cobbleverse.challenges.MasterCircuit.LINES[lineIdx];
+        var font = client.textRenderer;
+        int doneInLine = 0;
+        for (int cell : cells) {
+            if (circuit.tiles().get(cell).completed()) doneInLine++;
+        }
+        boolean lineComplete = doneInLine >= 3;
+        boolean hasActiveFinale = !circuit.weekWon() && circuit.activeFinale() != null && !circuit.activeFinale().isEmpty();
+
+        String title = MasterCircuitView.lineName(lineIdx);
+        String counter = circuit.weekWon() ? "★ 3/3" : (doneInLine + "/3");
+        int accent = circuit.allNineComplete() ? MILESTONE_GOLD_BACKGROUND : (lineComplete ? COMPLETE : AQUA);
+        Identifier iconTex = circuit.allNineComplete() ? MasterCircuitView.TEX_TILE_GOLD
+            : lineComplete ? MasterCircuitView.TEX_TILE_DONE : MasterCircuitView.TEX_TILE_PINNED;
+
+        int rowCount = 3 + (hasActiveFinale ? 1 : 0);
+        int height = 26 + 10 * rowCount;
+        int ox = originX(sw, width);
+        int oy = originY(sh, height);
+        int right = ox + width - 6;
+
+        context.fill(ox, oy, ox + width, oy + height, SHADOW);
+        context.fill(ox, oy, ox + 2, oy + height, accent);
+        if (MasterCircuitView.hasTexture(iconTex)) {
+            context.drawTexture(iconTex, ox + 5, oy + 3, 14, 14, 0f, 0f, 16, 16, 16, 16);
+        } else {
+            context.drawTexture(lineComplete ? FINISHED : PIN, ox + 5, oy + 2, 0, 0, 16, 16, 16, 16);
+        }
+        String trimTitle = font.trimToWidth(title, Math.max(12, width - 34 - font.getWidth(counter)));
+        context.drawText(font, trimTitle, ox + 22, oy + 6, WHITE, false);
+        context.drawText(font, counter, right - font.getWidth(counter), oy + 6, accent, false);
+
+        int top = oy + 19;
+        for (int cell : cells) {
+            var tile = circuit.tiles().get(cell);
+            String mark = tile.completed() ? "✓ " : "○ ";
+            String cnt = tile.progress() + "/" + tile.target();
+            int cntW = font.getWidth(cnt);
+            String lbl = font.trimToWidth(mark + MasterCircuitView.tileShortLabel(tile), Math.max(20, width - 18 - cntW));
+            context.drawText(font, lbl, ox + 7, top, tile.completed() ? COMPLETE_BACKGROUND : DISPLAY_MUTED, false);
+            context.drawText(font, cnt, right - cntW, top, tile.completed() ? COMPLETE_BACKGROUND : AQUA, false);
+            top += 10;
+        }
+        if (hasActiveFinale) {
+            String fName = translate("circuit_finale_" + circuit.activeFinale() + "_title");
+            String fLine = font.trimToWidth("★ " + fName, width - 14);
+            context.drawText(font, fLine, ox + 7, top, MILESTONE_GOLD_BACKGROUND, false);
+            top += 10;
+        }
+
+        context.fill(ox + 7, top + 1, right, top + 3, DISPLAY);
+        int fill = (right - (ox + 7)) * doneInLine / 3;
+        if (fill > 0) context.fill(ox + 7, top + 1, ox + 7 + fill, top + 3, accent);
+        return true;
     }
 
     private static boolean drawChronicleTracker(DrawContext context, MinecraftClient client, int sw, int sh, int width) {
