@@ -72,6 +72,8 @@ public final class ChallengeManager {
     private TrainerProgress.Config progressionConfig = new TrainerProgress.Config();
     private DailyChest.Config dailyChestConfig = DailyChest.Config.defaults();
     private VoluntaryChallenges.Config voluntaryConfig = VoluntaryChallenges.Config.defaults();
+    private PokemonOfTheDay.Config dailyPokemonConfig = PokemonOfTheDay.Config.defaults();
+    private PokemonOfTheDay.DailySelection dailyPokemonSelection;
     private final java.security.SecureRandom dailyChestRandom = new java.security.SecureRandom();
     private boolean stateWritable;
     private List<Challenge> campaign = List.of();
@@ -129,13 +131,19 @@ public final class ChallengeManager {
         this.progressionConfig = new TrainerProgress.Config();
         this.dailyChestConfig = DailyChest.Config.defaults();
         this.voluntaryConfig = VoluntaryChallenges.Config.defaults();
+        this.dailyPokemonConfig = PokemonOfTheDay.Config.defaults();
+        this.dailyPokemonSelection = null;
         this.loadState();
         this.reloadProgression();
         this.reloadDailyChestConfig();
         this.reloadVoluntaryConfig();
+        this.reloadDailyPokemonConfig();
         this.reloadCatalog(false);
         this.atlas.reload(server);
         if (this.refreshActiveCycles()) {
+            this.dirty = true;
+        }
+        if (this.ensureDailyPokemonSelection()) {
             this.dirty = true;
         }
         boolean changed = false;
@@ -252,6 +260,8 @@ public final class ChallengeManager {
         boolean configLoaded = this.reloadProgression();
         this.reloadDailyChestConfig();
         this.reloadVoluntaryConfig();
+        this.reloadDailyPokemonConfig();
+        if (this.ensureDailyPokemonSelection()) this.dirty = true;
         boolean atlasLoaded = this.server == null || this.atlas.reload(this.server);
         return this.reloadCatalog(true) && configLoaded && atlasLoaded;
     }
@@ -437,6 +447,31 @@ public final class ChallengeManager {
         this.voluntaryConfig = VoluntaryChallenges.Config.loadOrDefault(path, GSON);
     }
 
+    private void reloadDailyPokemonConfig() {
+        if (this.server == null) return;
+        Path path = this.server.getSavePath(WorldSavePath.ROOT)
+            .resolve("config/cobbleverse_challenges/pokemon_del_dia.json");
+        this.dailyPokemonConfig = PokemonOfTheDay.Config.loadOrDefault(path, GSON);
+    }
+
+    private boolean ensureDailyPokemonSelection() {
+        if (this.server == null || this.dailyCycle == null || this.dailyCycle.isBlank()) return false;
+        if (this.dailyPokemonSelection != null && this.dailyPokemonSelection.isValidFor(this.dailyCycle)) {
+            return false;
+        }
+        String previousSpecies = this.dailyPokemonSelection == null ? null : this.dailyPokemonSelection.species;
+        List<PokemonOfTheDay.SpawnCandidate> candidates = CobblemonSpawnInspector.collectCandidates(this.server);
+        if (candidates.isEmpty()) return false;
+        String worldSalt = this.server.getSaveProperties() == null ? "world" : this.server.getSaveProperties().getLevelName();
+        PokemonOfTheDay.DailySelection picked = PokemonOfTheDay.selectForCycle(
+            this.dailyCycle, candidates, previousSpecies, worldSalt);
+        if (picked == null) return false;
+        this.dailyPokemonSelection = picked;
+        CobbleverseChallenges.LOGGER.info("Pokémon del Día para {}: {} (biomas={}, horario={})",
+            this.dailyCycle, picked.species, picked.biomeHints, picked.timeHint);
+        return true;
+    }
+
     private static JsonObject readCatalog(Path config) throws IOException {
         if (Files.size(config) > MAX_CATALOG_BYTES) {
             throw new IOException("Catalog exceeds the 8 MiB safety limit");
@@ -609,6 +644,7 @@ public final class ChallengeManager {
             this.activeDaily.clear();
             this.dailyDifficultyRotation = this.difficultyRotation;
             this.activeDaily.addAll(this.selectForCycle(ChallengePeriod.DAILY, nextDaily));
+            this.ensureDailyPokemonSelection();
             CobbleverseChallenges.LOGGER.info("Nuevo ciclo diario {} con {} misiones.", (Object)this.dailyCycle, (Object)this.activeDaily.size());
             changed = true;
         }
@@ -766,6 +802,10 @@ public final class ChallengeManager {
             state.voluntary = new VoluntaryChallenges.State();
         }
         state.voluntary.normalize(this.weeklyCycle);
+        if (state.dailyPokemon == null) {
+            state.dailyPokemon = new PokemonOfTheDay.State();
+        }
+        state.dailyPokemon.normalize(this.dailyCycle);
         if (!state.normalized) {
             changed |= state.campaign.recount(campaign, state.trainer, progressionConfig, dailyCycle);
             state.dailyProgress.entrySet().removeIf(entry -> entry.getKey() == null || entry.getValue() == null || entry.getValue() < 0);
@@ -790,6 +830,9 @@ public final class ChallengeManager {
             state.dailyClaimed.clear();
             state.dailyVisited.clear();
             state.dailyCredited.clear();
+            if (state.dailyPokemon != null) {
+                state.dailyPokemon.normalize(this.dailyCycle);
+            }
             changed = true;
         }
         if (!this.weeklyCycle.equals(state.weeklyCycle)) {
@@ -1302,6 +1345,69 @@ public final class ChallengeManager {
                 player.sendMessage(Text.translatable("message.cobbleverse_challenges.voluntary_streak_broken"), false);
             }
             this.dirty |= stateChanged || changed;
+        });
+    }
+
+    void recordDailyPokemonCapture(ServerPlayerEntity player, String species, int ivSum, String pokemonUuid) {
+        runOnServerThread(player, () -> {
+            boolean stateChanged = this.reconcile(player);
+            if (this.ensureDailyPokemonSelection()) stateChanged = true;
+            PlayerState state = this.players.get(player.getUuid());
+            if (state == null || this.dailyPokemonSelection == null || !this.dailyPokemonConfig.isEnabled()) {
+                this.dirty |= stateChanged;
+                return;
+            }
+
+            // Snapshot prior dailyPokemon state for safe rollback if saving before payout fails.
+            boolean prevCaught = state.dailyPokemon.caughtToday;
+            int prevBestIv = state.dailyPokemon.bestIvSum;
+            String prevBestMedal = state.dailyPokemon.bestMedal;
+            int prevPaidMedal = state.dailyPokemon.paidMedalBonus;
+            int prevStreak = state.dailyPokemon.streak;
+            int prevBestStreak = state.dailyPokemon.bestStreak;
+            String prevLastCycle = state.dailyPokemon.lastCatchCycle;
+            var prevSeen = new HashSet<>(state.dailyPokemon.seenPokemonUuids);
+
+            var outcome = PokemonOfTheDay.onCapture(
+                state.dailyPokemon, this.dailyPokemonSelection, this.dailyPokemonConfig,
+                this.dailyCycle, species, ivSum, pokemonUuid, state.pendingMissionRewards);
+            if (!outcome.matched()) {
+                this.dirty |= stateChanged;
+                return;
+            }
+
+            state.journal.recordDailyPokemon(
+                this.dailyCycle, this.dailyPokemonSelection.species, outcome.ivSum(),
+                state.dailyPokemon.bestMedal, outcome.currentStreak(), Instant.now());
+
+            this.dirty = true;
+            if (!outcome.payouts().isEmpty()) {
+                if (!this.saveProgress()) {
+                    state.dailyPokemon.caughtToday = prevCaught;
+                    state.dailyPokemon.bestIvSum = prevBestIv;
+                    state.dailyPokemon.bestMedal = prevBestMedal;
+                    state.dailyPokemon.paidMedalBonus = prevPaidMedal;
+                    state.dailyPokemon.streak = prevStreak;
+                    state.dailyPokemon.bestStreak = prevBestStreak;
+                    state.dailyPokemon.lastCatchCycle = prevLastCycle;
+                    state.dailyPokemon.seenPokemonUuids = prevSeen;
+                    for (var chunk : outcome.payouts()) {
+                        state.pendingMissionRewards.remove(chunk.key());
+                    }
+                    player.sendMessage(Text.translatable("message.cobbleverse_challenges.save_failed"), false);
+                    return;
+                }
+                this.deliverMissionRewards(player);
+                if (outcome.firstCatchToday()) {
+                    player.sendMessage(Text.translatable("message.cobbleverse_challenges.potd_caught",
+                        outcome.totalPaid(), outcome.ivSum(), outcome.currentStreak()), true);
+                } else if (outcome.medalUpgraded()) {
+                    player.sendMessage(Text.translatable("message.cobbleverse_challenges.potd_medal_upgrade",
+                        Text.translatable("screen.cobbleverse_challenges.potd_medal_" + outcome.medal()),
+                        outcome.medalDiffPaid(), outcome.ivSum()), true);
+                }
+            }
+            this.pendingSync.add(player.getUuid());
         });
     }
 
@@ -2183,6 +2289,8 @@ public final class ChallengeManager {
             state.dailyChest, this.dailyCycle, this.activeDaily, state.dailyClaimed, state.pendingMissionRewards, this.dailyChestConfig)));
         root.add("voluntary", GSON.toJsonTree(VoluntaryChallenges.view(
             state.voluntary, this.voluntaryConfig, this.weeklyCycle, state.pendingMissionRewards)));
+        root.add("dailyPokemon", GSON.toJsonTree(PokemonOfTheDay.view(
+            state.dailyPokemon, this.dailyPokemonSelection, this.dailyPokemonConfig, this.dailyCycle, state.pendingMissionRewards)));
         return root.toString();
     }
 
@@ -2277,6 +2385,7 @@ public final class ChallengeManager {
             this.savedWeeklyIds = saved.activeWeeklyIds;
             this.dailyDifficultyRotation = saved.dailyDifficultyRotation;
             this.weeklyDifficultyRotation = saved.weeklyDifficultyRotation;
+            this.dailyPokemonSelection = saved.dailyPokemon;
             if (saved.activeDailyDefinitions != null && !saved.activeDailyDefinitions.isEmpty()) {
                 this.validateCatalog(saved.activeDailyDefinitions, false);
                 this.savedDailyDefinitions = saved.activeDailyDefinitions;
@@ -2445,6 +2554,7 @@ public final class ChallengeManager {
         state.weeklyDifficultyRotation = this.weeklyDifficultyRotation;
         state.activeDailyDefinitions = daily;
         state.activeWeeklyDefinitions = weekly;
+        state.dailyPokemon = this.dailyPokemonSelection;
         state.updatedAt = Instant.now().toString();
         state.players = new HashMap<>();
         for (Map.Entry<UUID, PlayerState> entry : this.players.entrySet()) {
@@ -2521,6 +2631,7 @@ public final class ChallengeManager {
         TrainerJournal journal;
         DailyChest.State dailyChest;
         VoluntaryChallenges.State voluntary;
+        PokemonOfTheDay.State dailyPokemon;
         Campaign.Progress campaign = new Campaign.Progress();
         AtlasManager.AtlasState atlas = new AtlasManager.AtlasState();
         Set<UUID> faintedInBattle = new HashSet<>();
@@ -2574,6 +2685,7 @@ public final class ChallengeManager {
         boolean weeklyDifficultyRotation;
         List<Challenge> activeDailyDefinitions;
         List<Challenge> activeWeeklyDefinitions;
+        PokemonOfTheDay.DailySelection dailyPokemon;
         String updatedAt;
         Map<String, PlayerState> players;
 

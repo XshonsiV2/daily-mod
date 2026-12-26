@@ -20,13 +20,13 @@ Nota: El Tablón de Encargos fue eliminado del alcance de 1.3.0 (no existía có
 - [x] `hecha` — `gradle clean test build`, commit, push y CI en verde.
 
 ## Fase 2: Pokémon del Día
-- [ ] `pendiente` — Inspeccionar datos reales de aparición de Cobblemon 1.8.4 para seleccionar una especie natural por ciclo diario (sin legendarios ni míticos) y generar pistas reales de bioma y horario.
-- [ ] `pendiente` — Crear configuración `pokemon_del_dia.json` (activado, premios base/medallas/racha configurables; archivo inválido avisa en log, usa defaults y no sobrescribe).
-- [ ] `pendiente` — Implementar motor `PokemonOfTheDay.java`: 500 CD por captura, medallas por suma de IV (plata 110+: +250 CD, oro 135+: +1.000 CD; si luego capturas uno mejor, paga solo la diferencia), racha diaria (+100 CD por día consecutivo, máx. +500 CD), solo capturas (nunca intercambios ni crías), sin pagos duplicados (`MilestonePayout`).
-- [ ] `pendiente` — Registrar capturas del Pokémon del Día en el Diario del Entrenador (`TrainerJournal.java` y `TrainerJournalView.java`).
-- [ ] `pendiente` — Integrar tarjeta/panel del Pokémon del Día en la interfaz existente (con pista de bioma/horario, medalla actual, racha y progreso) y textos en `en_us.json` y `es_es.json`.
-- [ ] `pendiente` — Pruebas JUnit de selección determinista sin legendarios/míticos, pistas reales de bioma/horario, subida de medalla pagando solo la diferencia, racha diaria con tope +500, bloqueo de intercambios/crías, cero pagos duplicados, `pokemon_del_dia.json` inválido y compatibilidad con guardados antiguos.
-- [ ] `pendiente` — `gradle clean test build`, commit, push y CI en verde.
+- [x] `hecha` — Inspeccionar datos reales de aparición de Cobblemon 1.8.4 para seleccionar una especie natural por ciclo diario (sin legendarios ni míticos) y generar pistas reales de bioma y horario.
+- [x] `hecha` — Crear configuración `pokemon_del_dia.json` (activado, premios base/medallas/racha configurables; archivo inválido avisa en log, usa defaults y no sobrescribe).
+- [x] `hecha` — Implementar motor `PokemonOfTheDay.java`: 500 CD por captura, medallas por suma de IV (plata 110+: +250 CD, oro 135+: +1.000 CD; si luego capturas uno mejor, paga solo la diferencia), racha diaria (+100 CD por día consecutivo, máx. +500 CD), solo capturas (nunca intercambios ni crías), sin pagos duplicados (`MilestonePayout`).
+- [x] `hecha` — Registrar capturas del Pokémon del Día en el Diario del Entrenador (`TrainerJournal.java` y `TrainerJournalView.java`).
+- [x] `hecha` — Integrar tarjeta/panel del Pokémon del Día en la interfaz existente (con pista de bioma/horario, medalla actual, racha y progreso) y textos en `en_us.json` y `es_es.json`.
+- [x] `hecha` — Pruebas JUnit de selección determinista sin legendarios/míticos, pistas reales de bioma/horario, subida de medalla pagando solo la diferencia, racha diaria con tope +500, bloqueo de intercambios/crías, cero pagos duplicados, `pokemon_del_dia.json` inválido y compatibilidad con guardados antiguos.
+- [x] `hecha` — `gradle clean test build`, commit, push y CI en verde.
 
 ## Fase 3: Prueba Total (Un solo jugador)
 - [ ] `pendiente` — Auto-auditoría de código (duplicaciones, pagos repetidos, fugas de estado entre mundos, paquetes falsos del cliente), corrección de hallazgos y pruebas nuevas.

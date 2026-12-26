@@ -208,6 +208,8 @@ public final class CobblemonBridge {
         manager.recordJournalCapture(player, species(pokemon), pokemon.getLevel(), pokemon.getShiny(),
             pokemon.isLegendary(), pokemon.getUuid().toString());
         manager.recordVoluntaryCapture(player, species(pokemon), pokemon.getLevel(), ball, pokemon.getUuid().toString());
+        int ivSum = pokemon.getIvs() == null ? 0 : pokemon.getIvs().total();
+        manager.recordDailyPokemonCapture(player, species(pokemon), ivSum, pokemon.getUuid().toString());
     }
 
     private static void onScanned(PokemonScannedEvent event) {
