@@ -4,8 +4,10 @@ import com.google.gson.Gson;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
+import java.nio.ByteBuffer;
 import java.nio.channels.Channels;
 import java.nio.channels.FileChannel;
+import java.nio.channels.WritableByteChannel;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
@@ -76,7 +78,7 @@ final class AtomicStateFile {
                 StandardOpenOption.TRUNCATE_EXISTING,
                 StandardOpenOption.WRITE
             )) {
-                channel.write(java.nio.ByteBuffer.wrap(raw));
+                writeFully(channel, ByteBuffer.wrap(raw));
                 channel.force(true);
             }
             try {
@@ -86,6 +88,18 @@ final class AtomicStateFile {
             }
         } finally {
             Files.deleteIfExists(temporary);
+        }
+    }
+
+    static void writeFully(WritableByteChannel channel, ByteBuffer buffer) throws IOException {
+        while (buffer.hasRemaining()) {
+            int written = channel.write(buffer);
+            if (written < 0) {
+                throw new IOException("Channel closed before writing all bytes");
+            }
+            if (written == 0) {
+                throw new IOException("Zero-byte write while draining backup buffer");
+            }
         }
     }
 }
