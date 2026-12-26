@@ -72,10 +72,14 @@ public final class ChallengeScreen extends Screen {
     private int summaryWidth;
     private String storyLabel, specialsLabel, backLabel;
     private String trainerProgressionLabel, trainerJournalLabel;
+    private String weeklyMissionsLabel, weeklyChallengesLabel;
     private final boolean[] tabReady = new boolean[TABS.length];
     private boolean specials;
     private boolean trainerJournal;
     private int trainerJournalScroll;
+    private boolean weeklyChallenges;
+    private int weeklyChallengesScroll;
+    private final VoluntaryChallengesView voluntaryView = new VoluntaryChallengesView();
     private boolean inLegends;
     private boolean spanishLocale;
     private final LegendsCodexView legendsView = new LegendsCodexView();
@@ -206,6 +210,8 @@ public final class ChallengeScreen extends Screen {
         specialsLabel = translate("specials");
         trainerProgressionLabel = translate("trainer_progression_tab");
         trainerJournalLabel = translate("trainer_journal_tab");
+        weeklyMissionsLabel = translate("weekly_missions_tab");
+        weeklyChallengesLabel = translate("weekly_challenges_tab");
         backLabel = "‹ " + translate("back");
         rowsByTab.clear();
         refreshRows();
@@ -215,7 +221,8 @@ public final class ChallengeScreen extends Screen {
         tabReady[Tab.MAIN.ordinal()] = snapshot.main().stream().anyMatch(Mission::ready) || snapshot.atlas().hasAnyReady();
         tabReady[Tab.DAILY.ordinal()] = snapshot.daily().stream().anyMatch(Mission::ready)
             || (snapshot.dailyChest() != null && (snapshot.dailyChest().available() || snapshot.dailyChest().pending()));
-        tabReady[Tab.WEEKLY.ordinal()] = snapshot.weekly().stream().anyMatch(Mission::ready);
+        tabReady[Tab.WEEKLY.ordinal()] = snapshot.weekly().stream().anyMatch(Mission::ready)
+            || (snapshot.voluntary() != null && snapshot.voluntary().hasClaimable());
         tabReady[Tab.TRAINER.ordinal()] = snapshot.trainer() != null && snapshot.trainer().milestones().stream()
             .anyMatch(m -> m.unlocked() && !m.claimed());
         if (tab == Tab.MAIN) {
@@ -468,6 +475,7 @@ public final class ChallengeScreen extends Screen {
         drawTabs(context, mouseX, mouseY);
         if (detail != null) drawDetail(context, mouseX, mouseY, delta);
         else if (tab == Tab.TRAINER) drawTrainer(context, mouseX, mouseY);
+        else if (tab == Tab.WEEKLY) drawWeekly(context, mouseX, mouseY);
         else if (tab == Tab.MAIN && chapterId == null) drawIndex(context, mouseX, mouseY);
         else {
             if (inChapter()) drawChapterBar(context, mouseX, mouseY);
@@ -618,7 +626,7 @@ public final class ChallengeScreen extends Screen {
 
     private Rect viewport() {
         Rect r = layout.list;
-        boolean hasTopBar = detail != null || tab == Tab.MAIN || tab == Tab.TRAINER || tab == Tab.DAILY;
+        boolean hasTopBar = detail != null || tab == Tab.MAIN || tab == Tab.TRAINER || tab == Tab.DAILY || tab == Tab.WEEKLY;
         return new Rect(r.left, r.top + (hasTopBar ? NAV_HEIGHT : 0),
             r.right, r.bottom - (detail != null ? FOOTER_HEIGHT : 0));
     }
@@ -959,6 +967,42 @@ public final class ChallengeScreen extends Screen {
         control(c,claimButton(),translate(status),m.ready(),m.ready(),x,y);
     }
 
+    private Rect weeklySubtabButton(boolean challenges) {
+        Rect r = layout.list;
+        int w = (r.width() - 3) / 2;
+        int left = challenges ? r.left + w + 3 : r.left;
+        int right = challenges ? r.right : r.left + w;
+        return new Rect(left, r.top, right, r.top + 19);
+    }
+
+    private void selectWeeklySubtab(boolean challenges) {
+        if (weeklyChallenges == challenges) return;
+        weeklyChallenges = challenges;
+        focus = -1;
+        thumbDragOffset = -1;
+        setScroll(scroll());
+        playClick();
+    }
+
+    private void drawWeekly(DrawContext context, int mouseX, int mouseY) {
+        Rect missionsBtn = weeklySubtabButton(false);
+        Rect challengesBtn = weeklySubtabButton(true);
+        control(context, missionsBtn, weeklyMissionsLabel, true, !weeklyChallenges, mouseX, mouseY);
+        control(context, challengesBtn, weeklyChallengesLabel, true, weeklyChallenges, mouseX, mouseY);
+        if (weeklyChallenges && snapshot.weekly().stream().anyMatch(Mission::ready)) {
+            context.fill(missionsBtn.right - 5, missionsBtn.top + 2, missionsBtn.right - 2, missionsBtn.top + 5, MILESTONE_GOLD_BACKGROUND);
+        }
+        if (!weeklyChallenges && snapshot.voluntary() != null && snapshot.voluntary().hasClaimable()) {
+            context.fill(challengesBtn.right - 5, challengesBtn.top + 2, challengesBtn.right - 2, challengesBtn.top + 5, MILESTONE_GOLD_BACKGROUND);
+        }
+        if (weeklyChallenges) {
+            voluntaryView.render(context, textRenderer, textures, moneyFormat, snapshot.voluntary(), viewport(), scroll(), mouseX, mouseY);
+            drawScrollbar(context);
+        } else {
+            drawCards(context, mouseX, mouseY);
+        }
+    }
+
     private Rect trainerSubtabButton(boolean journal) {
         Rect r = layout.list;
         int w = (r.width() - 3) / 2;
@@ -1266,6 +1310,23 @@ public final class ChallengeScreen extends Screen {
             }
             return true;
         }
+        if (tab == Tab.WEEKLY) {
+            if (weeklySubtabButton(false).contains(mouseX, mouseY)) {
+                selectWeeklySubtab(false);
+                return true;
+            }
+            if (weeklySubtabButton(true).contains(mouseX, mouseY)) {
+                selectWeeklySubtab(true);
+                return true;
+            }
+            if (weeklyChallenges) {
+                if (voluntaryView.mouseClicked(mouseX, mouseY, textRenderer, snapshot.voluntary(), viewport(), scroll())) {
+                    playClick();
+                    return true;
+                }
+                return true;
+            }
+        }
         if (tab == Tab.TRAINER) {
             if (trainerSubtabButton(false).contains(mouseX, mouseY)) {
                 selectTrainerSubtab(false);
@@ -1385,6 +1446,10 @@ public final class ChallengeScreen extends Screen {
             selectSection(!specials);
             return true;
         }
+        if (detail == null && tab == Tab.WEEKLY && keyCode == GLFW.GLFW_KEY_SPACE) {
+            selectWeeklySubtab(!weeklyChallenges);
+            return true;
+        }
         if (detail == null && tab == Tab.TRAINER && keyCode == GLFW.GLFW_KEY_SPACE) {
             selectTrainerSubtab(!trainerJournal);
             return true;
@@ -1443,6 +1508,7 @@ public final class ChallengeScreen extends Screen {
 
     private int scroll() {
         if (detail != null) return detailScroll;
+        if (tab == Tab.WEEKLY && weeklyChallenges) return weeklyChallengesScroll;
         if (tab == Tab.TRAINER && trainerJournal) return trainerJournalScroll;
         return scrollPositions[tab.ordinal()];
     }
@@ -1450,6 +1516,7 @@ public final class ChallengeScreen extends Screen {
     private void setScroll(int scroll) {
         int offset = Math.min(maxScroll(), Math.max(0, scroll));
         if (detail != null) detailScroll = offset;
+        else if (tab == Tab.WEEKLY && weeklyChallenges) weeklyChallengesScroll = offset;
         else if (tab == Tab.TRAINER && trainerJournal) trainerJournalScroll = offset;
         else scrollPositions[tab.ordinal()] = offset;
     }
@@ -1459,6 +1526,9 @@ public final class ChallengeScreen extends Screen {
         if (tab == Tab.MAIN && chapterId == null) {
             int count = (chapters.size() + columns() - 1) / columns();
             return Math.max(0, count * chapterRowHeight() - 3 - viewport().height());
+        }
+        if (tab == Tab.WEEKLY && weeklyChallenges) {
+            return Math.max(0, voluntaryView.contentHeight(textRenderer, viewport().width(), snapshot.voluntary()) - viewport().height());
         }
         if (tab == Tab.TRAINER) {
             if (trainerJournal) {
