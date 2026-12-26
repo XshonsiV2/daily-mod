@@ -11,6 +11,7 @@ import com.cobbleverse.challenges.echoes140.EchoesCatalog.ExpeditionDef;
 import com.cobbleverse.challenges.echoes140.EchoesCatalog.MysteryDef;
 import com.cobbleverse.challenges.echoes140.EchoesCatalog.Stage;
 import com.cobbleverse.challenges.echoes140.EchoesManager;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Locale;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
@@ -37,11 +38,32 @@ final class QuestHud {
     private static Tracker tracker;
     private static boolean hudVisible = true;
     private static Corner corner = Corner.TOP_RIGHT;
+    private static Path configPath;
 
     private QuestHud() {}
 
     static void register() {
+        loadConfig(QuestHudConfig.defaultPath());
         HudRenderCallback.EVENT.register((context, tickCounter) -> draw(context, MinecraftClient.getInstance()));
+    }
+
+    static void loadConfig(Path path) {
+        configPath = path;
+        QuestHudConfig.Settings settings = QuestHudConfig.load(path);
+        hudVisible = settings.hudVisible();
+        corner = settings.hudPosition();
+    }
+
+    static void setHudPlacement(boolean visible, Corner position) {
+        hudVisible = visible;
+        corner = position == null ? Corner.TOP_RIGHT : position;
+        saveConfig();
+    }
+
+    private static void saveConfig() {
+        if (configPath != null) {
+            QuestHudConfig.save(configPath, new QuestHudConfig.Settings(hudVisible, corner));
+        }
     }
 
     static void clear() {
@@ -58,6 +80,7 @@ final class QuestHud {
         if (!hudVisible) {
             hudVisible = true;
             corner = Corner.TOP_RIGHT;
+            saveConfig();
             return;
         }
         Corner[] vals = Corner.values();
@@ -67,6 +90,7 @@ final class QuestHud {
         } else {
             corner = vals[next];
         }
+        saveConfig();
     }
 
     static String hudShortLabel() {
