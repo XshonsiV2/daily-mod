@@ -60,4 +60,32 @@ final class AtomicStateFile {
             Files.deleteIfExists(temporary);
         }
     }
+
+    static void copyAtomic(Path source, Path destination) throws IOException {
+        long size = Files.size(source);
+        if (size > MAX_STATE_BYTES) {
+            throw new IOException("Backup source exceeds the 64 MiB safety limit");
+        }
+        Files.createDirectories(destination.getParent());
+        Path temporary = destination.resolveSibling(destination.getFileName() + ".new");
+        try {
+            byte[] raw = Files.readAllBytes(source);
+            try (FileChannel channel = FileChannel.open(
+                temporary,
+                StandardOpenOption.CREATE,
+                StandardOpenOption.TRUNCATE_EXISTING,
+                StandardOpenOption.WRITE
+            )) {
+                channel.write(java.nio.ByteBuffer.wrap(raw));
+                channel.force(true);
+            }
+            try {
+                Files.move(temporary, destination, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            } catch (AtomicMoveNotSupportedException exception) {
+                Files.move(temporary, destination, StandardCopyOption.REPLACE_EXISTING);
+            }
+        } finally {
+            Files.deleteIfExists(temporary);
+        }
+    }
 }

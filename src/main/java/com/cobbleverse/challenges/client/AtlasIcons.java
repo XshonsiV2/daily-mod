@@ -58,6 +58,8 @@ final class AtlasIcons {
     private final Map<String, Entry> byQuest = new HashMap<>();
     private final Map<String, Identifier> regionMaps = new HashMap<>();
     private final Map<String, FloatingState> poseStates = new HashMap<>();
+    private final Map<String, Identifier> speciesSpriteCache = new HashMap<>();
+    private final ResourceManager resources;
     private final boolean hasSealQuill;
     private final boolean hasLeagueHall;
     private static volatile int generation;
@@ -82,6 +84,7 @@ final class AtlasIcons {
     ) {}
 
     AtlasIcons(ResourceManager resources) {
+        this.resources = resources;
         this.hasSealQuill = resources.getResource(SEAL_QUILL).isPresent();
         this.hasLeagueHall = resources.getResource(LEAGUE_HALL).isPresent();
         for (String slug : REGION_SLUGS.values()) {
@@ -680,6 +683,31 @@ final class AtlasIcons {
         } catch (RuntimeException | LinkageError failed) {
             return false;
         }
+    }
+
+    boolean drawSpeciesSprite(DrawContext ctx, String speciesId, boolean shiny, int x, int y, int size) {
+        if (speciesId == null || speciesId.isBlank() || resources == null) return false;
+        String slug = stripNamespace(speciesId).toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9_]", "");
+        if (slug.isEmpty()) return false;
+        String key = shiny ? slug + "_shiny" : slug;
+        Identifier resolved;
+        if (speciesSpriteCache.containsKey(key)) {
+            resolved = speciesSpriteCache.get(key);
+        } else {
+            resolved = null;
+            if (shiny) {
+                Identifier shinyId = Identifier.of(CobbleverseChallenges.MOD_ID, "textures/gui/atlas135/species/" + slug + "_shiny.png");
+                if (resources.getResource(shinyId).isPresent()) resolved = shinyId;
+            }
+            if (resolved == null) {
+                Identifier normalId = Identifier.of(CobbleverseChallenges.MOD_ID, "textures/gui/atlas135/species/" + slug + ".png");
+                if (resources.getResource(normalId).isPresent()) resolved = normalId;
+            }
+            speciesSpriteCache.put(key, resolved);
+        }
+        if (resolved == null) return false;
+        drawPixelAligned(ctx, resolved, x, y, size, size, 0.0F);
+        return true;
     }
 
     static void drawShinyEmblem(DrawContext ctx, int x, int y) {

@@ -45,6 +45,7 @@ import net.minecraft.util.WorldSavePath;
 
 public final class ChallengeManager {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    static final int STATE_SCHEMA_VERSION = 2;
     private static final int LEGACY_DAILY_COUNT = 10;
     private static final int LEGACY_WEEKLY_COUNT = 5;
     private static final int DAILY_SLOTS = 3;
@@ -89,6 +90,7 @@ public final class ChallengeManager {
     private boolean tracksGenericCrafting;
     private Set<String> trackedBiomes = Set.of();
     private boolean dirty;
+    private boolean needsStateBackup;
     private long nextSaveAttemptNanos;
     private long nextCycleCheckMillis;
 
@@ -111,6 +113,7 @@ public final class ChallengeManager {
         this.savedWeeklyIds = null;
         this.updateTrackedObjectives();
         this.dirty = false;
+        this.needsStateBackup = false;
         this.nextSaveAttemptNanos = 0L;
         this.stateWritable = true;
         this.savedDailyDefinitions = List.of();
@@ -696,6 +699,11 @@ public final class ChallengeManager {
             state.trainer = new TrainerProgress();
             changed = true;
         }
+        if (state.journal == null) {
+            state.journal = new TrainerJournal();
+            changed = true;
+        }
+        changed |= state.journal.normalize(Instant.now());
         if (!state.normalized) {
             changed |= state.campaign.recount(campaign, state.trainer, progressionConfig, dailyCycle);
             state.dailyProgress.entrySet().removeIf(entry -> entry.getKey() == null || entry.getValue() == null || entry.getValue() < 0);
@@ -1104,6 +1112,26 @@ public final class ChallengeManager {
 
     void recordAtlasCatch(ServerPlayerEntity player, String species, boolean shiny, String form, Set<String> types) {
         runAtlasEvent(player, state -> this.atlas.onCatch(player, state.atlas, species, shiny, form, types));
+    }
+
+    void recordJournalCapture(ServerPlayerEntity player, String species, int level, boolean shiny,
+                              boolean legendary, String uniqueKey) {
+        if (player == null || species == null || species.isBlank()) return;
+        MinecraftServer currentServer = this.server;
+        if (currentServer == null) return;
+        if (!currentServer.isOnThread()) {
+            currentServer.execute(() -> {
+                if (this.server == currentServer && currentServer.getPlayerManager().getPlayer(player.getUuid()) == player) {
+                    this.recordJournalCapture(player, species, level, shiny, legendary, uniqueKey);
+                }
+            });
+            return;
+        }
+        boolean stateChanged = this.reconcile(player);
+        PlayerState state = this.players.get(player.getUuid());
+        boolean changed = state.journal.recordCapture(uniqueKey, species, level, shiny, legendary, Instant.now());
+        if (changed) this.pendingSync.add(player.getUuid());
+        this.dirty |= stateChanged || changed;
     }
 
     void recordAtlasReviveFossil(ServerPlayerEntity player, String species, boolean shiny, String form, Set<String> types) {
@@ -1749,6 +1777,9 @@ public final class ChallengeManager {
         root.add("main", main);
         root.add("history", GSON.toJsonTree(state.history));
         root.add("atlas", this.atlas.compactView(player.getUuid(), state.atlas, CobblemonBridge.readPartySlots(player)));
+        long completedMissions = state.trainer == null ? 0L : state.trainer.missions;
+        int bestStreak = state.trainer == null ? 0 : state.trainer.bestStreak;
+        root.add("journal", GSON.toJsonTree(state.journal.view(completedMissions, bestStreak)));
         return root.toString();
     }
 
@@ -1826,9 +1857,17 @@ public final class ChallengeManager {
         if (path == null || !Files.exists(path)) {
             return;
         }
+        loadStateFrom(path);
+    }
+
+    boolean loadStateFrom(Path path) {
+        if (path == null || !Files.exists(path)) {
+            return false;
+        }
         try {
             SavedState saved = AtomicStateFile.read(path, GSON, SavedState.class);
             if (saved == null) throw new IOException("Challenge state is empty");
+            this.needsStateBackup = saved.schemaVersion < STATE_SCHEMA_VERSION;
             this.dailyCycle = saved.dailyCycle == null ? "" : saved.dailyCycle;
             this.weeklyCycle = saved.weeklyCycle == null ? "" : saved.weeklyCycle;
             this.savedDailyIds = saved.activeDailyIds;
@@ -1856,11 +1895,55 @@ public final class ChallengeManager {
                     }
                 }
             }
+            return true;
         }
         catch (Exception exception) {
             this.stateWritable = false;
             CobbleverseChallenges.LOGGER.error("Could not read challenge state from {}; refusing to overwrite it.", path, exception);
+            return false;
         }
+    }
+
+    static Path stateBackupPath(Path statePath) {
+        return statePath.resolveSibling("state.pre-v" + STATE_SCHEMA_VERSION + ".json");
+    }
+
+    void writeStateToForTest(Path path) throws IOException {
+        List<String> dailyIds = this.catalog.isEmpty() ? this.savedDailyIds : challengeIds(this.activeDaily);
+        List<String> weeklyIds = this.catalog.isEmpty() ? this.savedWeeklyIds : challengeIds(this.activeWeekly);
+        this.writeProgress(path, dailyIds, weeklyIds,
+            this.catalog.isEmpty() ? this.savedDailyDefinitions : this.activeDaily,
+            this.catalog.isEmpty() ? this.savedWeeklyDefinitions : this.activeWeekly);
+    }
+
+    TrainerJournal.View journalViewForTest(UUID playerId, Instant now) {
+        PlayerState state = this.players.computeIfAbsent(playerId, ignored -> new PlayerState());
+        if (state.trainer == null) state.trainer = new TrainerProgress();
+        if (state.journal == null) state.journal = new TrainerJournal();
+        state.journal.normalize(now);
+        return state.journal.view(state.trainer.missions, state.trainer.bestStreak);
+    }
+
+    boolean recordJournalCaptureForTest(UUID playerId, String species, int level, boolean shiny,
+                                        boolean legendary, Instant now, String uniqueKey) {
+        PlayerState state = this.players.computeIfAbsent(playerId, ignored -> new PlayerState());
+        if (state.trainer == null) state.trainer = new TrainerProgress();
+        if (state.journal == null) state.journal = new TrainerJournal();
+        return state.journal.recordCapture(uniqueKey, species, level, shiny, legendary, now);
+    }
+
+    TrainerProgress trainerForTest(UUID playerId) {
+        PlayerState state = this.players.get(playerId);
+        return state == null ? null : state.trainer;
+    }
+
+    boolean hasPlayerForTest(UUID playerId) {
+        return this.players.containsKey(playerId);
+    }
+
+    int historyCountForTest(UUID playerId) {
+        PlayerState state = this.players.get(playerId);
+        return state == null || state.history == null ? 0 : state.history.size();
     }
 
     private boolean saveProgress() {
@@ -1890,7 +1973,16 @@ public final class ChallengeManager {
 
     private void writeProgress(Path path, List<String> dailyIds, List<String> weeklyIds,
                                List<Challenge> daily, List<Challenge> weekly) throws IOException {
+        if (this.needsStateBackup && Files.exists(path)) {
+            Path backup = stateBackupPath(path);
+            if (!Files.exists(backup)) {
+                AtomicStateFile.copyAtomic(path, backup);
+                CobbleverseChallenges.LOGGER.info("Backed up legacy challenge state to {}.", backup);
+            }
+            this.needsStateBackup = false;
+        }
         SavedState state = new SavedState();
+        state.schemaVersion = STATE_SCHEMA_VERSION;
         state.dailyCycle = this.dailyCycle;
         state.weeklyCycle = this.weeklyCycle;
         state.activeDailyIds = dailyIds;
@@ -1972,6 +2064,7 @@ public final class ChallengeManager {
         Set<String> dailyCredited;
         Set<String> weeklyCredited;
         TrainerProgress trainer;
+        TrainerJournal journal;
         Campaign.Progress campaign = new Campaign.Progress();
         AtlasManager.AtlasState atlas = new AtlasManager.AtlasState();
         Set<UUID> faintedInBattle = new HashSet<>();
@@ -2016,6 +2109,7 @@ public final class ChallengeManager {
     }
 
     private static final class SavedState {
+        int schemaVersion;
         String dailyCycle;
         String weeklyCycle;
         List<String> activeDailyIds;

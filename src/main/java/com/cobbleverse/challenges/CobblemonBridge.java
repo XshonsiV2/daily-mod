@@ -199,6 +199,8 @@ public final class CobblemonBridge {
         manager.record(player, "catch_unique", 1, facts, species(pokemon));
         if (biome != null) manager.record(player, "habitat_catch", 1, facts, biome);
         manager.recordAtlasCatch(player, species(pokemon), pokemon.getShiny(), form(pokemon), pokemonTypes(pokemon.getTypes()));
+        manager.recordJournalCapture(player, species(pokemon), pokemon.getLevel(), pokemon.getShiny(),
+            pokemon.isLegendary(), pokemon.getUuid().toString());
     }
 
     private static void onScanned(PokemonScannedEvent event) {

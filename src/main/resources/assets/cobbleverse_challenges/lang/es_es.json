@@ -6763,5 +6763,21 @@
   "screen.cobbleverse_challenges.chronicle_fb_sinnoh_moves_validated": "Los 3 tipos supereficaces están validados. Regresa en orden cumbre → cueva → río.",
   "screen.cobbleverse_challenges.chronicle_fb_sinnoh_wrong_reverse_order": "Orden inverso roto (cumbre → cueva → río): solo se reinicia la etapa 3.",
   "screen.cobbleverse_challenges.chronicle_fb_team_locked": "Trío fijado correctamente. Avanzas a la etapa 2.",
-  "screen.cobbleverse_challenges.chronicle_fb_unova_repeated_move_type": "Repetiste un tipo de movimiento final: solo se reinicia la etapa 3."
+  "screen.cobbleverse_challenges.chronicle_fb_unova_repeated_move_type": "Repetiste un tipo de movimiento final: solo se reinicia la etapa 3.",
+  "screen.cobbleverse_challenges.trainer_progression_tab": "Progresión",
+  "screen.cobbleverse_challenges.trainer_journal_tab": "Diario del Entrenador",
+  "screen.cobbleverse_challenges.journal_tracking_since": "Registrando desde: %s",
+  "screen.cobbleverse_challenges.journal_no_record": "Sin registro",
+  "screen.cobbleverse_challenges.journal_total_captures": "Capturas totales",
+  "screen.cobbleverse_challenges.journal_total_shinies": "Variocolor",
+  "screen.cobbleverse_challenges.journal_completed_missions": "Misiones completadas",
+  "screen.cobbleverse_challenges.journal_best_streak": "Mejor racha",
+  "screen.cobbleverse_challenges.journal_streak_days": "%s días",
+  "screen.cobbleverse_challenges.journal_streak_one_day": "%s día",
+  "screen.cobbleverse_challenges.journal_milestones_heading": "Hitos de captura",
+  "screen.cobbleverse_challenges.journal_first_capture": "Primera captura",
+  "screen.cobbleverse_challenges.journal_first_shiny": "Primer variocolor",
+  "screen.cobbleverse_challenges.journal_first_legendary": "Primer legendario",
+  "screen.cobbleverse_challenges.journal_species_level": "%s · Nv. %s",
+  "screen.cobbleverse_challenges.journal_loading": "Cargando diario del entrenador…"
 }

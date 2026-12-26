@@ -69,8 +69,11 @@ public final class ChallengeScreen extends Screen {
     private String summary = "";
     private int summaryWidth;
     private String storyLabel, specialsLabel, backLabel;
+    private String trainerProgressionLabel, trainerJournalLabel;
     private final boolean[] tabReady = new boolean[TABS.length];
     private boolean specials;
+    private boolean trainerJournal;
+    private int trainerJournalScroll;
     private boolean inLegends;
     private boolean spanishLocale;
     private final LegendsCodexView legendsView = new LegendsCodexView();
@@ -199,6 +202,8 @@ public final class ChallengeScreen extends Screen {
         }
         storyLabel = translate("story");
         specialsLabel = translate("specials");
+        trainerProgressionLabel = translate("trainer_progression_tab");
+        trainerJournalLabel = translate("trainer_journal_tab");
         backLabel = "‹ " + translate("back");
         rowsByTab.clear();
         refreshRows();
@@ -606,7 +611,7 @@ public final class ChallengeScreen extends Screen {
 
     private Rect viewport() {
         Rect r = layout.list;
-        return new Rect(r.left, r.top + (detail != null || tab == Tab.MAIN ? NAV_HEIGHT : 0),
+        return new Rect(r.left, r.top + (detail != null || tab == Tab.MAIN || tab == Tab.TRAINER ? NAV_HEIGHT : 0),
             r.right, r.bottom - (detail != null ? FOOTER_HEIGHT : 0));
     }
 
@@ -805,9 +810,37 @@ public final class ChallengeScreen extends Screen {
         control(c,claimButton(),translate(status),m.ready(),m.ready(),x,y);
     }
 
+    private Rect trainerSubtabButton(boolean journal) {
+        Rect r = layout.list;
+        int w = (r.width() - 3) / 2;
+        int left = journal ? r.left + w + 3 : r.left;
+        int right = journal ? r.right : r.left + w;
+        return new Rect(left, r.top, right, r.top + 19);
+    }
+
+    private void selectTrainerSubtab(boolean journal) {
+        if (trainerJournal == journal) return;
+        trainerJournal = journal;
+        thumbDragOffset = -1;
+        setScroll(scroll());
+        playClick();
+    }
+
     private void drawTrainer(DrawContext context, int mouseX, int mouseY) {
-        Rect view = layout.list;
+        Rect progBtn = trainerSubtabButton(false);
+        Rect journalBtn = trainerSubtabButton(true);
+        control(context, progBtn, trainerProgressionLabel, true, !trainerJournal, mouseX, mouseY);
+        control(context, journalBtn, trainerJournalLabel, true, trainerJournal, mouseX, mouseY);
+        if (tabReady[Tab.TRAINER.ordinal()] && trainerJournal) {
+            context.fill(progBtn.right - 5, progBtn.top + 2, progBtn.right - 2, progBtn.top + 5, MILESTONE_GOLD_BACKGROUND);
+        }
+        Rect view = viewport();
         if (view.width() <= 0 || view.height() <= 0) return;
+        if (trainerJournal) {
+            TrainerJournalView.render(context, textRenderer, textures, atlasIcons, moneyFormat, snapshot.journal(), view, scroll());
+            drawScrollbar(context);
+            return;
+        }
         int y = view.top - scroll();
         View trainer = snapshot.trainer();
         if (trainer == null || !trainer.enabled()) {
@@ -1076,16 +1109,27 @@ public final class ChallengeScreen extends Screen {
             return true;
         }
         if (tab == Tab.MAIN && clickChapter(mouseX, mouseY)) return true;
-        if (tab == Tab.TRAINER && layout.list.contains(mouseX, mouseY)) {
-            int offset = (int) mouseY - layout.list.top + scroll() - TRAINER_STATS_HEIGHT;
-            int index = offset / milestoneRowHeight();
-            if (offset >= 0 && index < milestones.size()) {
-                MilestoneView reward = milestones.get(index).milestone;
-                int y = layout.list.top - scroll() + TRAINER_STATS_HEIGHT + index * milestoneRowHeight();
-                if (reward.unlocked() && !reward.claimed() && milestoneButton(y).contains(mouseX, mouseY)) {
-                    ClientChallengeState.requestMilestone(reward.level());
-                    playClick();
-                    return true;
+        if (tab == Tab.TRAINER) {
+            if (trainerSubtabButton(false).contains(mouseX, mouseY)) {
+                selectTrainerSubtab(false);
+                return true;
+            }
+            if (trainerSubtabButton(true).contains(mouseX, mouseY)) {
+                selectTrainerSubtab(true);
+                return true;
+            }
+            if (!trainerJournal && viewport().contains(mouseX, mouseY)) {
+                Rect view = viewport();
+                int offset = (int) mouseY - view.top + scroll() - TRAINER_STATS_HEIGHT;
+                int index = offset / milestoneRowHeight();
+                if (offset >= 0 && index < milestones.size()) {
+                    MilestoneView reward = milestones.get(index).milestone;
+                    int y = view.top - scroll() + TRAINER_STATS_HEIGHT + index * milestoneRowHeight();
+                    if (reward.unlocked() && !reward.claimed() && milestoneButton(y).contains(mouseX, mouseY)) {
+                        ClientChallengeState.requestMilestone(reward.level());
+                        playClick();
+                        return true;
+                    }
                 }
             }
         }
@@ -1184,6 +1228,10 @@ public final class ChallengeScreen extends Screen {
             selectSection(!specials);
             return true;
         }
+        if (detail == null && tab == Tab.TRAINER && keyCode == GLFW.GLFW_KEY_SPACE) {
+            selectTrainerSubtab(!trainerJournal);
+            return true;
+        }
         int size = index ? chapters.size() : rows.size();
         if (detail == null && keyCode == GLFW.GLFW_KEY_TAB && size > 0 && tab != Tab.HISTORY) {
             focus = focus < 0 ? (hasShiftDown() ? size - 1 : 0)
@@ -1237,13 +1285,16 @@ public final class ChallengeScreen extends Screen {
     }
 
     private int scroll() {
-        return detail == null ? scrollPositions[tab.ordinal()] : detailScroll;
+        if (detail != null) return detailScroll;
+        if (tab == Tab.TRAINER && trainerJournal) return trainerJournalScroll;
+        return scrollPositions[tab.ordinal()];
     }
 
     private void setScroll(int scroll) {
         int offset = Math.min(maxScroll(), Math.max(0, scroll));
-        if (detail == null) scrollPositions[tab.ordinal()] = offset;
-        else detailScroll = offset;
+        if (detail != null) detailScroll = offset;
+        else if (tab == Tab.TRAINER && trainerJournal) trainerJournalScroll = offset;
+        else scrollPositions[tab.ordinal()] = offset;
     }
 
     private int maxScroll() {
@@ -1253,8 +1304,11 @@ public final class ChallengeScreen extends Screen {
             return Math.max(0, count * chapterRowHeight() - 3 - viewport().height());
         }
         if (tab == Tab.TRAINER) {
+            if (trainerJournal) {
+                return Math.max(0, TrainerJournalView.contentHeight(textRenderer, viewport().width(), snapshot.journal()) - viewport().height());
+            }
             return snapshot.trainer() != null && snapshot.trainer().enabled()
-                ? Math.max(0, TRAINER_STATS_HEIGHT + milestones.size() * milestoneRowHeight() - layout.list.height()) : 0;
+                ? Math.max(0, TRAINER_STATS_HEIGHT + milestones.size() * milestoneRowHeight() - viewport().height()) : 0;
         }
         return Math.max(0, rows.size() * ROW_HEIGHT - (rows.isEmpty() ? 0 : ROW_HEIGHT - CARD_HEIGHT) - viewport().height());
     }

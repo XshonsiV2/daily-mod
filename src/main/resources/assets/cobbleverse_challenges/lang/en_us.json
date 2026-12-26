@@ -6763,5 +6763,21 @@
   "screen.cobbleverse_challenges.chronicle_fb_sinnoh_moves_validated": "All 3 super-effective types validated. Return in peak → cave → river order.",
   "screen.cobbleverse_challenges.chronicle_fb_sinnoh_wrong_reverse_order": "Reverse order broken (peak → cave → river): only stage 3 resets.",
   "screen.cobbleverse_challenges.chronicle_fb_team_locked": "Trio locked cleanly. Advancing to stage 2.",
-  "screen.cobbleverse_challenges.chronicle_fb_unova_repeated_move_type": "Repeated a finishing move type: only stage 3 resets."
+  "screen.cobbleverse_challenges.chronicle_fb_unova_repeated_move_type": "Repeated a finishing move type: only stage 3 resets.",
+  "screen.cobbleverse_challenges.trainer_progression_tab": "Progression",
+  "screen.cobbleverse_challenges.trainer_journal_tab": "Trainer Journal",
+  "screen.cobbleverse_challenges.journal_tracking_since": "Tracking since: %s",
+  "screen.cobbleverse_challenges.journal_no_record": "No record",
+  "screen.cobbleverse_challenges.journal_total_captures": "Total captures",
+  "screen.cobbleverse_challenges.journal_total_shinies": "Shiny captures",
+  "screen.cobbleverse_challenges.journal_completed_missions": "Missions completed",
+  "screen.cobbleverse_challenges.journal_best_streak": "Best streak",
+  "screen.cobbleverse_challenges.journal_streak_days": "%s days",
+  "screen.cobbleverse_challenges.journal_streak_one_day": "%s day",
+  "screen.cobbleverse_challenges.journal_milestones_heading": "Capture Milestones",
+  "screen.cobbleverse_challenges.journal_first_capture": "First capture",
+  "screen.cobbleverse_challenges.journal_first_shiny": "First shiny",
+  "screen.cobbleverse_challenges.journal_first_legendary": "First legendary",
+  "screen.cobbleverse_challenges.journal_species_level": "%s · Lv. %s",
+  "screen.cobbleverse_challenges.journal_loading": "Loading trainer journal…"
 }
