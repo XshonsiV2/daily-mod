@@ -64,7 +64,10 @@ final class TrainerJournalView {
         if (journal == null) return 24;
         String heading = translate("trainer_journal_tab");
         String since = trackingLabel(journal.trackingSince());
-        return measure(width, font.getWidth(heading), font.getWidth(since)).totalHeight();
+        int base = measure(width, font.getWidth(heading), font.getWidth(since)).totalHeight();
+        int potdCount = journal.recentDailyPokemon() == null ? 0 : Math.min(5, journal.recentDailyPokemon().size());
+        int potdRows = Math.max(1, potdCount);
+        return base + SECTION_GAP + HEADING_HEIGHT + 3 + 22 + 3 + potdRows * 22 + (potdRows - 1) * 2;
     }
 
     static void render(DrawContext ctx, TextRenderer font, QuestScreenTextures textures, AtlasIcons atlasIcons,
@@ -146,6 +149,47 @@ final class TrainerJournalView {
         my += MILESTONE_HEIGHT + MILESTONE_GAP;
         drawMilestoneCard(ctx, font, textures, atlasIcons, left, my, right, my + MILESTONE_HEIGHT,
             translate("journal_first_legendary"), journal.firstLegendary(), false, true);
+
+        // 5. Pokémon of the Day section
+        int py = my + MILESTONE_HEIGHT + SECTION_GAP;
+        String potdHeading = translate("journal_potd_heading");
+        ctx.drawText(font, potdHeading, left + 2, py + 1, WHITE, false);
+        int potdRuleLeft = left + 2 + font.getWidth(potdHeading) + 6;
+        if (potdRuleLeft < right - 4) {
+            ctx.fill(potdRuleLeft, py + 5, right - 2, py + 6, HEADER_LINE);
+        }
+        py += HEADING_HEIGHT + 3;
+        plate(ctx, left, py, right, py + 22, OUTLINE, HEADER);
+        String potdSummary = Text.translatable(UI + "journal_potd_summary",
+            numberFormat.format(journal.dailyPokemonCaptures()),
+            numberFormat.format(journal.bestDailyPokemonStreak())).getString();
+        ctx.drawText(font, trim(font, potdSummary, right - left - 16), left + 8, py + 7, AQUA, false);
+        py += 25;
+
+        var records = journal.recentDailyPokemon();
+        if (records == null || records.isEmpty()) {
+            plate(ctx, left, py, right, py + 22, OUTLINE, NEUTRAL);
+            ctx.drawText(font, trim(font, translate("journal_no_record"), right - left - 16), left + 8, py + 7, CARD_MUTED, false);
+        } else {
+            int limit = Math.min(5, records.size());
+            for (int i = 0; i < limit; i++) {
+                var rec = records.get(i);
+                boolean gold = com.cobbleverse.challenges.PokemonOfTheDay.MEDAL_GOLD.equals(rec.medal());
+                boolean silver = com.cobbleverse.challenges.PokemonOfTheDay.MEDAL_SILVER.equals(rec.medal());
+                int border = gold ? MILESTONE_GOLD : OUTLINE;
+                int bg = gold ? MILESTONE_GOLD_BACKGROUND : CARD;
+                plate(ctx, left, py, right, py + 22, border, bg);
+                String sp = localizeSpecies(rec.species());
+                String medalTxt = PokemonOfTheDayView.localizeMedal(rec.medal());
+                String leftTxt = sp + " · IV " + rec.ivSum() + " (" + medalTxt + ")";
+                String dateTxt = rec.cycle();
+                int dateW = font.getWidth(dateTxt);
+                ctx.drawText(font, trim(font, leftTxt, Math.max(24, right - left - dateW - 22)),
+                    left + 8, py + 7, gold ? GOLD_INK : silver ? AQUA : CARD_TEXT, false);
+                ctx.drawText(font, dateTxt, right - 8 - dateW, py + 7, CARD_MUTED, false);
+                py += 24;
+            }
+        }
 
         ctx.disableScissor();
     }

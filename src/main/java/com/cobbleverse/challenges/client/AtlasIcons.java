@@ -59,6 +59,7 @@ final class AtlasIcons {
     private final Map<String, Identifier> regionMaps = new HashMap<>();
     private final Map<String, FloatingState> poseStates = new HashMap<>();
     private final Map<String, Identifier> speciesSpriteCache = new HashMap<>();
+    private final Map<String, RenderablePokemon> speciesModelCache = new HashMap<>();
     private final ResourceManager resources;
     private final boolean hasSealQuill;
     private final boolean hasLeagueHall;
@@ -708,6 +709,67 @@ final class AtlasIcons {
         if (resolved == null) return false;
         drawPixelAligned(ctx, resolved, x, y, size, size, 0.0F);
         return true;
+    }
+
+    /**
+     * Draws a species portrait: bundled 2D sprite first, falling back to Cobblemon's live 3D model
+     * (cached per species, zero per-frame lookups) for any naturally spawning non-codex species.
+     */
+    boolean drawSpeciesPortrait(DrawContext ctx, String speciesId, boolean shiny, int x, int y, int size, float delta) {
+        if (speciesId == null || speciesId.isBlank() || size < 16) return false;
+        if (drawSpeciesSprite(ctx, speciesId, shiny, x, y, size)) return true;
+        String key = speciesId.toLowerCase(Locale.ROOT) + (shiny ? "|shiny" : "");
+        RenderablePokemon model;
+        if (speciesModelCache.containsKey(key)) {
+            model = speciesModelCache.get(key);
+        } else {
+            model = null;
+            try {
+                Identifier id = Identifier.tryParse(speciesId.contains(":") ? speciesId : "cobblemon:" + speciesId);
+                Species sp = id == null ? null : PokemonSpecies.getByIdentifier(id);
+                if (sp == null) sp = PokemonSpecies.getByName(stripNamespace(speciesId).toLowerCase(Locale.ROOT));
+                if (sp != null && sp.getImplemented()) {
+                    model = new RenderablePokemon(sp, shiny ? Set.of("shiny") : Set.of(), ItemStack.EMPTY);
+                }
+            } catch (RuntimeException | LinkageError ignored) {
+                model = null;
+            }
+            speciesModelCache.put(key, model);
+        }
+        if (model == null) return false;
+        try {
+            Identifier spId = model.getSpecies().getResourceIdentifier();
+            FloatingState state = poseStates.computeIfAbsent("potd:" + key, k -> new FloatingState());
+            state.setCurrentAspects(model.getAspects());
+            if (VaryingModelRepository.INSTANCE.getPoser(spId, state) == null) return false;
+            var matrices = ctx.getMatrices();
+            ctx.enableScissor(x + 1, y + 1, x + size - 1, y + size - 1);
+            try {
+                matrices.push();
+                try {
+                    ModelTransform tf = computeModelTransform(x, y, size, 2, 1.0F, 0.0F, size >= 44);
+                    matrices.translate(tf.tx(), tf.ty(), tf.tz());
+                    Quaternionf rotation = new Quaternionf().rotationXYZ(
+                        (float) Math.toRadians(13.0),
+                        (float) Math.toRadians(tf.yawBaseDeg()),
+                        0.0F
+                    );
+                    ProfileTransformType transformType = tf.useSummaryTransform()
+                        ? ProfileTransformType.SUMMARY : ProfileTransformType.PROFILE;
+                    PokemonGuiUtilsKt.drawProfilePokemon(
+                        model, matrices, rotation, PoseType.PROFILE, state,
+                        delta, tf.scale(), transformType, true,
+                        1.0F, 1.0F, 1.0F, 1.0F, 0.0F, 0.0F, 15728880);
+                    return true;
+                } finally {
+                    matrices.pop();
+                }
+            } finally {
+                ctx.disableScissor();
+            }
+        } catch (RuntimeException | LinkageError failed) {
+            return false;
+        }
     }
 
     static void drawShinyEmblem(DrawContext ctx, int x, int y) {

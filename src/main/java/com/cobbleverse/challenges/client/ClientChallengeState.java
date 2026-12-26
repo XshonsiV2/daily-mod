@@ -3,6 +3,7 @@ package com.cobbleverse.challenges.client;
 import com.cobbleverse.challenges.ChallengeNetworking;
 import com.cobbleverse.challenges.CobbleverseChallenges;
 import com.cobbleverse.challenges.DailyChest;
+import com.cobbleverse.challenges.PokemonOfTheDay;
 import com.cobbleverse.challenges.TrainerJournal;
 import com.cobbleverse.challenges.TrainerProgress.View;
 import com.cobbleverse.challenges.VoluntaryChallenges;
@@ -147,30 +148,37 @@ final class ClientChallengeState {
     record Snapshot(long dailyReset, long weeklyReset, String dailyCycle, String weeklyCycle,
                     List<Mission> main, List<Mission> daily, List<Mission> weekly, List<Mission> history, View trainer,
                     ClientAtlasState atlas, TrainerJournal.View journal, DailyChest.View dailyChest,
-                    VoluntaryChallenges.View voluntary) {
-        private static final Snapshot EMPTY = new Snapshot(0, 0, "", "", List.of(), List.of(), List.of(), List.of(), null, ClientAtlasState.EMPTY, null, null, null);
+                    VoluntaryChallenges.View voluntary, PokemonOfTheDay.View dailyPokemon) {
+        private static final Snapshot EMPTY = new Snapshot(0, 0, "", "", List.of(), List.of(), List.of(), List.of(), null, ClientAtlasState.EMPTY, null, null, null, null);
 
         Snapshot(long dailyReset, long weeklyReset, String dailyCycle, String weeklyCycle,
                  List<Mission> main, List<Mission> daily, List<Mission> weekly, List<Mission> history, View trainer) {
-            this(dailyReset, weeklyReset, dailyCycle, weeklyCycle, main, daily, weekly, history, trainer, ClientAtlasState.EMPTY, null, null, null);
+            this(dailyReset, weeklyReset, dailyCycle, weeklyCycle, main, daily, weekly, history, trainer, ClientAtlasState.EMPTY, null, null, null, null);
         }
 
         Snapshot(long dailyReset, long weeklyReset, String dailyCycle, String weeklyCycle,
                  List<Mission> main, List<Mission> daily, List<Mission> weekly, List<Mission> history, View trainer,
                  ClientAtlasState atlas) {
-            this(dailyReset, weeklyReset, dailyCycle, weeklyCycle, main, daily, weekly, history, trainer, atlas, null, null, null);
+            this(dailyReset, weeklyReset, dailyCycle, weeklyCycle, main, daily, weekly, history, trainer, atlas, null, null, null, null);
         }
 
         Snapshot(long dailyReset, long weeklyReset, String dailyCycle, String weeklyCycle,
                  List<Mission> main, List<Mission> daily, List<Mission> weekly, List<Mission> history, View trainer,
                  ClientAtlasState atlas, TrainerJournal.View journal) {
-            this(dailyReset, weeklyReset, dailyCycle, weeklyCycle, main, daily, weekly, history, trainer, atlas, journal, null, null);
+            this(dailyReset, weeklyReset, dailyCycle, weeklyCycle, main, daily, weekly, history, trainer, atlas, journal, null, null, null);
         }
 
         Snapshot(long dailyReset, long weeklyReset, String dailyCycle, String weeklyCycle,
                  List<Mission> main, List<Mission> daily, List<Mission> weekly, List<Mission> history, View trainer,
                  ClientAtlasState atlas, TrainerJournal.View journal, DailyChest.View dailyChest) {
-            this(dailyReset, weeklyReset, dailyCycle, weeklyCycle, main, daily, weekly, history, trainer, atlas, journal, dailyChest, null);
+            this(dailyReset, weeklyReset, dailyCycle, weeklyCycle, main, daily, weekly, history, trainer, atlas, journal, dailyChest, null, null);
+        }
+
+        Snapshot(long dailyReset, long weeklyReset, String dailyCycle, String weeklyCycle,
+                 List<Mission> main, List<Mission> daily, List<Mission> weekly, List<Mission> history, View trainer,
+                 ClientAtlasState atlas, TrainerJournal.View journal, DailyChest.View dailyChest,
+                 VoluntaryChallenges.View voluntary) {
+            this(dailyReset, weeklyReset, dailyCycle, weeklyCycle, main, daily, weekly, history, trainer, atlas, journal, dailyChest, voluntary, null);
         }
 
         String cycle(String tab) {
@@ -189,11 +197,13 @@ final class ClientChallengeState {
                 ? GSON.fromJson(json.get("dailyChest"), DailyChest.View.class) : null;
             VoluntaryChallenges.View voluntary = json.has("voluntary") && json.get("voluntary").isJsonObject()
                 ? GSON.fromJson(json.get("voluntary"), VoluntaryChallenges.View.class) : null;
+            PokemonOfTheDay.View dailyPokemon = json.has("dailyPokemon") && json.get("dailyPokemon").isJsonObject()
+                ? GSON.fromJson(json.get("dailyPokemon"), PokemonOfTheDay.View.class) : null;
             return new Snapshot(number(json.get("dailyReset")), number(json.get("weeklyReset")),
                 string(json, "dailyCycle"), string(json, "weeklyCycle"),
                 readMissions(json.get("main"), false), readMissions(json.get("daily"), false), readMissions(json.get("weekly"), false),
                 readMissions(json.get("history"), true), GSON.fromJson(json.get("trainer"), View.class),
-                ClientAtlasState.read(json.get("atlas")), journal, dailyChest, voluntary);
+                ClientAtlasState.read(json.get("atlas")), journal, dailyChest, voluntary, dailyPokemon);
         }
     }
 

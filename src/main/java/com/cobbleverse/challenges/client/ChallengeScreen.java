@@ -72,11 +72,14 @@ public final class ChallengeScreen extends Screen {
     private int summaryWidth;
     private String storyLabel, specialsLabel, backLabel;
     private String trainerProgressionLabel, trainerJournalLabel;
+    private String dailyMissionsLabel, dailyPokemonLabel;
     private String weeklyMissionsLabel, weeklyChallengesLabel;
     private final boolean[] tabReady = new boolean[TABS.length];
     private boolean specials;
     private boolean trainerJournal;
     private int trainerJournalScroll;
+    private boolean dailyPokemonTab;
+    private int dailyPokemonScroll;
     private boolean weeklyChallenges;
     private int weeklyChallengesScroll;
     private final VoluntaryChallengesView voluntaryView = new VoluntaryChallengesView();
@@ -210,6 +213,8 @@ public final class ChallengeScreen extends Screen {
         specialsLabel = translate("specials");
         trainerProgressionLabel = translate("trainer_progression_tab");
         trainerJournalLabel = translate("trainer_journal_tab");
+        dailyMissionsLabel = translate("daily_missions_tab");
+        dailyPokemonLabel = translate("daily_pokemon_tab");
         weeklyMissionsLabel = translate("weekly_missions_tab");
         weeklyChallengesLabel = translate("weekly_challenges_tab");
         backLabel = "‹ " + translate("back");
@@ -475,15 +480,12 @@ public final class ChallengeScreen extends Screen {
         drawTabs(context, mouseX, mouseY);
         if (detail != null) drawDetail(context, mouseX, mouseY, delta);
         else if (tab == Tab.TRAINER) drawTrainer(context, mouseX, mouseY);
+        else if (tab == Tab.DAILY) drawDaily(context, mouseX, mouseY, delta);
         else if (tab == Tab.WEEKLY) drawWeekly(context, mouseX, mouseY);
         else if (tab == Tab.MAIN && chapterId == null) drawIndex(context, mouseX, mouseY);
         else {
             if (inChapter()) drawChapterBar(context, mouseX, mouseY);
-            else if (tab == Tab.DAILY) drawDailyChestBar(context, mouseX, mouseY);
             drawCards(context, mouseX, mouseY);
-            if (tab == Tab.DAILY && thumbDragOffset < 0 && dailyChestBar().contains(mouseX, mouseY)) {
-                drawDailyChestTooltip(context, mouseX, mouseY);
-            }
         }
     }
 
@@ -626,8 +628,13 @@ public final class ChallengeScreen extends Screen {
 
     private Rect viewport() {
         Rect r = layout.list;
-        boolean hasTopBar = detail != null || tab == Tab.MAIN || tab == Tab.TRAINER || tab == Tab.DAILY || tab == Tab.WEEKLY;
-        return new Rect(r.left, r.top + (hasTopBar ? NAV_HEIGHT : 0),
+        int topOffset = 0;
+        if (detail != null || tab == Tab.MAIN || tab == Tab.TRAINER || tab == Tab.WEEKLY) {
+            topOffset = NAV_HEIGHT;
+        } else if (tab == Tab.DAILY) {
+            topOffset = dailyPokemonTab ? NAV_HEIGHT : NAV_HEIGHT + 22;
+        }
+        return new Rect(r.left, r.top + topOffset,
             r.right, r.bottom - (detail != null ? FOOTER_HEIGHT : 0));
     }
 
@@ -812,9 +819,48 @@ public final class ChallengeScreen extends Screen {
         navigation(c,chapters.get(chapterIndex()).title,x,y);
     }
 
+    private Rect dailySubtabButton(boolean pokemonTab) {
+        Rect r = layout.list;
+        int w = (r.width() - 3) / 2;
+        int left = pokemonTab ? r.left + w + 3 : r.left;
+        int right = pokemonTab ? r.right : r.left + w;
+        return new Rect(left, r.top, right, r.top + 19);
+    }
+
+    private void selectDailySubtab(boolean pokemonTab) {
+        if (dailyPokemonTab == pokemonTab) return;
+        dailyPokemonTab = pokemonTab;
+        focus = -1;
+        thumbDragOffset = -1;
+        setScroll(scroll());
+        playClick();
+    }
+
+    private void drawDaily(DrawContext context, int mouseX, int mouseY, float delta) {
+        Rect missionsBtn = dailySubtabButton(false);
+        Rect potdBtn = dailySubtabButton(true);
+        control(context, missionsBtn, dailyMissionsLabel, true, !dailyPokemonTab, mouseX, mouseY);
+        control(context, potdBtn, dailyPokemonLabel, true, dailyPokemonTab, mouseX, mouseY);
+        if (dailyPokemonTab && (snapshot.daily().stream().anyMatch(Mission::ready)
+            || (snapshot.dailyChest() != null && (snapshot.dailyChest().available() || snapshot.dailyChest().pending())))) {
+            context.fill(missionsBtn.right - 5, missionsBtn.top + 2, missionsBtn.right - 2, missionsBtn.top + 5, MILESTONE_GOLD_BACKGROUND);
+        }
+        if (dailyPokemonTab) {
+            PokemonOfTheDayView.render(context, textRenderer, textures, atlasIcons, moneyFormat,
+                snapshot.dailyPokemon(), viewport(), scroll(), delta);
+            drawScrollbar(context);
+        } else {
+            drawDailyChestBar(context, mouseX, mouseY);
+            drawCards(context, mouseX, mouseY);
+            if (thumbDragOffset < 0 && dailyChestBar().contains(mouseX, mouseY)) {
+                drawDailyChestTooltip(context, mouseX, mouseY);
+            }
+        }
+    }
+
     private Rect dailyChestBar() {
         Rect r = layout.list;
-        return new Rect(r.left, r.top, r.right, r.top + 20);
+        return new Rect(r.left, r.top + NAV_HEIGHT, r.right, r.top + NAV_HEIGHT + 20);
     }
 
     private Rect dailyChestButton() {
@@ -1302,13 +1348,26 @@ public final class ChallengeScreen extends Screen {
             return true;
         }
         if (tab == Tab.MAIN && clickChapter(mouseX, mouseY)) return true;
-        if (tab == Tab.DAILY && dailyChestBar().contains(mouseX, mouseY)) {
-            DailyChest.View chest = snapshot.dailyChest();
-            if (dailyChestButton().contains(mouseX, mouseY) && chest != null && (chest.available() || chest.pending())) {
-                ClientChallengeState.requestDailyChestOpen();
-                playClick();
+        if (tab == Tab.DAILY) {
+            if (dailySubtabButton(false).contains(mouseX, mouseY)) {
+                selectDailySubtab(false);
+                return true;
             }
-            return true;
+            if (dailySubtabButton(true).contains(mouseX, mouseY)) {
+                selectDailySubtab(true);
+                return true;
+            }
+            if (dailyPokemonTab) {
+                return true;
+            }
+            if (dailyChestBar().contains(mouseX, mouseY)) {
+                DailyChest.View chest = snapshot.dailyChest();
+                if (dailyChestButton().contains(mouseX, mouseY) && chest != null && (chest.available() || chest.pending())) {
+                    ClientChallengeState.requestDailyChestOpen();
+                    playClick();
+                }
+                return true;
+            }
         }
         if (tab == Tab.WEEKLY) {
             if (weeklySubtabButton(false).contains(mouseX, mouseY)) {
@@ -1446,6 +1505,10 @@ public final class ChallengeScreen extends Screen {
             selectSection(!specials);
             return true;
         }
+        if (detail == null && tab == Tab.DAILY && keyCode == GLFW.GLFW_KEY_SPACE) {
+            selectDailySubtab(!dailyPokemonTab);
+            return true;
+        }
         if (detail == null && tab == Tab.WEEKLY && keyCode == GLFW.GLFW_KEY_SPACE) {
             selectWeeklySubtab(!weeklyChallenges);
             return true;
@@ -1508,6 +1571,7 @@ public final class ChallengeScreen extends Screen {
 
     private int scroll() {
         if (detail != null) return detailScroll;
+        if (tab == Tab.DAILY && dailyPokemonTab) return dailyPokemonScroll;
         if (tab == Tab.WEEKLY && weeklyChallenges) return weeklyChallengesScroll;
         if (tab == Tab.TRAINER && trainerJournal) return trainerJournalScroll;
         return scrollPositions[tab.ordinal()];
@@ -1516,6 +1580,7 @@ public final class ChallengeScreen extends Screen {
     private void setScroll(int scroll) {
         int offset = Math.min(maxScroll(), Math.max(0, scroll));
         if (detail != null) detailScroll = offset;
+        else if (tab == Tab.DAILY && dailyPokemonTab) dailyPokemonScroll = offset;
         else if (tab == Tab.WEEKLY && weeklyChallenges) weeklyChallengesScroll = offset;
         else if (tab == Tab.TRAINER && trainerJournal) trainerJournalScroll = offset;
         else scrollPositions[tab.ordinal()] = offset;
@@ -1526,6 +1591,9 @@ public final class ChallengeScreen extends Screen {
         if (tab == Tab.MAIN && chapterId == null) {
             int count = (chapters.size() + columns() - 1) / columns();
             return Math.max(0, count * chapterRowHeight() - 3 - viewport().height());
+        }
+        if (tab == Tab.DAILY && dailyPokemonTab) {
+            return Math.max(0, PokemonOfTheDayView.contentHeight(textRenderer, viewport().width(), snapshot.dailyPokemon()) - viewport().height());
         }
         if (tab == Tab.WEEKLY && weeklyChallenges) {
             return Math.max(0, voluntaryView.contentHeight(textRenderer, viewport().width(), snapshot.voluntary()) - viewport().height());
