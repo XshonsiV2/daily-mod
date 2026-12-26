@@ -36,7 +36,10 @@ implements ModInitializer {
         VanillaChallengeEvents.register(manager);
         CobblemonBridge.register();
         ServerLifecycleEvents.SERVER_STARTED.register(manager::start);
-        ServerLifecycleEvents.SERVER_STOPPING.register(server -> manager.stop());
+        ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+            manager.beginShutdown();
+            manager.stop();
+        });
         net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
             server.execute(() -> manager.onDisconnect(handler.player.getUuid())));
         ServerTickEvents.END_SERVER_TICK.register(this::tick);

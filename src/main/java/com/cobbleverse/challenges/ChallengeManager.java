@@ -66,9 +66,12 @@ public final class ChallengeManager {
     );
     private static final Set<String> OPTIONAL_LEGACY_ACTIONS = Set.of("trade", "battle", "breed", "hatch", "heal");
     private final AtlasManager atlas = new AtlasManager();
+    private final VoluntaryChallenges voluntary = new VoluntaryChallenges();
     private MinecraftServer server;
+    private volatile boolean serverStopping;
     private TrainerProgress.Config progressionConfig = new TrainerProgress.Config();
     private DailyChest.Config dailyChestConfig = DailyChest.Config.defaults();
+    private VoluntaryChallenges.Config voluntaryConfig = VoluntaryChallenges.Config.defaults();
     private final java.security.SecureRandom dailyChestRandom = new java.security.SecureRandom();
     private boolean stateWritable;
     private List<Challenge> campaign = List.of();
@@ -99,6 +102,8 @@ public final class ChallengeManager {
 
     public void start(MinecraftServer server) {
         this.server = server;
+        this.serverStopping = false;
+        this.voluntary.clearTransientBattles();
         this.nextCycleCheckMillis = 0;
         this.campaign = List.of();
         this.catalog.clear();
@@ -123,9 +128,11 @@ public final class ChallengeManager {
         this.savedWeeklyDefinitions = List.of();
         this.progressionConfig = new TrainerProgress.Config();
         this.dailyChestConfig = DailyChest.Config.defaults();
+        this.voluntaryConfig = VoluntaryChallenges.Config.defaults();
         this.loadState();
         this.reloadProgression();
         this.reloadDailyChestConfig();
+        this.reloadVoluntaryConfig();
         this.reloadCatalog(false);
         this.atlas.reload(server);
         if (this.refreshActiveCycles()) {
@@ -147,10 +154,29 @@ public final class ChallengeManager {
         }
     }
 
+    public void beginShutdown() {
+        this.serverStopping = true;
+    }
+
+    private boolean isServerStopping() {
+        MinecraftServer srv = this.server;
+        return this.serverStopping || srv == null || srv.isStopping() || !srv.isRunning();
+    }
+
     public void stop() {
+        this.serverStopping = true;
+        // Exiting the world mid-battle breaks any active voluntary streak; exiting outside battle preserves it.
+        if (this.voluntary.breakActiveBattlesOnWorldStop(
+                id -> {
+                    PlayerState s = this.players.get(id);
+                    return s == null ? null : s.voluntary;
+                }, this.voluntaryConfig, this.weeklyCycle)) {
+            this.dirty = true;
+        }
         // Persist tracking baselines even when no quest changed during the final tick.
         this.saveProgress();
         this.atlas.clearTransientTracking();
+        this.voluntary.clearTransientBattles();
         this.server = null;
         players.clear();
         pendingSync.clear();
@@ -200,6 +226,12 @@ public final class ChallengeManager {
 
     public void onDisconnect(UUID playerId) {
         this.atlas.onPlayerDisconnect(playerId);
+        PlayerState state = this.players.get(playerId);
+        if (state != null && state.voluntary != null
+            && this.voluntary.onPlayerDisconnect(playerId, state.voluntary, this.voluntaryConfig, this.weeklyCycle)) {
+            this.dirty = true;
+            this.saveProgress();
+        }
     }
 
     public void onJoin(ServerPlayerEntity player) {
@@ -219,6 +251,7 @@ public final class ChallengeManager {
     public boolean reloadCatalog() {
         boolean configLoaded = this.reloadProgression();
         this.reloadDailyChestConfig();
+        this.reloadVoluntaryConfig();
         boolean atlasLoaded = this.server == null || this.atlas.reload(this.server);
         return this.reloadCatalog(true) && configLoaded && atlasLoaded;
     }
@@ -395,6 +428,13 @@ public final class ChallengeManager {
         Path path = this.server.getSavePath(WorldSavePath.ROOT)
             .resolve("config/cobbleverse_challenges/daily_chest.json");
         this.dailyChestConfig = DailyChest.Config.loadOrDefault(path, GSON, Registries.ITEM::containsId);
+    }
+
+    private void reloadVoluntaryConfig() {
+        if (this.server == null) return;
+        Path path = this.server.getSavePath(WorldSavePath.ROOT)
+            .resolve("config/cobbleverse_challenges/retos.json");
+        this.voluntaryConfig = VoluntaryChallenges.Config.loadOrDefault(path, GSON);
     }
 
     private static JsonObject readCatalog(Path config) throws IOException {
@@ -722,6 +762,10 @@ public final class ChallengeManager {
         } else {
             state.dailyChest.normalize();
         }
+        if (state.voluntary == null) {
+            state.voluntary = new VoluntaryChallenges.State();
+        }
+        state.voluntary.normalize(this.weeklyCycle);
         if (!state.normalized) {
             changed |= state.campaign.recount(campaign, state.trainer, progressionConfig, dailyCycle);
             state.dailyProgress.entrySet().removeIf(entry -> entry.getKey() == null || entry.getValue() == null || entry.getValue() < 0);
@@ -755,6 +799,9 @@ public final class ChallengeManager {
             state.weeklyVisited.clear();
             state.weeklyCredited.clear();
             state.faintedInBattle.clear();
+            if (state.voluntary != null) {
+                state.voluntary.normalize(this.weeklyCycle);
+            }
             changed = true;
         }
         return changed;
@@ -1150,6 +1197,127 @@ public final class ChallengeManager {
         boolean changed = state.journal.recordCapture(uniqueKey, species, level, shiny, legendary, Instant.now());
         if (changed) this.pendingSync.add(player.getUuid());
         this.dirty |= stateChanged || changed;
+    }
+
+    void recordVoluntaryCapture(ServerPlayerEntity player, String species, int level, String ballId, String pokemonUuid) {
+        runOnServerThread(player, () -> {
+            boolean stateChanged = this.reconcile(player);
+            PlayerState state = this.players.get(player.getUuid());
+            boolean wasComplete = state.voluntary.completed;
+            boolean changed = this.voluntary.onCapture(state.voluntary, this.voluntaryConfig, this.weeklyCycle,
+                species, level, ballId, pokemonUuid);
+            if (changed) {
+                this.pendingSync.add(player.getUuid());
+                if (!wasComplete && state.voluntary.completed) {
+                    player.sendMessage(Text.translatable("message.cobbleverse_challenges.voluntary_completed",
+                        Text.translatable("screen.cobbleverse_challenges.voluntary_" + state.voluntary.activeId + "_title")), true);
+                }
+            }
+            this.dirty |= stateChanged || changed;
+        });
+    }
+
+    void recordVoluntaryBattleStart(ServerPlayerEntity player, boolean isPvP, VoluntaryChallenges.ActiveBattle battle) {
+        runOnServerThread(player, () -> {
+            if (this.reconcile(player)) this.dirty = true;
+            this.voluntary.onBattleStart(player.getUuid(), isPvP, battle);
+        });
+    }
+
+    void recordVoluntaryOwnFaint(ServerPlayerEntity player, String battleId, boolean isPvP) {
+        runOnServerThread(player, () -> {
+            boolean stateChanged = this.reconcile(player);
+            PlayerState state = this.players.get(player.getUuid());
+            boolean changed = this.voluntary.onOwnFaint(player.getUuid(), state.voluntary, this.voluntaryConfig,
+                this.weeklyCycle, battleId, isPvP);
+            if (changed) {
+                this.pendingSync.add(player.getUuid());
+                player.sendMessage(Text.translatable("message.cobbleverse_challenges.voluntary_streak_broken"), false);
+            }
+            this.dirty |= stateChanged || changed;
+        });
+    }
+
+    void recordVoluntaryBattleVictory(ServerPlayerEntity player, String battleId, boolean isPvP, boolean wasWildCapture,
+                                      int playerMaxLevel, int opponentMaxLevel, int partySize,
+                                      List<Set<String>> partyTypes, boolean anyFainted) {
+        runOnServerThread(player, () -> {
+            boolean stateChanged = this.reconcile(player);
+            PlayerState state = this.players.get(player.getUuid());
+            int before = state.voluntary.progress;
+            boolean wasComplete = state.voluntary.completed;
+            boolean changed = this.voluntary.onBattleVictory(player.getUuid(), state.voluntary, this.voluntaryConfig,
+                this.weeklyCycle, battleId, isPvP, wasWildCapture, playerMaxLevel, opponentMaxLevel,
+                partySize, partyTypes, anyFainted);
+            if (changed) {
+                this.pendingSync.add(player.getUuid());
+                if (before > 0 && state.voluntary.progress == 0 && !state.voluntary.completed) {
+                    player.sendMessage(Text.translatable("message.cobbleverse_challenges.voluntary_streak_broken"), false);
+                } else if (!wasComplete && state.voluntary.completed) {
+                    player.sendMessage(Text.translatable("message.cobbleverse_challenges.voluntary_completed",
+                        Text.translatable("screen.cobbleverse_challenges.voluntary_" + state.voluntary.activeId + "_title")), true);
+                }
+            }
+            this.dirty |= stateChanged || changed;
+        });
+    }
+
+    void recordVoluntaryBattleDefeat(ServerPlayerEntity player, boolean isPvP) {
+        runOnServerThread(player, () -> {
+            boolean stateChanged = this.reconcile(player);
+            PlayerState state = this.players.get(player.getUuid());
+            boolean changed = this.voluntary.onBattleDefeat(player.getUuid(), state.voluntary, this.voluntaryConfig,
+                this.weeklyCycle, isPvP);
+            if (changed) {
+                this.pendingSync.add(player.getUuid());
+                player.sendMessage(Text.translatable("message.cobbleverse_challenges.voluntary_streak_broken"), false);
+            }
+            this.dirty |= stateChanged || changed;
+        });
+    }
+
+    void recordVoluntaryBattleFled(ServerPlayerEntity player, boolean isPvP) {
+        runOnServerThread(player, () -> {
+            boolean stateChanged = this.reconcile(player);
+            PlayerState state = this.players.get(player.getUuid());
+            boolean changed = this.voluntary.onBattleFled(player.getUuid(), state.voluntary, this.voluntaryConfig,
+                this.weeklyCycle, isPvP);
+            if (changed) {
+                this.pendingSync.add(player.getUuid());
+                player.sendMessage(Text.translatable("message.cobbleverse_challenges.voluntary_streak_broken"), false);
+            }
+            this.dirty |= stateChanged || changed;
+        });
+    }
+
+    void recordVoluntaryBattleEnded(ServerPlayerEntity player, boolean isPvP, boolean wasVictory, boolean wasCapture,
+                                    boolean wasForfeit, boolean wasFled, boolean wasStopped) {
+        runOnServerThread(player, () -> {
+            boolean stateChanged = this.reconcile(player);
+            PlayerState state = this.players.get(player.getUuid());
+            boolean changed = this.voluntary.onBattleEnded(player.getUuid(), state.voluntary, this.voluntaryConfig,
+                this.weeklyCycle, isPvP, wasVictory, wasCapture, wasForfeit, wasFled, wasStopped);
+            if (changed) {
+                this.pendingSync.add(player.getUuid());
+                player.sendMessage(Text.translatable("message.cobbleverse_challenges.voluntary_streak_broken"), false);
+            }
+            this.dirty |= stateChanged || changed;
+        });
+    }
+
+    private void runOnServerThread(ServerPlayerEntity player, Runnable task) {
+        if (player == null) return;
+        MinecraftServer currentServer = this.server;
+        if (currentServer == null) return;
+        if (!currentServer.isOnThread()) {
+            currentServer.execute(() -> {
+                if (this.server == currentServer && currentServer.getPlayerManager().getPlayer(player.getUuid()) == player) {
+                    task.run();
+                }
+            });
+            return;
+        }
+        task.run();
     }
 
     void recordAtlasReviveFossil(ServerPlayerEntity player, String species, boolean shiny, String form, Set<String> types) {
@@ -1646,6 +1814,8 @@ public final class ChallengeManager {
         } else if (request.startsWith("daily_chest:")) {
             String cycle = request.substring("daily_chest:".length());
             if (CYCLE_KEY.matcher(cycle).matches()) this.openDailyChest(player, cycle);
+        } else if (request.startsWith("voluntary:")) {
+            this.handleVoluntaryRequest(player, request.substring("voluntary:".length()));
         } else if (request.equals("atlas:accept")) {
             this.acceptAtlasCharter(player);
         } else if (request.startsWith("atlas:claim:")) {
@@ -1661,6 +1831,121 @@ public final class ChallengeManager {
             this.handleChronicleAction(player, request.substring("chronicle:action:".length()));
         } else if (request.startsWith("echoes:")) {
             this.handleEchoesRequest(player, request.substring("echoes:".length()));
+        }
+    }
+
+    private void handleVoluntaryRequest(ServerPlayerEntity player, String cmd) {
+        if (player == null || cmd == null || this.server == null || !this.server.isOnThread()) return;
+        if (this.reconcile(player)) this.saveProgress();
+        PlayerState state = this.players.get(player.getUuid());
+        if (state == null) return;
+        String[] parts = cmd.split(":", -1);
+        if (parts.length == 0) return;
+        switch (parts[0]) {
+            case "start" -> {
+                if (parts.length < 2 || parts.length > 3) return;
+                String id = parts[1];
+                String type = parts.length == 3 ? parts[2] : "";
+                var res = this.voluntary.activate(player.getUuid(), state.voluntary, this.voluntaryConfig,
+                    this.weeklyCycle, id, type);
+                switch (res) {
+                    case OK -> {
+                        this.dirty = true;
+                        this.saveProgress();
+                        player.sendMessage(Text.translatable("message.cobbleverse_challenges.voluntary_started",
+                            Text.translatable("screen.cobbleverse_challenges.voluntary_" + id + "_title")), true);
+                    }
+                    case ALREADY_ACTIVE -> player.sendMessage(Text.translatable("message.cobbleverse_challenges.voluntary_already_active"), false);
+                    case ALREADY_CLAIMED_WEEK -> player.sendMessage(Text.translatable("message.cobbleverse_challenges.voluntary_already_claimed"), false);
+                    case DISABLED -> player.sendMessage(Text.translatable("message.cobbleverse_challenges.voluntary_disabled"), false);
+                    default -> {}
+                }
+                this.sync(player);
+            }
+            case "abandon" -> {
+                if (parts.length != 1) return;
+                var res = this.voluntary.abandon(player.getUuid(), state.voluntary, this.weeklyCycle);
+                if (res == VoluntaryChallenges.ActionResult.OK) {
+                    this.dirty = true;
+                    this.saveProgress();
+                    player.sendMessage(Text.translatable("message.cobbleverse_challenges.voluntary_abandoned"), true);
+                }
+                this.sync(player);
+            }
+            case "claim" -> {
+                if (parts.length != 3 || !CYCLE_KEY.matcher(parts[1]).matches()) return;
+                this.claimVoluntaryChallenge(player, parts[1], parts[2]);
+            }
+            default -> {}
+        }
+    }
+
+    public boolean claimVoluntaryChallenge(ServerPlayerEntity player, String requestCycle, String challengeId) {
+        if (player == null || requestCycle == null || challengeId == null || this.server == null || !this.server.isOnThread()) {
+            return false;
+        }
+        if (this.reconcile(player)) this.saveProgress();
+        PlayerState state = this.players.get(player.getUuid());
+        if (state == null) return false;
+        String payoutKey = VoluntaryChallenges.payoutKey(this.weeklyCycle, challengeId);
+        // Snapshot prior state for rollback if atomic save fails before payout.
+        String prevActive = state.voluntary.activeId;
+        String prevType = state.voluntary.selectedType;
+        int prevProgress = state.voluntary.progress;
+        boolean prevCompleted = state.voluntary.completed;
+        var prevSpecies = new java.util.LinkedHashSet<>(state.voluntary.capturedSpecies);
+        var prevEvents = new HashSet<>(state.voluntary.seenEvents);
+        var prevClaimed = new HashSet<>(state.voluntary.weeklyClaimed);
+
+        var res = this.voluntary.prepareClaim(state.voluntary, this.voluntaryConfig, this.weeklyCycle,
+            requestCycle, challengeId, state.pendingMissionRewards);
+        switch (res) {
+            case OK -> {
+                this.dirty = true;
+                if (!this.saveProgress()) {
+                    state.voluntary.activeId = prevActive;
+                    state.voluntary.selectedType = prevType;
+                    state.voluntary.progress = prevProgress;
+                    state.voluntary.completed = prevCompleted;
+                    state.voluntary.capturedSpecies = prevSpecies;
+                    state.voluntary.seenEvents = prevEvents;
+                    state.voluntary.weeklyClaimed = prevClaimed;
+                    state.pendingMissionRewards.remove(payoutKey);
+                    player.sendMessage(Text.translatable("message.cobbleverse_challenges.save_failed"), false);
+                    return false;
+                }
+                this.deliverMissionRewards(player);
+                if (!state.pendingMissionRewards.containsKey(payoutKey)) {
+                    var rule = this.voluntaryConfig.rule(challengeId);
+                    int amount = rule == null ? 2_500 : rule.reward_cobble_dollars;
+                    player.sendMessage(Text.translatable("message.cobbleverse_challenges.voluntary_claimed",
+                        Text.translatable("screen.cobbleverse_challenges.voluntary_" + challengeId + "_title"),
+                        amount), true);
+                } else {
+                    player.sendMessage(Text.translatable("message.cobbleverse_challenges.mission_reward_pending"), false);
+                }
+                this.sync(player);
+                return true;
+            }
+            case PENDING_PAYOUT -> {
+                this.deliverMissionRewards(player);
+                this.sync(player);
+                return !state.pendingMissionRewards.containsKey(payoutKey);
+            }
+            case ALREADY_CLAIMED_WEEK -> {
+                player.sendMessage(Text.translatable("message.cobbleverse_challenges.voluntary_already_claimed"), false);
+                this.sync(player);
+                return false;
+            }
+            case NOT_COMPLETE -> {
+                player.sendMessage(Text.translatable("message.cobbleverse_challenges.not_complete"), false);
+                this.sync(player);
+                return false;
+            }
+            default -> {
+                this.sync(player);
+                return false;
+            }
         }
     }
 
@@ -1896,6 +2181,8 @@ public final class ChallengeManager {
         root.add("journal", GSON.toJsonTree(state.journal.view(completedMissions, bestStreak)));
         root.add("dailyChest", GSON.toJsonTree(DailyChest.view(
             state.dailyChest, this.dailyCycle, this.activeDaily, state.dailyClaimed, state.pendingMissionRewards, this.dailyChestConfig)));
+        root.add("voluntary", GSON.toJsonTree(VoluntaryChallenges.view(
+            state.voluntary, this.voluntaryConfig, this.weeklyCycle, state.pendingMissionRewards)));
         return root.toString();
     }
 
@@ -2233,6 +2520,7 @@ public final class ChallengeManager {
         TrainerProgress trainer;
         TrainerJournal journal;
         DailyChest.State dailyChest;
+        VoluntaryChallenges.State voluntary;
         Campaign.Progress campaign = new Campaign.Progress();
         AtlasManager.AtlasState atlas = new AtlasManager.AtlasState();
         Set<UUID> faintedInBattle = new HashSet<>();

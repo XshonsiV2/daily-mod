@@ -4,7 +4,10 @@ import com.cobblemon.mod.common.Cobblemon;
 import com.cobblemon.mod.common.api.Priority;
 import com.cobblemon.mod.common.api.battles.model.actor.ActorType;
 import com.cobblemon.mod.common.api.events.CobblemonEvents;
+import com.cobblemon.mod.common.api.events.battles.BattleEndedEvent;
 import com.cobblemon.mod.common.api.events.battles.BattleFaintedEvent;
+import com.cobblemon.mod.common.api.events.battles.BattleFledEvent;
+import com.cobblemon.mod.common.api.events.battles.BattleStartedEvent;
 import com.cobblemon.mod.common.api.events.battles.BattleVictoryEvent;
 import com.cobblemon.mod.common.api.events.pokemon.ExperienceGainedEvent;
 import com.cobblemon.mod.common.api.events.pokemon.PokemonCapturedEvent;
@@ -78,8 +81,11 @@ public final class CobblemonBridge {
                     form(pokemon), pokemonTypes(pokemon.getTypes()));
             }
         });
+        bind(CobblemonEvents.BATTLE_STARTED_POST, CobblemonBridge::onBattleStarted);
         bind(CobblemonEvents.BATTLE_VICTORY, CobblemonBridge::onBattleVictory);
         bind(CobblemonEvents.BATTLE_FAINTED, CobblemonBridge::onBattleFainted);
+        bind(CobblemonEvents.BATTLE_FLED, CobblemonBridge::onBattleFled);
+        bind(CobblemonEvents.BATTLE_ENDED, CobblemonBridge::onBattleEnded);
         bind(CobblemonEvents.EXPERIENCE_GAINED_EVENT_POST, CobblemonBridge::onExperience);
         bind(CobblemonEvents.APRICORN_HARVESTED, event -> harvest(event.getPlayer(), "apricorn",
             Registries.ITEM.getId(event.getApricorn().item()).toString(), event.getWorld(), event.getPos()));
@@ -201,6 +207,7 @@ public final class CobblemonBridge {
         manager.recordAtlasCatch(player, species(pokemon), pokemon.getShiny(), form(pokemon), pokemonTypes(pokemon.getTypes()));
         manager.recordJournalCapture(player, species(pokemon), pokemon.getLevel(), pokemon.getShiny(),
             pokemon.isLegendary(), pokemon.getUuid().toString());
+        manager.recordVoluntaryCapture(player, species(pokemon), pokemon.getLevel(), ball, pokemon.getUuid().toString());
     }
 
     private static void onScanned(PokemonScannedEvent event) {
@@ -245,8 +252,76 @@ public final class CobblemonBridge {
         return world.getRegistryKey().getValue() + "/" + pos.asLong() + "/" + world.getTime();
     }
 
+    private static void onBattleStarted(BattleStartedEvent.Post event) {
+        var battle = event.getBattle();
+        if (battle == null || battle.isPvP()) return;
+        String battleId = battle.getBattleId().toString();
+        boolean isNpc = battle.isPvN();
+        for (var actor : battle.getActors()) {
+            if (actor.getType() != ActorType.PLAYER) continue;
+            int playerMax = 1;
+            var partyTypes = new java.util.ArrayList<Set<String>>();
+            for (var bp : actor.getPokemonList()) {
+                if (bp == null || bp.getOriginalPokemon() == null) continue;
+                Pokemon orig = bp.getOriginalPokemon();
+                playerMax = Math.max(playerMax, orig.getLevel());
+                partyTypes.add(pokemonTypes(orig.getTypes()));
+            }
+            int oppMax = 1;
+            for (var other : battle.getActors()) {
+                if (other.getSide() == actor.getSide()) continue;
+                for (var bp : other.getPokemonList()) {
+                    if (bp != null && bp.getOriginalPokemon() != null) {
+                        oppMax = Math.max(oppMax, bp.getOriginalPokemon().getLevel());
+                    }
+                }
+            }
+            var tracked = new VoluntaryChallenges.ActiveBattle(
+                battleId, isNpc, playerMax, oppMax, partyTypes.size(), java.util.List.copyOf(partyTypes));
+            for (UUID playerId : actor.getPlayerUUIDs()) {
+                withPlayer(playerId, player ->
+                    CobbleverseChallenges.manager().recordVoluntaryBattleStart(player, false, tracked));
+            }
+        }
+    }
+
+    private static void onBattleFled(BattleFledEvent event) {
+        var battle = event.getBattle();
+        if (battle == null || battle.isPvP()) return;
+        var playerActor = event.getPlayer();
+        if (playerActor == null) return;
+        for (UUID playerId : playerActor.getPlayerUUIDs()) {
+            withPlayer(playerId, player ->
+                CobbleverseChallenges.manager().recordVoluntaryBattleFled(player, false));
+        }
+    }
+
+    private static void onBattleEnded(BattleEndedEvent event) {
+        var battle = event.getBattle();
+        if (battle == null || event.isPvP()) return;
+        boolean wasVictory = event.getWasVictory();
+        boolean wasCapture = event.getWasCapture();
+        boolean wasForfeit = event.getWasForfeit();
+        boolean wasFled = event.getWasFled();
+        boolean wasStopped = event.getWasStopped();
+        for (UUID playerId : battle.getPlayerUUIDs()) {
+            withPlayer(playerId, player ->
+                CobbleverseChallenges.manager().recordVoluntaryBattleEnded(
+                    player, false, wasVictory, wasCapture, wasForfeit, wasFled, wasStopped));
+        }
+    }
+
     private static void onBattleVictory(BattleVictoryEvent event) {
-        if (event.getWasWildCapture()) return;
+        if (event.getWasWildCapture()) {
+            if (event.getBattle() != null) {
+                for (UUID pid : event.getBattle().getPlayerUUIDs()) {
+                    withPlayer(pid, p -> CobbleverseChallenges.manager().recordVoluntaryBattleEnded(
+                        p, event.getBattle().isPvP(), false, true, false, false, false));
+                }
+            }
+            return;
+        }
+        boolean isPvP = event.getBattle() != null && event.getBattle().isPvP();
         boolean winnerNpc = event.getWinners().stream().anyMatch(actor -> actor.getType() == ActorType.NPC);
         boolean winnerWild = event.getWinners().stream().anyMatch(actor -> actor.getType() == ActorType.WILD);
         boolean loserNpc = event.getLosers().stream().anyMatch(actor -> actor.getType() == ActorType.NPC);
@@ -262,8 +337,41 @@ public final class CobblemonBridge {
                 false, true, winnerNpc, winnerWild, false, loserNpc, loserWild);
             if (outcome == CobblemonBattleTranslator.Outcome.PLAYER_WIN_NPC
                     || outcome == CobblemonBattleTranslator.Outcome.PLAYER_WIN_WILD) {
+                var battle = event.getBattle();
+                int oppMax = 1;
+                int pMax = 1;
+                var pTypes = new java.util.ArrayList<Set<String>>();
+                boolean anyFainted = false;
+                for (var wActor : event.getWinners()) {
+                    if (wActor.getType() != ActorType.PLAYER) continue;
+                    boolean containsWinner = false;
+                    for (UUID pid : wActor.getPlayerUUIDs()) {
+                        if (winner.equals(pid)) { containsWinner = true; break; }
+                    }
+                    if (!containsWinner) continue;
+                    for (var bp : wActor.getPokemonList()) {
+                        if (bp == null || bp.getOriginalPokemon() == null) continue;
+                        Pokemon orig = bp.getOriginalPokemon();
+                        pMax = Math.max(pMax, orig.getLevel());
+                        pTypes.add(pokemonTypes(orig.getTypes()));
+                        if (bp.getHealth() <= 0 || orig.isFainted() || bp.getFaintedAt() != null) {
+                            anyFainted = true;
+                        }
+                    }
+                }
+                for (var lActor : event.getLosers()) {
+                    for (var bp : lActor.getPokemonList()) {
+                        if (bp != null && bp.getOriginalPokemon() != null) {
+                            oppMax = Math.max(oppMax, bp.getOriginalPokemon().getLevel());
+                        }
+                    }
+                }
+                final int finalPlayerMax = pMax;
+                final int finalOppMax = oppMax;
+                final var finalPartyTypes = java.util.List.copyOf(pTypes);
+                final boolean finalAnyFainted = anyFainted;
                 withPlayer(winner, player -> {
-                    String battleId = event.getBattle().getBattleId().toString();
+                    String battleId = battle.getBattleId().toString();
                     if (outcome == CobblemonBattleTranslator.Outcome.PLAYER_WIN_NPC) {
                         CobbleverseChallenges.manager().recordUnique(player, "battle", battleId);
                         CobbleverseChallenges.manager().recordAtlasTrainerVictory(player);
@@ -271,6 +379,9 @@ public final class CobblemonBridge {
                     if (outcome == CobblemonBattleTranslator.Outcome.PLAYER_WIN_WILD) {
                         CobbleverseChallenges.manager().recordUnique(player, "wild_battle", battleId);
                     }
+                    CobbleverseChallenges.manager().recordVoluntaryBattleVictory(
+                        player, battleId, isPvP, false, finalPlayerMax, finalOppMax,
+                        finalPartyTypes.size(), finalPartyTypes, finalAnyFainted);
                 });
             }
         }
@@ -284,7 +395,10 @@ public final class CobblemonBridge {
             var outcome = CobblemonBattleTranslator.classifyBattleVictory(
                 false, false, winnerNpc, winnerWild, true, loserNpc, loserWild);
             if (outcome == CobblemonBattleTranslator.Outcome.PLAYER_DEFEAT) {
-                withPlayer(loserId, player -> CobbleverseChallenges.manager().recordAtlasBattleDefeat(player));
+                withPlayer(loserId, player -> {
+                    CobbleverseChallenges.manager().recordAtlasBattleDefeat(player);
+                    CobbleverseChallenges.manager().recordVoluntaryBattleDefeat(player, isPvP);
+                });
             }
         }
     }
@@ -297,7 +411,12 @@ public final class CobblemonBridge {
             UUID owner = pokemon.getOwnerUUID();
             if (owner != null) {
                 String faintedUuid = pokemon.getUuid().toString();
-                withPlayer(owner, player -> CobbleverseChallenges.manager().recordAtlasPlayerFaint(player, faintedUuid));
+                String battleId = event.getBattle() == null ? "" : event.getBattle().getBattleId().toString();
+                boolean isPvP = event.getBattle() != null && event.getBattle().isPvP();
+                withPlayer(owner, player -> {
+                    CobbleverseChallenges.manager().recordAtlasPlayerFaint(player, faintedUuid);
+                    CobbleverseChallenges.manager().recordVoluntaryOwnFaint(player, battleId, isPvP);
+                });
             }
             for (var opponent : event.getBattle().getActors()) {
                 if (opponent.getSide() != actor.getSide() && opponent.getType() == ActorType.WILD) {
