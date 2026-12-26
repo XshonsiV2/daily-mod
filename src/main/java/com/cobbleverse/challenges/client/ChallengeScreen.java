@@ -811,7 +811,7 @@ public final class ChallengeScreen extends Screen {
 
     private Rect dailyChestButton() {
         Rect bar = dailyChestBar();
-        int btnW = Math.min(104, Math.max(76, bar.width() / 4));
+        int btnW = Math.min(108, Math.max(84, bar.width() / 4));
         return new Rect(bar.right - 4 - btnW, bar.top + 3, bar.right - 4, bar.bottom - 3);
     }
 
@@ -819,8 +819,9 @@ public final class ChallengeScreen extends Screen {
         DailyChest.View chest = snapshot.dailyChest();
         if (chest != null) return chest;
         int total = snapshot.daily().size();
+        int required = Math.min(5, total);
         int claimed = (int) snapshot.daily().stream().filter(Mission::claimed).count();
-        return new DailyChest.View(snapshot.dailyCycle(), DailyChest.Status.LOCKED.key, claimed, total, 0, java.util.Map.of());
+        return new DailyChest.View(snapshot.dailyCycle(), DailyChest.Status.LOCKED.key, claimed, required, total, 0, java.util.Map.of());
     }
 
     private void drawDailyChestBar(DrawContext ctx, int mouseX, int mouseY) {
@@ -837,6 +838,8 @@ public final class ChallengeScreen extends Screen {
         String title = translate("daily_chest_title");
         String statusDetail;
         int detailColor;
+        int required = chest.effectiveRequired();
+        int progressClaimed = chest.cappedClaimed();
         if (available) {
             statusDetail = translate("daily_chest_ready_tag");
             detailColor = MILESTONE_GOLD_BACKGROUND;
@@ -850,7 +853,8 @@ public final class ChallengeScreen extends Screen {
             statusDetail = prize.isEmpty() ? translate("daily_chest_opened") : prize;
             detailColor = COMPLETE_BACKGROUND;
         } else {
-            statusDetail = chest.claimedDaily() + "/" + chest.totalDaily();
+            String needKey = required == 1 ? "daily_chest_need_one_tag" : "daily_chest_need_tag";
+            statusDetail = Text.translatable(UI + needKey, required).getString();
             detailColor = DISPLAY_MUTED;
         }
 
@@ -889,7 +893,7 @@ public final class ChallengeScreen extends Screen {
             btnInk = COMPLETE;
             stepFill(ctx, btn.left, btn.top, btn.right, btn.bottom, btnFill);
         } else {
-            btnText = translate("daily_chest_locked");
+            btnText = Text.translatable(UI + "daily_chest_locked_progress", progressClaimed, required).getString();
             btnFill = INACTIVE;
             btnInk = CARD_MUTED;
             stepFill(ctx, btn.left, btn.top, btn.right, btn.bottom, btnFill);
@@ -909,7 +913,8 @@ public final class ChallengeScreen extends Screen {
         } else if (chest.opened()) {
             body = translate("daily_chest_tip_opened");
         } else {
-            body = Text.translatable(UI + "daily_chest_tip_locked", chest.claimedDaily(), chest.totalDaily()).getString();
+            int req = chest.effectiveRequired();
+            body = Text.translatable(UI + "daily_chest_tip_locked", req, chest.cappedClaimed(), req).getString();
         }
         int tipW = Math.min(240, Math.max(80, width - 30));
         List<OrderedText> lines = new ArrayList<>();

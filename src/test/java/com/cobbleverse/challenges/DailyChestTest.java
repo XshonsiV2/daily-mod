@@ -18,22 +18,24 @@ import org.junit.jupiter.api.io.TempDir;
 class DailyChestTest {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
-    private static List<ChallengeManager.Challenge> sampleDailies() {
-        List<String> ids = List.of("d1", "d2", "d3");
-        return ids.stream().map(id -> {
+    private static List<ChallengeManager.Challenge> sampleDailies(int count) {
+        var list = new java.util.ArrayList<ChallengeManager.Challenge>(count);
+        for (int i = 1; i <= count; i++) {
             var c = new ChallengeManager.Challenge();
-            c.id = id;
+            c.id = "d" + i;
             c.period = ChallengeManager.ChallengePeriod.DAILY;
             c.action = "catch";
             c.amount = 1;
-            return c;
-        }).toList();
+            list.add(c);
+        }
+        return List.copyOf(list);
     }
 
     @Test
     void defaultConfigIsModestValidAndDeterministicByWeight() throws Exception {
         DailyChest.Config defaults = DailyChest.Config.defaults();
         defaults.validate(id -> id.getNamespace().equals("cobblemon"));
+        assertEquals(5, defaults.requiredClaims());
         assertEquals(8, defaults.entries.size());
         assertEquals(100L, defaults.totalWeight());
         // Every default currency prize must be strictly less than an easy daily (750 CD + item).
@@ -91,20 +93,42 @@ class DailyChestTest {
         assertEquals(100L, fromZero.totalWeight());
         assertEquals(zeroRaw, Files.readString(zeroWeight, StandardCharsets.UTF_8));
 
-        // Valid custom config loads cleanly
-        Path custom = dir.resolve("custom_chest.json");
-        Files.writeString(custom, "{\"entries\":[{\"weight\":7,\"cobble_dollars\":250}]}", StandardCharsets.UTF_8);
-        DailyChest.Config fromCustom = DailyChest.Config.loadOrDefault(custom, GSON, id -> true);
-        assertEquals(1, fromCustom.entries.size());
-        assertEquals(250, fromCustom.entries.getFirst().cobble_dollars);
+        // Valid custom config WITHOUT required_claims -> valid, defaults to 5, NOT overwritten!
+        Path legacyCustom = dir.resolve("legacy_custom_chest.json");
+        String legacyRaw = "{\"entries\":[{\"weight\":7,\"cobble_dollars\":250}]}";
+        Files.writeString(legacyCustom, legacyRaw, StandardCharsets.UTF_8);
+        DailyChest.Config fromLegacyCustom = DailyChest.Config.loadOrDefault(legacyCustom, GSON, id -> true);
+        assertEquals(1, fromLegacyCustom.entries.size());
+        assertEquals(250, fromLegacyCustom.entries.getFirst().cobble_dollars);
+        assertEquals(5, fromLegacyCustom.requiredClaims());
+        assertEquals(legacyRaw, Files.readString(legacyCustom, StandardCharsets.UTF_8));
+
+        // Valid custom config WITH required_claims in 1..10
+        Path customReq = dir.resolve("custom_req_chest.json");
+        Files.writeString(customReq, "{\"required_claims\":3,\"entries\":[{\"weight\":7,\"cobble_dollars\":250}]}", StandardCharsets.UTF_8);
+        DailyChest.Config fromCustomReq = DailyChest.Config.loadOrDefault(customReq, GSON, id -> true);
+        assertEquals(3, fromCustomReq.requiredClaims());
+        assertEquals(250, fromCustomReq.entries.getFirst().cobble_dollars);
+
+        // Invalid required_claims (0 or 11) -> falls back to defaults WITHOUT overwriting!
+        for (int bad : new int[]{0, -2, 11}) {
+            Path badReq = dir.resolve("bad_req_" + bad + ".json");
+            String badReqRaw = "{\"required_claims\":" + bad + ",\"entries\":[{\"weight\":7,\"cobble_dollars\":250}]}";
+            Files.writeString(badReq, badReqRaw, StandardCharsets.UTF_8);
+            DailyChest.Config fallback = DailyChest.Config.loadOrDefault(badReq, GSON, id -> true);
+            assertEquals(5, fallback.requiredClaims());
+            assertEquals(8, fallback.entries.size());
+            assertEquals(badReqRaw, Files.readString(badReq, StandardCharsets.UTF_8));
+        }
     }
 
     @Test
-    void doubleClickPendingRetryRestartReconnectAndCycleRollover(@TempDir Path dir) throws Exception {
+    void unlocksAtFiveOfTenDailiesAndStaysOneChestPerCycle(@TempDir Path dir) throws Exception {
         UUID playerId = UUID.fromString("aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee");
         Path statePath = dir.resolve("state.json");
-        List<ChallengeManager.Challenge> dailies = sampleDailies();
+        List<ChallengeManager.Challenge> dailies = sampleDailies(10);
         DailyChest.Config twoOptionConfig = new DailyChest.Config();
+        twoOptionConfig.required_claims = 5;
         twoOptionConfig.entries = List.of(
             DailyChest.Entry.item(50, "cobblemon:great_ball", 2),
             DailyChest.Entry.dollars(50, 400)
@@ -113,15 +137,17 @@ class DailyChestTest {
         ChallengeManager server1 = new ChallengeManager();
         server1.configureDailyBoardForTest("2026-12-25", dailies, twoOptionConfig);
 
-        // 1. Locked until ALL dailies are claimed
-        server1.setDailyClaimedForTest(playerId, "2026-12-25", Set.of("d1", "d2"));
-        assertEquals(DailyChest.Status.LOCKED.key, server1.dailyChestViewForTest(playerId).status());
-        assertEquals(2, server1.dailyChestViewForTest(playerId).claimedDaily());
-        assertEquals(3, server1.dailyChestViewForTest(playerId).totalDaily());
+        // 1. Locked at 4/5 claimed on a 10-daily board
+        server1.setDailyClaimedForTest(playerId, "2026-12-25", Set.of("d1", "d2", "d3", "d4"));
+        var lockedView = server1.dailyChestViewForTest(playerId);
+        assertEquals(DailyChest.Status.LOCKED.key, lockedView.status());
+        assertEquals(4, lockedView.claimedDaily());
+        assertEquals(5, lockedView.requiredDaily());
+        assertEquals(10, lockedView.totalDaily());
         assertEquals(DailyChest.OpenOutcome.LOCKED, server1.openDailyChestForTest(playerId, "2026-12-25", new Random(1)));
 
-        // 2. Claiming all dailies unlocks the chest
-        server1.setDailyClaimedForTest(playerId, "2026-12-25", Set.of("d1", "d2", "d3"));
+        // 2. Claiming 5 of 10 dailies unlocks the chest!
+        server1.setDailyClaimedForTest(playerId, "2026-12-25", Set.of("d1", "d2", "d3", "d4", "d5"));
         assertEquals(DailyChest.Status.AVAILABLE.key, server1.dailyChestViewForTest(playerId).status());
 
         // 3. First open rolls item prize (fixed pick=0 -> 2x great_ball) and queues pending payout
@@ -160,7 +186,9 @@ class DailyChestTest {
         // 6. Player frees inventory -> delivery completes -> status becomes OPENED
         assertTrue(server2.completePendingChestDeliveryForTest(playerId, "2026-12-25"));
         assertEquals(DailyChest.Status.OPENED.key, server2.dailyChestViewForTest(playerId).status());
-        // Double-click after opened is cleanly rejected without re-rolling or queueing payout
+        // Claiming all 10 dailies STILL does not unlock a second chest in the same cycle!
+        server2.setDailyClaimedForTest(playerId, "2026-12-25", Set.of("d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8", "d9", "d10"));
+        assertEquals(DailyChest.Status.OPENED.key, server2.dailyChestViewForTest(playerId).status());
         assertEquals(DailyChest.OpenOutcome.ALREADY_OPENED, server2.openDailyChestForTest(playerId, "2026-12-25", pickSecond));
         assertNull(server2.pendingChestRewardForTest(playerId, "2026-12-25"));
 
@@ -168,10 +196,11 @@ class DailyChestTest {
         server2.rolloverDailyCycleForTest(playerId, "2026-12-26");
         assertEquals(DailyChest.Status.LOCKED.key, server2.dailyChestViewForTest(playerId).status());
         assertEquals(0, server2.dailyChestViewForTest(playerId).claimedDaily());
+        assertEquals(5, server2.dailyChestViewForTest(playerId).requiredDaily());
         assertEquals(DailyChest.OpenOutcome.STALE_CYCLE, server2.openDailyChestForTest(playerId, "2026-12-25", pickSecond));
 
-        // Claiming all dailies on Day 2 unlocks Day 2's chest
-        server2.setDailyClaimedForTest(playerId, "2026-12-26", Set.of("d1", "d2", "d3"));
+        // Claiming 5 dailies on Day 2 unlocks Day 2's chest
+        server2.setDailyClaimedForTest(playerId, "2026-12-26", Set.of("d1", "d2", "d3", "d4", "d5"));
         assertEquals(DailyChest.Status.AVAILABLE.key, server2.dailyChestViewForTest(playerId).status());
         assertEquals(DailyChest.OpenOutcome.ROLLED_NEW, server2.openDailyChestForTest(playerId, "2026-12-26", pickSecond));
         assertEquals(400, server2.pendingChestRewardForTest(playerId, "2026-12-26").cobble_dollars);
@@ -190,7 +219,7 @@ class DailyChestTest {
               "players": {
                 "12345678-1234-1234-1234-1234567890ab": {
                   "dailyCycle": "2026-12-25",
-                  "dailyClaimed": ["d1", "d2", "d3"],
+                  "dailyClaimed": ["d1", "d2", "d3", "d4", "d5"],
                   "trainer": { "xp": 120, "missions": 5, "bestStreak": 2 }
                 }
               }
@@ -200,8 +229,8 @@ class DailyChestTest {
 
         ChallengeManager manager = new ChallengeManager();
         assertTrue(manager.loadStateFrom(statePath));
-        manager.configureDailyBoardForTest("2026-12-25", sampleDailies(), DailyChest.Config.defaults());
-        // Existing player data preserved and chest unlocks for current cycle
+        manager.configureDailyBoardForTest("2026-12-25", sampleDailies(10), DailyChest.Config.defaults());
+        // Existing player data preserved and chest unlocks at 5/5 for current cycle
         assertEquals(5, manager.trainerForTest(playerId).missions);
         assertEquals(DailyChest.Status.AVAILABLE.key, manager.dailyChestViewForTest(playerId).status());
 

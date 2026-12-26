@@ -1498,7 +1498,8 @@ public final class ChallengeManager {
                 return false;
             }
             case LOCKED -> {
-                player.sendMessage(Text.translatable("message.cobbleverse_challenges.daily_chest_locked"), false);
+                int needed = DailyChest.requiredClaims(this.dailyChestConfig, this.activeDaily);
+                player.sendMessage(Text.translatable("message.cobbleverse_challenges.daily_chest_locked", needed), false);
                 this.sync(player);
                 return false;
             }
@@ -1894,7 +1895,7 @@ public final class ChallengeManager {
         int bestStreak = state.trainer == null ? 0 : state.trainer.bestStreak;
         root.add("journal", GSON.toJsonTree(state.journal.view(completedMissions, bestStreak)));
         root.add("dailyChest", GSON.toJsonTree(DailyChest.view(
-            state.dailyChest, this.dailyCycle, this.activeDaily, state.dailyClaimed, state.pendingMissionRewards)));
+            state.dailyChest, this.dailyCycle, this.activeDaily, state.dailyClaimed, state.pendingMissionRewards, this.dailyChestConfig)));
         return root.toString();
     }
 
@@ -2109,7 +2110,7 @@ public final class ChallengeManager {
 
     DailyChest.View dailyChestViewForTest(UUID playerId) {
         PlayerState state = this.players.computeIfAbsent(playerId, ignored -> new PlayerState());
-        return DailyChest.view(state.dailyChest, this.dailyCycle, this.activeDaily, state.dailyClaimed, state.pendingMissionRewards);
+        return DailyChest.view(state.dailyChest, this.dailyCycle, this.activeDaily, state.dailyClaimed, state.pendingMissionRewards, this.dailyChestConfig);
     }
 
     private boolean saveProgress() {

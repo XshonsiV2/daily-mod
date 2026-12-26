@@ -17,12 +17,16 @@ import java.util.random.RandomGenerator;
 import net.minecraft.util.Identifier;
 
 /**
- * Server-authoritative Daily Chest unlocked by claiming all active daily challenges in the current cycle.
+ * Server-authoritative Daily Chest unlocked after claiming a configurable number of active daily
+ * challenges in the current cycle (default 5, range 1..10).
  * One chest per player per daily cycle (same 17:00 UTC rollover, never accumulates).
  * Rolls once from a weighted server config, persists before delivery, and never re-rolls on retry.
  */
 public final class DailyChest {
     static final String PAYOUT_PREFIX = "DAILY_CHEST/";
+    static final int DEFAULT_REQUIRED_CLAIMS = 5;
+    static final int MIN_REQUIRED_CLAIMS = 1;
+    static final int MAX_REQUIRED_CLAIMS = 10;
     private static final long MAX_CONFIG_BYTES = 1024L * 1024L;
     private static final int MAX_ENTRIES = 64;
     private static final int MAX_WEIGHT = 100_000;
@@ -90,10 +94,12 @@ public final class DailyChest {
     }
 
     public static final class Config {
+        Integer required_claims;
         List<Entry> entries = new ArrayList<>();
 
         static Config defaults() {
             Config c = new Config();
+            c.required_claims = DEFAULT_REQUIRED_CLAIMS;
             // Modest defaults (total weight = 100); every single outcome is strictly below an easy daily (750 CD + 1 Poke Ball).
             c.entries = new ArrayList<>(List.of(
                 Entry.dollars(25, 300),
@@ -108,6 +114,10 @@ public final class DailyChest {
             return c;
         }
 
+        int requiredClaims() {
+            return required_claims == null ? DEFAULT_REQUIRED_CLAIMS : required_claims;
+        }
+
         long totalWeight() {
             long sum = 0L;
             if (entries == null) return 0L;
@@ -118,6 +128,11 @@ public final class DailyChest {
         }
 
         void validate(Predicate<Identifier> itemExists) throws IOException {
+            if (required_claims != null
+                && (required_claims < MIN_REQUIRED_CLAIMS || required_claims > MAX_REQUIRED_CLAIMS)) {
+                throw new IOException("Daily chest required_claims out of range ("
+                    + MIN_REQUIRED_CLAIMS + ".." + MAX_REQUIRED_CLAIMS + "): " + required_claims);
+            }
             if (entries == null || entries.isEmpty() || entries.size() > MAX_ENTRIES) {
                 throw new IOException("Daily chest must define between 1 and " + MAX_ENTRIES + " reward entries");
             }
@@ -215,6 +230,7 @@ public final class DailyChest {
         String cycle,
         String status,
         int claimedDaily,
+        int requiredDaily,
         int totalDaily,
         int rewardDollars,
         Map<String, Integer> rewardItems
@@ -223,6 +239,11 @@ public final class DailyChest {
         public boolean available() { return Status.AVAILABLE.key.equals(status); }
         public boolean pending() { return Status.PENDING.key.equals(status); }
         public boolean opened() { return Status.OPENED.key.equals(status); }
+        public int effectiveRequired() { return requiredDaily > 0 ? requiredDaily : totalDaily; }
+        public int cappedClaimed() {
+            int req = effectiveRequired();
+            return req > 0 ? Math.min(Math.max(0, claimedDaily), req) : Math.max(0, claimedDaily);
+        }
     }
 
     static String payoutKey(String cycle) {
@@ -238,13 +259,19 @@ public final class DailyChest {
         return count;
     }
 
-    static boolean allDailiesClaimed(List<ChallengeManager.Challenge> activeDaily, Set<String> dailyClaimed) {
-        return activeDaily != null && !activeDaily.isEmpty()
-            && countClaimedDaily(activeDaily, dailyClaimed) == activeDaily.size();
+    static int requiredClaims(Config config, List<ChallengeManager.Challenge> activeDaily) {
+        if (activeDaily == null || activeDaily.isEmpty()) return 0;
+        int configured = config == null ? DEFAULT_REQUIRED_CLAIMS : config.requiredClaims();
+        return Math.min(Math.max(MIN_REQUIRED_CLAIMS, configured), activeDaily.size());
+    }
+
+    static boolean hasRequiredDailiesClaimed(Config config, List<ChallengeManager.Challenge> activeDaily, Set<String> dailyClaimed) {
+        int needed = requiredClaims(config, activeDaily);
+        return needed > 0 && countClaimedDaily(activeDaily, dailyClaimed) >= needed;
     }
 
     static Status status(State state, String dailyCycle, List<ChallengeManager.Challenge> activeDaily,
-                         Set<String> dailyClaimed, Map<String, ChallengeManager.Reward> pendingRewards) {
+                         Set<String> dailyClaimed, Map<String, ChallengeManager.Reward> pendingRewards, Config config) {
         if (dailyCycle == null || dailyCycle.isBlank()) return Status.LOCKED;
         String key = payoutKey(dailyCycle);
         boolean isPending = pendingRewards != null && pendingRewards.containsKey(key);
@@ -252,14 +279,15 @@ public final class DailyChest {
             return isPending ? Status.PENDING : Status.OPENED;
         }
         if (isPending) return Status.PENDING;
-        return allDailiesClaimed(activeDaily, dailyClaimed) ? Status.AVAILABLE : Status.LOCKED;
+        return hasRequiredDailiesClaimed(config, activeDaily, dailyClaimed) ? Status.AVAILABLE : Status.LOCKED;
     }
 
     static View view(State state, String dailyCycle, List<ChallengeManager.Challenge> activeDaily,
-                     Set<String> dailyClaimed, Map<String, ChallengeManager.Reward> pendingRewards) {
+                     Set<String> dailyClaimed, Map<String, ChallengeManager.Reward> pendingRewards, Config config) {
         int total = activeDaily == null ? 0 : activeDaily.size();
+        int required = requiredClaims(config, activeDaily);
         int claimed = countClaimedDaily(activeDaily, dailyClaimed);
-        Status st = status(state, dailyCycle, activeDaily, dailyClaimed, pendingRewards);
+        Status st = status(state, dailyCycle, activeDaily, dailyClaimed, pendingRewards, config);
         int dollars = 0;
         Map<String, Integer> items = Map.of();
         if ((st == Status.OPENED || st == Status.PENDING) && state != null
@@ -269,7 +297,7 @@ public final class DailyChest {
                 items = Collections.unmodifiableMap(new LinkedHashMap<>(state.rolledReward.items));
             }
         }
-        return new View(dailyCycle == null ? "" : dailyCycle, st.key, claimed, total, dollars, items);
+        return new View(dailyCycle == null ? "" : dailyCycle, st.key, claimed, required, total, dollars, items);
     }
 
     static OpenOutcome prepareOpen(State state, String dailyCycle, String requestCycle,
@@ -288,7 +316,7 @@ public final class DailyChest {
             state.openedCycle = dailyCycle;
             return OpenOutcome.RETRY_PENDING;
         }
-        if (!allDailiesClaimed(activeDaily, dailyClaimed)) {
+        if (!hasRequiredDailiesClaimed(config, activeDaily, dailyClaimed)) {
             return OpenOutcome.LOCKED;
         }
         Config activeConfig = config == null ? Config.defaults() : config;

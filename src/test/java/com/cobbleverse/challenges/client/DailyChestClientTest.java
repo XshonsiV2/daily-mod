@@ -21,19 +21,38 @@ class DailyChestClientTest {
               "dailyCycle": "2026-12-25",
               "dailyChest": {
                 "cycle": "2026-12-25",
+                "status": "locked",
+                "claimedDaily": 2,
+                "requiredDaily": 5,
+                "totalDaily": 10,
+                "rewardDollars": 0,
+                "rewardItems": {}
+              }
+            }
+            """).getAsJsonObject());
+        assertNotNull(withChest.dailyChest());
+        assertTrue(withChest.dailyChest().locked());
+        assertEquals(2, withChest.dailyChest().cappedClaimed());
+        assertEquals(5, withChest.dailyChest().effectiveRequired());
+        assertEquals(10, withChest.dailyChest().totalDaily());
+
+        var openedChest = ClientChallengeState.Snapshot.read(JsonParser.parseString("""
+            {
+              "dailyCycle": "2026-12-25",
+              "dailyChest": {
+                "cycle": "2026-12-25",
                 "status": "opened",
-                "claimedDaily": 10,
+                "claimedDaily": 7,
+                "requiredDaily": 5,
                 "totalDaily": 10,
                 "rewardDollars": 0,
                 "rewardItems": {"cobblemon:great_ball": 2}
               }
             }
             """).getAsJsonObject());
-        assertNotNull(withChest.dailyChest());
-        assertTrue(withChest.dailyChest().opened());
-        assertEquals(10, withChest.dailyChest().claimedDaily());
-        assertEquals(10, withChest.dailyChest().totalDaily());
-        assertEquals(Map.of("cobblemon:great_ball", 2), withChest.dailyChest().rewardItems());
+        assertTrue(openedChest.dailyChest().opened());
+        assertEquals(5, openedChest.dailyChest().cappedClaimed());
+        assertEquals(Map.of("cobblemon:great_ball", 2), openedChest.dailyChest().rewardItems());
     }
 
     @Test
@@ -41,9 +60,12 @@ class DailyChestClientTest {
         List<String> keys = List.of(
             "screen.cobbleverse_challenges.daily_chest_title",
             "screen.cobbleverse_challenges.daily_chest_locked",
+            "screen.cobbleverse_challenges.daily_chest_locked_progress",
             "screen.cobbleverse_challenges.daily_chest_open",
             "screen.cobbleverse_challenges.daily_chest_retry",
             "screen.cobbleverse_challenges.daily_chest_opened",
+            "screen.cobbleverse_challenges.daily_chest_need_tag",
+            "screen.cobbleverse_challenges.daily_chest_need_one_tag",
             "screen.cobbleverse_challenges.daily_chest_ready_tag",
             "screen.cobbleverse_challenges.daily_chest_pending_tag",
             "screen.cobbleverse_challenges.daily_chest_tip_locked",
